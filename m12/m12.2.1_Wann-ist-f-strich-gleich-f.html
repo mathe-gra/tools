@@ -1,0 +1,191 @@
+<!doctype html><html><head><meta name="robots" content="noindex"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}p,li{text-wrap:pretty}
+</style><link rel="stylesheet" href="../fonts/fonts.css">
+</head><body>
+<title>Wann ist f′ = f?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: Tafelbild – links Steuerung wie eine Randspalte im Heft, rechts großes Koordinatensystem */
+:root{
+  --bg:#f7f8fa; --panel:#ffffff; --fg:#1b2330; --muted:#5d6878; --grid:#dfe3ea; --axis:#1b2330;
+  --f:#1f5fbf; --fd:#d97706; --tan:#c0392b; --hit:#0f7a3a; --line:#cfd5de;
+  --font-body:"Atkinson Hyperlegible",system-ui,sans-serif; --font-num:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12161d; --panel:#1a2029; --fg:#e8ecf2; --muted:#9aa5b5; --grid:#2a313c; --axis:#e8ecf2;
+  --f:#6ea4ff; --fd:#ffab40; --tan:#ff6b5b; --hit:#3ddc84; --line:#323b48; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161d; --panel:#1a2029; --fg:#e8ecf2; --muted:#9aa5b5; --grid:#2a313c; --axis:#e8ecf2;
+  --f:#6ea4ff; --fd:#ffab40; --tan:#ff6b5b; --hit:#3ddc84; --line:#323b48; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px;box-sizing:border-box}
+h1{font-size:clamp(22px,3vw,32px);margin:0 0 4px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 14px}
+.wrap{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:16px;align-items:start;max-width:1400px;margin:0 auto}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.ctrl label{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+.val{font-family:var(--font-num);font-size:22px}
+input[type=range]{width:100%;height:36px;accent-color:var(--f)}
+#x0{accent-color:var(--tan)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:15px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--f);outline-offset:2px}
+button[aria-pressed=true]{background:var(--fd);border-color:var(--fd);color:#fff}
+.read{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:16px}
+.read dt{color:var(--muted)} .read dd{margin:0;font-family:var(--font-num);text-align:right;font-variant-numeric:tabular-nums}
+.ratio{font-size:20px;font-weight:700;color:var(--fd)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+.sw{display:inline-block;width:22px;height:0;border-top:4px solid;vertical-align:middle;margin-right:6px}
+.board{background:var(--panel);border:1px solid var(--line);border-radius:10px;position:relative;min-width:0}
+canvas{display:block;width:100%;height:min(72vh,640px);min-height:360px;touch-action:none;border-radius:10px}
+@media (max-width:820px){.board{order:-1}canvas{height:auto;min-height:0;aspect-ratio:4/5}.sub{font-size:14px}}
+#hit{position:absolute;left:16px;bottom:12px;right:16px;padding:10px 14px;border-radius:8px;background:var(--hit);color:#fff;font-weight:700;font-size:clamp(16px,2vw,22px)}
+.hint{font-size:14px;color:var(--muted)}
+.noscript{position:absolute;inset:16px;margin:0;display:grid;place-items:center;text-align:center;color:var(--fg);font-size:17px}
+.quick{margin-top:8px}.quick button{padding:6px 10px;font-size:14px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;max-width:1400px;margin:0 auto}
+.top>div{min-width:0}
+#fs{flex:none}
+.covered{color:var(--muted);font-family:var(--font-body);font-weight:400;font-size:15px}
+#reveal[aria-pressed=true]{background:var(--hit);border-color:var(--hit)}
+:fullscreen body{font-size:20px}
+:fullscreen canvas{height:min(80vh,900px)}
+:fullscreen .sub{display:none}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<div class="top"><div><h1>Für welche Basis a sind f und f′ gleich?</h1>
+<p class="sub">Ziehen Sie den roten Punkt P über den Graphen von f(x) = aˣ: Der orange Punkt Q trägt die Steigung in P als y-Wert ab und hinterlässt die Spur von f′. Verändern Sie dann a – Feineinstellung mit den Pfeiltasten.</p></div>
+<button id="fs" type="button">Vollbild</button></div>
+
+<div class="wrap">
+  <section class="panel" aria-label="Steuerung">
+    <div class="ctrl">
+      <label for="a"><span>Basis a</span><span class="val" id="aVal">2,000</span></label>
+      <input id="a" type="range" min="1.01" max="6" step="0.001" value="2">
+      <div class="row quick" aria-label="Schnellwahl"><button type="button" data-a="0.5" id="q05" hidden>a = 0,5</button><button type="button" data-a="2">a = 2</button><button type="button" data-a="3">a = 3</button><button type="button" data-a="5">a = 5</button></div>
+      <div class="row quick"><button type="button" id="small" aria-pressed="false">0 &lt; a &lt; 1 zuschalten</button></div>
+      <p class="hint" id="rangeHint">Bereich: 1 &lt; a ≤ 6</p>
+    </div>
+    <div class="ctrl">
+      <label for="x0"><span>Stelle x₀ (Punkt P)</span><span class="val" id="xVal">−1,00</span></label>
+      <input id="x0" type="range" min="-5" max="5" step="0.01" value="-1">
+    </div>
+    <dl class="read">
+      <dt>f(x₀)</dt><dd id="rf">–</dd>
+      <dt>f′(x₀) = Steigung in P</dt><dd id="rd">–</dd>
+      <dt class="ratio">f′(x₀) : f(x₀)</dt><dd class="ratio" id="rk">–</dd>
+    </dl>
+    <p class="hint" id="kHint" hidden>Der Quotient ist für jedes x₀ gleich: f′(x) = k<sub>a</sub> · f(x).</p>
+    <div class="row">
+      <button id="play" type="button">▶ P abfahren</button>
+      <button id="reveal" type="button" aria-pressed="false">Auflösung zeigen</button>
+    </div>
+    <div class="row">
+      <button id="trc" type="button" aria-pressed="true">Spur</button>
+      <button id="clr" type="button">Spur löschen</button>
+      <button id="full" type="button" aria-pressed="false">f′ ganz zeigen</button>
+      <button id="tri" type="button" aria-pressed="true">Steigungsdreieck</button>
+    </div>
+    <div class="legend">
+      <span><span class="sw" style="border-color:var(--f)"></span>f(x) = aˣ</span>
+      <span><span class="sw" style="border-color:var(--fd);border-top-style:dashed"></span>f′ (Spur von Q)</span>
+      <span><span class="sw" style="border-color:var(--tan)"></span>Tangente in P</span>
+    </div>
+  </section>
+  <section class="board" aria-label="Koordinatensystem">
+    <canvas id="cv" aria-label="Graphen von f und f′"></canvas>
+    <noscript><p class="noscript">Diese Ansicht braucht JavaScript. Bitte die Datei in Safari oder Chrome öffnen (Teilen → „In Safari öffnen“ bzw. in „Dateien“ sichern und dort antippen).</p></noscript>
+    <div id="hit" hidden>f′ = f  –  bei a ≈ 2,718 liegen beide Graphen aufeinander: Das ist die Eulersche Zahl e.</div>
+  </section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const cv=$('cv'), ctx=cv.getContext('2d');
+const X0=-5.5, X1=5.5; let Y0=-1.5, Y1=6.5;  // x fest (−5 … 5), y aus dem Seitenverhältnis (Maßstab 1:1)
+const XMIN=-5, XMAX=5;
+let small=false, a=2, x0=-1, trace=[], showFull=false, showTri=true, dragging=false, reveal=false, anim=null, showTrace=true;
+const fmt=(v,d=3)=>v.toFixed(d).replace('.',',').replace('-','−');
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;const u=(X1-X0)/r.width;const span=r.height*u;Y0=small?-Math.min(3.5,0.35*span):-Math.min(2,0.2*span);Y1=Y0+span;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);draw();}
+function sx(x){const w=cv.getBoundingClientRect().width;return (x-X0)/(X1-X0)*w;}
+function sy(y){const h=cv.getBoundingClientRect().height;return h-(y-Y0)/(Y1-Y0)*h;}
+function ix(px){const w=cv.getBoundingClientRect().width;return X0+px/w*(X1-X0);}
+const k=()=>Math.log(a), f=x=>Math.pow(a,x), fd=x=>k()*Math.pow(a,x);
+function curve(fn,color,width,dash){ctx.beginPath();let first=true;const w=cv.getBoundingClientRect().width;
+  for(let px=0;px<=w;px+=2){const x=ix(px),y=fn(x);if(y>Y1+2){first=true;continue;}const Y=sy(y);first?ctx.moveTo(px,Y):ctx.lineTo(px,Y);first=false;}
+  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);}
+function draw(){
+  const r=cv.getBoundingClientRect(),W=r.width,H=r.height;ctx.clearRect(0,0,W,H);
+  ctx.lineWidth=1;ctx.strokeStyle=css('--grid');
+  for(let x=Math.ceil(X0*2)/2;x<=X1;x+=0.5){ctx.beginPath();ctx.moveTo(sx(x),0);ctx.lineTo(sx(x),H);ctx.stroke();}
+  for(let y=Math.ceil(Y0*2)/2;y<=Y1;y+=0.5){ctx.beginPath();ctx.moveTo(0,sy(y));ctx.lineTo(W,sy(y));ctx.stroke();}
+  const ax=css('--axis');ctx.strokeStyle=ax;ctx.fillStyle=ax;ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(0,sy(0));ctx.lineTo(W,sy(0));ctx.moveTo(sx(0),0);ctx.lineTo(sx(0),H);ctx.stroke();
+  ctx.font='14px '+css('--font-body');ctx.textAlign='center';ctx.textBaseline='top';
+  for(let x=Math.ceil(X0);x<=Math.floor(X1);x++){if(!x)continue;ctx.beginPath();ctx.moveTo(sx(x),sy(0)-5);ctx.lineTo(sx(x),sy(0)+5);ctx.stroke();ctx.fillText(String(x).replace('-','−'),sx(x),sy(0)+8);}
+  ctx.textAlign='right';ctx.textBaseline='middle';
+  const ystep=(Y1-Y0)>12?2:1;for(let y=Math.ceil(Y0/ystep)*ystep;y<=Math.floor(Y1);y+=ystep){if(!y)continue;ctx.beginPath();ctx.moveTo(sx(0)-5,sy(y));ctx.lineTo(sx(0)+5,sy(y));ctx.stroke();ctx.fillText(y,sx(0)-9,sy(y));}
+  ctx.textAlign='left';ctx.fillText('x',W-14,sy(0)-12);ctx.fillText('y',sx(0)+10,12);
+  if(showFull) curve(fd,css('--fd'),4,[10,7]);
+  // Spur
+  if(showTrace){ctx.fillStyle=css('--fd');}if(showTrace)for(const p of trace){ctx.beginPath();ctx.arc(sx(p[0]),sy(p[1]),3,0,7);ctx.fill();}
+  curve(f,css('--f'),4.5);
+  // Tangente und Dreieck
+  const px=x0,py=f(x0),m=fd(x0);
+  ctx.strokeStyle=css('--tan');ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(sx(X0),sy(py+m*(X0-px)));ctx.lineTo(sx(X1),sy(py+m*(X1-px)));ctx.stroke();
+  if(showTri){ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(sx(px),sy(py));ctx.lineTo(sx(px+1),sy(py));ctx.lineTo(sx(px+1),sy(py+m));ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=css('--tan');ctx.textAlign='left';ctx.textBaseline='middle';ctx.font='bold 15px '+css('--font-body');
+    ctx.fillText('1',sx(px+0.5)-4,sy(py)+12);ctx.fillText('m = '+fmt(m,3),sx(px+1)+8,sy(py+m/2));}
+  // Q-Verbindung
+  ctx.strokeStyle=css('--fd');ctx.setLineDash([2,4]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(sx(px),sy(py));ctx.lineTo(sx(px),sy(m));ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle=css('--fd');ctx.beginPath();ctx.arc(sx(px),sy(m),7,0,7);ctx.fill();
+  ctx.fillStyle=css('--tan');ctx.beginPath();ctx.arc(sx(px),sy(py),9,0,7);ctx.fill();
+  ctx.font='bold 16px '+css('--font-body');ctx.textBaseline='bottom';ctx.fillText('P',sx(px)-20,sy(py)-6);
+  ctx.fillStyle=css('--fd');ctx.textBaseline='top';ctx.fillText('Q',sx(px)+10,sy(m)+4);
+  // Beschriftung der Graphen
+  ctx.font='bold 20px '+css('--font-body');ctx.fillStyle=css('--f');ctx.textBaseline='middle';
+  const xl=Math.max(X0+0.6,Math.min(X1-0.4,Math.log(Y1-1)/Math.log(a)));ctx.fillText('f',sx(xl)-22,sy(f(xl)));
+}
+function update(){
+  $('aVal').textContent=fmt(a);$('xVal').textContent=fmt(x0,2);
+  $('rf').textContent=fmt(f(x0));$('rd').textContent=fmt(fd(x0));
+  $('rk').innerHTML=reveal?fmt(fd(x0)/f(x0)):'<span class="covered">verdeckt</span>';
+  $('kHint').hidden=!reveal;
+  $('hit').hidden=!reveal||Math.abs(k()-1)>0.003;
+  draw();
+}
+function addTrace(){trace.push([x0,fd(x0)]);}
+$('a').addEventListener('input',e=>{stopAnim();a=+e.target.value;trace=[];addTrace();update();});
+$('x0').addEventListener('input',e=>{x0=+e.target.value;addTrace();update();});
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{a=+b.dataset.a;$('a').value=a;trace=[];addTrace();update();});
+$('small').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';small=on;e.currentTarget.setAttribute('aria-pressed',on);
+  $('a').min=on?'0.05':'1.01';$('q05').hidden=!on;$('rangeHint').textContent=on?'Bereich: 0 < a ≤ 6':'Bereich: 1 < a ≤ 6';
+  e.currentTarget.textContent=on?'nur a > 1':'0 < a < 1 zuschalten';if(!on&&a<=1){a=2;$('a').value=a;trace=[];addTrace();}size();update();};
+$('reveal').onclick=e=>{reveal=!reveal;e.currentTarget.setAttribute('aria-pressed',reveal);e.currentTarget.textContent=reveal?'Auflösung verbergen':'Auflösung zeigen';update();};
+function stopAnim(){if(anim){cancelAnimationFrame(anim);anim=null;$('play').textContent='▶ P abfahren';}}
+$('play').onclick=()=>{if(anim){stopAnim();return;}trace=[];x0=XMIN;let last=null;$('play').textContent='■ Stopp';
+  const step=t=>{if(last===null)last=t;const dt=(t-last)/1000;last=t;x0=Math.min(XMAX,x0+dt*1.6);$('x0').value=x0;addTrace();update();
+    if(x0<XMAX)anim=requestAnimationFrame(step);else stopAnim();};anim=requestAnimationFrame(step);};
+$('fs').onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}};
+document.addEventListener('fullscreenchange',()=>{$('fs').textContent=document.fullscreenElement?'Vollbild beenden':'Vollbild';});
+$('trc').onclick=e=>{showTrace=!showTrace;e.currentTarget.setAttribute('aria-pressed',showTrace);update();};
+$('clr').onclick=()=>{trace=[];update();};
+$('full').onclick=e=>{showFull=!showFull;e.currentTarget.setAttribute('aria-pressed',showFull);update();};
+$('tri').onclick=e=>{showTri=!showTri;e.currentTarget.setAttribute('aria-pressed',showTri);update();};
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();const X=e.clientX-r.left,Y=e.clientY-r.top;
+  if(Math.hypot(X-sx(x0),Y-sy(f(x0)))<40){dragging=true;cv.setPointerCapture(e.pointerId);}});
+cv.addEventListener('pointermove',e=>{if(!dragging)return;const r=cv.getBoundingClientRect();
+  x0=Math.max(XMIN,Math.min(XMAX,ix(e.clientX-r.left)));$('x0').value=x0;addTrace();update();});
+cv.addEventListener('pointerup',()=>dragging=false);
+if(window.ResizeObserver){new ResizeObserver(size).observe(cv);}else{addEventListener('resize',size);}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);}catch(e){}
+// Beispielspur für den ersten Blick
+for(let x=XMIN;x<=-1.001;x+=0.1){x0=x;addTrace();} x0=-1;addTrace();
+try{document.fonts&&document.fonts.ready.then(draw);}catch(e){}
+size();update();
+</script>
+
+</body></html>
