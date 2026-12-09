@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kronkorken-Spiel</title>
+
+<style>
+/* Layout: links das Brett (Bühne), rechts Auswertung; oben eine Steuerleiste. Auf dem Handy untereinander. */
+:root {
+  --bg: #f6f7f4; --surface: #ffffff; --fg: #1b211d; --muted: #5d665f; --line: #cfd5cf;
+  --accent: #1f7a3a; --accent-fg: #ffffff; --wood: #e9e4d6; --peg: #4a4f4b; --cap: #c9a227; --warn: #b3261e;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: Inter, "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #141815; --surface: #1d231f; --fg: #e9ede9; --muted: #a3ada5; --line: #39423b;
+  --accent: #62c184; --accent-fg: #0f1a13; --wood: #2a2f27; --peg: #c9d0ca; --cap: #e3bd3d; --warn: #ff8a80; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #141815; --surface: #1d231f; --fg: #e9ede9; --muted: #a3ada5; --line: #39423b;
+  --accent: #62c184; --accent-fg: #0f1a13; --wood: #2a2f27; --peg: #c9d0ca; --cap: #e3bd3d; --warn: #ff8a80; color-scheme: dark }
+
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 32px; }
+.wrap { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+h1 { font-family: var(--display); font-weight: 700; font-size: 1.9rem; margin: 0; text-wrap: balance; }
+.lead { margin: 0; color: var(--muted); max-width: 65ch; }
+.quote { font-weight: 600; color: var(--fg); }
+
+.controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.group > span { font-size: .85rem; color: var(--muted); letter-spacing: .02em; }
+button { font: 600 1rem var(--body); padding: 9px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button:disabled { opacity: .5; cursor: default; }
+select, input[type=range] { font: 500 1rem var(--body); color: var(--fg); }
+select { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); }
+output { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 3.2em; display: inline-block; }
+
+.main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 760px) { .main { grid-template-columns: minmax(0, 1fr); } h1 { font-size: 1.5rem; } }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; min-width: 0; }
+.panel h2 { font-family: var(--display); font-size: 1.05rem; margin: 0 0 8px; }
+svg { display: block; width: 100%; height: auto; }
+.last { margin: 8px 0 0; font-size: 1.15rem; font-variant-numeric: tabular-nums; min-height: 1.6em; }
+.last b { font-family: var(--display); }
+
+.bars { display: grid; gap: 10px; align-items: end; height: 230px; border-bottom: 2px solid var(--fg); padding-top: 26px; }
+.bar { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; }
+.bar .fill { background: var(--accent); border-radius: 4px 4px 0 0; min-height: 0; transition: height .15s; }
+.bar.tip .fill { outline: 3px solid var(--cap); outline-offset: -3px; }
+.bar .val { position: absolute; left: 0; right: 0; text-align: center; font-size: .95rem; font-weight: 600; font-variant-numeric: tabular-nums; transform: translateY(-1.5em); }
+.bar .theory { position: absolute; left: -4px; right: -4px; border-top: 3px dashed var(--warn); }
+.axis { display: grid; gap: 10px; margin-top: 6px; text-align: center; }
+.axis div { font-family: var(--display); font-weight: 700; font-size: 1.2rem; }
+.axis small { display: block; font: 500 .85rem var(--body); color: var(--muted); font-variant-numeric: tabular-nums; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
+.stat { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.stat span { display: block; font-size: .85rem; color: var(--muted); }
+.stat strong { font-family: var(--display); font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.note { margin: 12px 0 0; color: var(--muted); font-size: .92rem; }
+.paths { margin-top: 14px; padding: 10px; border: 2px solid var(--accent); border-radius: 10px; }
+.paths h3 { font-family: var(--display); font-size: 1rem; margin: 0 0 6px; }
+.pgrid { display: grid; gap: 10px; }
+.pcol { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-width: 0; }
+.pcol b { font-family: var(--display); }
+.pcol div { display: flex; justify-content: space-between; gap: 6px; font-variant-numeric: tabular-nums; font-size: .92rem; }
+.pcol div span:first-child { font-weight: 600; letter-spacing: .04em; }
+label.check { display: inline-flex; gap: 8px; align-items: center; font-weight: 500; }
+</style>
+</head>
+<body>
+<noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z.&nbsp;B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
+<div id="compatWarn" style="display:none;margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Dein Browser kann diese Seite nicht vollständig ausführen.</b> Bitte einen aktuellen Browser verwenden (Safari, Chrome, Edge oder Firefox) und die Seite über den Link öffnen, nicht in der Dateivorschau.</div>
+<script>var __t0=Date.now();window.onerror=function(m){if(Date.now()-__t0>4000||/ResizeObserver/.test(String(m)))return;var w=document.getElementById("compatWarn");if(w)w.style.display="block";};</script>
+
+
+<div class="wrap">
+  <header>
+    <h1>Das Kronkorken-Spiel</h1>
+    <p class="lead">Der Kronkorken fällt an jedem Holzstab zufällig nach links (L) oder rechts (R). Der Wirt sagt: <span class="quote">„Vier Behälter – ich verschenke nur jedes vierte Getränk.“</span> Stimmt das?</p>
+  </header>
+
+  <section class="controls" aria-label="Steuerung">
+    <div class="group"><span>Werfen</span>
+      <button class="primary" id="b1">1 Kronkorken</button>
+      <button id="b10">10</button><button id="b100">100</button><button id="b1000">1000</button><button id="b10000">10 000</button>
+    </div>
+    <div class="group"><span>Tipp des Gastes</span>
+      <select id="tip" aria-label="Tipp des Gastes"></select>
+    </div>
+    <div class="group"><span>Reihen</span>
+      <select id="rows" aria-label="Anzahl der Reihen"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select>
+    </div>
+    <div class="group"><span>Fällt nach rechts mit</span>
+      <input type="range" id="p" min="5" max="95" step="5" value="50" aria-label="Wahrscheinlichkeit für rechts"><output id="pOut" for="p">50 %</output>
+    </div>
+    <div class="group"><label class="check"><input type="checkbox" id="theory"> Theorie anzeigen</label></div>
+    <div class="group"><label class="check"><input type="checkbox" id="showPaths"> Wege zählen</label></div>
+    <div class="group"><button id="reset">Zurücksetzen</button></div>
+  </section>
+
+  <div class="main">
+    <section class="panel">
+      <h2>Brett</h2>
+      <svg id="board" viewBox="0 0 400 380" role="img" aria-label="Brett mit Holzstäben und Behältern"></svg>
+      <p class="last" id="last" aria-live="polite">Noch kein Wurf.</p>
+    </section>
+    <section class="panel">
+      <h2>Relative Häufigkeiten</h2>
+      <div class="bars" id="bars"></div>
+      <div class="axis" id="axis"></div>
+      <div class="paths" id="paths" hidden><h3>Wie oft kam jeder Weg vor?</h3><div class="pgrid" id="pgrid"></div></div>
+      <div class="stats">
+        <div class="stat"><span>Würfe</span><strong id="sN">0</strong></div>
+        <div class="stat"><span>Gratis-Getränke (Tipp <b id="sTip">B</b>)</span><strong id="sWin">0</strong></div>
+        <div class="stat"><span>Anteil gratis</span><strong id="sRate">–</strong></div>
+      </div>
+      <p class="note" id="note">Behauptung des Wirts: 25 %. Die gestrichelte Linie zeigt die berechnete Wahrscheinlichkeit, wenn „Theorie anzeigen“ aktiv ist.</p>
+    </section>
+  </div>
+</div>
+
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const NS = 'http://www.w3.org/2000/svg';
+  const board = $('board');
+  let rows = 3, p = 0.5, counts = [], pathCounts = {}, total = 0, busy = false, capEl = null;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const W = 400, TOP = 60, BOT = 300;
+  const letters = 'ABCDEF';
+
+  function geom() { const dx = W / (rows + 1.6), rh = (BOT - TOP) / rows; return { dx, rh, cx: W / 2 }; }
+  function pegXY(r, k) { const g = geom(); return [g.cx + (k - r / 2) * g.dx, TOP + r * g.rh]; }
+  function binX(j) { const g = geom(); return g.cx + (j - rows / 2) * g.dx; }
+  function el(tag, attrs, text) { const e = document.createElementNS(NS, tag); for (const a in attrs) e.setAttribute(a, attrs[a]); if (text != null) e.textContent = text; return e; }
+
+  function drawBoard() {
+    board.textContent = '';
+    board.appendChild(el('rect', { x: 4, y: 4, width: W - 8, height: 372, rx: 14, fill: 'var(--wood)', stroke: 'var(--line)', 'stroke-width': 2 }));
+    for (let r = 0; r < rows; r++) for (let k = 0; k <= r; k++) {
+      const [x, y] = pegXY(r, k);
+      board.appendChild(el('rect', { x: x - 5, y: y - 14, width: 10, height: 28, rx: 3, fill: 'var(--peg)' }));
+    }
+    const g = geom(), bw = g.dx - 8;
+    for (let j = 0; j <= rows; j++) {
+      const x = binX(j);
+      board.appendChild(el('rect', { x: x - bw / 2, y: BOT + 14, width: bw, height: 54, rx: 4, fill: 'var(--surface)', stroke: 'var(--fg)', 'stroke-width': 2 }));
+      board.appendChild(el('text', { x: x, y: BOT + 62, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 700, fill: 'var(--fg)', 'font-family': 'var(--display)' }, letters[j]));
+    }
+    capEl = el('circle', { cx: W / 2, cy: 26, r: 11, fill: 'var(--cap)', stroke: 'var(--fg)', 'stroke-width': 2 });
+    board.appendChild(capEl);
+  }
+
+  function binom(n, k) { let c = 1; for (let i = 0; i < k; i++) c = c * (n - i) / (i + 1); return c; }
+  function theory(j) { return binom(rows, j) * Math.pow(p, j) * Math.pow(1 - p, rows - j); }
+  function pct(x) { return (100 * x).toFixed(1).replace('.', ',') + ' %'; }
+
+  function buildChart() {
+    const cols = 'repeat(' + (rows + 1) + ', minmax(0, 1fr))';
+    $('bars').style.gridTemplateColumns = cols; $('axis').style.gridTemplateColumns = cols;
+    $('bars').textContent = ''; $('axis').textContent = '';
+    for (let j = 0; j <= rows; j++) {
+      const b = document.createElement('div'); b.className = 'bar';
+      b.innerHTML = '<div class="theory" hidden></div><div class="val"></div><div class="fill"></div>';
+      $('bars').appendChild(b);
+      const a = document.createElement('div'); a.innerHTML = letters[j] + '<small></small>'; $('axis').appendChild(a);
+    }
+  }
+  function render() {
+    const tip = +$('tip').value, show = $('theory').checked;
+    const max = Math.max(0.5, ...counts.map(c => total ? c / total : 0), ...(show ? counts.map((_, j) => theory(j)) : [0]));
+    [...$('bars').children].forEach((b, j) => {
+      const f = total ? counts[j] / total : 0;
+      b.classList.toggle('tip', j === tip);
+      const fill = b.querySelector('.fill'), val = b.querySelector('.val'), th = b.querySelector('.theory');
+      fill.style.height = (100 * f / max) + '%';
+      val.style.bottom = (100 * f / max) + '%'; val.textContent = total ? pct(f) : '';
+      th.hidden = !show; th.style.bottom = (100 * theory(j) / max) + '%';
+      $('axis').children[j].querySelector('small').textContent = counts[j] + (show ? ' · Theorie ' + pct(theory(j)) : '');
+    });
+    $('sN').textContent = total; $('sTip').textContent = letters[tip];
+    $('sWin').textContent = counts[tip] || 0;
+    $('sRate').textContent = total ? pct(counts[tip] / total) : '–';
+    renderPaths();
+  }
+
+  function oneThrow() { let path = '', k = 0; for (let r = 0; r < rows; r++) { if (Math.random() < p) { path += 'R'; k++; } else path += 'L'; } return { path, bin: k }; }
+  function renderPaths() {
+    const on = $('showPaths').checked; $('paths').hidden = !on; if (!on) return;
+    const g = $('pgrid'); g.style.gridTemplateColumns = 'repeat(auto-fit, minmax(' + (rows > 3 ? 120 : 100) + 'px, 1fr))'; g.textContent = '';
+    for (let j = 0; j <= rows; j++) {
+      const c = document.createElement('div'); c.className = 'pcol'; let h = '<b>' + letters[j] + '</b>';
+      for (let m = 0; m < (1 << rows); m++) {
+        let w = '', k = 0; for (let r = 0; r < rows; r++) { if (m >> (rows - 1 - r) & 1) { w += 'R'; k++; } else w += 'L'; }
+        if (k === j) h += '<div><span>' + w + '</span><span>' + (total ? pct((pathCounts[w] || 0) / total) : '0') + '</span></div>';
+      }
+      c.innerHTML = h; g.appendChild(c);
+    }
+  }
+  function record(t) { pathCounts[t.path] = (pathCounts[t.path] || 0) + 1; counts[t.bin]++; total++; $('last').innerHTML = 'Weg <b>' + t.path + '</b> → Behälter <b>' + letters[t.bin] + '</b>'; }
+
+  function animate(t, dur) {
+    return new Promise(res => {
+      const pts = [[W / 2, 26]]; let k = 0;
+      for (let r = 0; r < rows; r++) { const [x, y] = pegXY(r, k); pts.push([x, y - 26]); if (t.path[r] === 'R') k++; const side = t.path[r] === 'R' ? 1 : -1; pts.push([x + side * 16, y + 4]); }
+      pts.push([binX(t.bin), BOT + 28]);
+      if (reduce) { capEl.setAttribute('cx', pts[pts.length - 1][0]); capEl.setAttribute('cy', pts[pts.length - 1][1]); return setTimeout(res, 60); }
+      const seg = pts.length - 1, t0 = performance.now();
+      (function step(now) {
+        const u = Math.max(0, Math.min(1, (now - t0) / dur)), s = u * seg, i = Math.max(0, Math.min(seg - 1, Math.floor(s))), f = s - i;
+        capEl.setAttribute('cx', pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f);
+        capEl.setAttribute('cy', pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f);
+        if (u < 1) requestAnimationFrame(step); else res();
+      })(t0);
+    });
+  }
+  function setBusy(b) { busy = b; ['b1', 'b10', 'b100', 'b1000', 'b10000', 'reset', 'rows'].forEach(id => $(id).disabled = b); }
+  async function run(n) {
+    if (busy) return; setBusy(true);
+    if (n <= 10) { for (let i = 0; i < n; i++) { const t = oneThrow(); await animate(t, n === 1 ? 1500 : 450); record(t); render(); } }
+    else { let t; for (let i = 0; i < n; i++) { t = oneThrow(); record(t); } capEl.setAttribute('cx', binX(t.bin)); capEl.setAttribute('cy', BOT + 28); render(); }
+    setBusy(false);
+  }
+  function reset(keepTip) {
+    counts = Array(rows + 1).fill(0); total = 0; pathCounts = {};
+    const old = +$('tip').value; $('tip').textContent = '';
+    for (let j = 0; j <= rows; j++) { const o = document.createElement('option'); o.value = j; o.textContent = 'Behälter ' + letters[j]; $('tip').appendChild(o); }
+    $('tip').value = keepTip && old <= rows ? old : 1;
+    $('last').textContent = 'Noch kein Wurf.';
+    $('note').textContent = 'Behauptung des Wirts: ' + pct(1 / (rows + 1)) + ' (einer von ' + (rows + 1) + ' Behältern). Die gestrichelte Linie zeigt die berechnete Wahrscheinlichkeit, wenn „Theorie anzeigen“ aktiv ist.';
+    drawBoard(); buildChart(); render();
+  }
+
+  $('b1').onclick = () => run(1); $('b10').onclick = () => run(10); $('b100').onclick = () => run(100); $('b1000').onclick = () => run(1000); $('b10000').onclick = () => run(10000);
+  $('reset').onclick = () => { p = 0.5; $('p').value = 50; $('pOut').textContent = '50 %'; reset(true); };
+  $('rows').onchange = e => { rows = +e.target.value; reset(false); };
+  $('p').oninput = e => { p = e.target.value / 100; $('pOut').textContent = e.target.value + ' %'; render(); };
+  $('tip').onchange = render; $('theory').onchange = render; $('showPaths').onchange = () => { render(); if ($('showPaths').checked) $('paths').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+  reset(false);
+})();
+</script>
+
+</body>
+</html>

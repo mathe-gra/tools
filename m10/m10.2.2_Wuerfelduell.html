@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Würfelduell</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c1f26;--mute:#5b6270;--line:#d9dde4;--acc:#007500;--win:#2e7d32;--lose:#c62828;
+ --blau:#2f6fd6;--magenta:#c2349b;--olive:#5b7d1e;--rot:#d63a2f;--gelb:#e3b31b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16181d;--card:#20232a;--ink:#eceef2;--mute:#a3a9b6;--line:#363a44;--acc:#4caf50;--win:#66bb6a;--lose:#ef5350}}
+:root[data-theme="dark"]{--bg:#16181d;--card:#20232a;--ink:#eceef2;--mute:#a3a9b6;--line:#363a44;--acc:#4caf50;--win:#66bb6a;--lose:#ef5350}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.2em 0 .1em}
+.sub{color:var(--mute);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.pick{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:start}
+.pick h3{margin:0 0 8px;font-size:1rem}
+.dice{display:flex;flex-wrap:wrap;gap:6px}
+.dbtn{border:2px solid transparent;border-radius:10px;padding:6px 10px;font-weight:700;color:#fff;cursor:pointer;min-width:84px;font-size:.95rem}
+.dbtn small{display:block;font-weight:500;font-size:.75rem;opacity:.95}
+.dbtn.sel{outline:3px solid var(--ink);outline-offset:2px}
+.dbtn:disabled{opacity:.3;cursor:not-allowed}
+.vs{font-weight:800;font-size:1.3rem;align-self:center;color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button.go{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-weight:700;font-size:1rem;cursor:pointer}
+button.sec{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-size:1rem;cursor:pointer}
+.last{display:flex;gap:18px;align-items:center;justify-content:center;margin:12px 0 4px;min-height:84px}
+.face{width:72px;height:72px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:2.2rem;font-weight:800;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.res{font-weight:700;min-width:120px;text-align:center}
+.bars{display:grid;grid-template-columns:110px 1fr 120px;gap:8px 10px;align-items:center;margin-top:10px}
+.bar{height:26px;background:var(--line);border-radius:6px;position:relative;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.bar b{position:absolute;top:0;bottom:0;width:3px;background:var(--ink);display:none}
+.theory .bar b{display:block}
+.num{font-variant-numeric:tabular-nums;text-align:right}
+.tline{display:none;color:var(--mute);margin-top:10px}
+.theory .tline{display:block}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:6px;text-align:center}
+.mx{display:none;margin-top:10px;overflow-x:auto}
+.theory .mx{display:block}
+.bo{margin-top:8px;font-weight:700;min-height:1.4em}
+label.chk{display:flex;gap:8px;align-items:center;cursor:pointer}
+@media (max-width:640px){.pick{grid-template-columns:1fr}.vs{justify-self:center}.bars{grid-template-columns:80px 1fr 90px}.dbtn{min-width:72px}}
+</style>
+</head>
+<body>
+<noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z.&nbsp;B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
+<div id="compatWarn" style="display:none;margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Dein Browser kann diese Seite nicht vollständig ausführen.</b> Bitte einen aktuellen Browser verwenden (Safari, Chrome, Edge oder Firefox) und die Seite über den Link öffnen, nicht in der Dateivorschau.</div>
+<script>var __t0=Date.now();window.onerror=function(m){if(Date.now()-__t0>4000||/ResizeObserver/.test(String(m)))return;var w=document.getElementById("compatWarn");if(w)w.style.display="block";};</script>
+
+<main>
+<h1>Würfelduell</h1>
+<p class="sub">Beide würfeln einmal – die höhere Zahl gewinnt. Wähle zwei Würfel und lass sie oft gegeneinander antreten.</p>
+
+<div class="card pick">
+  <div><h3>Dein Würfel</h3><div class="dice" id="dA"></div></div>
+  <div class="vs">gegen</div>
+  <div><h3>Gegner</h3><div class="dice" id="dB"></div></div>
+</div>
+
+<div class="card" id="sim">
+  <div class="btns">
+    <button class="go" data-n="1">1 Duell</button>
+    <button class="go" data-n="10">10</button>
+    <button class="go" data-n="100">100</button>
+    <button class="go" data-n="1000">1000</button>
+    <button class="go" data-n="10000">10 000</button>
+    <button class="sec" id="bo11">Best of 11</button>
+    <button class="sec" id="reset">Zurücksetzen</button>
+  </div>
+  <div class="last" id="last"></div>
+  <div class="bo" id="bo"></div>
+  <div class="bars" id="bars"></div>
+  <p class="tline" id="tline"></p>
+  <p style="margin:12px 0 0"><label class="chk"><input type="checkbox" id="two"> Doppelt: jeder würfelt mit <b>zwei</b> Würfeln seiner Farbe (Augensumme)</label></p>
+  <p style="margin:6px 0 0"><label class="chk"><input type="checkbox" id="th"> Theorie anzeigen (Pfadregeln)</label></p>
+  <div class="mx" id="mx"></div>
+</div>
+<p class="sub" style="font-size:.85rem">10 | Mathe | GRA – II.2–II.3 Pfadregeln. Nicht transitive Würfel nach James Grime: <a href="https://singingbanana.com/dice/article.htm">singingbanana.com/dice/article.htm</a></p>
+</main>
+<script>
+const D={
+ Blau:{f:[2,2,2,7,7,7],c:'var(--blau)'},
+ Magenta:{f:[1,1,6,6,6,6],c:'var(--magenta)'},
+ Olive:{f:[0,5,5,5,5,5],c:'var(--olive)'},
+ Rot:{f:[4,4,4,4,4,9],c:'var(--rot)'},
+ Gelb:{f:[3,3,3,3,8,8],c:'var(--gelb)'}};
+const N=Object.keys(D);let A='Blau',B='Rot',wA=0,wB=0,last=null,K=1;
+function gcd(a,b){return b?gcd(b,a%b):a}
+function dist(x){let L=[0];for(let k=0;k<K;k++){const M=[];for(const s of L)for(const f of D[x].f)M.push(s+f);L=M}return L}
+const TOT=()=>Math.pow(36,K);
+function pWin(x,y){let w=0;const da=dist(x),db=dist(y);for(const a of da)for(const b of db)if(a>b)w++;return w} // von TOT()
+function fr(n){const t=TOT(),g=gcd(n,t);return (n/g)+'/'+(t/g)}
+function drawPick(){
+ for(const [id,cur,other] of [['dA',A,B],['dB',B,A]]){
+  const el=document.getElementById(id);el.innerHTML='';
+  for(const n of N){const b=document.createElement('button');b.className='dbtn'+(n===cur?' sel':'');b.style.background=D[n].c;
+   b.innerHTML=n+'<small>'+D[n].f.join(' ')+'</small>';b.disabled=(n===other);
+   b.onclick=()=>{if(id==='dA')A=n;else B=n;reset();drawPick();};el.appendChild(b);}
+ }
+}
+function roll(n){const f=D[n].f;let s=0;for(let k=0;k<K;k++)s+=f[Math.floor(Math.random()*6)];return s}
+function duel(){const a=roll(A),b=roll(B);if(a>b)wA++;else wB++;last=[a,b];}
+function draw(){
+ const t=wA+wB,el=document.getElementById('last');
+ el.innerHTML=last?`<div class="face" style="background:${D[A].c}">${last[0]}</div><div class="res" style="color:${last[0]>last[1]?'var(--win)':'var(--lose)'}">${last[0]>last[1]?A+' gewinnt':B+' gewinnt'}</div><div class="face" style="background:${D[B].c}">${last[1]}</div>`:'<span class="sub">Noch kein Duell</span>';
+ const p=pWin(A,B);
+ const row=(name,w,col,pt)=>`<div><b>${name}</b></div><div class="bar"><i style="width:${t?100*w/t:0}%;background:${col}"></i><b style="left:calc(${100*pt}% - 1px)"></b></div><div class="num">${w} (${t?(100*w/t).toFixed(1).replace('.',','):'–'} %)</div>`;
+ document.getElementById('bars').innerHTML=row(A,wA,D[A].c,p/TOT())+row(B,wB,D[B].c,(TOT()-p)/TOT())+`<div></div><div class="sub" style="margin:0">Duelle gesamt: ${t}</div><div></div>`;
+ document.getElementById('tline').innerHTML=`Pfadregeln: P(${A} gewinnt) = ${fr(p)} ≈ ${(100*p/TOT()).toFixed(1).replace('.',',')} %, P(${B} gewinnt) = ${fr(TOT()-p)}.${K==2?' (Mit je zwei Würfeln gibt es 36 · 36 = 1296 gleich wahrscheinliche Ergebnisse; ein Gleichstand kommt nicht vor.)':''} Der schwarze Strich zeigt den theoretischen Wert.`;
+}
+function matrix(){
+ let h='<table><tr><th>schlägt …</th>'+N.map(n=>`<th style="color:${D[n].c}">${n}</th>`).join('')+'</tr>';
+ for(const r of N){h+=`<tr><th style="color:${D[r].c}">${r}</th>`;for(const c of N){if(r===c){h+='<td>–</td>';continue}const p=pWin(r,c);h+=`<td style="font-weight:${2*p>TOT()?700:400};color:${2*p>TOT()?'var(--win)':'var(--mute)'}">${fr(p)}</td>`}h+='</tr>'}
+ h+='</table><p class="sub" style="margin:8px 0 0">Gelesen: Zeile gewinnt gegen Spalte mit dieser Wahrscheinlichkeit. Grün = Favorit. Gibt es einen besten Würfel?</p>';
+ document.getElementById('mx').innerHTML=h;
+}
+function reset(){wA=wB=0;last=null;document.getElementById('bo').textContent='';draw()}
+document.querySelectorAll('button.go').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;for(let i=0;i<n;i++)duel();document.getElementById('bo').textContent='';draw()});
+document.getElementById('bo11').onclick=()=>{let a=0,b=0;const seq=[];while(a<6&&b<6){const x=roll(A),y=roll(B);if(x>y){a++;wA++;seq.push('✓')}else{b++;wB++;seq.push('✗')};last=[x,y]}
+ document.getElementById('bo').innerHTML=`Best of 11: ${a} : ${b} – <span style="color:${a>b?'var(--win)':'var(--lose)'}">${a>b?A:B} gewinnt</span> <span class="sub">(${seq.join(' ')})</span>`;draw()};
+document.getElementById('reset').onclick=reset;
+document.getElementById('two').onchange=e=>{K=e.target.checked?2:1;matrix();reset()};
+document.getElementById('th').onchange=e=>document.getElementById('sim').classList.toggle('theory',e.target.checked);
+drawPick();matrix();draw();
+</script>
+</body>
+</html>
