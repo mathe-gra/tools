@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zufalls-Simulator</title>
+<style>
+:root{ /* Layout: links Einstellungen (Zufallsgerät, Durchgang, Ereignis), rechts Ergebnis mit Tabelle und Verlaufskurve; schmal: untereinander */
+  color-scheme: light;
+  --bg:#f3f2ee; --card:#fff; --ink:#1d2330; --muted:#5d6675; --line:#d6d3cb; --soft:#eeece6;
+  --accent:#1f4e9a; --hit:#2e7d32; --miss:#b3261e; --p:#7030a0;
+  --display:"Sora",system-ui,sans-serif; --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.4}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--display);font-size:1.6rem;margin:0}
+h2{font-family:var(--display);font-size:1.05rem;margin:0 0 10px}
+.sub{color:var(--muted);margin:4px 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px;min-width:0}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:10px 12px 12px;margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+legend{font-weight:700;padding:0 6px;font-size:.95rem}
+label{font-size:.95rem;color:var(--muted);font-weight:600;display:flex;flex-direction:column;gap:4px}
+.inl{flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap}
+input,select{font:inherit;font-size:1rem;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);min-width:0}
+input[type=number]{width:5.2em}
+input[type=checkbox],input[type=radio]{width:auto}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.hint{font-size:.85rem;color:var(--muted);margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button.b{font:inherit;font-weight:700;padding:9px 15px;border-radius:10px;border:2px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+button.b.quiet{border-color:var(--line);background:transparent;color:var(--muted);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi{background:var(--soft);border-radius:10px;padding:10px 12px}
+.kpi .v{font-family:var(--display);font-size:1.5rem;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:.85rem;color:var(--muted)}
+.desc{background:#f6f8fc;border-left:4px solid var(--accent);padding:10px 12px;border-radius:6px;font-size:.98rem}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle}
+th{font-size:.85rem;color:var(--muted)}
+.tw{overflow-x:auto}
+.chip{display:inline-block;min-width:1.9em;text-align:center;padding:1px 6px;margin:1px;border-radius:6px;border:1px solid rgba(0,0,0,.25);font-weight:700;font-size:.9rem}
+.ok{color:var(--hit);font-weight:700} .no{color:var(--miss);font-weight:700}
+canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:#fff}
+button.b:disabled{opacity:.45;cursor:default}
+.stagewrap{position:relative}
+.d3,.c3{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);perspective:1400px;width:min(17%,120px);aspect-ratio:1}
+.cube{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(-20deg) rotateY(25deg)}
+.cube .f{position:absolute;inset:0;background:linear-gradient(145deg,#ffffff,#e9e4d8);border:2px solid #b9b09c;border-radius:16%;box-shadow:inset 0 0 18px rgba(0,0,0,.12)}
+.cube .p{position:absolute;width:19%;height:19%;border-radius:50%;background:#1d2330;transform:translate(-50%,-50%)}
+.cube .f1 .p{background:#c62828}
+.p.c{left:50%;top:50%}.p.tl{left:25%;top:25%}.p.tr{left:75%;top:25%}.p.bl{left:25%;top:75%}.p.br{left:75%;top:75%}.p.ml{left:25%;top:50%}.p.mr{left:75%;top:50%}
+.c3{width:min(22%,140px)}
+.coin3{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.cf{position:absolute;inset:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 clamp(28px,5vw,64px)/1 var(--display);color:#6b4e0f;background:radial-gradient(circle at 35% 30%,#fbe7a6,#e9c46a 55%,#b88a1f);border:5px solid #a7801f;backface-visibility:hidden}
+.cz{transform:rotateY(180deg)}
+
+.err{color:var(--miss);font-weight:600;min-height:1.2em;margin:0}
+.hide{display:none!important}
+@media (max-width:520px){ .kpis{grid-template-columns:1fr 1fr} body{font-size:16px} }
+</style>
+</head>
+<body>
+<noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z.&nbsp;B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
+<div id="compatWarn" style="display:none;margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Dein Browser kann diese Seite nicht vollständig ausführen.</b> Bitte einen aktuellen Browser verwenden (Safari, Chrome, Edge oder Firefox) und die Seite über den Link öffnen, nicht in der Dateivorschau.</div>
+<script>var __t0=Date.now();window.onerror=function(m){if(Date.now()-__t0>4000||/ResizeObserver/.test(String(m)))return;var w=document.getElementById("compatWarn");if(w)w.style.display="block";};</script>
+
+<main>
+  <header>
+    <h1>Zufalls-Simulator</h1>
+    <p class="sub">Zufallsgerät wählen, Durchgang und Ereignis festlegen, dann sehr oft wiederholen. Die relative Häufigkeit ist der Schätzwert für die Wahrscheinlichkeit.</p>
+  </header>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="h-set">
+      <h2 id="h-set">Einstellungen</h2>
+      <label for="preset">Beispiel laden
+        <select id="preset"></select>
+      </label>
+
+      <fieldset>
+        <legend>1. Zufallsgerät</legend>
+        <label for="dev">Gerät
+          <select id="dev">
+            <option value="die">Würfel</option>
+            <option value="coin">Münze</option>
+            <option value="wheel">Glücksrad</option>
+            <option value="urn">Urne / Karten</option>
+            <option value="num">Zufallszahlen</option>
+          </select>
+        </label>
+        <div id="p-die" class="row"><label class="inl" for="sides">Seiten <select id="sides"><option>4</option><option selected>6</option><option>8</option><option>10</option><option>12</option><option>20</option></select></label></div>
+        <div id="p-wheel"><label for="sectors">Sektoren (Name:Winkel in °)
+          <input id="sectors" value="rot:120, blau:60, gelb:180"></label>
+          <p class="hint">Die Winkel müssen zusammen 360° ergeben.</p></div>
+        <div id="p-urn"><label for="balls">Kugeln/Karten (Name:Anzahl)
+          <input id="balls" value="rot:3, weiß:2"></label>
+          <label class="inl" for="repl" style="flex-wrap:nowrap"><input type="checkbox" id="repl"> <span>mit Zurücklegen</span></label></div>
+        <div id="p-num" class="row">
+          <label class="inl" for="na">von <input type="number" id="na" value="1"></label>
+          <label class="inl" for="nb">bis <input type="number" id="nb" value="100"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Ein Durchgang</legend>
+        <label class="inl" for="k">Anzahl Würfe/Züge pro Durchgang <input type="number" id="k" min="1" max="400" value="2"></label>
+        <label class="inl" for="untilAll" style="flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" id="untilAll" style="margin-top:4px"> <span>stattdessen so lange, bis jedes Ergebnis einmal vorkam (zählt die Züge)</span></label>
+      </fieldset>
+
+      <fieldset id="fs-ev">
+        <legend>3. Ereignis</legend>
+        <label for="ev">Treffer, wenn …
+          <select id="ev">
+            <option value="count">ein Ergebnis eine bestimmte Anzahl Mal vorkommt</option>
+            <option value="sum">die Summe eine Bedingung erfüllt</option>
+            <option value="seq">eine Folge (direkt hintereinander) vorkommt</option>
+            <option value="distinct">alle Ergebnisse verschieden sind</option>
+            <option value="dup">mindestens zwei Ergebnisse gleich sind</option>
+            <option value="derange">kein Ergebnis an „seiner“ Stelle liegt</option>
+          </select>
+        </label>
+        <div id="e-count" class="row">
+          <label class="inl" for="cval">Ergebnis <select id="cval"></select></label>
+          <label class="inl" for="cop"><select id="cop"><option value="ge">mindestens</option><option value="eq">genau</option><option value="le">höchstens</option></select></label>
+          <label class="inl" for="cn"><input type="number" id="cn" min="0" value="1"> mal</label>
+        </div>
+        <div id="e-sum" class="row">
+          <label class="inl" for="sop">Summe <select id="sop"><option value="ge">≥</option><option value="eq">=</option><option value="le">≤</option></select></label>
+          <label class="inl" for="sn"><input type="number" id="sn" value="10"></label>
+        </div>
+        <div id="e-seq"><label for="seq">Folge (Ergebnisse mit Komma)
+          <input id="seq" value="Z, Z, Z"></label></div>
+        <p id="e-derange" class="hint">Für Wichteln/vertauschte Briefe: Urne ohne Zurücklegen, alle Karten ziehen. Treffer, wenn die i-te gezogene Karte nicht die i-te Karte der Liste ist.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Vergleich (optional)</legend>
+        <label class="inl" for="ptheo">berechnete Wahrscheinlichkeit <input id="ptheo" placeholder="z. B. 1/6 oder 0,42" style="width:9em"></label>
+      </fieldset>
+      <p id="err" class="err" role="alert"></p>
+    </section>
+
+    <section class="card" aria-labelledby="h-res">
+      <h2 id="h-res">Simulation</h2>
+      <div id="desc" class="desc"></div>
+      <div class="stagewrap">
+        <canvas id="stage" width="1600" height="560" role="img" aria-label="Zufallsgerät mit dem Ergebnis des letzten Durchgangs"></canvas>
+        <div id="d3" class="d3 hide" aria-hidden="true"><div class="cube" id="cube">
+          <div class="f f1"><i class="p c"></i></div>
+          <div class="f f2"><i class="p tl"></i><i class="p br"></i></div>
+          <div class="f f3"><i class="p tl"></i><i class="p c"></i><i class="p br"></i></div>
+          <div class="f f4"><i class="p tl"></i><i class="p tr"></i><i class="p bl"></i><i class="p br"></i></div>
+          <div class="f f5"><i class="p tl"></i><i class="p tr"></i><i class="p c"></i><i class="p bl"></i><i class="p br"></i></div>
+          <div class="f f6"><i class="p tl"></i><i class="p tr"></i><i class="p ml"></i><i class="p mr"></i><i class="p bl"></i><i class="p br"></i></div>
+        </div></div>
+        <div id="c3" class="c3 hide" aria-hidden="true"><div class="coin3" id="coin3"><div class="cf cw">W</div><div class="cf cz">Z</div></div></div>
+      </div>
+      <div class="row">
+        <button class="b" id="one">▶ 1 Durchgang (langsam)</button>
+        <button class="b" data-n="10">+ 10</button>
+        <button class="b" data-n="100">+ 100</button>
+        <button class="b" data-n="1000">+ 1000</button>
+        <button class="b" data-n="10000">+ 10 000</button>
+        <button class="b quiet" id="reset">Zurücksetzen</button>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="v" id="kn">0</div><div class="l">Durchgänge n</div></div>
+        <div class="kpi"><div class="v" id="kk">0</div><div class="l" id="kkl">Treffer k</div></div>
+        <div class="kpi"><div class="v" id="kh">–</div><div class="l" id="khl">relative Häufigkeit h = k/n</div></div>
+      </div>
+      <canvas id="cv" width="1600" height="640" role="img" aria-label="Verlaufskurve der relativen Häufigkeit"></canvas>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Nr.</th><th>Ergebnisse des Durchgangs</th><th id="th-r">Treffer?</th></tr></thead>
+          <tbody id="log"></tbody>
+        </table>
+      </div>
+      <p class="hint">Die Tabelle zeigt die letzten 12 Durchgänge.</p>
+    </section>
+  </div>
+</main>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const PAL = ['#F8CBAD','#DDEBF7','#FFF2CC','#E2EFDA','#EAD1F5','#FCE4D6','#D9D9D9','#C6E0B4','#BDD7EE','#FFE699'];
+  const nice = x => String(Math.round(x * 1000) / 1000).replace('.', ',');
+  const PRESETS = [
+    ['', '– eigenes Experiment –', null],
+    ['wheel', 'Glücksrad rot 120°, blau 60°, gelb 180° – einmal drehen, rot?', {dev:'wheel', sectors:'rot:120, blau:60, gelb:180', k:1, ev:'count', cval:'rot', cop:'ge', cn:1, p:'1/3'}],
+    ['urn', 'Urne 3 rot, 2 weiß – zwei ohne Zurücklegen, beide rot?', {dev:'urn', balls:'rot:3, weiß:2', repl:false, k:2, ev:'count', cval:'rot', cop:'eq', cn:2, p:'3/10'}],
+    ['coin', 'Münze 10-mal – dreimal hintereinander Zahl?', {dev:'coin', k:10, ev:'seq', seq:'Z, Z, Z', p:''}],
+    ['sum', 'Zwei Würfel – Augensumme mindestens 10?', {dev:'die', sides:6, k:2, ev:'sum', sop:'ge', sn:10, p:'1/6'}],
+    ['six', 'Dreimal würfeln – mindestens eine 6?', {dev:'die', sides:6, k:3, ev:'count', cval:'6', cop:'ge', cn:1, p:'91/216'}],
+    ['wichteln', 'Wichteln mit 3 Personen – niemand bekommt sein eigenes?', {dev:'urn', balls:'A:1, B:1, C:1', repl:false, k:3, ev:'derange', p:'1/3'}],
+    ['week', '5 Personen – mindestens zwei am selben Wochentag?', {dev:'num', na:1, nb:7, k:5, ev:'dup', p:''}],
+    ['bday', '25 Personen – mindestens zwei am selben Tag Geburtstag?', {dev:'num', na:1, nb:365, k:25, ev:'dup', p:''}],
+    ['girls', 'Zwei Kinder, 49 % Mädchen – zwei Mädchen? (Glücksrad M 49 %)', {dev:'wheel', sectors:'M:176.4, J:183.6', k:2, ev:'count', cval:'M', cop:'eq', cn:2, p:'0,2401'}],
+    ['sticker', '4 Sticker – wie viele Tüten, bis alle da sind?', {dev:'die', sides:4, untilAll:true, p:''}]
+  ];
+  PRESETS.forEach(([v, t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; $('preset').appendChild(o); });
+
+  // ---------- Gerät auslesen
+  function parseList(str, isAngle){
+    const out = [];
+    for (const part of str.split(',')){
+      const m = part.split(':'); if (m.length !== 2) return null;
+      const name = m[0].trim(), v = parseFloat(m[1].trim().replace(',', '.'));
+      if (!name || !(v > 0)) return null;
+      out.push([name, isAngle ? v : Math.round(v)]);
+    }
+    return out.length ? out : null;
+  }
+  function device(){
+    const d = $('dev').value;
+    if (d === 'die'){ const n = [4, 6, 8, 10, 12, 20].includes(parseInt($('sides').value)) ? parseInt($('sides').value) : 6; return {kind:'eq', vals:[...Array(n)].map((_, i) => String(i + 1)), numeric:true, text:`einen ${n}-seitigen Würfel`}; }
+    if (d === 'coin') return {kind:'eq', vals:['W', 'Z'], text:'eine Münze (W = Wappen, Z = Zahl)'};
+    if (d === 'num'){ const a = parseInt($('na').value), b = parseInt($('nb').value); if (!(b >= a) || b - a > 100000) return {err:'Zufallszahlen: „bis“ muss mindestens „von“ sein.'}; return {kind:'int', a, b, numeric:true, vals: b - a <= 60 ? [...Array(b - a + 1)].map((_, i) => String(a + i)) : null, text:`ganze Zufallszahlen von ${a} bis ${b} (Tabellenkalkulation: =ZUFALLSBEREICH(${a};${b}))`}; }
+    if (d === 'wheel'){ const L = parseList($('sectors').value, true); if (!L) return {err:'Glücksrad: Sektoren als „Name:Winkel“, durch Komma getrennt.'}; const s = L.reduce((a, x) => a + x[1], 0); if (Math.abs(s - 360) > 0.01) return {err:`Glücksrad: Die Winkel ergeben ${nice(s)}°, nicht 360°.`};
+      return {kind:'w', vals:L.map(x => x[0]), w:L.map(x => x[1] / 360), text:'ein Glücksrad mit ' + L.map(x => `${x[0]} (${nice(x[1])}°)`).join(', ')}; }
+    const L = parseList($('balls').value, false); if (!L) return {err:'Urne: Kugeln als „Name:Anzahl“, durch Komma getrennt.'};
+    const bag = []; L.forEach(([n, c]) => { for (let i = 0; i < c; i++) bag.push(n); });
+    if (bag.length > 2000) return {err:'Urne: höchstens 2000 Kugeln.'};
+    const repl = $('repl').checked;
+    return {kind:'urn', vals:L.map(x => x[0]), bag, repl, order:L.map(x => x[0]), text:`eine Urne mit ${L.map(x => x[1] + '× ' + x[0]).join(', ')} – ${repl ? 'mit' : 'ohne'} Zurücklegen`};
+  }
+  const rnd = n => Math.floor(Math.random() * n);
+  function oneRun(D, k){
+    if (D.kind === 'urn' && !D.repl){ const b = D.bag.slice(); const out = []; for (let i = 0; i < k; i++){ const j = rnd(b.length); out.push(b[j]); b.splice(j, 1); } return out; }
+    const out = [];
+    for (let i = 0; i < k; i++){
+      if (D.kind === 'eq') out.push(D.vals[rnd(D.vals.length)]);
+      else if (D.kind === 'int') out.push(String(D.a + rnd(D.b - D.a + 1)));
+      else if (D.kind === 'urn') out.push(D.bag[rnd(D.bag.length)]);
+      else { let r = Math.random(), j = 0; while (j < D.w.length - 1 && r >= D.w[j]){ r -= D.w[j]; j++; } out.push(D.vals[j]); }
+    }
+    return out;
+  }
+  function runUntilAll(D){
+    const need = new Set(D.vals), seen = new Set(), out = []; let guard = 0;
+    while (seen.size < need.size && guard++ < 100000){ const r = oneRun(D, 1)[0]; out.push(r); seen.add(r); }
+    return out;
+  }
+  const cmp = (a, op, b) => op === 'ge' ? a >= b : op === 'le' ? a <= b : a === b;
+  const opTxt = {ge:'mindestens', le:'höchstens', eq:'genau'}, opSym = {ge:'≥', le:'≤', eq:'='};
+  function hit(cfg, r){
+    switch (cfg.ev){
+      case 'count': return cmp(r.filter(x => x === cfg.cval).length, cfg.cop, cfg.cn);
+      case 'sum': return cmp(r.reduce((a, x) => a + Number(x), 0), cfg.sop, cfg.sn);
+      case 'seq': { const s = cfg.seq; if (!s.length) return false; for (let i = 0; i + s.length <= r.length; i++){ if (s.every((x, j) => r[i + j] === x)) return true; } return false; }
+      case 'distinct': return new Set(r).size === r.length;
+      case 'dup': return new Set(r).size < r.length;
+      case 'derange': return r.every((x, i) => x !== cfg.order[i]);
+    }
+  }
+  function parseP(s){ s = (s || '').trim().replace(',', '.').replace('%', ''); if (!s) return null; let v; if (s.includes('/')){ const [a, b] = s.split('/').map(Number); v = a / b; } else v = Number(s); if ((s.match(/%/) || $('ptheo').value.includes('%'))) v /= 100; return v >= 0 && v <= 1 ? v : null; }
+
+  // ---------- Konfiguration
+  let cfg = null, S;
+  const resetS = () => { S = {n:0, k:0, sum:0, h:[], log:[]}; };
+  function readCfg(){
+    const D = device(); if (D.err) return {err:D.err};
+    const untilAll = $('untilAll').checked;
+    const k = Math.max(1, Math.min(400, parseInt($('k').value) || 1));
+    const c = {D, untilAll, k, ev:$('ev').value, cval:$('cval').value, cop:$('cop').value, cn:parseInt($('cn').value) || 0, sop:$('sop').value, sn:Number($('sn').value), order:D.order || D.vals || [] , p:parseP($('ptheo').value)};
+    c.seq = $('seq').value.split(',').map(x => x.trim()).filter(Boolean);
+    if (!untilAll){
+      if (D.kind === 'urn' && !D.repl && k > D.bag.length) return {err:`Ohne Zurücklegen können höchstens ${D.bag.length} Kugeln gezogen werden.`};
+      if (c.ev === 'sum' && !D.numeric) return {err:'Eine Summe gibt es nur bei Würfel oder Zufallszahlen.'};
+      if (c.ev === 'derange' && !(D.kind === 'urn' && !D.repl && k === D.bag.length)) return {err:'„Kein Ergebnis an seiner Stelle“: Urne ohne Zurücklegen und alle Karten ziehen.'};
+      if (c.ev === 'seq' && D.vals && c.seq.some(x => !D.vals.includes(x))) return {err:'Folge: Nur Ergebnisse verwenden, die das Gerät liefern kann (' + D.vals.join(', ') + ').'};
+    } else if (!D.vals) return {err:'„Bis jedes Ergebnis einmal vorkam“ geht nur mit höchstens 61 möglichen Ergebnissen.'};
+    return c;
+  }
+  function describe(c){
+    let t = `<b>1. Zufallsgerät:</b> ${c.D.text}.<br>`;
+    if (c.untilAll){
+      t += `<b>2. Durchgang:</b> so lange ziehen, bis jedes Ergebnis (${c.D.vals.join(', ')}) mindestens einmal vorkam; gezählt wird die Anzahl der Züge.<br><b>3. Wiederholen</b> und <b>4. auswerten:</b> Mittelwert der Anzahl der Züge.`;
+    } else {
+      const ev = {count:`„${c.cval}“ kommt ${opTxt[c.cop]} ${c.cn}-mal vor`, sum:`Summe ${opSym[c.sop]} ${c.sn}`, seq:`die Folge ${c.seq.join(' ')} kommt vor`, distinct:'alle Ergebnisse sind verschieden', dup:'mindestens zwei Ergebnisse sind gleich', derange:'keine Karte liegt an ihrer Stelle'}[c.ev];
+      t += `<b>2. Durchgang:</b> ${c.k}-mal ${c.D.kind === 'urn' ? 'ziehen' : c.D.kind === 'w' ? 'drehen' : c.D.kind === 'int' ? 'eine Zufallszahl erzeugen' : 'werfen'}. Treffer, wenn ${ev}.<br><b>3. Wiederholen:</b> sehr oft.  <b>4. Auswerten:</b> h = Treffer / Durchgänge als Schätzwert für P.`;
+    }
+    return t;
+  }
+  function apply(){
+    const r = readCfg();
+    $('err').textContent = r.err || '';
+    if (r.err){ cfg = null; $('desc').innerHTML = 'Bitte die Einstellungen korrigieren.'; return; }
+    cfg = r; resetS(); show();
+    $('desc').innerHTML = describe(cfg);
+    if (typeof resetStage === 'function'){ V.rot = 0; resetStage(); }
+  }
+  function syncUI(){
+    const d = $('dev').value;
+    ['die', 'wheel', 'urn', 'num'].forEach(x => $('p-' + x).classList.toggle('hide', d !== x));
+    const ua = $('untilAll').checked; $('k').disabled = ua; $('fs-ev').classList.toggle('hide', ua);
+    const ev = $('ev').value;
+    $('e-count').classList.toggle('hide', ev !== 'count'); $('e-sum').classList.toggle('hide', ev !== 'sum');
+    $('e-seq').classList.toggle('hide', ev !== 'seq'); $('e-derange').classList.toggle('hide', ev !== 'derange');
+    const D = device(); const old = $('cval').value; $('cval').innerHTML = '';
+    (D.vals || (D.kind === 'int' ? [String(D.a)] : [])).forEach(v => { const o = document.createElement('option'); o.value = o.textContent = v; $('cval').appendChild(o); });
+    if ([...$('cval').options].some(o => o.value === old)) $('cval').value = old;
+    if (D.kind === 'int' && !D.vals){ $('cval').innerHTML = ''; for (const v of [D.a, D.b]){ const o = document.createElement('option'); o.value = o.textContent = String(v); $('cval').appendChild(o); } }
+  }
+  document.querySelectorAll('#h-set ~ * input, #h-set ~ * select, fieldset input, fieldset select').forEach(el => { if (el.id !== 'preset') el.addEventListener('change', () => { $('preset').value = ''; if (el.id !== 'ptheo') $('ptheo').value = ''; syncUI(); apply(); }); });
+  $('preset').addEventListener('change', () => {
+    const p = PRESETS.find(x => x[0] === $('preset').value); if (!p || !p[2]) return; const c = p[2];
+    $('dev').value = c.dev; if (c.sides) $('sides').value = c.sides; if (c.sectors) $('sectors').value = c.sectors; if (c.balls) $('balls').value = c.balls;
+    $('repl').checked = !!c.repl; if (c.na != null){ $('na').value = c.na; $('nb').value = c.nb; }
+    $('untilAll').checked = !!c.untilAll; if (c.k) $('k').value = c.k; if (c.ev) $('ev').value = c.ev;
+    syncUI(); if (c.cval) $('cval').value = c.cval; if (c.cop) $('cop').value = c.cop; if (c.cn != null) $('cn').value = c.cn;
+    if (c.sop) $('sop').value = c.sop; if (c.sn != null) $('sn').value = c.sn; if (c.seq) $('seq').value = c.seq; $('ptheo').value = c.p || '';
+    apply();
+  });
+
+  // ---------- Simulieren und Anzeigen
+  const cv = $('cv'), g = cv.getContext('2d');
+  function simulate(m){
+    if (!cfg) return;
+    for (let i = 0; i < m; i++){
+      const r = cfg.untilAll ? runUntilAll(cfg.D) : oneRun(cfg.D, cfg.k);
+      S.n++;
+      if (cfg.untilAll){ S.sum += r.length; S.h.push(S.sum / S.n); S.log.push([r, r.length]); }
+      else { const t = hit(cfg, r); if (t) S.k++; S.h.push(S.k / S.n); S.log.push([r, t]); }
+      if (S.log.length > 12) S.log.shift();
+    }
+    show();
+  }
+  const colorOf = v => { const vals = cfg && cfg.D.vals; const i = vals ? vals.indexOf(v) : -1; return i >= 0 ? PAL[i % PAL.length] : '#fff'; };
+  function show(){
+    const ua = cfg && cfg.untilAll;
+    $('kn').textContent = S.n; $('kkl').textContent = ua ? 'Züge insgesamt' : 'Treffer k'; $('kk').textContent = ua ? S.sum : S.k;
+    $('khl').textContent = ua ? 'Mittelwert der Züge' : 'relative Häufigkeit h = k/n';
+    $('kh').textContent = S.n ? nice(ua ? S.sum / S.n : S.k / S.n) : '–';
+    $('th-r').textContent = ua ? 'Züge' : 'Treffer?';
+    const tb = $('log'); tb.innerHTML = '';
+    S.log.slice().reverse().forEach(([r, t], i) => {
+      const tr = document.createElement('tr'); const nr = S.n - i;
+      const shown = r.length > 40 ? r.slice(0, 40).concat(['…']) : r;
+      tr.innerHTML = `<td>${nr}</td><td>${shown.map(v => `<span class="chip" style="background:${colorOf(v)}">${v}</span>`).join('')}</td><td>${ua ? t : (t ? '<span class="ok">ja ✓</span>' : '<span class="no">nein</span>')}</td>`;
+      tb.appendChild(tr);
+    });
+    draw();
+  }
+  function draw(){
+    const W = cv.width, H = cv.height, L = 110, R = 70, T = 50, B = 90, ua = cfg && cfg.untilAll;
+    const nmax = Math.max(10, S.n <= 100 ? Math.ceil(S.n / 10) * 10 : Math.ceil(S.n / 100) * 100);
+    let ymax = 1; if (ua){ ymax = Math.max(1, ...S.h.slice(-Math.min(S.h.length, 2000)), ...S.h.slice(0, 50)); ymax = Math.ceil(ymax * 1.15); }
+    const X = n => L + (W - L - R) * n / nmax, Y = h => H - B - (H - T - B) * h / ymax;
+    g.clearRect(0, 0, W, H); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+    g.font = '28px "Source Sans 3", sans-serif'; g.strokeStyle = '#e4e1da'; g.lineWidth = 2; g.fillStyle = '#1d2330';
+    g.textAlign = 'right'; g.textBaseline = 'middle';
+    for (let i = 0; i <= 4; i++){ const v = ymax * i / 4; g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(W - R, Y(v)); g.stroke(); g.fillText(nice(v), L - 14, Y(v)); }
+    g.textAlign = 'center'; g.textBaseline = 'top';
+    for (let i = 0; i <= 5; i++){ const n = Math.round(nmax * i / 5); g.fillText(String(n), X(n), H - B + 14); }
+    g.fillStyle = '#5d6675'; g.fillText('Anzahl n der Durchgänge', (L + W - R) / 2, H - 42);
+    g.textAlign = 'left'; g.fillText(ua ? 'Mittelwert der Züge' : 'relative Häufigkeit h', L + 22, T - 34);
+    g.strokeStyle = '#1d2330'; g.fillStyle = '#1d2330'; g.lineWidth = 3; g.beginPath(); g.moveTo(L, T); g.lineTo(L, H - B); g.lineTo(W - R, H - B); g.stroke();
+    g.beginPath(); g.moveTo(L, T - 26); g.lineTo(L - 11, T + 2); g.lineTo(L + 11, T + 2); g.fill();
+    g.beginPath(); g.moveTo(W - R + 26, H - B); g.lineTo(W - R - 2, H - B - 11); g.lineTo(W - R - 2, H - B + 11); g.fill();
+    if (cfg && cfg.p != null && !ua){
+      g.strokeStyle = '#7030a0'; g.setLineDash([16, 12]); g.lineWidth = 3; g.beginPath(); g.moveTo(L, Y(cfg.p)); g.lineTo(W - R, Y(cfg.p)); g.stroke(); g.setLineDash([]);
+      g.fillStyle = '#7030a0'; g.font = 'bold 28px "Source Sans 3", sans-serif'; g.textAlign = 'right'; g.textBaseline = cfg.p > 0.85 ? 'top' : 'bottom'; g.fillText('berechnet: P = ' + nice(cfg.p), W - R - 8, Y(cfg.p) + (cfg.p > 0.85 ? 10 : -10));
+    }
+    if (S.n){
+      g.strokeStyle = '#1f4e9a'; g.lineWidth = 3.5; g.lineJoin = 'round'; g.beginPath(); const step = Math.max(1, Math.floor(S.n / 1500));
+      for (let i = 0; i < S.n; i += step){ const x = X(i + 1), y = Y(S.h[i]); i ? g.lineTo(x, y) : g.moveTo(x, y); }
+      g.lineTo(X(S.n), Y(S.h[S.n - 1])); g.stroke(); g.fillStyle = '#1f4e9a'; g.beginPath(); g.arc(X(S.n), Y(S.h[S.n - 1]), 9, 0, 6.3); g.fill();
+    }
+  }
+
+  // ---------- Bühne: Zufallsgerät zeichnen und einen Durchgang animieren
+  const st = $('stage'), sg = st.getContext('2d');
+  const SW = 1600, SH = 560, CX = 800, CY = 225;
+  let busy = false, V = {rot: 0, dRot: 0, face: '?', coinS: 1, coinH: 0, num: '?', moving: null, gone: {}, chips: []};
+  const FONT = '"Source Sans 3", system-ui, sans-serif';
+  function chipCol(v){ const c = colorOf(v); return c === '#fff' ? '#dfe6f2' : c; }
+  function poly(n, r, rot0){ const p = []; for (let i = 0; i < n; i++){ const a = (rot0 + i * 360 / n) * Math.PI / 180; p.push([Math.cos(a) * r, Math.sin(a) * r]); } return p; }
+  function path(p){ sg.beginPath(); p.forEach(([x, y], i) => i ? sg.lineTo(x, y) : sg.moveTo(x, y)); sg.closePath(); }
+  function urnPos(i){ const j = V.jig || 0, t = V.tj || 0; return [CX - 215 + (i % 10) * 48 + j * 7 * Math.sin(t * 13 + i * 1.7), CY + 112 - Math.floor(i / 10) * 46 - j * 9 * Math.abs(Math.sin(t * 11 + i * 2.3))]; }
+  function shade(hex, f){ const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex.length === 4 ? '#' + [...hex.slice(1)].map(c => c + c).join('') : hex); if (!m) return hex; const c = [1, 2, 3].map(k => parseInt(m[k], 16)); const t = f > 0 ? 255 : 0, a = Math.abs(f); return 'rgb(' + c.map(v => Math.round(v + (t - v) * a)).join(',') + ')'; }
+  function ball(x, y, r, col){ const g = sg.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r); g.addColorStop(0, shade(col, 0.75)); g.addColorStop(0.45, col); g.addColorStop(1, shade(col, -0.45));
+    sg.beginPath(); sg.arc(x, y, r, 0, 7); sg.fillStyle = g; sg.fill(); sg.lineWidth = 1.2; sg.strokeStyle = 'rgba(0,0,0,.35)'; sg.stroke();
+    sg.beginPath(); sg.ellipse(x - r * 0.35, y - r * 0.45, r * 0.28, r * 0.16, -0.6, 0, 7); sg.fillStyle = 'rgba(255,255,255,.75)'; sg.fill(); }
+  const FACE = {1:[0,0], 2:[0,-90], 3:[-90,0], 4:[90,0], 5:[0,90], 6:[0,180]};
+  const cube = $('cube'), coin3 = $('coin3');
+  ['f1','f2','f3','f4','f5','f6'].forEach((c, i) => { const el = cube.querySelector('.' + c); const r = [[0,0],[0,90],[90,0],[-90,0],[0,-90],[0,180]][i]; el.style.transform = `rotateX(${r[0]}deg) rotateY(${r[1]}deg) translateZ(calc(min(24vw,150px) * 0.5))`; });
+  function sizeCube(){ const w = cube.getBoundingClientRect().width || 120; cube.querySelectorAll('.f').forEach((el, i) => { const r = [[0,0],[0,90],[90,0],[-90,0],[0,-90],[0,180]][i]; el.style.transform = `rotateX(${r[0]}deg) rotateY(${r[1]}deg) translateZ(${w / 2}px)`; }); }
+  window.addEventListener('resize', sizeCube);
+  let cubeRot = [-20, 25];
+  function cubeTo(n, spins){ const [x, y] = FACE[n] || [0, 0]; const ex = -20 + x + 360 * spins, ey = 25 + y + 360 * spins; cubeRot = [ex, ey]; cube.style.transform = `rotateX(${ex}deg) rotateY(${ey}deg)`; }
+  function use3D(){ const dev = $('dev').value; const d6 = dev === 'die' && cfg && cfg.D.vals.length === 6; $('d3').classList.toggle('hide', !d6); $('c3').classList.add('hide'); if (d6) sizeCube(); return {d6, coin: false}; }
+
+  // ---------- echte Würfelkörper (W4 Tetraeder, W8 Oktaeder, W10 Trapezoeder, W12 Dodekaeder, W20 Ikosaeder)
+  const PHI = (1 + Math.sqrt(5)) / 2;
+  const vsub = (a, b) => [a[0]-b[0], a[1]-b[1], a[2]-b[2]], vdot = (a, b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const vcross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+  const vnorm = a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0]/l, a[1]/l, a[2]/l]; };
+  function facesByNormals(V, N){            // Flächen = Ecken mit maximalem Skalarprodukt zur Flächennormalen
+    return N.map(n0 => { const n = vnorm(n0); const d = V.map(v => vdot(v, n)); const m = Math.max(...d);
+      const idx = d.map((x, i) => [x, i]).filter(([x]) => x > m - 1e-6).map(([, i]) => i);
+      const c = idx.reduce((a, i) => [a[0]+V[i][0]/idx.length, a[1]+V[i][1]/idx.length, a[2]+V[i][2]/idx.length], [0,0,0]);
+      const u = vnorm(vsub(V[idx[0]], c)), w = vcross(n, u);
+      return idx.sort((i, j) => Math.atan2(vdot(vsub(V[i], c), w), vdot(vsub(V[i], c), u)) - Math.atan2(vdot(vsub(V[j], c), w), vdot(vsub(V[j], c), u))); });
+  }
+  function hullFaces(V){                    // konvexe Hülle: alle Ebenen durch 3 Ecken, auf deren einer Seite alle Ecken liegen
+    const out = [], keys = new Set();
+    for (let a = 0; a < V.length; a++) for (let b = a + 1; b < V.length; b++) for (let c = b + 1; c < V.length; c++){
+      let n = vcross(vsub(V[b], V[a]), vsub(V[c], V[a])); if (Math.hypot(...n) < 1e-9) continue; n = vnorm(n);
+      let d = vdot(n, V[a]); let pos = 0, neg = 0; for (const v of V){ const s = vdot(n, v) - d; if (s > 1e-6) pos++; else if (s < -1e-6) neg++; }
+      if (pos && neg) continue; if (pos){ n = n.map(x => -x); d = -d; }
+      const key = n.map(x => x.toFixed(4)).join(','); if (keys.has(key)) continue; keys.add(key); out.push(n);
+    }
+    return facesByNormals(V, out);
+  }
+  const SOLIDS = {};
+  function solid(n){
+    if (SOLIDS[n]) return SOLIDS[n];
+    let V, F;
+    if (n === 4){ V = [[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]]; F = hullFaces(V); }
+    else if (n === 8){ V = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]; F = hullFaces(V); }
+    else if (n === 20 || n === 12){
+      const ico = []; for (const a of [1,-1]) for (const b of [PHI,-PHI]) { ico.push([0,a,b]); ico.push([a,b,0]); ico.push([b,0,a]); }
+      const dod = []; for (const a of [1,-1]) for (const b of [1,-1]) for (const c of [1,-1]) dod.push([a,b,c]);
+      for (const a of [1,-1]) for (const b of [1,-1]) { dod.push([0,a/PHI,b*PHI]); dod.push([a/PHI,b*PHI,0]); dod.push([b*PHI,0,a/PHI]); }
+      V = n === 20 ? ico : dod; F = hullFaces(V);
+    } else {                                   // W10: fünfeckiges Trapezoeder
+      const h = 1.15, z = h * (1 - Math.cos(Math.PI / 5)) / (1 + Math.cos(Math.PI / 5));
+      V = [[0,0,h],[0,0,-h]];
+      for (let i = 0; i < 5; i++){ const a = i * 2 * Math.PI / 5, b = a + Math.PI / 5; V.push([Math.cos(a), Math.sin(a), z]); V.push([Math.cos(b), Math.sin(b), -z]); }
+      const U = i => 2 + 2 * (i % 5), L = i => 3 + 2 * (i % 5);
+      F = []; for (let i = 0; i < 5; i++){ F.push([0, U(i), L(i), U(i + 1)]); F.push([1, L(i), U(i + 1), L(i + 1)]); }
+    }
+    const r = Math.max(...V.map(v => Math.hypot(...v))); V = V.map(v => v.map(x => x / r));
+    const C = F.map(f => vnorm(f.reduce((a, i) => [a[0]+V[i][0], a[1]+V[i][1], a[2]+V[i][2]], [0,0,0])));
+    // Augenzahlen so verteilen, dass gegenüberliegende Flächen n+1 ergeben (wo es Gegenflächen gibt)
+    const num = new Array(F.length).fill(0); let k = 1; const used = new Set();
+    for (let i = 0; i < F.length; i++){ if (used.has(i)) continue; let opp = -1, best = 0.99;
+      for (let j = 0; j < F.length; j++) if (j !== i && !used.has(j) && vdot(C[i], C[j]) < -best){ best = -vdot(C[i], C[j]); opp = j; }
+      num[i] = k; used.add(i); if (opp >= 0 && n !== 4){ num[opp] = n + 1 - k; used.add(opp); } k++; if (opp >= 0 && n !== 4) {} }
+    // fehlende Nummern auffüllen (W4 hat keine Gegenflächen)
+    const have = new Set(num.filter(x => x > 0 && x <= n)); let free = []; for (let x = 1; x <= n; x++) if (!have.has(x)) free.push(x);
+    const seen = new Set(); for (let i = 0; i < num.length; i++){ if (num[i] < 1 || num[i] > n || seen.has(num[i])) num[i] = free.shift(); seen.add(num[i]); }
+    return (SOLIDS[n] = {V, F, C, num});
+  }
+  const mmul = (A, B) => A.map(r => [0,1,2].map(j => r[0]*B[0][j] + r[1]*B[1][j] + r[2]*B[2][j]));
+  const mvec = (M, v) => M.map(r => r[0]*v[0] + r[1]*v[1] + r[2]*v[2]);
+  function axisRot(ax, a){ const [x, y, z] = vnorm(ax), c = Math.cos(a), s = Math.sin(a), t = 1 - c;
+    return [[t*x*x+c, t*x*y-s*z, t*x*z+s*y],[t*x*y+s*z, t*y*y+c, t*y*z-s*x],[t*x*z-s*y, t*y*z+s*x, t*z*z+c]]; }
+  function alignTo(v, w){ const a = vnorm(v), b = vnorm(w), c = vcross(a, b), d = vdot(a, b);
+    if (Math.hypot(...c) < 1e-9) return d > 0 ? [[1,0,0],[0,1,0],[0,0,1]] : axisRot(Math.abs(a[0]) < 0.9 ? [1,0,0] : [0,1,0], Math.PI);
+    return axisRot(c, Math.acos(Math.max(-1, Math.min(1, d)))); }
+  const VIEW = mmul(axisRot([0,1,0], 0.35), axisRot([1,0,0], -0.5));
+  function restFor(n, value){              // Ausrichtung: Fläche mit dieser Zahl zeigt zum Betrachter
+    const P = solid(n), i = P.num.indexOf(+value); return alignTo(P.C[Math.max(0, i)], vnorm(n === 4 ? [0.2, 1.1, 0.8] : [0.18, 0.28, 1])); }
+  function drawPoly(n, R, scale, hl){
+    const P = solid(n), L = vnorm([-0.4, -0.6, 1]);
+    const W = P.V.map(v => mvec(R, v));
+    const faces = P.F.map((f, i) => { const c = mvec(R, P.C[i]); const z = f.reduce((a, j) => a + W[j][2], 0) / f.length; return {f, i, c, z}; })
+      .filter(o => o.c[2] > 0.02).sort((a, b) => a.z - b.z);
+    for (const o of faces){
+      const pts = o.f.map(j => [CX + W[j][0] * scale, CY - W[j][1] * scale]);
+      sg.beginPath(); pts.forEach(([x, y], k) => k ? sg.lineTo(x, y) : sg.moveTo(x, y)); sg.closePath();
+      const sh = 0.72 + 0.28 * Math.max(0, vdot(o.c, L));
+      const isH = hl != null && String(P.num[o.i]) === String(hl);
+      sg.fillStyle = isH ? `rgb(${Math.round(255*sh)},${Math.round(226*sh)},${Math.round(140*sh)})` : `rgb(${Math.round(250*sh)},${Math.round(244*sh)},${Math.round(226*sh)})`; sg.fill();
+      sg.lineWidth = 4; sg.lineJoin = 'round'; sg.strokeStyle = '#4a4336'; sg.stroke();
+      if (o.c[2] > 0.3){
+        const cx = pts.reduce((a, p) => a + p[0], 0) / pts.length, cy = pts.reduce((a, p) => a + p[1], 0) / pts.length;
+        const fs = Math.round((n === 20 ? 40 : n === 12 ? 52 : n === 10 ? 48 : 58) * (0.45 + 0.55 * o.c[2]));
+        sg.fillStyle = (hl != null && String(P.num[o.i]) === String(hl)) ? '#8a2b00' : '#1d2330'; sg.font = 'bold ' + fs + 'px ' + FONT; sg.textAlign = 'center'; sg.textBaseline = 'middle';
+        const lab = String(P.num[o.i]); sg.fillText(lab === '6' || lab === '9' ? lab + '.' : lab, cx, cy + (n === 4 ? fs * 0.15 : 0));
+      }
+    }
+  }
+
+  // ---------- Münze (Bimetall, eigener Adler) und Fallblatt-Anzeige – wie im GeoGebra-Simulator
+  const MC = (() => {
+    const tc = document.createElement('canvas'); tc.width = tc.height = 400; const tg = tc.getContext('2d'); const R = 190;
+    function star(q,x,y,r){ q.beginPath(); for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5, rr=i%2?r*0.42:r; q.lineTo(x+rr*Math.cos(a), y+rr*Math.sin(a));} q.closePath(); q.fill(); }
+    function metal(q,r1,cols){ const gr=q.createLinearGradient(-r1,-r1,r1,r1); cols.forEach((cc,i)=>gr.addColorStop(i/(cols.length-1),cc)); return gr; }
+    const GOLD=['#fff0b3','#e2bd5c','#b88a2a','#f3d27a','#9c7420'], SILV=['#ffffff','#d6d9dd','#9aa0a7','#eef0f2','#80868d'];
+    const EAGLE=[[0,-.50],[.07,-.47],[.10,-.40],[.07,-.33],[.12,-.30],[.20,-.38],[.30,-.42],[.40,-.40],[.48,-.33],[.50,-.22],[.44,-.24],[.46,-.14],[.39,-.15],[.40,-.06],[.32,-.07],[.31,.01],[.22,-.02],[.13,.02],[.12,.14],[.20,.20],[.24,.30],[.16,.27],[.13,.34],[.07,.28],[0,.36]];
+    function eagle(q,sc){ q.beginPath(); const pts=EAGLE.concat(EAGLE.slice().reverse().map(p=>[-p[0],p[1]])); pts.forEach((p,i)=>{ const x=p[0]*sc,y=p[1]*sc; i?q.lineTo(x,y):q.moveTo(x,y); }); q.closePath(); q.fill(); }
+    function texture(side){ const q=tg; q.setTransform(1,0,0,1,200,200); q.clearRect(-200,-200,400,400);
+      q.beginPath(); q.arc(0,0,R,0,7); q.fillStyle=metal(q,R,GOLD); q.fill(); q.lineWidth=R*0.05; q.strokeStyle='#8a6418'; q.stroke();
+      q.beginPath(); q.arc(0,0,R*0.93,0,7); q.lineWidth=R*0.015; q.strokeStyle='rgba(110,80,15,.6)'; q.stroke();
+      q.beginPath(); q.arc(0,0,R*0.66,0,7); q.fillStyle=metal(q,R*.66,SILV); q.fill(); q.lineWidth=R*0.02; q.strokeStyle='#6c7178'; q.stroke();
+      q.fillStyle='rgba(105,75,12,.85)'; for(let i=0;i<12;i++){const a=i*Math.PI/6+Math.PI/12; star(q,Math.cos(a)*R*0.80,Math.sin(a)*R*0.80,R*0.055);}
+      q.fillStyle='#4f555c';
+      if(side==='Z'){ q.font='bold '+Math.round(R*0.95)+'px Georgia,"Times New Roman",serif'; q.textAlign='center'; q.textBaseline='middle';
+        q.shadowColor='rgba(255,255,255,.9)'; q.shadowOffsetX=-3; q.shadowOffsetY=-3; q.fillText('1',-R*0.05,-R*0.06);
+        q.font='bold '+Math.round(R*0.15)+'px Arial,sans-serif'; q.fillText('ZAHL',0,R*0.45); q.shadowColor='transparent';
+        q.strokeStyle='#5d636a'; q.lineWidth=3; for(let k=0;k<5;k++){ q.beginPath(); q.moveTo(R*0.22,-R*0.30+k*R*0.12); q.lineTo(R*0.50,-R*0.30+k*R*0.12); q.stroke(); }
+      } else { q.save(); q.shadowColor='rgba(255,255,255,.9)'; q.shadowOffsetX=-3; q.shadowOffsetY=-3; q.translate(0,-R*0.03); eagle(q,R*1.05); q.restore();
+        q.font='bold '+Math.round(R*0.13)+'px Arial,sans-serif'; q.textAlign='center'; q.textBaseline='middle'; q.fillText('WAPPEN',0,R*0.50); }
+      const im=document.createElement('canvas'); im.width=im.height=400; im.getContext('2d').drawImage(tc,0,0); return im; }
+    const TEX={W:texture('W'), Z:texture('Z')}; const TILT=58*Math.PI/180;
+    // Münze mit Drehwinkel deg (0 = Wappen oben, 180 = Zahl oben) in den Kontext g zeichnen, Mittelpunkt (cx|cy), Maßstab k
+    function draw(g, deg, cx, cy, k){
+      const th=deg*Math.PI/180+TILT, sy=Math.cos(th), T=24, ofs=T/2*Math.sin(th), ry=Math.max(0.6,R*Math.abs(sy));
+      g.save(); g.translate(cx,cy); g.scale(k,k);
+      const eg=g.createLinearGradient(-R,0,R,0); ['#7d5a14','#e9c76c','#fff2c0','#c99b35','#6f500f'].forEach((cc,i)=>eg.addColorStop(i/4,cc));
+      g.fillStyle=eg; g.beginPath(); g.ellipse(0,ofs,R,ry,0,0,Math.PI*2); g.fill(); g.beginPath(); g.ellipse(0,-ofs,R,ry,0,0,Math.PI*2); g.fill();
+      g.fillRect(-R,-Math.abs(ofs),2*R,2*Math.abs(ofs));
+      g.strokeStyle='rgba(80,55,8,.45)'; g.lineWidth=1.5;
+      for(let q=0;q<90;q++){ const a=q/90*Math.PI*2, x=R*Math.cos(a); if(Math.sin(a)<0) continue; const y=ry*Math.sin(a)*Math.sign(sy||1); g.beginPath(); g.moveTo(x,y+ofs); g.lineTo(x,y-ofs); g.stroke(); }
+      const side= sy>=0?'W':'Z';
+      g.translate(0, -ofs*Math.sign(sy||1)); g.scale(1,Math.max(0.003,Math.abs(sy))); g.drawImage(TEX[side],-200,-200);
+      const L=0.25+0.75*Math.abs(Math.cos(th-0.6));
+      g.beginPath(); g.arc(0,0,R*0.985,0,7); g.fillStyle=L>0.6?`rgba(255,255,255,${(L-0.6)*0.5})`:`rgba(0,0,0,${(0.6-L)*0.45})`; g.fill();
+      g.restore(); }
+    function shadow(g, cx, cy, w, a){ g.save(); g.translate(cx,cy); g.scale(1,0.22); const gr=g.createRadialGradient(0,0,4,0,0,w); gr.addColorStop(0,`rgba(0,0,0,${0.45*a})`); gr.addColorStop(0.7,`rgba(0,0,0,${0.18*a})`); gr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=gr; g.beginPath(); g.arc(0,0,w,0,7); g.fill(); g.restore(); }
+    return {draw, shadow, R};
+  })();
+  const FL = (() => {
+    const W=144, H=200, M=H/2, CH=[' ','0','1','2','3','4','5','6','7','8','9','−'];
+    const c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d');
+    function rr(x,y,w,h,r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
+    function half(ch, top, s, sh){ g.save(); g.beginPath(); if(top) g.rect(0,0,W,M); else g.rect(0,M,W,M); g.clip(); g.translate(0,M); g.scale(1,s); g.translate(0,-M);
+      rr(4,4,W-8,H-8,14); const gr=g.createLinearGradient(0,0,0,H); gr.addColorStop(0,'#3a3a3a'); gr.addColorStop(0.49,'#262626'); gr.addColorStop(0.51,'#1d1d1d'); gr.addColorStop(1,'#141414'); g.fillStyle=gr; g.fill();
+      g.fillStyle='#f4f4f0'; g.font='bold 150px Arial,"Helvetica Neue",sans-serif'; g.textAlign='center'; g.textBaseline='middle'; if(ch=='−'){ g.fillRect(W*0.2,M-13,W*0.6,26); } else g.fillText(ch, W/2, M+8);
+      if(sh>0){ rr(4,4,W-8,H-8,14); g.fillStyle=`rgba(0,0,0,${sh})`; g.fill(); } g.restore(); }
+    function hinge(){ g.fillStyle='#050505'; g.fillRect(4,M-1.5,W-8,3); g.fillStyle='#555'; g.fillRect(2,M-7,5,14); g.fillRect(W-7,M-7,5,14); }
+    const FR=[]; for(let i=0;i<12;i++) for(let ph=0;ph<3;ph++){ g.clearRect(0,0,W,H); const a=CH[i], b=CH[(i+1)%12];
+      if(ph==0){ half(a,true,1,0); half(a,false,1,0); } else if(ph==1){ half(b,true,1,0); half(a,false,1,0); half(a,true,0.45,0.35); } else { half(b,true,1,0); half(a,false,1,0.15); half(b,false,0.45,0.3); }
+      hinge(); const im=document.createElement('canvas'); im.width=W; im.height=H; im.getContext('2d').drawImage(c,0,0); FR.push(im); }
+    const idx = ch => Math.max(0, CH.indexOf(ch === '-' ? '−' : ch));
+    // st = Liste von [Zeichenindex, Phase]; Gehäuse mit n Feldern, mittig bei (cx|cy), Maßstab k
+    function draw(sg, st, cx, cy, k){ const n=st.length, w=(n*160+32)*k, h=260*k, x0=cx-w/2, y0=cy-h/2;
+      sg.save(); sg.beginPath(); const r=26*k; sg.moveTo(x0+r,y0); sg.arcTo(x0+w,y0,x0+w,y0+h,r); sg.arcTo(x0+w,y0+h,x0,y0+h,r); sg.arcTo(x0,y0+h,x0,y0,r); sg.arcTo(x0,y0,x0+w,y0,r); sg.closePath();
+      const gr=sg.createLinearGradient(0,y0,0,y0+h); gr.addColorStop(0,'#3b3b3b'); gr.addColorStop(0.12,'#262626'); gr.addColorStop(1,'#0e0e0e'); sg.fillStyle=gr; sg.shadowColor='rgba(0,0,0,.35)'; sg.shadowBlur=18*k; sg.shadowOffsetY=6*k; sg.fill(); sg.restore();
+      st.forEach(([i,ph],j)=>sg.drawImage(FR[(i%12)*3+ph], x0+(16+8+j*160)*k, y0+30*k, W*k, H*k)); }
+    return {draw, idx, CH};
+  })();
+  function flapState(str, n){ const t = String(str).padStart(n, ' ').slice(-n); return [...t].map(ch => [FL.idx(ch), 0]); }
+  function flapWidth(D){ return Math.max(String(D.a).length, String(D.b).length); }
+  function drawStage(){
+    sg.clearRect(0, 0, SW, SH); sg.fillStyle = '#fbfaf7'; sg.fillRect(0, 0, SW, SH);
+    if (!cfg){ return; }
+    const D = cfg.D, dev = $('dev').value;
+    sg.textAlign = 'center'; sg.textBaseline = 'middle';
+    if (dev === 'wheel'){
+      const R = 190; let a = -90 + V.rot;
+      D.vals.forEach((v, i) => {
+        const w = D.w[i] * 360; sg.beginPath(); sg.moveTo(CX, CY); sg.arc(CX, CY, R, a * Math.PI / 180, (a + w) * Math.PI / 180); sg.closePath();
+        sg.fillStyle = chipCol(v); sg.fill(); sg.lineWidth = 3; sg.strokeStyle = '#fff'; sg.stroke();
+        if (w > 18){ const m = (a + w / 2) * Math.PI / 180; sg.fillStyle = '#1d2330'; sg.font = 'bold 34px ' + FONT; sg.fillText(v, CX + Math.cos(m) * R * 0.62, CY + Math.sin(m) * R * 0.62); }
+        a += w;
+      });
+      sg.beginPath(); sg.arc(CX, CY, R, 0, 7); sg.lineWidth = 6; sg.strokeStyle = '#3b4150'; sg.stroke();
+      sg.beginPath(); sg.arc(CX, CY, 14, 0, 7); sg.fillStyle = '#3b4150'; sg.fill();
+      sg.beginPath(); sg.moveTo(CX, CY - R + 26); sg.lineTo(CX - 22, CY - R - 22); sg.lineTo(CX + 22, CY - R - 22); sg.closePath(); sg.fillStyle = '#1d2330'; sg.fill();
+    } else if (dev === 'die' && D.vals.length === 6){
+    } else if (dev === 'die'){
+      const n = D.vals.length; if (!V.R) V.R = restFor(n, V.face === '?' ? 1 : V.face);
+      drawPoly(n, V.R, n === 4 ? 175 : n === 8 ? 165 : 160, V.hl);
+      sg.textAlign = 'center'; sg.fillStyle = '#5d6675'; sg.font = '28px ' + FONT; sg.fillText({4: 'Tetraeder (W4)', 8: 'Oktaeder (W8)', 10: 'Zehnflächner (W10)', 12: 'Dodekaeder (W12)', 20: 'Ikosaeder (W20)'}[n] || '', CX, CY + 205);
+    } else if (dev === 'coin' && false){
+      const s = Math.max(0.04, Math.abs(V.coinS)), y = CY - V.coinH;
+      sg.beginPath(); sg.ellipse(CX, y, 140 * s, 140, 0, 0, 7); sg.fillStyle = '#e9c46a'; sg.fill(); sg.lineWidth = 8; sg.strokeStyle = '#a7801f'; sg.stroke();
+      sg.beginPath(); sg.ellipse(CX, y, 112 * s, 112, 0, 0, 7); sg.lineWidth = 3; sg.stroke();
+      if (s > 0.35){ sg.fillStyle = '#6b4e0f'; sg.font = 'bold 120px ' + FONT; sg.fillText(V.face, CX, y + 8); }
+      sg.fillStyle = '#5d6675'; sg.font = '28px ' + FONT; sg.fillText('W = Wappen,  Z = Zahl', CX, CY + 190);
+    } else if (dev === 'coin'){
+      const k = 0.6, y0 = CY + 15, h = V.coinH || 0, deg = V.coinDeg || 0;
+      MC.shadow(sg, CX, y0 + 70, 150 * (1 - h / 400), 1 - h / 260);
+      MC.draw(sg, deg, CX, y0 - h, k);
+      sg.fillStyle = '#5d6675'; sg.font = '28px ' + FONT; sg.fillText('W = Wappen,  Z = Zahl', CX, CY + 165);
+    } else if (dev === 'urn'){
+      // Glasgefäß: Rückwand, Kugeln, Vorderglas mit Glanz
+      const gx0 = CX - 255, gx1 = CX + 255, gy0 = CY - 150, gy1 = CY + 145, rr = 46;
+      const glass = () => { sg.beginPath(); sg.moveTo(gx0, gy0); sg.lineTo(gx0, gy1 - rr); sg.quadraticCurveTo(gx0, gy1, gx0 + rr, gy1); sg.lineTo(gx1 - rr, gy1); sg.quadraticCurveTo(gx1, gy1, gx1, gy1 - rr); sg.lineTo(gx1, gy0); };
+      glass(); sg.closePath(); const bg = sg.createLinearGradient(gx0, 0, gx1, 0); bg.addColorStop(0, 'rgba(190,210,230,.35)'); bg.addColorStop(0.5, 'rgba(235,242,250,.25)'); bg.addColorStop(1, 'rgba(170,190,215,.4)'); sg.fillStyle = bg; sg.fill();
+      sg.beginPath(); sg.ellipse(CX, gy1 - 6, 240, 14, 0, 0, 7); sg.fillStyle = 'rgba(0,0,0,.08)'; sg.fill();
+      D.bag.forEach((v, i) => { if (V.gone[i] || (V.moving && V.moving.i === i)) return; const [x, y] = urnPos(i); ball(x, y, 21, chipCol(v)); });
+      glass(); sg.lineWidth = 7; sg.strokeStyle = 'rgba(95,110,130,.85)'; sg.lineJoin = 'round'; sg.stroke();
+      sg.beginPath(); sg.ellipse(CX, gy0, 255, 16, 0, 0, 7); sg.lineWidth = 5; sg.strokeStyle = 'rgba(95,110,130,.7)'; sg.stroke();
+      sg.fillStyle = 'rgba(255,255,255,.45)'; sg.fillRect(gx0 + 18, gy0 + 22, 12, gy1 - gy0 - 70); sg.fillStyle = 'rgba(255,255,255,.25)'; sg.fillRect(gx0 + 38, gy0 + 22, 5, gy1 - gy0 - 90);
+      sg.fillStyle = '#5d6675'; sg.font = '28px ' + FONT; sg.fillText(D.repl ? 'mit Zurücklegen' : 'ohne Zurücklegen', CX, CY + 195);
+    } else {
+      const n = flapWidth(D), st = (V.fl && V.fl.length === n) ? V.fl : flapState(V.num === '?' ? '' : V.num, n);
+      FL.draw(sg, st, CX, CY - 10, Math.min(0.8, 1100 / ((n * 160 + 32))));
+      sg.fillStyle = '#5d6675'; sg.font = '28px ' + FONT; sg.fillText('Zufallszahl von ' + D.a + ' bis ' + D.b, CX, CY + 160);
+    }
+    if (V.moving) ball(V.moving.x, V.moving.y, 24, chipCol(V.moving.v));
+    // Ergebnisreihe
+    sg.textAlign = 'left'; sg.fillStyle = '#5d6675'; sg.font = '30px ' + FONT; sg.fillText('Ergebnisse dieses Durchgangs:', 40, 470);
+    const show = V.chips.slice(0, 21);
+    show.forEach((v, i) => { const x = 470 + i * 52; sg.beginPath(); sg.arc(x, 470, 23, 0, 7); sg.fillStyle = chipCol(v); sg.fill(); sg.lineWidth = 1.5; sg.strokeStyle = '#555'; sg.stroke();
+      sg.fillStyle = '#1d2330'; sg.textAlign = 'center'; sg.font = 'bold ' + (String(v).length > 2 ? 18 : 24) + 'px ' + FONT; sg.fillText(String(v).slice(0, 3), x, 471); sg.textAlign = 'left'; });
+    if (V.chips.length > 21){ sg.fillStyle = '#5d6675'; sg.font = '28px ' + FONT; sg.fillText('… ' + V.chips.length + ' Züge', 470 + 21 * 52, 470); }
+    if (V.result){ sg.textAlign = 'left'; sg.font = 'bold 38px ' + FONT; sg.fillStyle = V.result.c; sg.fillText(V.result.t, 40, 528); }
+  }
+  function wheelRotFor(v){ const D = cfg.D; let s = 0; for (let i = 0; i < D.vals.length; i++){ if (D.vals[i] === v) return -(s + D.w[i] * 360 * (0.15 + 0.7 * Math.random())); s += D.w[i] * 360; } return 0; }
+  function resetStage(){ const m = use3D(); cube.style.transition = 'none'; coin3.style.transition = 'none'; cube.style.transform = 'rotateX(-20deg) rotateY(25deg)'; coin3.style.transform = 'rotateY(0deg)'; V = {R: null, hl: null, rot: V.rot, dRot: 0, face: '?', coinS: 1, coinH: 0, coinDeg: 0, num: '?', fl: null, moving: null, gone: {}, chips: [], result: null}; drawStage(); }
+  function showLast(){
+    if (!S.log.length){ resetStage(); return; }
+    const [r, t] = S.log[S.log.length - 1], dev = $('dev').value, last = r[r.length - 1];
+    V.chips = r.slice(); V.moving = null; V.gone = {};
+    if (dev === 'die'){ V.face = last; V.dRot = 0; V.R = cfg.D.vals.length !== 6 ? restFor(cfg.D.vals.length, last) : null; V.hl = last; } if (dev === 'coin'){ V.face = last; V.coinDeg = last === 'Z' ? 180 : 0; V.coinH = 0; } if (dev === 'num'){ V.num = last; V.fl = null; }
+    if (dev === 'wheel') V.rot = ((wheelRotFor(last) % 360) + 360) % 360;
+    V.result = resultLine(r, t); drawStage();
+    const m = use3D(); cube.style.transition = 'none'; coin3.style.transition = 'none'; if (m.d6) cubeTo(+last, 0); if (m.coin) coin3.style.transform = `rotateY(${last === 'Z' ? 180 : 0}deg)`;
+  }
+  function resultLine(r, t){ return cfg.untilAll ? {t: r.length + ' Züge, bis jedes Ergebnis einmal kam', c: '#1d2330'} : (t ? {t: 'Treffer ✓', c: '#2e7d32'} : {t: 'kein Treffer ✗', c: '#b3261e'}); }
+  function tween(ms, step){ return new Promise(res => { const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; if (reduce){ step(1); drawStage(); res(); return; } const t0 = performance.now(); (function f(now){ const t = Math.min(1, (now - t0) / ms); step(t); drawStage(); if (t < 1) requestAnimationFrame(f); else res(); })(t0); }); }
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  async function animOne(){
+    if (!cfg || busy) return;
+    const D = cfg.D, dev = $('dev').value;
+    // Züge festlegen (bei der Urne mit Kugelnummer)
+    const draws = []; const left = D.bag ? D.bag.map((v, i) => i) : null;
+    const pick = () => { if (D.kind === 'urn'){ const j = rnd(D.repl ? D.bag.length : left.length); const i = D.repl ? j : left.splice(j, 1)[0]; return {v: D.bag[i], i}; } return {v: oneRun(D, 1)[0]}; };
+    if (cfg.untilAll){ const need = new Set(D.vals), seen = new Set(); while (seen.size < need.size && draws.length < 500){ const d = pick(); draws.push(d); seen.add(d.v); } }
+    else for (let i = 0; i < cfg.k; i++) draws.push(pick());
+    if (draws.length > 60){ simulate(1); return; }
+    busy = true; document.querySelectorAll('#one, button[data-n], #reset').forEach(b => b.disabled = true);
+    V.chips = []; V.gone = {}; V.result = null; V.moving = null;
+    const f = Math.max(0.15, Math.min(1, 5 / draws.length));
+    for (let k = 0; k < draws.length; k++){
+      const d = draws[k];
+      if (dev === 'wheel'){ const cur = V.rot, tgt = wheelRotFor(d.v); const fin = cur + (((tgt - cur) % 360) + 360) % 360 + 360 * (1 + Math.round(2 * f)); await tween(1700 * f + 300, t => { V.rot = cur + (fin - cur) * ease(t); }); V.rot = ((V.rot % 360) + 360) % 360; }
+      else if (dev === 'die' && D.vals.length === 6){ cube.style.transition = `transform ${Math.round(1100 * f + 250)}ms cubic-bezier(.2,.7,.25,1)`; cubeTo(+d.v, 1 + Math.round(2 * f) + (k % 2)); await new Promise(r => setTimeout(r, 1100 * f + 300)); }
+      else if (dev === 'coin'){ const start = ((V.coinDeg || 0) % 360 + 360) % 360, turns = 2 + Math.round(3 * f), end = 360 * turns + (d.v === 'Z' ? 180 : 0), Hh = 95 * Math.max(0.5, f);
+        await tween(1150 * f + 320, t => { const tf = Math.min(1, t / 0.82); V.coinDeg = start + (end - start) * (1 - Math.pow(1 - tf, 2));
+          V.coinH = t < 0.82 ? 4 * Hh * tf * (1 - tf) : 14 * Math.sin((t - 0.82) / 0.18 * Math.PI); });
+        V.coinDeg = d.v === 'Z' ? 180 : 0; V.coinH = 0; V.face = d.v; }
+      else if (dev === 'die'){ const n = D.vals.length, R1 = restFor(n, d.v), ax = vnorm([Math.random()-0.5, Math.random()-0.5, Math.random()-0.5]), spins = (2 + Math.round(2 * f)) * 2 * Math.PI; V.face = d.v; V.hl = null; await tween(1300 * f + 300, t => { V.R = mmul(axisRot(ax, spins * (1 - ease(t))), R1); }); V.R = R1; V.hl = d.v; }
+      else if (dev === 'coin'){ await tween(900 * f + 200, t => { const c = Math.cos(t * Math.PI * 6); V.coinS = c; V.face = c > 0 ? 'W' : 'Z'; V.coinH = Math.sin(t * Math.PI) * 60; if (t >= 1){ V.coinS = 1; V.coinH = 0; V.face = d.v; } }); }
+      else if (dev === 'urn'){ await tween(500 * f + 120, t => { V.jig = Math.sin(t * Math.PI); V.tj = t * 6; }); V.jig = 0;
+        const [x0, y0] = urnPos(d.i), x1 = 470 + Math.min(V.chips.length, 20) * 52, y1 = 470, yt = CY - 190; V.moving = {i: d.i, v: d.v, x: x0, y: y0};
+        await tween(380 * f + 100, t => { const e = ease(t); V.moving.x = x0 + (CX - x0) * e; V.moving.y = y0 + (yt - y0) * e; });
+        await tween(520 * f + 120, t => { const e = ease(t); V.moving.x = CX + (x1 - CX) * e; V.moving.y = yt + (y1 - yt) * e - Math.sin(t * Math.PI) * 30; });
+        V.moving = null; if (!D.repl) V.gone[d.i] = true; }
+      else { const n = flapWidth(D), A = V.fl && V.fl.length === n ? V.fl.map(x => x[0]) : flapState(V.num === '?' ? '' : V.num, n).map(x => x[0]), B = flapState(d.v, n).map(x => x[0]);
+        const steps = A.map((a, j) => ((B[j] - a + 12) % 12) + (f > 0.5 ? 12 : 0)), lag = 2, tot = Math.max(...steps.map((s, j) => s * 3 + j * lag)) || 1;
+        await tween(Math.max(250, tot * (22 * f + 6)), t => { const p = t * tot; V.fl = A.map((a, j) => { const q = Math.max(0, Math.min(steps[j] * 3, Math.floor(p - j * lag))); return [(a + Math.floor(q / 3)) % 12, q % 3]; }); });
+        V.fl = null; V.num = d.v; }
+      V.chips.push(d.v); drawStage();
+      await new Promise(r => setTimeout(r, 140 * f));
+    }
+    const r = draws.map(d => d.v);
+    S.n++;
+    if (cfg.untilAll){ S.sum += r.length; S.h.push(S.sum / S.n); S.log.push([r, r.length]); }
+    else { const t = hit(cfg, r); if (t) S.k++; S.h.push(S.k / S.n); S.log.push([r, t]); }
+    if (S.log.length > 12) S.log.shift();
+    V.result = resultLine(r, S.log[S.log.length - 1][1]);
+    show(); drawStage();
+    busy = false; document.querySelectorAll('#one, button[data-n], #reset').forEach(b => b.disabled = false);
+  }
+  $('one').addEventListener('click', animOne);
+  document.querySelectorAll('button[data-n]').forEach(b => b.addEventListener('click', () => { if (!busy){ simulate(+b.dataset.n); showLast(); } }));
+  $('reset').addEventListener('click', () => { if (busy) return; resetS(); show(); resetStage(); });
+  resetS();
+  $('preset').value = 'sum'; $('preset').dispatchEvent(new Event('change'));
+})();
+</script>
+</body>
+</html>

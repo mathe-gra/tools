@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formel-Trainer Tabellenkalkulation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f6f5f1;color:#1e2330}
+header{display:flex;align-items:center;gap:14px;padding:10px 16px;background:#14213d;color:#fff}header h1{font-size:19px;margin:0;flex:1}
+#prog{display:flex;gap:5px}#prog span{width:26px;height:26px;border-radius:50%;background:#33466e;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer}
+#prog span.ok{background:#2e9d4b}#prog span.bon{background:#8a6d1d;color:#fff}#prog span.bon.ok{background:#e9c46a;color:#1e2330}#prog span.cur{outline:3px solid #e9c46a}
+.wrap{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:14px;padding:14px}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #ddd9cf;border-radius:10px;padding:14px}
+h2{font-size:17px;margin:0 0 8px}p{margin:6px 0;line-height:1.45}
+code,.f{font-family:Menlo,Consolas,monospace;background:#eef1f6;border-radius:4px;padding:1px 5px}
+.bar{display:flex;gap:6px;align-items:center;margin:10px 0}.bar b{font-family:Menlo,Consolas,monospace;min-width:34px}
+.bar input{flex:1;font:16px Menlo,Consolas,monospace;padding:8px;border:2px solid #1f4e9a;border-radius:6px}
+button{border:0;border-radius:6px;padding:9px 12px;font-size:14px;color:#fff;background:#1f4e9a;cursor:pointer}
+button.go{background:#007500}button.lt{background:#e8e7e3;color:#2a2f3a}button.y{background:#e9c46a;color:#1e2330}
+.fb{margin-top:10px;padding:10px;border-radius:8px;display:none}.fb.ok{display:block;background:#e3f4e7;border:1px solid #2e9d4b}.fb.no{display:block;background:#fdeaea;border:1px solid #c82323}
+.hint{display:none;margin-top:8px;padding:8px;background:#fff7dc;border-radius:6px;font-size:14px}
+.gridwrap{display:flex;flex-direction:column;max-height:calc(100vh - 100px);position:sticky;top:10px;align-self:start;overflow:hidden}
+.gscroll{overflow:auto;flex:1 1 auto;min-height:0}
+table{border-collapse:collapse;font-size:14px;width:100%}th{background:#e8e7e3;font-weight:600;padding:4px 6px;position:sticky;top:0;z-index:8}
+td{border:1px solid #d6d3ca;min-width:58px;height:24px;padding:1px 6px;text-align:right;font-family:Menlo,Consolas,monospace;font-size:13px;cursor:pointer;background:#fff}
+td.rh{background:#e8e7e3;text-align:center;min-width:34px;cursor:default;font-family:inherit}
+td.hd{text-align:left;font-family:inherit;font-weight:600;background:#f3f2ee}
+td.live{text-align:left;color:#1f4e9a;background:#eef4ff;white-space:nowrap;overflow:visible;position:relative;z-index:2}
+td{position:relative}
+.fh{position:absolute;width:30px;height:16px;border-radius:8px;background:#f2b134;color:#1e2330;font:bold 12px/16px Arial;text-align:center;cursor:ns-resize;z-index:5;touch-action:none;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.fh.d{left:50%;bottom:-7px;transform:translateX(-50%);width:26px;height:13px;line-height:13px;font-size:11px}.fh.u{left:50%;top:-7px;transform:translateX(-50%);width:26px;height:13px;line-height:13px;font-size:11px}
+.fh.l{left:-7px;top:50%;transform:translateY(-50%);width:13px;height:19px;line-height:19px;font-size:11px;cursor:ew-resize}.fh.r{right:-7px;top:50%;transform:translateY(-50%);width:13px;height:19px;line-height:19px;font-size:11px;cursor:ew-resize}
+td.frng{background:#fff3cf!important;box-shadow:inset 3px 0 0 #f2b134,inset -3px 0 0 #f2b134}
+td.frng.last{box-shadow:inset 3px 0 0 #f2b134,inset -3px 0 0 #f2b134,inset 0 -3px 0 #f2b134}
+td.sel.fm2{outline:4px solid #f2b134!important;outline-offset:-4px}
+
+.zbar{display:flex;justify-content:flex-end;align-items:center;margin:8px 0 -4px;flex:0 0 auto}
+.zbar #zbtn{pointer-events:auto}
+#zbtn{background:#5cc85c;color:#fff;font-size:15px;font-weight:600;border-radius:20px;padding:6px 14px;box-shadow:0 4px 14px rgba(0,0,0,.25);display:none}
+#zmenu,#cmenu{position:fixed;z-index:45;background:#2c2c2e;color:#fff;border-radius:14px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.4);display:none;min-width:250px}
+#zmenu h3{margin:2px 6px 10px;font-size:20px}#zmenu button,#cmenu button{display:block;width:100%;text-align:left;margin:4px 0;background:#3a3a3c;color:#fff;font-size:16px;padding:11px 14px}
+#zmenu button.g{background:#5cc85c;text-align:center;font-weight:600}#cmenu button.red{color:#ff6b6b}
+th.csel{background:#c9dbf7}td.ccol{background:#e3ecfa!important}
+td.rsel{background:#dbe8ff!important;box-shadow:inset 0 0 0 1px #1f4e9a}
+#g.editf td{touch-action:none}
+td.sel{outline:3px solid #1f4e9a;outline-offset:-3px}td.tgt{background:#fff7dc}td.err{color:#c82323}td.fm{text-align:left;color:#1f4e9a}
+.small{font-size:13px;color:#5a6270}
+
+#intro{display:none;padding:18px 16px}
+.hero{background:linear-gradient(135deg,#14213d,#1f4e9a);color:#fff;border-radius:14px;padding:26px 30px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.hero h2{font-size:30px;margin:0 0 8px}.hero p{font-size:17px;margin:0;opacity:.92;max-width:760px}
+.hero .big{font-size:20px;padding:14px 26px;background:#e9c46a;color:#1e2330;font-weight:700;margin-left:auto}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}
+.tile{background:#fff;border:1px solid #ddd9cf;border-radius:12px;padding:12px 14px;min-height:92px}
+.tile .n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#1f4e9a;color:#fff;align-items:center;justify-content:center;font-weight:700;margin-bottom:6px}
+.tile b{display:block;font-size:15px}.tile code{font-size:12.5px}
+.tile.bon{background:#fff8e3;border-color:#e9c46a}.tile.bon .n{background:#8a6d1d}
+.ihelp{margin-top:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:900px){.ihelp{grid-template-columns:1fr}}
+.ihelp div{background:#eef1f6;border-radius:10px;padding:10px 14px;font-size:14px}
+#prog span.lock{opacity:.4;cursor:not-allowed}
+.keys{display:flex;gap:5px;flex-wrap:wrap;margin:-4px 0 8px}.keys button.fk{font-size:13px;background:#e3ecfa;color:#1f4e9a}.keys button.nav{background:#e8e7e3}.keys button.kbon{background:#dbe8ff;color:#1f4e9a}.keys button{background:#eef1f6;color:#1e2330;font:16px Menlo,Consolas,monospace;padding:7px 11px;min-width:40px}
+td{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#toast{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(.6);opacity:0;background:#fff;border:3px solid #2e9d4b;border-radius:16px;padding:18px 30px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25);transition:all .25s;z-index:50;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}#toast b{display:block;font-size:30px;color:#2e9d4b}#toast span{font-size:15px;color:#5a6270}
+.cf{position:fixed;width:9px;height:14px;top:-20px;z-index:49;pointer-events:none;animation:fall 1.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.8}}
+#ac{position:absolute;left:44px;right:0;top:100%;z-index:30;background:#fff;border:1px solid #c9d3e6;border-radius:8px;box-shadow:0 8px 22px rgba(0,0,0,.18);display:none;overflow:hidden}
+#ac div{padding:8px 12px;cursor:pointer;display:flex;justify-content:space-between;gap:12px;font-size:14px}
+#ac div b{font-family:Menlo,Consolas,monospace;color:#1f4e9a}#ac div span{color:#5a6270;font-size:12.5px}
+#ac div.on{background:#e3ecfa}
+#syn{position:relative;margin:5px 0 2px 44px;width:max-content;max-width:calc(100% - 44px);overflow:hidden;font:13px Menlo,Consolas,monospace;color:#1e2330;background:#fff7dc;border:1px solid #e9c46a;border-radius:6px;padding:4px 8px;visibility:hidden;z-index:25;white-space:nowrap}
+#syn b{color:#c55a11;text-decoration:underline}
+#tip{position:fixed;z-index:60;max-width:320px;background:#14213d;color:#fff;border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.3);display:none;pointer-events:none}
+#tip code{background:rgba(255,255,255,.15);color:#fff}#tip .s{font-family:Menlo,Consolas,monospace;font-size:14px;color:#e9c46a;display:block;margin-bottom:6px}
+#g td .cur{display:inline-block;width:2px;height:1.05em;background:#1f4e9a;margin-left:1px;vertical-align:text-bottom;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+</style></head><body>
+<noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z.&nbsp;B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
+<div id="compatWarn" style="display:none;margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Dein Browser kann diese Seite nicht vollständig ausführen.</b> Bitte einen aktuellen Browser verwenden (Safari, Chrome, Edge oder Firefox) und die Seite über den Link öffnen, nicht in der Dateivorschau.</div>
+<script>var __t0=Date.now();window.onerror=function(m){if(Date.now()-__t0>4000||/ResizeObserver/.test(String(m)))return;var w=document.getElementById("compatWarn");if(w)w.style.display="block";};</script>
+
+<div id="toast"><b></b><span></span></div>
+<div id="tip"></div>
+<header><h1>Formel-Trainer: Simulieren mit der Tabellenkalkulation</h1><div id="prog"></div></header>
+<div id="intro">
+ <div class="hero"><div><h2>Formel-Trainer: Simulieren mit der Tabellenkalkulation</h2>
+  <p>In 10 kurzen Schritten lernst du die wichtigsten Formeln, um Zufallsexperimente in <b>Numbers</b> oder <b>Excel</b> zu simulieren. Jeder Schritt wird sofort geprüft – der nächste öffnet sich, wenn du ihn gelöst hast.</p></div>
+  <div style="margin-left:auto;text-align:right"><button class="big" id="startb" onclick="go(firstOpen())">Los geht’s ▶</button><div id="saved" style="font-size:13px;margin-top:8px;opacity:.9"></div></div></div>
+ <div class="tiles">
+  <div class="tile"><span class="n">1</span><b>Überschriften</b>Text in Zeile 1</div>
+  <div class="tile"><span class="n">2</span><b>Rechnen</b><code>=3+4</code></div>
+  <div class="tile"><span class="n">3</span><b>Zellbezüge</b><code>=A2*B2</code><br><span style="font-size:12px">* heißt mal</span></div>
+  <div class="tile"><span class="n">4</span><b>Zufallszahl</b><code>=ZUFALLSZAHL()</code></div>
+  <div class="tile"><span class="n">5</span><b>Würfel</b><code>=ZUFALLSBEREICH(1;6)</code></div>
+  <div class="tile"><span class="n">6</span><b>Nach unten füllen</b><code>=A2+1</code></div>
+  <div class="tile"><span class="n">7</span><b>WENN</b><code>=WENN(B2=6;1;0)</code></div>
+  <div class="tile"><span class="n">8</span><b>ZÄHLENWENN</b><code>=ZÄHLENWENN(C2:C21;1)</code></div>
+  <div class="tile"><span class="n">9</span><b>Fester Bezug</b><code>$C$2</code></div>
+  <div class="tile"><span class="n">10</span><b>Relative Häufigkeit</b><code>=D2/A2</code></div>
+ </div>
+ <div class="tiles" style="grid-template-columns:repeat(3,1fr)">
+  <div class="tile bon"><span class="n">★1</span><b>Bonus: Augensumme 7</b>zwei Würfel</div>
+  <div class="tile bon"><span class="n">★2</span><b>Bonus: Ziegenproblem</b>Wechseln oder bleiben?</div>
+  <div class="tile bon"><span class="n">★3</span><b>Bonus: Drei Münzen</b>genau 2-mal Wappen?</div>
+ </div>
+ <div class="ihelp"><div><b>Zelle bearbeiten:</b> doppelt antippen, Formel eintippen, ✓ Eintragen.</div>
+  <div><b>Bezug einfügen:</b> während du nach dem <code>=</code> tippst, eine andere Zelle antippen.</div>
+  <div><b>Tastatur:</b> Pfeiltasten wählen Zellen, Tab springt nach rechts (⇧Tab links), Enter trägt ein.</div><div><b>Schreibweise:</b> Trennzeichen <code>;</code>, Dezimalzeichen Komma – wie in Numbers.</div></div>
+</div>
+<div class="wrap">
+ <div class="card">
+  <h2 id="lt"></h2><div id="lx"></div>
+  <div id="ctl"><div class="bar" style="position:relative"><b id="cn">B2</b><input id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="=…"><div id="ac"></div><div id="syn"></div></div>
+  <div class="keys"><button class="" onmousedown="event.preventDefault()" onclick="key('=')">=</button><button class="" onmousedown="event.preventDefault()" onclick="key(';')">;</button><button class="" onmousedown="event.preventDefault()" onclick="key('(')">(</button><button class="" onmousedown="event.preventDefault()" onclick="key(')')">)</button><button class="" onmousedown="event.preventDefault()" onclick="key(':')">:</button><button class="" onmousedown="event.preventDefault()" onclick="key('$')">$</button><button class="" onmousedown="event.preventDefault()" onclick="key('<')"><</button><button class="" onmousedown="event.preventDefault()" onclick="key('>')">></button><button class="" onmousedown="event.preventDefault()" onclick="key('^')" title="hoch">^ <small>hoch</small></button><button class="" onmousedown="event.preventDefault()" onclick="key('*')" title="mal">* <small>mal</small></button><button class="" onmousedown="event.preventDefault()" onclick="key('/')" title="geteilt">/ <small>durch</small></button><button class="" onmousedown="event.preventDefault()" onclick="key('+')">+</button><button class="" onmousedown="event.preventDefault()" onclick="key('-')">-</button><button class="" onmousedown="event.preventDefault()" onclick="key(',')">,</button></div><div id="kbhint" class="small" style="display:none;margin:-2px 0 8px">Die iPad-Tastatur ist aus: Tippe mit den Tasten hier und tippe Zellen an, um Bezüge einzufügen.</div><div class="keys fkeys"><button class="fk f4" data-fn="ZUFALLSZAHL" onmousedown="event.preventDefault()" onclick="key('ZUFALLSZAHL()')">ZUFALLSZAHL()</button><button class="fk f5" data-fn="ZUFALLSBEREICH" onmousedown="event.preventDefault()" onclick="key('ZUFALLSBEREICH(')">ZUFALLSBEREICH(</button><button class="fk f7" data-fn="WENN" onmousedown="event.preventDefault()" onclick="key('WENN(')">WENN(</button><button class="fk f8" data-fn="ZÄHLENWENN" onmousedown="event.preventDefault()" onclick="key('ZÄHLENWENN(')">ZÄHLENWENN(</button></div><div class="keys"><button class="" onmousedown="event.preventDefault()" onclick="key('1')">1</button><button class="" onmousedown="event.preventDefault()" onclick="key('2')">2</button><button class="" onmousedown="event.preventDefault()" onclick="key('3')">3</button><button class="" onmousedown="event.preventDefault()" onclick="key('4')">4</button><button class="" onmousedown="event.preventDefault()" onclick="key('5')">5</button><button class="" onmousedown="event.preventDefault()" onclick="key('6')">6</button><button class="" onmousedown="event.preventDefault()" onclick="key('7')">7</button><button class="" onmousedown="event.preventDefault()" onclick="key('8')">8</button><button class="" onmousedown="event.preventDefault()" onclick="key('9')">9</button><button class="" onmousedown="event.preventDefault()" onclick="key('0')">0</button><button class="nav" onmousedown="event.preventDefault()" onclick="mvc(-1)">◀</button><button class="nav" onmousedown="event.preventDefault()" onclick="mvc(1)">▶</button><button class="nav" onmousedown="event.preventDefault()" onclick="bsp()">⌫</button><button class="nav" onmousedown="event.preventDefault()" id="kbb" onclick="kbd()">⌨ iPad-Tastatur: <b>AN</b></button></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+   <button class="go" onclick="enter()">✓ Eintragen</button>
+   <button id="fillb" onclick="fill()" title="Füllt bis zur letzten Zeile der Aufgabe">⬇ Ausfüllen bis Zeile 21</button>
+   <button class="lt" id="rollb" onclick="reroll()" title="Alle Zufallszahlen neu berechnen (wie jede Eingabe in Numbers)">🎲 Neu würfeln</button>
+   <button class="lt" id="fb2" onclick="toggleF()" title="Zeigt statt der Ergebnisse die Formeln in den Zellen">Formeln zeigen</button>
+   <button class="y" onclick="hint()">Tipp</button>
+   <button class="lt" onclick="go(L)">↺ Zurücksetzen</button>
+  </div>
+  </div><div id="fb" class="fb"></div><div id="quiz" style="display:none;margin-top:10px;padding:10px;border:1px solid #c9d3e6;border-radius:8px;background:#f7f9fd"></div><div id="hn" class="hint"></div>
+  <div style="margin-top:12px;display:flex;gap:8px"><button class="lt" onclick="go(L-1)">◀ zurück</button><button id="next" onclick="go(L+1)" disabled>weiter ▶</button></div>
+  <p class="small" style="margin-top:14px">Wie in Numbers: Während du eine Formel tippst (nach dem <code>=</code>), fügt ein Tipp auf eine andere Zelle ihren Bezug ein, z. B. A2.<br>Wie in Numbers/Excel: Formeln beginnen mit <code>=</code>, Trennzeichen ist das Semikolon <code>;</code>, Dezimalzeichen das Komma.</p>
+ </div>
+ <div class="card gridwrap"><div class="gscroll"><table id="g"></table></div><div class="zbar"><button id="zbtn" onclick="zMenu()">⚡ Zelle</button></div></div>
+<div id="zmenu"><h3 id="zmh">B2</h3><button class="g" onclick="startFill()">Zellen automatisch füllen</button><button onclick="hideMenus();clearCell()">🗑 Inhalt löschen</button><button onclick="hideMenus()">Schließen</button></div>
+<div id="cmenu"><button onclick="hideMenus();dbl(sel)">Bearbeiten</button><button onclick="startFill()">⬇ Ausfüllen</button><button class="red" onclick="hideMenus();clearCell()">Inhalt löschen</button></div>
+</div>
+<script>
+// ------------------------------------------------------------ Mini-Tabellenkalkulation
+const COLS='ABCDEFG'.split(''), ROWS=22;
+let S={}, showF=false, seed=1, sel='B2';
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
+function rng(key){let x=hash(key)||1;x^=x<<13;x>>>=0;x^=x>>17;x^=x<<5;x>>>=0;return (x%1000003)/1000003;}
+function tok(f){const t=[];let i=0;while(i<f.length){const c=f[i];
+ if(/\s/.test(c)){i++;continue}
+ let m=f.slice(i).match(/^\$?[A-G]:\$?[A-G](?![\d$])/i); if(m){t.push({t:'ref',v:m[0].toUpperCase()});i+=m[0].length;continue}
+ m=f.slice(i).match(/^\$?[A-G]\$?\d+(:\$?[A-G]\$?\d+)?/i); if(m){t.push({t:'ref',v:m[0].toUpperCase()});i+=m[0].length;continue}
+ m=f.slice(i).match(/^\d+(,\d+)?/); if(m){t.push({t:'num',v:parseFloat(m[0].replace(',','.'))});i+=m[0].length;continue}
+ m=f.slice(i).match(/^[A-ZÄÖÜ]+(?=\()/i); if(m){t.push({t:'fn',v:m[0].toUpperCase()});i+=m[0].length;continue}
+ m=f.slice(i).match(/^"[^"]*"/); if(m){t.push({t:'str',v:m[0].slice(1,-1)});i+=m[0].length;continue}
+ if(f.slice(i,i+2)==='==')throw 'Beim Vergleichen reicht ein einziges = (z. B. B2=6).';
+ m=f.slice(i).match(/^(<=|>=|<>|[-+*/^()<>=;&])/); if(m){t.push({t:'op',v:m[0]});i+=m[0].length;continue}
+ if(/^x/i.test(f.slice(i))&&/[\d)]\s*$/.test(f.slice(0,i)))throw 'Mal schreibt man in der Tabellenkalkulation mit dem Stern *.';
+ m=f.slice(i).match(/^[A-ZÄÖÜ]{2,}/i); if(m){const w=m[0].toUpperCase();if(FN.includes(w))throw 'Nach '+w+' fehlt die Klammer: '+w+(w==='ZUFALLSZAHL'?'()':'( … )');if(EN[w])throw 'Auf Deutsch heißt die Funktion '+EN[w]+'.';throw '„'+m[0]+'“ ist weder Zelle noch Funktion. Zellen heißen z. B. A2, Funktionen brauchen eine Klammer.';}
+ if(c==='·'||c==='×'||c==='⋅')throw 'Mal schreibt man in der Tabellenkalkulation mit dem Stern *.';
+ if(c===':'&&!/^[A-G]\d/i.test(f.slice(i+1)))throw 'Geteilt schreibt man mit /. Der Doppelpunkt : steht nur in Bereichen wie C2:C21.';
+ if(c==='÷')throw 'Geteilt schreibt man mit /.';
+ if(c==='.')throw 'Dezimalzeichen ist das Komma.'; if(c===',')throw 'Statt Komma bitte Semikolon ; als Trennzeichen.';
+ throw 'Unbekanntes Zeichen: '+c;}return t;}
+function parse(tk){let p=0;const pk=()=>tk[p],nx=()=>tk[p++],ex=v=>{if(!tk[p]||tk[p].v!==v)throw 'Erwartet: '+v;p++;};
+ function cmp(){let a=add();while(pk()&&['<','>','=','<=','>=','<>'].includes(pk().v)){const o=nx().v;a={o,a,b:add()};}return a;}
+ function add(){let a=mul();while(pk()&&['+','-'].includes(pk().v)){const o=nx().v;a={o,a,b:mul()};}return a;}
+ function mul(){let a=pw();while(pk()&&['*','/'].includes(pk().v)){const o=nx().v;a={o,a,b:pw()};}return a;}
+ function pw(){let a=un();while(pk()&&pk().v==='^'){nx();a={o:'^',a,b:un()};}return a;}
+ function un(){if(pk()&&pk().v==='-'){nx();return{o:'neg',a:un()};}return at();}
+ function at(){const t=nx();if(!t)throw 'Formel unvollständig.';
+  if(t.t==='num')return{n:t.v};if(t.t==='str')return{s:t.v};if(t.t==='ref')return{r:t.v};
+  if(t.v==='('){const e=cmp();ex(')');return e;}
+  if(t.t==='fn'){ex('(');const args=[];if(pk()&&pk().v!==')'){args.push(cmp());while(pk()&&pk().v===';'){nx();args.push(cmp());}}ex(')');return{fn:t.v,args};}
+  throw 'Unerwartet: '+t.v;}
+ const e=cmp();if(p<tk.length)throw 'Unerwartet: '+tk[p].v;return e;}
+const rc=r=>{const m=r.replace(/\$/g,'').match(/([A-G])(\d+)/);return[m[1],+m[2]];};
+function rangeCells(r){if(/^\$?[A-G]:\$?[A-G]$/.test(r)){const[a,b]=r.replace(/\$/g,'').split(':');const out=[];for(let i=COLS.indexOf(a);i<=COLS.indexOf(b);i++)for(let j=1;j<ROWS;j++)out.push(COLS[i]+j);return out;}
+const[a,b]=r.split(':');const[c1,r1]=rc(a),[c2,r2]=rc(b||a);const out=[];
+ for(let i=COLS.indexOf(c1);i<=COLS.indexOf(c2);i++)for(let j=r1;j<=r2;j++)out.push(COLS[i]+j);return out;}
+function ev(e,ctx){
+ if('n'in e)return e.n;if('s'in e)return e.s;
+ if(e.r){if(e.r.includes(':'))return rangeCells(e.r).map(c=>val(c,ctx.sh,ctx.sd));return val(e.r.replace(/\$/g,''),ctx.sh,ctx.sd);}
+ if(e.o==='neg')return -num(ev(e.a,ctx));
+ if(e.o){const a=ev(e.a,ctx),b=ev(e.b,ctx);switch(e.o){case'+':return num(a)+num(b);case'-':return num(a)-num(b);case'*':return num(a)*num(b);case'/':if(num(b)===0)throw'#DIV/0';return num(a)/num(b);case'^':return Math.pow(num(a),num(b));
+  case'<':return num(a)<num(b);case'>':return num(a)>num(b);case'<=':return num(a)<=num(b);case'>=':return num(a)>=num(b);case'=':return eq(a,b);case'<>':return !eq(a,b);}}
+ const A=e.args, f=e.fn;
+ if(f==='ZUFALLSZAHL'){if(A.length)throw 'ZUFALLSZAHL() hat nichts in der Klammer.';return rng(ctx.sd+'|'+ctx.cell+'|'+(ctx.k++));}
+ if(f==='ZUFALLSBEREICH'){if(A.length!==2)throw 'ZUFALLSBEREICH braucht zwei Zahlen: (kleinste;größte)';const lo=Math.ceil(num(ev(A[0],ctx))),hi=Math.floor(num(ev(A[1],ctx)));return lo+Math.floor(rng(ctx.sd+'|'+ctx.cell+'|'+(ctx.k++))*(hi-lo+1));}
+ if(f==='WENN'){if(A.length!==3)throw 'WENN braucht drei Teile: (Bedingung;dann;sonst)';return truthy(ev(A[0],ctx))?ev(A[1],ctx):ev(A[2],ctx);}
+ if(f==='ZÄHLENWENN'){if(A.length!==2||!A[0].r||!A[0].r.includes(':'))throw 'ZÄHLENWENN braucht (Bereich;Wert), z. B. (B2:B21;1)';const v=ev(A[1],ctx);return ev(A[0],ctx).filter(x=>eq(x,v)).length;}
+ if(f==='SUMME'){return A.map(a=>ev(a,ctx)).flat().reduce((s,x)=>s+(typeof x==='number'?x:0),0);}
+ if(f==='WURZEL'){const x=num(ev(A[0],ctx));if(x<0)throw'#ZAHL!';return Math.sqrt(x);}
+ if(f==='ABS')return Math.abs(num(ev(A[0],ctx)));
+ throw 'Unbekannte Funktion: '+f;}
+const num=x=>{if(Array.isArray(x))throw 'Bereich nur in ZÄHLENWENN/SUMME.';if(typeof x==='boolean')return x?1:0;if(x===''||x==null)return 0;if(typeof x==='string')throw 'Text kann nicht gerechnet werden.';return x;};
+const eq=(a,b)=>{a=typeof a==='boolean'?+a:a;b=typeof b==='boolean'?+b:b;if(a===b)return true;if(typeof a==='number'&&typeof b==='number')return Math.abs(a-b)<1e-12;return false;};
+const truthy=x=>typeof x==='boolean'?x:!!num(x);
+function val(c,sh,sd){const x=sh[c];if(x==null)return '';if(typeof x!=='string'||x[0]!=='=')return x;
+ const key=sd+'#'+c;if(CACHE.has(key))return CACHE.get(key);
+ let r;try{r=ev(parse(tok(x.slice(1))),{sh,sd,cell:c,k:0});}catch(err){r={err:String(err)};}
+ if(typeof r==='boolean')r=r?'WAHR':'FALSCH';CACHE.set(key,r);return r;}
+let CACHE=new Map();
+function shift(f,dr,dc){dc=dc||0;return f.replace(/(\$?)([A-G])(\$?)(\d+)/gi,(m,d1,c,d2,r)=>{const cc=d1?c.toUpperCase():(COLS[COLS.indexOf(c.toUpperCase())+dc]||'#');return d1+cc+d2+(d2?r:(+r+dr));});}
+function fmt(v){if(v&&v.err)return '#FEHLER';if(typeof v==='number')return Number.isInteger(v)?String(v):v.toFixed(4).replace('.',',');return v===''?'':String(v);}
+
+// ------------------------------------------------------------ Lektionen
+const N1=(c,t)=>({[c]:t});
+const LV=[
+ {t:'Formel-Trainer: Simulieren mit der Tabellenkalkulation',intro:true,x:'<p style="font-size:17px">In 10 kurzen Schritten lernst du die wichtigsten Formeln, um Zufallsexperimente in <b>Numbers</b> oder <b>Excel</b> zu simulieren:</p><ol style="line-height:1.7"><li>Überschriften</li><li>Rechnen mit =</li><li>Zellbezüge</li><li>ZUFALLSZAHL</li><li>ZUFALLSBEREICH – ein Würfel</li><li>Nach unten füllen</li><li>WENN</li><li>ZÄHLENWENN</li><li>$ – fester Bezug</li><li>Relative Häufigkeit</li></ol><p>Danach warten drei <b>★ Bonus-Level</b> für Profis: Augensumme, Ziegenproblem und π.</p><p class="small">Bedienung wie in Numbers: Zelle doppelt antippen, Formel eintippen, ✓ Eintragen.</p>',pre:{},cell:'A1',tgt:{}},
+ {t:'1 · Überschrift – worum geht es?',x:'<p><b>Ziel:</b> Du baust Schritt für Schritt eine Tabelle, die 20 Würfelwürfe simuliert und zählt, wie oft die <b>Sechs</b> fällt. Am Ende berechnet sie die <b>relative Häufigkeit</b> – genau das brauchst du für das Arbeitsblatt in Numbers.</p><p>Jede Tabelle beginnt mit <b>Überschriften in Zeile 1</b>, damit man weiß, was in der Spalte steht. Schreibe in <b>A1</b> „Nr.“ und in <b>B1</b> „Würfel“ (ohne =, das ist Text).</p>',pre:{},cell:'A1',text:true,tgt:{A1:'Nr.',B1:'Würfel'},tip:'A1 antippen, Nr. eintippen, ✓. Dann B1 antippen, Würfel eintippen, ✓.'},
+ {t:'2 · Rechnen mit =',x:'<p>Jede Formel beginnt mit <code>=</code>. Schreibe in <b>B2</b> eine Formel, die <b>3 + 4</b> rechnet.</p>',pre:{A1:'Aufgabe',B1:'Ergebnis',A2:'3 + 4'},cell:'B2',tgt:{B2:'=3+4'},strict:/^=.*\d\s*\+\s*\d/,strictMsg:'Das Ergebnis stimmt – aber lass die Tabellenkalkulation rechnen: =3+4.',tip:'Tippe =3+4 und dann ✓ Eintragen.'},
+ {t:'3 · Zellbezüge',x:'<p>Statt Zahlen kann man <b>Zellen</b> verwenden. In A2 und B2 stehen Zahlen. Lass in <b>C2</b> ihr Produkt berechnen – mit Zellbezügen, nicht mit den Zahlen selbst.</p><p><b>Zwei Wege, einen Zellbezug einzugeben:</b><br>① <b>eintippen:</b> <code>=A2*B2</code><br>② <b>antippen:</b> <code>=</code> tippen → Zelle <b>A2</b> antippen → <code>*</code> → Zelle <b>B2</b> antippen. So geht es auch in Numbers am schnellsten.</p><p class="small">Rechenzeichen in der Tabellenkalkulation: <code>+</code> plus, <code>-</code> minus, <code>*</code> <b>mal</b> (Stern statt ·), <code>/</code> <b>geteilt</b>, <code>^</code> hoch.</p>',pre:{A1:'Zahl 1',B1:'Zahl 2',C1:'Produkt',A2:6,B2:7},cell:'C2',tgt:{C2:'=A2*B2'},tip:'Mal schreibt man mit dem Stern *: =A2*B2. Ändert sich A2, ändert sich C2 mit.',strict:/[A-G]\d/i},
+ {t:'4 · Zufallszahl',x:'<p><code>=ZUFALLSZAHL()</code> liefert eine zufällige Kommazahl zwischen 0 und 1. Trage sie in <b>A2</b> ein und drücke danach mehrmals <b>🎲 Neu würfeln</b>.</p>',pre:{A1:'Zufallszahl'},cell:'A2',tgt:{A2:'=ZUFALLSZAHL()'},tip:'Die Klammer bleibt leer: =ZUFALLSZAHL()'},
+ {t:'5 · Würfel',x:'<p><code>=ZUFALLSBEREICH(1;6)</code> liefert eine ganze Zahl von 1 bis 6 – wie ein Würfel. Simuliere in <b>B2</b> einen Würfelwurf.</p>',pre:{A1:'Nr.',B1:'Würfel',A2:1},cell:'B2',tgt:{B2:'=ZUFALLSBEREICH(1;6)'},tip:'Kleinste und größte Zahl, getrennt mit Semikolon: (1;6)'},
+ {t:'6 · Nach unten füllen',x:'<p>Jetzt 20 Würfe. Die Formel in B2 steht schon. Wie in Numbers: <b>B2</b> antippen → unten rechts <b>⚡ Zelle</b> → <b>Zellen automatisch füllen</b> → den <b>gelben Anfasser =</b> bis Zeile 21 nach unten ziehen – oder <b>doppelt</b> auf den Anfasser klicken: Dann wird automatisch so weit ausgefüllt, wie in der Spalte daneben Daten stehen (wie in Excel). (Excel-Weg: Zelle lange drücken bzw. Rechtsklick → <b>Ausfüllen</b>.) Trage außerdem in <b>A3</b> <code>=A2+1</code> ein und fülle auch A3 so nach unten.</p><p class="small">Schau mit „Formeln zeigen“: Aus A2 wird beim Füllen A3, A4, … – das heißt <b>relativer Bezug</b>.</p>',pre:{A1:'Nr.',B1:'Würfel',A2:1,B2:'=ZUFALLSBEREICH(1;6)'},cell:'A3',fill:21,tgt:Object.assign({A3:'=A2+1'},...Array.from({length:18},(_,i)=>({['A'+(i+4)]:'=A'+(i+3)+'+1'})),...Array.from({length:20},(_,i)=>({['B'+(i+2)]:'=ZUFALLSBEREICH(1;6)'}))),tip:'A3 auswählen, =A2+1 eintragen, dann ⬇. Danach B2 antippen und ⬇.'},
+ {t:'7 · WENN',x:'<p><code>=WENN(Bedingung;dann;sonst)</code>. Trage in <b>C2</b> eine 1 ein, wenn in B2 eine <b>6</b> steht, sonst 0.</p><p>Fülle diesmal mit <b>Doppelklick</b> aus: ⚡ Zelle → Zellen automatisch füllen → <b>doppelt</b> auf den gelben Anfasser <b>=</b> tippen. Er füllt von selbst so weit, wie in der Spalte daneben Daten stehen.</p>',dbl:true,pre:Object.assign({A1:'Nr.',B1:'Würfel',C1:'Sechs? (1 = ja)'},...Array.from({length:20},(_,i)=>({['A'+(i+2)]:i+1,['B'+(i+2)]:'=ZUFALLSBEREICH(1;6)'}))),cell:'C2',fill:21,tgt:Object.assign({},...Array.from({length:20},(_,i)=>({['C'+(i+2)]:'=WENN(B'+(i+2)+'=6;1;0)'}))),tip:'=WENN(B2=6;1;0) – erst ✓, dann ⚡ Zelle → Zellen automatisch füllen → Doppelklick auf den gelben Anfasser.'},
+ {t:'8 · ZÄHLENWENN',x:'<p><code>=ZÄHLENWENN(Bereich;Wert)</code> zählt, wie oft ein Wert vorkommt. Berechne in <b>E2</b>, wie viele Sechsen es in den 20 Würfen gab (Spalte C von Zeile 2 bis 21).</p><p class="small">Bereich eingeben: tippen (<code>C2:C21</code>) oder beim Schreiben der Formel mit gedrückter Maus bzw. dem Finger über die Zellen C2 bis C21 ziehen. Ein Tipp auf den Spaltenkopf <b>C</b> fügt die ganze Spalte <code>C:C</code> ein.</p>',pre:Object.assign({A1:'Nr.',B1:'Würfel',C1:'Sechs?',E1:'Anzahl Sechsen'},...Array.from({length:20},(_,i)=>({['A'+(i+2)]:i+1,['B'+(i+2)]:'=ZUFALLSBEREICH(1;6)',['C'+(i+2)]:'=WENN(B'+(i+2)+'=6;1;0)'}))),cell:'E2',tgt:{E2:'=ZÄHLENWENN(C2:C21;1)'},tip:'Bereich mit Doppelpunkt: C2:C21. Gezählt wird die 1.'},
+ {t:'9 · $ – fester Bezug',x:'<p>Jetzt die <b>laufende</b> Anzahl: In D2 soll stehen, wie viele Sechsen es <b>bis zu dieser Zeile</b> gab. Der Anfang C2 soll beim Füllen <b>fest</b> bleiben: <code>$C$2</code>. Trage in <b>D2</b> <code>=ZÄHLENWENN($C$2:C2;1)</code> ein und fülle nach unten.</p><p class="small">Mit „Formeln zeigen“ siehst du: $C$2 bleibt, C2 wird zu C3, C4, …</p>',pre:Object.assign({A1:'Nr.',B1:'Würfel',C1:'Sechs?',D1:'Sechsen bisher'},...Array.from({length:20},(_,i)=>({['A'+(i+2)]:i+1,['B'+(i+2)]:'=ZUFALLSBEREICH(1;6)',['C'+(i+2)]:'=WENN(B'+(i+2)+'=6;1;0)'}))),cell:'D2',fill:21,tgt:Object.assign({},...Array.from({length:20},(_,i)=>({['D'+(i+2)]:'=ZÄHLENWENN($C$2:C'+(i+2)+';1)'}))),tip:'=ZÄHLENWENN($C$2:C2;1), dann ⬇. Ohne $ würde der Anfang mitwandern.'},
+ {t:'10 · Relative Häufigkeit',x:'<p>Zum Schluss die relative Häufigkeit der Sechs: Anzahl bisher geteilt durch die Nummer des Wurfs. Trage in <b>E2</b> die Formel ein und fülle nach unten. Danach: Würfle mehrmals neu und beobachte den Wert in <b>E21</b> (nach 20 Würfen) – dazu kommt eine kurze Frage.</p>',pre:Object.assign({A1:'Nr.',B1:'Würfel',C1:'Sechs?',D1:'Sechsen bisher',E1:'rel. Häufigkeit'},...Array.from({length:20},(_,i)=>({['A'+(i+2)]:i+1,['B'+(i+2)]:'=ZUFALLSBEREICH(1;6)',['C'+(i+2)]:'=WENN(B'+(i+2)+'=6;1;0)',['D'+(i+2)]:'=ZÄHLENWENN($C$2:C'+(i+2)+';1)'}))),cell:'E2',fill:21,tgt:Object.assign({},...Array.from({length:20},(_,i)=>({['E'+(i+2)]:'=D'+(i+2)+'/A'+(i+2)}))),tip:'=D2/A2, dann ⬇. Die Nummer des Wurfs steht in Spalte A.',quiz:{q:'Würfle 5-mal neu und beobachte E21. Welche Aussage stimmt?',o:['E21 ist immer genau 0,167.','E21 schwankt stark, z. B. zwischen 0,05 und 0,35 – bei nur 20 Würfen ist das normal.','E21 liegt immer über 0,5.'],c:1,e:'Genau. Die Wahrscheinlichkeit für eine Sechs ist 1/6 ≈ 0,167. Bei nur 20 Würfen schwankt die relative Häufigkeit aber stark. Erst bei sehr vielen Würfen stabilisiert sie sich um 1/6 (empirisches Gesetz der großen Zahlen).'},done:'Geschafft! Jetzt kannst du das Arbeitsblatt in Numbers bearbeiten – oder die ★ Bonus-Level probieren.'},
+ {t:'★1 · Bonus: Augensumme 7',bonus:true,x:'<p>Zwei Würfel werden 20-mal geworfen. In B und C stehen die Würfel. Schreibe in <b>D2</b> eine Formel, die eine 1 liefert, wenn die <b>Augensumme 7</b> ist (sonst 0), und fülle nach unten. Berechne in <b>F2</b> die relative Häufigkeit (20 Würfe).</p><p class="small">Zum Vergleich: P(Summe 7) = 6/36 ≈ 0,167.</p>',pre:Object.assign({A1:'Nr.',B1:'Würfel 1',C1:'Würfel 2',D1:'Summe 7?',F1:'rel. Häufigkeit'},Object.assign({},...Array.from({length:20},(_,i)=>({['A'+(i+2)]:i+1,['B'+(i+2)]:'=ZUFALLSBEREICH(1;6)',['C'+(i+2)]:'=ZUFALLSBEREICH(1;6)'})))),cell:'D2',fill:21,tgt:Object.assign({F2:'=ZÄHLENWENN(D2:D21;1)/20'},Object.assign({},...Array.from({length:20},(_,i)=>({['D'+(i+2)]:'=WENN(B'+(i+2)+'+C'+(i+2)+'=7;1;0)'})))),tip:'D2: =WENN(B2+C2=7;1;0), ⬇. F2: =ZÄHLENWENN(D2:D21;1)/20'},
+ {t:'★2 · Bonus: Ziegenproblem',bonus:true,x:'<p>Hinter einem von drei Toren steht das Auto. Simuliere 20 Spiele mit der Strategie <b>„Wechseln“</b>.</p><p>B: Tor mit Auto, C: deine erste Wahl – beide zufällig 1 bis 3. Wechseln gewinnt genau dann, wenn die erste Wahl <b>falsch</b> war. Schreibe B2, C2 und D2 (1 = Wechseln gewinnt) und fülle alle drei nach unten. In <b>F2</b>: Anteil der Gewinne.</p><p class="small">„ungleich“ schreibt man <code>&lt;&gt;</code>. Erwartet: ≈ 2/3.</p>',pre:Object.assign({A1:'Spiel',B1:'Auto',C1:'1. Wahl',D1:'Wechseln gewinnt?',F1:'Anteil'},Object.assign({},...Array.from({length:20},(_,i)=>({['A'+(i+2)]:i+1})))),cell:'B2',fill:21,tgt:Object.assign({F2:'=ZÄHLENWENN(D2:D21;1)/20'},Object.assign({},...Array.from({length:20},(_,i)=>({['B'+(i+2)]:'=ZUFALLSBEREICH(1;3)',['C'+(i+2)]:'=ZUFALLSBEREICH(1;3)',['D'+(i+2)]:'=WENN(B'+(i+2)+'<>C'+(i+2)+';1;0)'})))),tip:'B2 und C2: =ZUFALLSBEREICH(1;3). D2: =WENN(B2<>C2;1;0). Jede Spalte mit ⬇ füllen. F2: =ZÄHLENWENN(D2:D21;1)/20'},
+ {t:'★3 · Bonus: Drei Münzen',bonus:true,x:'<p>Drei Münzen werden 20-mal geworfen. In B, C und D steht je eine Münze: <b>1 = Wappen</b>, 0 = Zahl (schon fertig). Schreibe in <b>E2</b> eine Formel, die 1 liefert, wenn <b>genau zweimal Wappen</b> fällt (sonst 0), und fülle nach unten. Berechne in <b>G2</b> die relative Häufigkeit (20 Würfe).</p><p class="small">Tipp: Wie viele Wappen sind es? Das ist die Summe B2 + C2 + D2. Zum Vergleich: P(genau 2-mal Wappen) = 3/8 = 0,375.</p>',pre:Object.assign({A1:'Nr.',B1:'Münze 1',C1:'Münze 2',D1:'Münze 3',E1:'2-mal Wappen?',G1:'rel. Häufigkeit'},Object.assign({},...Array.from({length:20},(_,i)=>({['A'+(i+2)]:i+1,['B'+(i+2)]:'=ZUFALLSBEREICH(0;1)',['C'+(i+2)]:'=ZUFALLSBEREICH(0;1)',['D'+(i+2)]:'=ZUFALLSBEREICH(0;1)'})))),cell:'E2',fill:21,tgt:Object.assign({G2:'=ZÄHLENWENN(E2:E21;1)/20'},Object.assign({},...Array.from({length:20},(_,i)=>({['E'+(i+2)]:'=WENN(B'+(i+2)+'+C'+(i+2)+'+D'+(i+2)+'=2;1;0)'})))),tip:'E2: =WENN(B2+C2+D2=2;1;0), ⬇. G2: =ZÄHLENWENN(E2:E21;1)/20',done:'😎 Like a Boss! Du hast alle Level gelöst – jetzt bist du bereit für das Arbeitsblatt.'}
+];
+let L=0, solved=new Set();
+const KEY='formeltrainer_m10_2_4';
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(v))v.forEach(i=>solved.add(i));}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify([...solved]));}catch(e){}}
+function wipe(){if(!confirm('Gespeicherten Fortschritt wirklich löschen?'))return;solved.clear();save();go(0);}
+load();
+const TEACH=/lehrer/i.test(location.hash);
+function open_(i){return TEACH||i<=1||solved.has(i-1)||(LV[i].bonus&&solved.has(10));}
+function firstOpen(){for(let i=1;i<LV.length;i++)if(!solved.has(i))return i;return LV.length-1;}
+function go(i){if(i<0||i>=LV.length)return;if(!open_(i)){const fb=document.getElementById('fb');fb.className='fb no';fb.textContent='🔒 Löse zuerst Schritt '+(LV[i].bonus?10:i-1)+'.';return;}L=i;const lv=LV[i];S=Object.assign({},lv.pre);sel=lv.cell;showF=false;
+ document.getElementById('intro').style.display=lv.intro?'block':'none';
+ fillMode=false;hideMenus();zState();usedTap=false;document.getElementById('quiz').style.display='none';
+ if(lv.text&&kbOff){kbOff=false;document.getElementById('inp').setAttribute('inputmode','text');}
+ const kb=document.getElementById('kbb');if(kb)kb.style.display=lv.text?'none':'';kbLabel();
+ if(lv.intro){const n=[...solved].filter(x=>x>0).length;document.getElementById('startb').textContent=n?'Weiter bei Schritt '+(LV[firstOpen()].bonus?LV[firstOpen()].t.slice(0,2):firstOpen())+' ▶':'Los geht’s ▶';
+  document.getElementById('saved').innerHTML=n?n+' von '+(LV.length-1)+' gelöst (auf diesem Gerät gespeichert) · <a href="#" style="color:#fff" onclick="wipe();return false">Fortschritt löschen</a>':'';}
+ document.querySelectorAll('.fk').forEach(b=>{const m=b.className.match(/f(\d+)/);b.style.display=(lv.bonus||i>=+m[1])?'':'none';});
+ document.querySelector('.fkeys').style.display=(lv.bonus||i>=4)?'':'none';
+ document.querySelector('.wrap').style.display=lv.intro?'none':'';
+ if(lv.intro)solved.add(i);
+ document.getElementById('lt').textContent=lv.t;document.getElementById('lx').innerHTML=lv.x;
+ document.getElementById('fb').className='fb';document.getElementById('hn').style.display='none';document.getElementById('hn').textContent=lv.tip;
+ document.getElementById('fillb').style.display=(lv.fill&&!lv.dbl)?'':'none';
+ const all=JSON.stringify(lv.pre)+JSON.stringify(lv.tgt);
+ document.getElementById('rollb').style.display=/ZUFALL/.test(all)?'':'none';
+ document.getElementById('fb2').style.display=i>=3?'':'none'; document.getElementById('fb2').textContent='Formeln zeigen';
+ document.getElementById('inp').placeholder=lv.text?'Text eingeben, z. B. Nr.':'=…';document.getElementById('next').disabled=!solved.has(i);document.getElementById('next').textContent=lv.intro?'Los geht’s ▶':'weiter ▶';
+ pick(sel);prog();}
+function prog(){save();document.getElementById('prog').innerHTML=LV.map((lv,i)=>`<span class="${solved.has(i)?'ok':''} ${lv.bonus?'bon':''} ${i==L?'cur':''} ${open_(i)?'':'lock'}" onclick="go(${i})" title="${lv.t}">${lv.bonus?'★'+lv.t[1]:i}</span>`).join('');}
+let editing=false, caret=null, usedTap=false;
+let lastCell={c:null,t:0};
+function cellClick(c){if(Date.now()-lpFired<1500)return;const now=Date.now();if(lastCell.c===c&&now-lastCell.t<450&&!(editing&&document.getElementById('inp').value.trim().startsWith('=')&&c!==sel)){lastCell={c:null,t:0};dbl(c);return;}lastCell={c,t:now};const inp=document.getElementById('inp');
+ if(editing&&inp.value.trim().startsWith('=')&&c!==sel){if(lastIns&&lastIns.c===c&&now-(lastIns.t||0)<450){inp.focus();return;}const v=inp.value,pos=caret==null?v.length:caret;
+  inp.value=v.slice(0,pos)+c+v.slice(pos);caret=pos+c.length;lastIns={c,pos,t:now};usedTap=true;inp.focus();inp.setSelectionRange(caret,caret);markRef(c);live();synUpdate();return;}
+ pick(c);}
+function markRef(c){draw();const td=[...document.querySelectorAll('#g td')].find(t=>t.getAttribute('onclick')==="cellClick('"+c+"')");if(td)td.style.outline='3px dashed #c55a11';}
+let lastIns=null;
+function dbl(c){const inp0=document.getElementById('inp');if(editing&&lastIns&&lastIns.c===c&&c!==sel){const v=inp0.value,p=lastIns.pos;inp0.value=v.slice(0,p)+v.slice(p+c.length);caret=p;inp0.focus();inp0.setSelectionRange(p,p);lastIns=null;return;}
+ pick(c);const inp=document.getElementById('inp');inp.focus();const n=inp.value.length;inp.setSelectionRange(n,n);editing=inp.value.trim().startsWith('=');caret=n;}
+function pick(c){acHide();const sy=document.getElementById('syn');if(sy)sy.style.visibility='hidden';if(!editing){colSel=null;const fb=document.getElementById('fb');fb.removeAttribute('style');}if(c!==sel)fillMode=false;hideMenus&&hideMenus();editing=false;caret=null;sel=c;document.getElementById('cn').textContent=c;const v=S[c];document.getElementById('inp').value=v==null?'':String(v);draw();}
+function draw(){CACHE=new Map();const tg=LV[L].tgt;let h='<tr><th></th>'+COLS.map(c=>`<th onclick="colClick('${c}')" style="cursor:pointer" class="${colSel===c?'csel':''}">${c}</th>`).join('')+'</tr>';
+ for(let r=1;r<=ROWS;r++){h+=`<tr><td class="rh">${r}</td>`;for(const c of COLS){const id=c+r,raw=S[id];let v=raw==null?'':raw,cls=[];
+  if(r===1&&raw!=null&&!(String(raw)[0]==='='))cls.push('hd');
+  if(showF&&typeof raw==='string'&&raw[0]==='='){v=raw;cls.push('fm');}else if(typeof raw==='string'&&raw[0]==='='){const x=val(id,S,seed);v=raw.includes('#')?'#BEZUG!':fmt(x);if(x&&x.err)cls.push('err');}
+  else if(typeof raw==='number')v=fmt(raw);
+  if(colSel===c)cls.push('ccol');if(id===sel){cls.push('sel');if(fillMode)cls.push('fm2');}if(tg[id]&&S[id]==null)cls.push('tgt');
+  const hd_=(id===sel&&fillMode&&raw!=null)?'<span class="fh d" data-d="d" title="Nach unten ziehen – oder doppelt klicken: füllt automatisch bis zum Ende der Daten">=</span>'+(r>2?'<span class="fh u" data-d="u" title="Nach oben ziehen">=</span>':'')+(c!=='A'?'<span class="fh l" data-d="l" title="Nach links ziehen">=</span>':'')+(c!=='G'?'<span class="fh r" data-d="r" title="Nach rechts ziehen">=</span>':''):'';
+  h+=`<td class="${cls.join(' ')}" onclick="cellClick('${id}')" title="${raw==null?'':String(raw).replace(/"/g,'&quot;')}">${String(v).replace(/</g,'&lt;')}${hd_}</td>`;}h+='</tr>';}
+ document.getElementById('g').innerHTML=h;}
+function enter(){acHide();document.getElementById('syn').style.visibility='hidden';editing=false;document.getElementById('g').classList.remove('editf');if(LV[L].text){const v=document.getElementById('inp').value.trim();if(v[0]==='='){const fb=document.getElementById('fb');fb.className='fb no';fb.innerHTML='<b>'+sel+':</b> Eine Überschrift ist <b>Text</b> – lass das = weg.';return;}}let f=document.getElementById('inp').value.trim().replace(/[−–]/g,'-');
+ const fb=document.getElementById('fb');
+ if(f===''){delete S[sel];draw();return;}
+ if(/^[+\-]?\d+(,\d+)?$/.test(f)){S[sel]=parseFloat(f.replace(',','.'));draw();check();return;}
+ if(f[0]!=='='&&(/^[A-ZÄÖÜ]+\(/i.test(f)||/^\$?[A-G]\$?\d+\s*([-+*/^;:]|$)/i.test(f)||/^\d+\s*[-+*/^]/.test(f))){fb.className='fb no';fb.innerHTML='Eine Formel beginnt immer mit <code>=</code>.';return;}
+ if(f[0]!=='='){S[sel]=f;draw();check();return;}
+ try{parse(tok(f.slice(1)));}catch(e){fb.className='fb no';fb.textContent='Formel nicht lesbar: '+e;return;}
+ S[sel]=f.toUpperCase().replace(/ZAEHLENWENN/g,'ZÄHLENWENN');draw();check();}
+let viaDbl=false;
+function dblOnly(){if(!LV[L].dbl||viaDbl)return false;const fb=document.getElementById('fb');fb.className='fb no';fb.innerHTML='Diesmal mit <b>Doppelklick</b>: ⚡ Zelle → Zellen automatisch füllen → dann <b>doppelt</b> auf den gelben Anfasser <b>=</b> unten tippen. Er füllt von selbst bis Zeile 21 – so weit, wie in Spalte B Daten stehen.';return true;}
+function fill(toRow){if(dblOnly())return;const f=S[sel];const fb=document.getElementById('fb');
+ if(f==null){fb.className='fb no';fb.textContent='Wähle zuerst die Zelle mit der Formel, die du nach unten füllen willst.';return;}
+ const[c,r]=rc(sel),to=toRow||LV[L].fill||21;for(let k=r+1;k<=to;k++)S[c+k]=(typeof f==='string'&&f[0]==='=')?shift(f,k-r):f;draw();check();}
+let fillMode=false,colSel=null,rs=null,rangeSel=null;
+function fillDir(d,to){if(d==='d'){fill(to);return;}if(dblOnly()){draw();return;}const f=S[sel];const[c,r]=rc(sel),ci=COLS.indexOf(c);const isF=typeof f==='string'&&f[0]==='=';
+ if(d==='u'){for(let k=r-1;k>=to;k--)S[c+k]=isF?shift(f,k-r,0):f;}
+ else{const st=d==='r'?1:-1;for(let k=ci+st;st>0?k<=to:k>=to;k+=st)S[COLS[k]+r]=isF?shift(f,0,k-ci):f;}
+ fillMode=false;draw();check();}
+function norm(a,b){const[c1,r1]=rc(a),[c2,r2]=rc(b);const ca=COLS[Math.min(COLS.indexOf(c1),COLS.indexOf(c2))],cb=COLS[Math.max(COLS.indexOf(c1),COLS.indexOf(c2))];return ca+Math.min(r1,r2)+':'+cb+Math.max(r1,r2);}
+function paintRange(r){document.querySelectorAll('#g td.rsel').forEach(t=>t.classList.remove('rsel'));if(!r)return;rangeCells(r).forEach(c=>{const t=document.querySelector(`#g td[onclick="cellClick('${c}')"]`);if(t)t.classList.add('rsel');});}
+function cellAt(x,y){const el=document.elementFromPoint(x,y);const td=el&&el.closest&&el.closest('#g td');if(!td||!td.getAttribute('onclick'))return null;return td.getAttribute('onclick').match(/'([A-G]\d+)'/)[1];}
+document.getElementById('g').addEventListener('pointerdown',e=>{if(drag||e.target.classList.contains('fh'))return;if(e.button&&e.button!==0)return;
+ const inp=document.getElementById('inp');const formula=editing&&inp.value.trim().startsWith('=');
+ if(e.pointerType==='touch'&&!formula)return;const c=cellAt(e.clientX,e.clientY);if(!c)return;rs={a:c,b:c,moved:false,formula,pos:caret==null?inp.value.length:caret};});
+document.addEventListener('pointermove',e=>{if(!rs)return;const c=cellAt(e.clientX,e.clientY);if(c&&c!==rs.b){rs.b=c;}if(rs.b!==rs.a){rs.moved=true;e.preventDefault();paintRange(norm(rs.a,rs.b));}},{passive:false});
+document.addEventListener('pointerup',e=>{if(!rs)return;const r=rs;rs=null;if(!r.moved)return;const ref=norm(r.a,r.b);const inp=document.getElementById('inp');lpFired=Date.now()-1200;
+ if(r.formula){let v=inp.value;// beim ersten Antippen eingefügten Einzelbezug wieder entfernen
+  if(lastIns&&lastIns.c===r.a&&v.slice(lastIns.pos,lastIns.pos+r.a.length)===r.a){v=v.slice(0,lastIns.pos)+v.slice(lastIns.pos+r.a.length);r.pos=lastIns.pos;lastIns=null;}
+  inp.value=v.slice(0,r.pos)+ref+v.slice(r.pos);caret=r.pos+ref.length;editing=true;live();paintRange(ref);inp.focus();inp.setSelectionRange(caret,caret);}
+ else{rangeSel=ref;paintRange(ref);const fb=document.getElementById('fb');fb.className='fb';fb.style.display='block';fb.style.background='#eef4ff';fb.style.border='1px solid #c9dbf7';fb.innerHTML='Bereich <b>'+ref+'</b> ausgewählt. So schreibt man ihn auch in einer Formel, z. B. <code>=ZÄHLENWENN('+ref+';1)</code>. Tipp: Ziehe beim Schreiben einer Formel über die Zellen, dann wird der Bereich eingefügt.';}});
+function colClick(c){const inp=document.getElementById('inp');
+ if(editing&&inp.value.trim().startsWith('=')){const v=inp.value,pos=caret==null?v.length:caret,ref=c+':'+c;inp.value=v.slice(0,pos)+ref+v.slice(pos);caret=pos+ref.length;colSel=c;draw();live();inp.focus();inp.setSelectionRange(caret,caret);return;}
+ colSel=(colSel===c)?null:c;draw();const fb=document.getElementById('fb');if(colSel){fb.className='fb';fb.style.display='block';fb.style.background='#eef4ff';fb.style.border='1px solid #c9dbf7';fb.innerHTML='Spalte <b>'+c+'</b> ausgewählt. In einer Formel heißt die ganze Spalte <code>'+c+':'+c+'</code> – tippe beim Schreiben einer Formel oben auf „'+c+'“, dann wird sie eingefügt.';}else{fb.removeAttribute('style');fb.className='fb';}}
+function zState(){const b=document.getElementById('zbtn');const lv=LV[L];const on=(lv&&!lv.intro);b.style.display=on?'block':'none';b.parentNode.style.display=on?'flex':'none';}
+function hideMenus(){document.getElementById('zmenu').style.display='none';document.getElementById('cmenu').style.display='none';}
+function zMenu(){const m=document.getElementById('zmenu');if(m.style.display==='block'){hideMenus();return;}document.getElementById('zmh').textContent=sel;const r=document.getElementById('zbtn').getBoundingClientRect();m.style.display='block';const h=m.offsetHeight,w=m.offsetWidth;m.style.left=Math.max(8,r.right-w)+'px';m.style.top=Math.max(8,r.top-h-8)+'px';m.style.right='auto';m.style.bottom='auto';}
+function startFill(){hideMenus();const fb=document.getElementById('fb');if(S[sel]==null){fb.className='fb no';fb.textContent='Die Zelle '+sel+' ist leer – wähle die Zelle mit der Formel.';return;}fillMode=true;draw();
+ fb.className='fb ok';fb.innerHTML=LV[L].dbl?'Jetzt <b>doppelt</b> auf den gelben Anfasser <b>=</b> unter '+sel+' tippen.':'Jetzt einen <b>gelben Anfasser =</b> ziehen – meist nach unten; wie in Numbers geht es auch nach oben, links oder rechts.';}
+function clearCell(){delete S[sel];document.getElementById('inp').value='';draw();}
+document.addEventListener('contextmenu',e=>{const td=e.target.closest&&e.target.closest('#g td');if(!td||!td.getAttribute('onclick'))return;e.preventDefault();
+ pick(td.getAttribute('onclick').match(/'([A-G]\d+)'/)[1]);const m=document.getElementById('cmenu');m.style.left=e.clientX+'px';m.style.top=e.clientY+'px';m.style.right='auto';m.style.bottom='auto';m.style.display='block';});
+document.addEventListener('pointerdown',e=>{if(Date.now()-lpFired<1500)return;if(!e.target.closest('#zmenu,#cmenu,#zbtn'))hideMenus();});
+let lp=null,lpFired=0;document.getElementById('g').addEventListener('touchstart',e=>{const td=e.target.closest('td');if(!td||!td.getAttribute('onclick'))return;const t=e.touches[0];lp=setTimeout(()=>{lpFired=Date.now();td.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,clientX:t.clientX,clientY:t.clientY}));},550);},{passive:true});
+document.getElementById('g').addEventListener('touchmove',()=>clearTimeout(lp),{passive:true});
+document.getElementById('g').addEventListener('touchend',e=>{clearTimeout(lp);if(Date.now()-lpFired<1500){e.preventDefault();e.stopPropagation();}},{passive:false,capture:true});
+function autoEnd(){const[c,r]=rc(sel);const ci=COLS.indexOf(c);let best=r;
+ for(const d of [-1,1,-2,2]){const nc=COLS[ci+d];if(!nc)continue;let k=r;while(k+1<ROWS&&S[nc+(k+1)]!=null&&S[nc+(k+1)]!=='')k++;if(k>best)best=k;if(best>r)break;}
+ return best;}
+function fhDouble(){const to=autoEnd();const fb=document.getElementById('fb');if(to<=rc(sel)[1]){fb.className='fb no';fb.textContent='Doppelklick füllt bis zum Ende der Nachbarspalte – daneben stehen noch keine Daten. Ziehe den Anfasser.';return;}fillMode=false;viaDbl=true;fill(to);viaDbl=false;}
+let lastFh=0;
+let drag=null;
+document.addEventListener('pointerdown',e=>{if(!e.target.classList||!e.target.classList.contains('fh'))return;e.preventDefault();e.stopPropagation();const d=e.target.dataset.d||'d';const now=Date.now();if(d==='d'&&now-lastFh<400){lastFh=0;drag=null;fhDouble();return;}lastFh=d==='d'?now:0;const[c0,r0]=rc(sel),v=(d==='d'||d==='u');drag={d,r:v?r0:COLS.indexOf(c0),to:v?r0:COLS.indexOf(c0)};try{e.target.setPointerCapture(e.pointerId);}catch(_){}},true);
+document.addEventListener('pointermove',e=>{if(!drag)return;e.preventDefault();const el=document.elementFromPoint(e.clientX,e.clientY);const td=el&&el.closest&&el.closest('#g td');
+ if(td&&td.getAttribute('onclick')){const[cc,rr]=rc(td.getAttribute('onclick').match(/'([A-G]\d+)'/)[1]);const ix=COLS.indexOf(cc);drag.to={d:Math.max(drag.r,rr),u:Math.max(2,Math.min(drag.r,rr)),r:Math.max(drag.r,ix),l:Math.min(drag.r,ix)}[drag.d];}
+ const[col,row]=rc(sel);document.querySelectorAll('#g td.frng').forEach(t=>t.classList.remove('frng','last'));
+ const lo=Math.min(drag.r,drag.to),hi=Math.max(drag.r,drag.to);for(let k=lo;k<=hi;k++){const id=(drag.d==='d'||drag.d==='u')?col+k:COLS[k]+row;const t=document.querySelector(`#g td[onclick="cellClick('${id}')"]`);if(t){t.classList.add('frng');if(k===drag.to)t.classList.add('last');}}
+ const gw=document.querySelector('.gscroll'),b=gw.getBoundingClientRect();if(e.clientY>b.bottom-30)gw.scrollTop+=12;if(e.clientY<b.top+30)gw.scrollTop-=12;},{passive:false});
+document.addEventListener('pointerup',()=>{if(!drag)return;const d=drag;drag=null;if(d.to!==d.r){fillDir(d.d,d.to);}else draw();});
+function reroll(){seed++;draw();}
+function key(k){const inp=document.getElementById('inp');const p=caret==null?inp.value.length:caret;inp.value=inp.value.slice(0,p)+k+inp.value.slice(p);caret=p+k.length;editing=true;inp.focus();inp.setSelectionRange(caret,caret);live();acUpdate();synUpdate();}
+function mvc(d){const inp=document.getElementById('inp');let p=(caret==null?inp.value.length:caret)+d;p=Math.max(0,Math.min(inp.value.length,p));caret=p;inp.focus();inp.setSelectionRange(p,p);}
+function bsp(){const inp=document.getElementById('inp');const p=caret==null?inp.value.length:caret;if(p<=0)return;inp.value=inp.value.slice(0,p-1)+inp.value.slice(p);caret=p-1;editing=true;inp.focus();inp.setSelectionRange(caret,caret);live();}
+let kbOff=false;
+function kbLabel(){const b=document.getElementById('kbb');if(!b)return;b.innerHTML=kbOff?'⌨ iPad-Tastatur: <b>AUS</b>':'⌨ iPad-Tastatur: <b>AN</b>';b.className=kbOff?'nav':'nav kbon';
+ document.getElementById('kbhint').style.display=kbOff?'block':'none';}
+function kbd(){kbOff=!kbOff;const inp=document.getElementById('inp');inp.setAttribute('inputmode',kbOff?'none':'text');kbLabel();
+ // iOS öffnet die Tastatur nur bei direkter Berührung: Feld im selben Tipp neu fokussieren
+ inp.blur();if(!kbOff){inp.focus();const n=inp.value.length;try{inp.setSelectionRange(n,n);}catch(e){}}}
+function toggleF(){showF=!showF;document.getElementById('fb2').textContent=showF?'Ergebnisse zeigen':'Formeln zeigen';draw();}
+function hint(){document.getElementById('hn').style.display='block';}
+const SPR=['Super!','Stark!','Genau so!','Sauber!','Läuft bei dir!','Treffer!','Spitze!','Formel-Profi!'];
+function cheer(big){const t=document.getElementById('toast');const boss=L===LV.length-1;t.querySelector('b').innerHTML=boss?'<span style="font-size:84px;line-height:1.1;display:block">😎</span>Like a Boss!':(big?(LV[L].bonus?'★ Bonus geschafft!':'Geschafft!'):SPR[Math.floor(Math.random()*SPR.length)]);
+ t.querySelector(':scope > span').textContent=L<LV.length-1?'Enter ↵ oder „weiter ▶“ für den nächsten Schritt':'Alle Level gelöst!';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),boss?3200:1600);
+ const col=['#2e9d4b','#e9c46a','#1f4e9a','#c82323','#7030a0'];for(let i=0;i<(boss?140:big?60:24);i++){const d=document.createElement('div');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=col[i%5];d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),2000);}}
+function showQuiz(){const lv=LV[L],box=document.getElementById('quiz');if(!lv.quiz){box.style.display='none';return;}
+ box.innerHTML='<b>Frage:</b> '+lv.quiz.q+lv.quiz.o.map((t,i)=>`<button class="lt" style="display:block;width:100%;text-align:left;margin-top:6px" onclick="answerQuiz(${i})">${String.fromCharCode(65+i)}) ${t}</button>`).join('')+'<div id="qfb" class="small" style="margin-top:8px"></div>';box.style.display='block';}
+function answerQuiz(i){const q=LV[L].quiz,f=document.getElementById('qfb');f.innerHTML=i===q.c?'<b style="color:#2e9d4b">✓ '+q.e+'</b>':'<b style="color:#c82323">Noch nicht.</b> Würfle ein paar Mal neu und schau genau, wie stark E21 schwankt.';}
+function check(){const lv=LV[L],fb=document.getElementById('fb');
+ const cells=Object.keys(lv.tgt), filled=cells.filter(c=>S[c]!=null);
+ if(lv.text){const ALT={A1:['Nr.','Nr','Nummer','Wurf','Wurf Nr.','Nr. des Wurfs'],B1:['Würfel','Augenzahl','Augen']};
+  const alts=c=>ALT[c]||[String(lv.tgt[c])];
+  const okc=c=>typeof S[c]==='string'&&alts(c).includes(S[c].trim());
+  const ok=cells.every(okc);
+  if(!ok){const w=cells.find(c=>S[c]!=null&&!okc(c));if(w){const v=String(S[w]).trim();let m;
+    if(v[0]==='=')m='Das ist eine Formel (beginnt mit =). Eine Überschrift ist <b>Text</b> – lass das = weg.';
+    else if(alts(w).some(a=>a.toLowerCase()===v.toLowerCase()))m='Fast! Achte auf <b>Groß- und Kleinschreibung</b>: „'+lv.tgt[w]+'“.';
+    else m='Hier soll „'+lv.tgt[w]+'“ stehen – du hast „'+v.replace(/</g,'&lt;')+'“ geschrieben. Achte auf die genaue Schreibweise.';
+    fb.className='fb no';fb.innerHTML='<b>'+w+':</b> '+m;draw();const td=document.querySelector(`#g td[onclick=\"cellClick('${w}')\"]`);if(td){td.style.outline='3px solid #c82323';td.style.outlineOffset='-3px';}
+    if(solved.has(L)){solved.delete(L);document.getElementById('next').disabled=true;prog();}return;}}
+  if(ok){const first=!solved.has(L);solved.add(L);document.getElementById('next').disabled=false;prog();fb.className='fb ok';fb.innerHTML='✓ Gut! Überschriften sind Text – sie werden nicht gerechnet. Weiter mit Enter ↵ oder ▶.';if(first)cheer(false);}
+  else if(filled.length){fb.className='fb';}
+  return;}
+ if(filled.length<cells.length){
+  // 1. bereits ausgefüllte Zellen prüfen – Fehler zuerst melden
+  for(const c of filled)if(!same(c)){bad(c);return;}
+  if(!filled.length)return;
+  // 2. fehlende Zellen nach Spalten ordnen (Spalte der Startzelle zuerst)
+  const miss=cells.filter(c=>S[c]==null),col0=rc(lv.cell)[0];
+  const cols=[...new Set(miss.map(c=>rc(c)[0]))].sort((a,b)=>(a===col0?-1:b===col0?1:a<b?-1:1));
+  const col=cols[0],inCol=cells.filter(c=>rc(c)[0]===col).sort((a,b)=>rc(a)[1]-rc(b)[1]),top=inCol[0],last=inCol[inCol.length-1];
+  const head=S[col+'1']&&typeof S[col+'1']==='string'?' („'+String(S[col+'1']).replace(/</g,'&lt;')+'“)':'';
+  const fillHow=lv.dbl?'<b>⚡ Zelle</b> → <b>Zellen automatisch füllen</b> → <b>doppelt</b> auf den gelben Anfasser tippen.':'<b>⚡ Zelle</b> → <b>Zellen automatisch füllen</b> → gelben Anfasser ziehen (oder ⬇).';
+  if(inCol.length>1&&S[top]!=null){const below=inCol.some(c=>c!==top&&S[c]!=null);
+   fb.className=below?'fb no':'fb ok';
+   fb.innerHTML=(below?'Fast! Spalte <b>'+col+'</b>'+head+' ist noch nicht bis <b>Zeile '+rc(last)[1]+'</b> ausgefüllt – von <b>'+top+'</b> aus noch einmal ausfüllen: ':(top===lv.cell?'Richtig! ':(lv.pre&&lv.pre[top]!=null?'In <b>'+top+'</b> steht die Formel schon. ':'<b>'+top+'</b> stimmt! '))+'Jetzt Spalte <b>'+col+'</b> ausfüllen: ')+fillHow;return;}
+  const m=inCol.length>1?top:miss.filter(c=>rc(c)[0]===col)[0];
+  fb.className='fb ok';fb.innerHTML='Bis hierher richtig ✓. Es fehlt noch <b>'+m+'</b>'+head+' – lies dazu die Aufgabe links.';return;}
+ for(const c of cells)if(!same(c)){bad(c);return;}
+ if(lv.strict&&!lv.strict.test(S[lv.cell])){fb.className='fb no';fb.textContent=lv.strictMsg||'Das Ergebnis stimmt – aber verwende Zellbezüge (A2, B2) statt der Zahlen.';return;}
+ const first=!solved.has(L);solved.add(L);document.getElementById('next').disabled=false;prog();if(LV[L].quiz)showQuiz();
+ fb.className='fb ok';fb.innerHTML='✓ Richtig! '+(lv.done||'Weiter mit Enter ↵ oder ▶.')+(L===3&&!usedTap?'<br><span class="small">Probier zum Vergleich auch Weg ②: Doppeltipp auf C2, <code>=</code> tippen und dann die Zellen A2 und B2 <b>antippen</b>.</span>':'')+(cells.some(c=>/\$?[A-G]:\$?[A-G](?![\d$])/.test(String(S[c]||'')))?'<br><span class="small">Gut zu wissen: <code>C:C</code> zählt die <b>ganze Spalte</b> – auch Zeilen, die später dazukommen. Die Formel darf dann aber nicht selbst in dieser Spalte stehen (Zirkelbezug).</span>':'');if(first)cheer(!!lv.done||lv.bonus);}
+function same(c){try{return same_(c);}catch(e){CACHE=new Map();return false;}}
+function same_(c){const tgt=LV[L].tgt[c];if(typeof tgt==='string'&&tgt[0]==='='&&!(typeof S[c]==='string'&&S[c][0]==='='))return false;for(let s=1;s<=30;s++){const A=Object.assign({},S),B=Object.assign({},S);B[c]=tgt;
+ CACHE=new Map();const a=val(c,A,'k'+s);CACHE=new Map();const b=val(c,B,'k'+s);
+ if(a&&a.err)return false;if(!(eq(a===''?NaN:a,b)||(typeof a==='string'&&typeof b==='string'&&a===b)))return false;}CACHE=new Map();return true;}
+const EN={RAND:'ZUFALLSZAHL',RANDBETWEEN:'ZUFALLSBEREICH',IF:'WENN',COUNTIF:'ZÄHLENWENN',SQRT:'WURZEL',SUM:'SUMME'};
+const FN=['ZUFALLSZAHL','ZUFALLSBEREICH','WENN','ZÄHLENWENN','SUMME','WURZEL','ABS'];
+const PARTS={WENN:['die Bedingung','der „dann“-Teil','der „sonst“-Teil'],ZÄHLENWENN:['der Bereich','der gesuchte Wert'],ZUFALLSBEREICH:['die kleinste Zahl','die größte Zahl']};
+function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length];}
+function up(e){if(!e)return'';if('n'in e)return String(e.n).replace('.',',');if('s'in e)return'"'+e.s+'"';if(e.r)return e.r;if(e.o==='neg')return'-'+up(e.a);if(e.o)return up(e.a)+e.o+up(e.b);return e.fn+'('+e.args.map(up).join(';')+')';}
+function refs(e,o=[]){if(!e)return o;if(e.r)o.push(e.r);if(e.a)refs(e.a,o);if(e.b)refs(e.b,o);if(e.args)e.args.forEach(x=>refs(x,o));return o;}
+function fns(e,o=[]){if(!e)return o;if(e.fn)o.push(e.fn);if(e.a)fns(e.a,o);if(e.b)fns(e.b,o);if(e.args)e.args.forEach(x=>fns(x,o));return o;}
+function rows(r){if(/^\$?[A-G]:\$?[A-G]$/.test(r))return[1,ROWS-1];const[a,b]=r.replace(/\$/g,'').split(':');return[rc(a)[1],rc(b||a)[1]];}
+function diag(c){const f=S[c],t=LV[L].tgt[c];
+ if(typeof f==='number')return 'In '+c+' steht eine feste Zahl. Hier gehört eine <b>Formel</b> hin (beginnt mit =), damit sich das Ergebnis mitändert.';
+ if(typeof f!=='string'||f[0]!=='=')return 'In '+c+' steht Text. Eine Formel beginnt mit <b>=</b>.';
+ let A,T;try{A=parse(tok(f.slice(1)));T=parse(tok(t.slice(1)));}catch(err){return 'Formel nicht lesbar: '+err;}
+ // Funktionen
+ const fa=fns(A),ft=fns(T);
+ for(const x of fa)if(!FN.includes(x)){if(EN[x])return 'Auf Deutsch heißt die Funktion <b>'+EN[x]+'</b>.';const best=FN.map(n=>[lev(x,n),n]).sort((p,q)=>p[0]-q[0])[0];return 'Die Funktion <b>'+x+'</b> gibt es nicht'+(best[0]<=Math.max(2,Math.floor(best[1].length/4))?' – meinst du <b>'+best[1]+'</b>?':'. Prüfe die Schreibweise.');}
+ for(const x of ft)if(!fa.includes(x))return 'Hier fehlt eine Funktion. Was soll die Formel tun: zufällig erzeugen, entscheiden (WENN) oder zählen (ZÄHLENWENN)?';
+ for(const x of fa)if(!ft.includes(x))return 'Die Funktion <b>'+x+'</b> wird hier nicht gebraucht. Lies die Aufgabe noch einmal.';
+ if(up(A)!==up(T)&&up(T).includes(up(A)))return 'Ein Teil der Formel stimmt schon – es <b>fehlt noch etwas</b>. Lies genau, was berechnet werden soll.';
+ // gleiche Hauptfunktion: Teile vergleichen
+ if(A.fn&&T.fn&&A.fn===T.fn){const P=PARTS[A.fn]||[];
+  if(A.args.length!==T.args.length){if(!T.args.length)return 'Die Klammer bleibt leer: <b>'+A.fn+'()</b>.';if(/\d,\d/.test(f))return 'Zwischen die Teile gehört ein <b>Semikolon ;</b> – mit Komma wird daraus eine Kommazahl.';return '<b>'+A.fn+'</b> braucht '+T.args.length+' Teile, getrennt mit ; – du hast '+A.args.length+'.';}
+  if(A.args.length===2&&up(A.args[0])===up(T.args[1])&&up(A.args[1])===up(T.args[0]))return 'Die beiden Teile sind <b>vertauscht</b>'+(A.fn==='ZUFALLSBEREICH'?': erst die kleinste, dann die größte Zahl.':'.');
+  if(A.args.some(x=>'s'in x))return 'Zahlen schreibt man <b>ohne Anführungszeichen</b> – "1" wäre Text.';
+  if(A.fn==='WENN'&&up(A.args[1])===up(T.args[2])&&up(A.args[2])===up(T.args[1])&&up(A.args[1])!==up(A.args[2]))return '„dann“ und „sonst“ sind <b>vertauscht</b>: Erst kommt, was bei erfüllter Bedingung herauskommt.';
+  for(let i=0;i<T.args.length;i++){const a=A.args[i],b=T.args[i];if(up(a)===up(b))continue;
+   const nm=P[i]||('Teil '+(i+1));
+   if(a.r&&b.r&&a.r.includes(':')&&b.r.includes(':')){const[ra0,ra1]=rows(a.r),[rb0,rb1]=rows(b.r);
+    if(a.r.replace(/\$/g,'')!==a.r&&b.r.indexOf('$')<0&&false)return '';
+    if(b.r.includes('$')&&(rb0!==ra0||rb1!==ra1))return 'Hier soll nur <b>bis zur aktuellen Zeile</b> gezählt werden: Der Bereich beginnt fest bei $C$2 und endet in derselben Zeile wie die Formel – beim Füllen wächst er dann mit.';
+    if(rb0!==ra0||rb1!==ra1)return nm[0].toUpperCase()+nm.slice(1)+' stimmt nicht: Du zählst Zeile '+ra0+' bis '+ra1+'. Die Daten stehen in Zeile '+rb0+' bis '+rb1+'.';
+    if(a.r.replace(/\$/g,'')[0]!==b.r.replace(/\$/g,'')[0])return nm[0].toUpperCase()+nm.slice(1)+' liegt in der falschen <b>Spalte</b>. In welcher Spalte stehen die Einsen?';
+    if(b.r.includes('$')&&!a.r.includes('$'))return 'Der Anfang des Bereichs muss beim Füllen <b>fest</b> bleiben: setze $ davor, also $C$2.';}
+   if(A.fn==='ZUFALLSBEREICH'&&'n'in a&&'n'in b)return nm[0].toUpperCase()+nm.slice(1)+' passt nicht: '+(i?'Die größte mögliche Zahl ist '+b.n+'.':'Die kleinste mögliche Zahl ist '+b.n+'.');
+   if(A.fn==='WENN'&&i===0){const ra=refs(a),rb=refs(b);if(ra.length<rb.length&&ra.every(r=>rb.includes(r)))return 'In der <b>Bedingung</b> fehlt noch eine Zelle.';if(ra.join()!==rb.join())return 'In der <b>Bedingung</b> prüfst du die falsche Zelle ('+ra.join(', ')+').';return 'Die <b>Bedingung</b> stimmt noch nicht – welcher Wert bzw. welcher Vergleich (=, <, <>) ist gesucht?';}
+   return nm[0].toUpperCase()+nm.slice(1)+' (<code>'+up(a)+'</code>) stimmt noch nicht.';}}
+ if(refs(A).some(r=>r.includes(':'))&&!refs(T).some(r=>r.includes(':')))return 'Der Doppelpunkt <b>:</b> steht für einen Bereich (z. B. C2:C21). Für geteilt nimm <b>/</b>, für mal <b>*</b>.';
+ // Zellbezüge
+ const ra=refs(A).map(r=>r.replace(/\$/g,'')),rb=refs(T).map(r=>r.replace(/\$/g,''));
+ const extra=ra.filter(r=>!rb.includes(r)&&!r.includes(':')),miss=rb.filter(r=>!ra.includes(r)&&!r.includes(':'));
+ if(extra.length&&miss.length)return 'Du verwendest <b>'+extra.join(', ')+'</b> – gebraucht wird eine andere Zelle'+(miss[0][0]===extra[0][0]?' in derselben Spalte, aber in Zeile '+rc(miss[0])[1]:' in Spalte '+miss[0][0])+'.';
+ if(extra.length)return '<b>'+extra.join(', ')+'</b> wird hier nicht gebraucht.';
+ if(miss.length)return 'Es fehlt ein Bezug auf Spalte <b>'+miss[0][0]+'</b>.';
+ if(A.o&&T.o&&A.o===T.o&&up(A.a)===up(T.b)&&up(A.b)===up(T.a))return A.o==='/'?'<b>Zähler und Nenner</b> sind vertauscht: Was wird durch was geteilt?':'Die <b>Reihenfolge</b> ist vertauscht.';
+ if(/[-+*/^]/.test(up(T))&&up(A)!==up(T))return 'Die Zellen stimmen, aber die <b>Rechenart</b> nicht. Prüfe +, −, *, / und ^.';
+ return 'Das Ergebnis stimmt nicht. Vergleiche deine Formel mit der Aufgabe oder nutze den Tipp.';}
+function bad(c){const fb=document.getElementById('fb');const lv=LV[L];let m;
+ const col=rc(c)[0],top=col+Math.min(...Object.keys(lv.tgt).filter(k=>rc(k)[0]===col).map(k=>rc(k)[1]));
+ if(c!==top&&lv.fill&&S[top]!=null&&same(top)){const r=rc(c)[1];
+  m='In <b>'+top+'</b> stimmt die Formel, aber ab Zeile <b>'+r+'</b> ('+c+') nicht mehr. '+(JSON.stringify(lv.tgt).includes('$')?'Soll beim Füllen ein Teil <b>fest</b> bleiben? Dann $ davor setzen.':'Fülle noch einmal von '+top+' aus nach unten.');}
+ else m='<b>'+c+':</b> '+diag(c);
+ fb.className='fb no';fb.innerHTML=m;draw();
+ const td=document.querySelector(`#g td[onclick=\"cellClick('${c}')\"]`);if(td){td.style.outline='3px solid #c82323';td.style.outlineOffset='-3px';}}
+const IN=document.getElementById('inp');
+const SYN={ZUFALLSZAHL:{p:[],d:'zufällige Kommazahl zwischen 0 und 1 – die Klammer bleibt leer',x:'=ZUFALLSZAHL()  → z. B. 0,3871'},
+ ZUFALLSBEREICH:{p:['kleinste Zahl','größte Zahl'],d:'zufällige ganze Zahl von … bis …',x:'=ZUFALLSBEREICH(1;6)  → Würfel'},
+ WENN:{p:['Bedingung','dann','sonst'],d:'ist die Bedingung erfüllt, kommt „dann“ heraus, sonst „sonst“',x:'=WENN(B2=6;1;0)'},
+ ZÄHLENWENN:{p:['Bereich','Wert'],d:'zählt, wie oft der Wert im Bereich vorkommt',x:'=ZÄHLENWENN(C2:C21;1)'}};
+function synHTML(fn,cur){const f=SYN[fn];return fn+'('+f.p.map((t,i)=>i===cur?'<b>'+t+'</b>':t).join(' ; ')+')';}
+function tipShow(fn,el){const f=SYN[fn];if(!f)return;const t=document.getElementById('tip');t.innerHTML='<span class="s">'+synHTML(fn,-1)+'</span>'+f.d+'<br>Beispiel: <code>'+f.x+'</code>';t.style.display='block';
+ const r=el.getBoundingClientRect();let x=r.left,y=r.bottom+8;t.style.left=Math.min(x,innerWidth-t.offsetWidth-8)+'px';if(y+t.offsetHeight>innerHeight)y=r.top-t.offsetHeight-8;t.style.top=y+'px';}
+function tipHide(){document.getElementById('tip').style.display='none';}
+document.querySelectorAll('[data-fn]').forEach(b=>{b.addEventListener('mouseenter',()=>tipShow(b.dataset.fn,b));b.addEventListener('mouseleave',tipHide);
+ let tt=null;b.addEventListener('touchstart',()=>{tt=setTimeout(()=>{tipShow(b.dataset.fn,b);b.dataset.lp=Date.now();},450);},{passive:true});
+ b.addEventListener('touchmove',()=>clearTimeout(tt),{passive:true});b.addEventListener('touchcancel',()=>clearTimeout(tt),{passive:true});
+ b.addEventListener('touchend',e=>{clearTimeout(tt);if(b.dataset.lp&&Date.now()-b.dataset.lp<1500){e.preventDefault();b.dataset.lp='';setTimeout(tipHide,1800);}},{passive:false});});
+function synUpdate(){const box=document.getElementById('syn');const v=IN.value,p=IN.selectionStart==null?v.length:IN.selectionStart;
+ if(!v.trim().startsWith('=')){box.style.visibility='hidden';return;}
+ const st=[];const pre=v.slice(0,p);for(let i=0;i<pre.length;i++){const ch=pre[i];if(ch==='('){const m=pre.slice(0,i).match(/([A-ZÄÖÜ]+)$/i);st.push({fn:m?m[1].toUpperCase():'',n:0});}else if(ch===')')st.pop();else if(ch===';'&&st.length)st[st.length-1].n++;}
+ const top=[...st].reverse().find(f=>SYN[f.fn]&&SYN[f.fn].p.length);if(!top||acList.length){box.style.visibility='hidden';return;}
+ box.innerHTML=synHTML(top.fn,Math.min(top.n,SYN[top.fn].p.length-1));box.style.visibility='visible';}
+const ACF=[['ZUFALLSZAHL','ZUFALLSZAHL()','Kommazahl zwischen 0 und 1',4],['ZUFALLSBEREICH','ZUFALLSBEREICH(','ganze Zahl von … bis …',5],['WENN','WENN(','Bedingung;dann;sonst',7],['ZÄHLENWENN','ZÄHLENWENN(','Bereich;Wert – zählt',8]];
+let acList=[],acI=0,acW=null;
+function acUpdate(){const box=document.getElementById('ac');const v=IN.value,p=IN.selectionStart==null?v.length:IN.selectionStart;
+ if(!v.trim().startsWith('=')||LV[L].text){acHide();return;}
+ const m=v.slice(0,p).match(/(^|[^A-ZÄÖÜ0-9$])([A-ZÄÖÜ]+)$/i);if(!m){acHide();return;}
+ const w=m[2].toUpperCase();const lv=LV[L];
+ acList=ACF.filter(f=>(lv.bonus||L>=f[3])&&f[0].startsWith(w)&&f[0]!==w);
+ if(!acList.length||(w.length===1&&/[A-G]/.test(w)&&!acList.length)){acHide();return;}
+ acW={start:p-m[2].length,end:p};acI=0;
+ box.innerHTML=acList.map((f,i)=>`<div onmouseenter="tipShow('${f[0]}',this)" onmouseleave="tipHide()" class="${i===acI?'on':''}" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="acPick(${i})"><b>${f[1]}</b><span>${f[2]}</span></div>`).join('');box.style.display='block';}
+function acHide(){tipHide&&tipHide();const b=document.getElementById('ac');if(b)b.style.display='none';acList=[];}
+function acPick(i){setTimeout(synUpdate,0);const f=acList[i];if(!f||!acW)return;const v=IN.value;IN.value=v.slice(0,acW.start)+f[1]+v.slice(acW.end);caret=acW.start+f[1].length;IN.focus();IN.setSelectionRange(caret,caret);editing=true;acHide();live();}
+function acMove(d){acI=(acI+d+acList.length)%acList.length;[...document.querySelectorAll('#ac div')].forEach((el,i)=>el.classList.toggle('on',i===acI));}
+let lastTap={c:null,t:0};
+document.getElementById('g').addEventListener('touchend',e=>{const td=e.target.closest('td');if(!td||!td.getAttribute('onclick'))return;
+ const c=td.getAttribute('onclick').match(/'([A-G]\d+)'/)[1],now=Date.now();
+ if(lastTap.c===c&&now-lastTap.t<400){e.preventDefault();dbl(c);lastTap={c:null,t:0};}else lastTap={c,t:now};},{passive:false});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.activeElement!==IN&&solved.has(L)&&L<LV.length-1){e.preventDefault();go(L+1);return;}
+ const ae=document.activeElement, typing=ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA'||ae.isContentEditable);
+ if(typing||e.ctrlKey||e.metaKey||e.altKey||LV[L].intro||!sel)return;
+ if(e.key==='F2'||e.key==='Enter'){e.preventDefault();dbl(sel);return;}
+ if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();clearCell();return;}
+ if(e.key.length===1){e.preventDefault();IN.value=e.key;IN.focus();IN.setSelectionRange(1,1);caret=1;editing=true;live();acUpdate();synUpdate();document.getElementById('g').classList.toggle('editf',IN.value.trim().startsWith('='));}});
+function nb(c,dc,dr){const[col,r]=rc(c);const ci=Math.min(COLS.length-1,Math.max(0,COLS.indexOf(col)+dc)),ri=Math.min(ROWS-1,Math.max(1,r+dr));return COLS[ci]+ri;}
+IN.addEventListener('keydown',e=>{
+ if(acList.length){if(e.key==='ArrowDown'){e.preventDefault();acMove(1);return;}if(e.key==='ArrowUp'){e.preventDefault();acMove(-1);return;}if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();acPick(acI);return;}if(e.key==='Escape'){acHide();return;}}
+ if(e.key==='Enter'){e.preventDefault();if(!editing&&solved.has(L)&&L<LV.length-1&&document.getElementById('fb').classList.contains('ok')){go(L+1);IN.focus();return;}enter();return;}
+ if(e.key==='Tab'){e.preventDefault();if(editing)enter();pick(nb(sel,e.shiftKey?-1:1,0));IN.focus();return;}
+ const mv={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+ if(mv&&!editing){e.preventDefault();pick(nb(sel,mv[0],mv[1]));IN.focus();IN.select();}
+});
+function live(){const td=document.querySelector(`#g td[onclick="cellClick('${sel}')"]`);if(td){td.textContent=IN.value;const k=document.createElement('span');k.className='cur';td.appendChild(k);td.classList.add('live');}}
+IN.addEventListener('input',()=>{editing=true;acUpdate();synUpdate();caret=IN.selectionStart;live();document.getElementById('g').classList.toggle('editf',IN.value.trim().startsWith('='));});
+['keyup','click','blur'].forEach(ev=>IN.addEventListener(ev,()=>{if(IN.selectionStart!=null)caret=IN.selectionStart;if(ev!=='blur')synUpdate();}));
+go(0);
+</script></body></html>
