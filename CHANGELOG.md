@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-11.4
+**Mathe 9**
+- Beweispuzzle Mitternachtsformel: neue Fassung aus dem Fachprojekt übernommen – Wurzelzeichen als Grafik (sauber auf allen Geräten), Klammern und Formelsatz überarbeitet, Kartenbuchstaben A–G wie auf AB E (erscheinen nach dem Lösen), Merke mit Reihenfolge G – D – B – C – E – A – F, a, b, c farbig markiert. Auf iPhone, iPad hoch/quer, Android und Laptop geprüft.
+
 ## 2026-12-11.3
 **Neu: Bereich Technik-Team** (`/tools/technik/`, nicht auf der Startseite verlinkt, nur über Link/QR-Code)
 - Startseite mit Technik-Trainer Licht & Ton, M32-Grundkurs, „Fehler finden“ und Sicherheitsregeln; Leiste zum Wechseln oben.
