@@ -7,6 +7,6 @@
 
 KI-generiert und vom Autor erstellt sind: Logo, Banner, die Illustrationen im Ziegenproblem (Ziege, Auto) und die Illustrationen von Würfelkäfig und Spielbrett in Chuck-a-Luck.
 
-Verlinkt (nicht eingebunden) werden: ISB Bayern (Abituraufgaben), abiturloesung.de (Lösungen), geogebra.org, singingbanana.com (Würfel nach James Grime).
+Verlinkt (nicht eingebunden) werden: ISB Bayern (Abituraufgaben), abiturloesung.de und serlo.org (Lösungen), geogebra.org, singingbanana.com (Würfel nach James Grime).
 Der Abitur-Katalog enthält nur eigene Kurzbeschreibungen der Aufgaben, keine Aufgabentexte.
 Angaben zum Lambacher Schweizer (Kapitel, Abschnitte, Seiten) dienen nur der Orientierung; „Lambacher Schweizer“ ist ein Titel des Ernst Klett Verlags. Dieses Angebot steht in keiner Verbindung zum Verlag.
