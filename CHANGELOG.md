@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-10.8
+**Abitur-Katalog**
+- Runder Knopf „↑ Zum Seitenanfang“ unten rechts; erscheint erst nach etwas Scrollen (lange Listen, „alle“ pro Seite).
+
 ## 2026-12-10.7
 **Abitur-Katalog**
 - Neuer Filter „Aufgabentyp (Operator)“ unter „Weitere Filter“: Begründen und Zeigen (≈ K1, 287 Teilaufgaben), Skizzieren und Zeichnen (≈ K4, 85), Deuten, Beschreiben, Beurteilen (≈ K3/K6, 97), Rechnen und Bestimmen (≈ K5, 652). Grundlage ist der Operator aus der Angabe, keine Schätzung; Aufgaben mit mehreren Operatoren zählen zu mehreren Typen. Filter wird im teilbaren Link mitgegeben.
