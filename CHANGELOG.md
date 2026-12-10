@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-11.3
+**Mathe 9**
+- Beweispuzzle Mitternachtsformel: neue Fassung aus dem Fachprojekt übernommen – Wurzelzeichen als Grafik (sauber auf allen Geräten), Klammern und Formelsatz überarbeitet, Kartenbuchstaben A–G wie auf AB E (erscheinen nach dem Lösen), Merke mit Reihenfolge G – D – B – C – E – A – F, a, b, c farbig markiert. Auf iPhone, iPad hoch/quer, Android und Laptop geprüft.
+
 ## 2026-12-11.2
 **Abitur-Katalog**
 - Ausdruck „Mein Fortschritt“: Noch nicht eingeschätzte Felder zeigen drei blasse graue Smileys zum Ankreuzen von Hand (statt „–“). Eingeschätzte Felder wie bisher mit Wort und Farbe. Weiterhin alle 13 Jahrgänge auf einer Seite A4 quer.
