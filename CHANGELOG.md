@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-10.9
+**Abitur-Katalog**
+- „Mein Fortschritt“ drucken / als PDF: Querformat, kompakt – alle 13 Jahrgänge auf einer Seite. Ohne Erklärtexte und grauen Hintergrund, kurze Kopfzeile (Jahrgänge, Datum, Legende). Pro Feld nur die gewählte Einschätzung mit Wort („🙂 sicher“), farbig hinterlegt; leere Felder „–“.
+- Hinweis am Knopf: am Computer Ziel „Als PDF speichern“ wählen (sonst wartet der Dialog evtl. auf den Drucker).
+
 ## 2026-12-10.8
 **Abitur-Katalog**
 - Runder Knopf „↑ Zum Seitenanfang“ unten rechts; erscheint erst nach etwas Scrollen (lange Listen, „alle“ pro Seite).
