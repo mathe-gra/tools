@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-11.1
+**Abitur-Katalog**
+- Einschätzungs-Knopf am Zeilenende dezenter: ohne Rahmen, kleiner (Tippfläche bleibt groß genug); noch nicht eingeschätzt = grauer Smiley statt Kreis.
+- Spaltenkopf „Ich“ heißt jetzt „Mein Stand“ (wie der Filter), Tooltip erklärt das Tippen.
+
 ## 2026-12-10.10
 **Abitur-Katalog**
 - Eigene Einschätzung je **Teilaufgabe**: runder Knopf am Zeilenende (tippen wechselt ○ → 🙂 → 😐 → 🙁 → ○). Gleiche Teil-A-Aufgaben beider Gruppen zählen gemeinsam. Gespeichert nur im Browser (`abiTask`).
