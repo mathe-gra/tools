@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-10.5
+**Abitur-Katalog**
+- „Angabe“ springt im ISB-PDF zur Seite der Aufgabengruppe (`#page=`, am Computer); die Seitenzahl steht im Link („Angabe S. 6“), da Safari am iPad die Sprungmarke oft ignoriert. Seiten aus allen 26 ISB-PDFs ermittelt.
+- Link „‹ Übersicht“ oben zurück zur Jahrgangsseite.
+- Mein Fortschritt: Tabellenkopf und Spalte „Jahr | Teil“ bleiben beim Scrollen stehen; Export „Drucken / als PDF“ mit Auswahl der Jahrgänge von–bis.
+- Hinweis-Dialog nennt Google Analytics bei abiturloesung.de (laut deren Datenschutzerklärung).
+
 ## 2026-12-10.4
 **Neu**
 - Jede Karte zeigt die LehrplanPLUS-Zuordnung (z. B. „LP 10 · LB 2“, Lernbereich als Tooltip) und den Zweck (Entdecken · Üben · Prüfen · Nachschlagen).
