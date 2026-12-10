@@ -1,0 +1,41 @@
+# Änderungsprotokoll – mathe-gra.github.io/tools
+
+Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
+
+## 2026-12-10.4
+**Neu**
+- Jede Karte zeigt die LehrplanPLUS-Zuordnung (z. B. „LP 10 · LB 2“, Lernbereich als Tooltip) und den Zweck (Entdecken · Üben · Prüfen · Nachschlagen).
+- Jahrgangsseiten: Filter nach Zweck. Die GeoGebra-Selbsttests in Mathe 9 sind als „Üben“ eingeordnet (unbegrenzte Aufgaben, Level, Hilfe).
+- Build bricht ab, wenn einem Tool die Lehrplan-Zuordnung fehlt.
+
+## 2026-12-10.3
+**Korrigiert**
+- Abitur-Katalog: Hinweis-Dialog in Oberstufen-Anrede („Sie verlassen diese Seite“).
+- Regel festgehalten: 5–11 „du“, Oberstufe „Sie“.
+
+## 2026-12-10.2
+**Geändert**
+- Abitur-Katalog: „Angabe“ öffnet jetzt das amtliche ISB-PDF (Prüfungsteil A bzw. B, alle 13 Jahrgänge, 964 Teilaufgaben) statt der Kopie auf abiturloesung.de. „Lösung“ führt weiter direkt zur Aufgabe auf abiturloesung.de.
+- Abitur-Katalog: Vor dem ersten externen Link erscheint ein Hinweis (ISB amtlich / abiturloesung.de privat, Datenschutz des Anbieters) mit Haken „Verstanden“; danach nicht mehr.
+- Datenschutzseite: gespeicherte Bestätigung des Hinweises ergänzt.
+
+## 2026-12-10.1
+**Neu**
+- Mathe 9, II.5: Beweispuzzle Mitternachtsformel (eigenes HTML-Tool nach AB E, Ziehen/Pfeile, zwei Niveaus, Merke mit Diskriminante).
+
+**Geändert (Phase 0 laut Produktplan)**
+- GeoGebra-Seiten: Skalierung an Bildschirmbreite/-höhe, Neuberechnung beim Drehen.
+- Rückweg: Home-Bildschirm-Verknüpfung öffnet in Safari (Manifest ohne `standalone`).
+- Fußzeile gekürzt, Kontraste ≥ 4,5:1, größere Tippflächen, Fokus-Stil, kompakter Kopf auf kleinen Bildschirmen, Tipp-Box nur auf der Startseite.
+- Eigene 404-Seite; Abzeichen „neu“ überdeckt keine Titel mehr (Handy).
+- Automatische Prüfung bei jedem Build (Links, Fehler, externe Verbindungen, Überlauf, Rückweg).
+- Build-ID, `version.txt`, dieses Änderungsprotokoll; „Stand“ = letzte inhaltliche Änderung.
+- Abitur-Katalog 2025 gegen ISB-Angabe geprüft: 100 BE korrekt (Teil B ab 2025 um 20 BE gekürzt, ISB-Kontaktbrief 2024); keine Datenänderung.
+
+## bis 2026-12-09 (Rückblick)
+- Mathe 9, Kap. II: fünf GeoGebra-Selbsttests, Laden erst nach Klick.
+- Mathe 10, Kap. II: sechs Tools, GeoGebra-Varianten nach Klick plus .ggb-Download; Ziegenproblem mit neuen Bildern.
+- Mathe 12 (II.1, II.3, III.1) und Mathe 13; Abitur-Katalog Bayern 2014–2026 in 12 und 13.
+- Datenschutz- und Lizenzseite (CC BY-SA 4.0), Bestandteile Dritter dokumentiert.
+- Schriften lokal eingebunden, keine Verbindung zu Google.
+- Fach-Symbole und -Farben aus dem Logo.
