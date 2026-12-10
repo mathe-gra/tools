@@ -2,6 +2,29 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-10.8
+**Abitur-Katalog**
+- Runder Knopf „↑ Zum Seitenanfang“ unten rechts; erscheint erst nach etwas Scrollen (lange Listen, „alle“ pro Seite).
+
+## 2026-12-10.7
+**Abitur-Katalog**
+- Neuer Filter „Aufgabentyp (Operator)“ unter „Weitere Filter“: Begründen und Zeigen (≈ K1, 287 Teilaufgaben), Skizzieren und Zeichnen (≈ K4, 85), Deuten, Beschreiben, Beurteilen (≈ K3/K6, 97), Rechnen und Bestimmen (≈ K5, 652). Grundlage ist der Operator aus der Angabe, keine Schätzung; Aufgaben mit mehreren Operatoren zählen zu mehreren Typen. Filter wird im teilbaren Link mitgegeben.
+
+## 2026-12-10.6
+**Abitur-Katalog**
+- Neben „Lösung“ (abiturloesung.de) jetzt auch „serlo ↗“: ausführliche Lösungen mit Erklärungen auf serlo.org (gemeinnützig, CC BY-SA), je Aufgabengruppe, 2014–2026. Alle 149 Seiten automatisch geprüft (erreichbar, Lösungen vorhanden); einzige Lücke: 2014 Geometrie B II (auf serlo leer, daher kein Link). Hinweis-Dialog, Datenschutz- und Lizenzseite ergänzt.
+- 🙂 😐 🙁 vor einer Aufgabe zeigt die eigene Einschätzung aus „Mein Fortschritt“; neuer Filter „Mein Stand“ (z. B. nur 🙁-Aufgaben oder noch nicht eingeschätzte).
+- Knopf „KI-Frage ⧉“ je Aufgabe: kopiert einen Tutor-Text (Hinweise statt Lösung, Rechenweg prüfen lassen) mit Aufgabe und ISB-Link; Hinweis auf schulisch freigegebene KI und keine persönlichen Daten.
+- Jahrgang-Auswahl zeigt G8 / G9 („2026 (G9, neues Format)“).
+- Merkliste-Knopf erklärt per Tooltip, wo man kopiert und leert.
+
+## 2026-12-10.5
+**Abitur-Katalog**
+- „Angabe“ springt im ISB-PDF zur Seite der Aufgabengruppe (`#page=`, am Computer); die Seitenzahl steht im Link („Angabe S. 6“), da Safari am iPad die Sprungmarke oft ignoriert. Seiten aus allen 26 ISB-PDFs ermittelt.
+- Link „‹ Übersicht“ oben zurück zur Jahrgangsseite.
+- Mein Fortschritt: Tabellenkopf und Spalte „Jahr | Teil“ bleiben beim Scrollen stehen; Export „Drucken / als PDF“ mit Auswahl der Jahrgänge von–bis.
+- Hinweis-Dialog nennt Google Analytics bei abiturloesung.de (laut deren Datenschutzerklärung).
+
 ## 2026-12-10.4
 **Neu**
 - Jede Karte zeigt die LehrplanPLUS-Zuordnung (z. B. „LP 10 · LB 2“, Lernbereich als Tooltip) und den Zweck (Entdecken · Üben · Prüfen · Nachschlagen).
