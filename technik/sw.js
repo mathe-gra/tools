@@ -1,0 +1,8 @@
+// Offline-Speicher Technik-Team – wird von build_site.py erzeugt (Build 2026-12-11.3)
+const CACHE='khg-technik-2026-12-11.3-4d020294';
+const FILES=["./", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "index.html", "m32.html", "manifest.webmanifest", "mzh.jpg", "trainer.html", "../fonts/fonts.css", "../fonts/barlow-condensed-latin-600-normal.woff2", "../fonts/barlow-condensed-latin-700-normal.woff2", "../fonts/barlow-condensed-latin-ext-600-normal.woff2", "../fonts/barlow-condensed-latin-ext-700-normal.woff2", "../fonts/barlow-latin-400-normal.woff2", "../fonts/barlow-latin-600-normal.woff2", "../fonts/barlow-latin-700-normal.woff2", "../fonts/barlow-latin-ext-400-normal.woff2", "../fonts/barlow-latin-ext-600-normal.woff2", "../fonts/barlow-latin-ext-700-normal.woff2"];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('khg-technik-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
+ if(r.mode==='navigate'){e.respondWith(fetch(r).then(res=>{const c=res.clone();caches.open(CACHE).then(x=>x.put(r,c));return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match('./'))));return}
+ e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{const c=res.clone();caches.open(CACHE).then(x=>x.put(r,c));return res})))});

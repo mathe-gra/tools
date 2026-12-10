@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M32-Grundkurs</title>
+<style>
+/* VOICE: geduldiger Tontechniker, der am Pult danebensteht.
+   IDEA: die Oberfläche eines Digitalpults – Kanalzüge, LCD-Beschriftung, Pegel-LEDs, pinkes Gaffa.
+   PICTURE: ein bedienbares, vereinfachtes M32 als Arbeitsfläche jeder Aufgabe.
+   COLOUR+TYPE: Pult-Anthrazit, Midas-Gelbgrün für Pegel, Gaffa-Pink; Barlow Condensed + Barlow.
+   LAYOUT: Titel, Lektionsleiste, darunter Erklärung + Aufgabe + Pult; schmal untereinander. */
+:root{color-scheme:light dark;--bg:light-dark(#f2f0ec,#131217);--case:light-dark(#fff,#1e1d24);--ink:light-dark(#17161b,#f1eff4);--mute:light-dark(#5e5b66,#a9a5b3);--line:light-dark(#d8d4cd,#36343e);--tape:light-dark(#c4006a,#ff4fa3);--tapeink:#fff;--ok:light-dark(#0a7a3d,#45d989);--bad:light-dark(#b8232a,#ff7676);--well:light-dark(#ebe8e2,#16151b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--tape);outline-offset:2px}
+.band{padding:clamp(20px,3.5vw,44px) max(4vw,14px)}.wrap{max-width:1100px;margin:0 auto}
+@media(min-width:1400px){.wrap{max-width:1600px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#17161b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KHG Technik">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>.appnav{position:sticky;top:0;z-index:30;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px max(4vw,10px);background:#17161b;font:600 15px Barlow,system-ui,sans-serif}.appnav::-webkit-scrollbar{display:none}.appnav a{flex:none;color:#f1eff4;text-decoration:none;padding:8px 12px;border-radius:9px;min-height:28px;display:flex;align-items:center}.appnav a[aria-current=page]{background:#c4006a;color:#fff}.appnav a:focus-visible{outline:3px solid #ff4fa3;outline-offset:1px}.refnav{top:46px!important}.simL,.lgrid.has .lL{top:56px!important}@media print{.appnav{display:none}}</style>
+<meta name="build" content="2026-12-11.3">
+</head>
+<body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
+<nav class="appnav" aria-label="Bereiche"><a href="index.html">Start</a><a href="trainer.html">Trainer</a><a href="m32.html" aria-current="page">M32-Kurs</a><a href="trainer.html#fehler">Fehler finden</a><a href="trainer.html#regeln">Sicherheit</a></nav>
+
+<style>
+header.band{padding-bottom:10px}
+h1{font-size:clamp(34px,5vw,50px)}h1 span{background:var(--tape);color:var(--tapeink);padding:0 .18em;display:inline-block;transform:rotate(-1.5deg)}
+.sub{color:var(--mute);margin:6px 0 0}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 8px}
+.ls{flex:none;min-height:48px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--case);font-weight:600;display:flex;gap:8px;align-items:center}
+.ls b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:14px}
+.ls.cur{border-color:var(--tape)}.ls.done b{background:var(--ok)}.ls.lock{opacity:.45;cursor:not-allowed}
+</style>
+<header class="band"><div class="wrap">
+ <h1>M32-Grundkurs <span>Midas</span></h1>
+ <p class="sub">Für Neue im Technik-Team: das Mischpult der Mehrzweckhalle Schritt für Schritt – mit einem vereinfachten M32 zum Ausprobieren.</p>
+ <nav class="strip" id="strip" aria-label="Lektionen"></nav>
+</div></header>
+
+<style>
+main.band{padding-top:6px}
+.card{background:var(--case);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px)}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.head h2{font-size:clamp(26px,3.6vw,34px)}
+.prog{display:flex;gap:5px;align-items:center;color:var(--mute);font-size:14px}.prog i{width:12px;height:12px;border-radius:50%;background:var(--line)}.prog i.on{background:var(--ok)}
+.learn{margin:0 0 16px;padding:14px 16px;border-radius:12px;background:var(--well);max-width:80ch}
+.learn ul{margin:6px 0 0;padding-left:1.2em}.learn li{margin:3px 0}
+.story{padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--tape) 8%,var(--case));border:1px solid color-mix(in srgb,var(--tape) 35%,var(--line));margin:0 0 10px;max-width:75ch}
+.story b{display:block;font:700 15px "Barlow Condensed",sans-serif;color:var(--tape);margin-bottom:2px}
+details.learn summary{cursor:pointer;font-weight:600}
+@media(min-width:1500px){.lgrid.has{display:grid;grid-template-columns:minmax(320px,400px) minmax(0,1fr);gap:20px;align-items:start}.lgrid.has .lL{position:sticky;top:12px}.lgrid.has #con .m32{margin-top:0}}
+.q{font-size:19px;font-weight:600;margin:0 0 12px;max-width:66ch}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.opt{min-height:52px;text-align:left;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg)}
+.opt.good{border-color:var(--ok)}.opt.wrong{border-color:var(--bad);text-decoration:line-through;opacity:.8}
+.fb{margin:14px 0 0;padding:12px 14px;border-radius:10px;border-left:6px solid var(--line);background:var(--well);max-width:72ch}
+.fb.ok{border-color:var(--ok)}.fb.bad{border-color:var(--bad)}.fb.info{border-color:var(--tape)}.fb:empty{display:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.btn{min-height:46px;padding:8px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.done-box{text-align:center;padding:20px 0}.done-box h3{font-size:30px;margin-bottom:6px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;margin-top:8px}
+.nd{padding:6px 10px;border-radius:8px;background:var(--case);border:2px solid var(--line);font-weight:600;font-size:15px;line-height:1.2}.nd small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.ar{color:var(--tape);font-weight:700}
+</style>
+<style>.about{background:var(--case);border:1px solid var(--line);border-radius:14px;padding:12px clamp(16px,3vw,28px);margin:0 0 14px}.about summary{font-weight:700;cursor:pointer;padding:6px 0}.about-band{padding-top:4px!important;padding-bottom:0!important}.about h3{margin:14px 0 4px;font-size:16px}.about ul{margin:4px 0;padding-left:1.2em}.about li{margin:3px 0}.about p{margin:4px 0;color:var(--mute)}</style><div class="band about-band"><div class="wrap"><details class="about" id="about"><summary>Überblick: So funktioniert's – und was du vorher brauchst</summary><h3>So funktioniert der Kurs</h3><ul>
+<li>8 Lektionen, die nacheinander freigeschaltet werden. Du übst an einem vereinfachten M32: Gain, Fader, Mute, Sends, Gruppen, Szenen.</li>
+<li>Jede Aufgabe prüft, was im Saal und auf den Monitoren ankommt. Bei einem Fehler bekommst du einen Hinweis.</li>
+<li>Dein Fortschritt bleibt nur in diesem Browser auf diesem Gerät gespeichert.</li></ul>
+<h3>Was du vorher brauchst</h3><ul>
+<li>Den Technik-Trainer, mindestens Schritte 1–4 (Stecker, Kabel, Tonweg) und am besten Schritt 9 (Ton-Simulator).</li>
+<li>Begriffe wie Gain, Fader und Mute werden in Lektion 1 und 2 erklärt.</li></ul>
+<h3>Wofür es reicht</h3><ul>
+<li>Lektionen 1–4 (Aufbau, Einpegeln, Mischen, Monitormix): Vorbereitung auf Silber.</li>
+<li>Lektionen 5–8 vertiefen: Gruppen, Szenen, Klang, Fehlersuche.</li>
+<li>Nicht im Kurs, weil fortgeschritten: USB-Aufnahme, Effekte, Routing und Patch.</li>
+<li>Das Pult im Kurs ist vereinfacht. Abgenommen wird immer am echten M32.</li></ul></details></div></div>
+<script>try{if(!localStorage.getItem('khg-m32-kurs-v1'))document.getElementById('about').open=true}catch(e){document.getElementById('about').open=true}</script>
+<main class="band"><div class="wrap"><section class="card" id="stage" aria-live="polite"></section></div></main>
+
+<style>
+.m32{margin-top:16px;background:linear-gradient(#2c2b31,#222127);color:#eeedf2;border-radius:14px;padding:12px;border:1px solid #3a3942}
+.m32 h4{font-size:17px;color:#cfd85a;margin:0 0 6px}
+.m32{display:grid;gap:10px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,.8fr);grid-template-areas:"cs disp fn" "layL ins ins" "rt rt mn" "outs outs outs"}
+#con{container-type:inline-size}
+@container (min-width:860px){.m32{grid-template-columns:150px minmax(0,1fr) 170px 120px;grid-template-areas:"cs cs disp fn" "layL ins rt mn" "outs outs outs outs"}}
+@container (max-width:640px){.m32{grid-template-columns:minmax(0,1fr);grid-template-areas:"disp" "cs" "fn" "layL" "ins" "rt" "mn" "outs"}}
+.cs{grid-area:cs}.disp{grid-area:disp}.fn{grid-area:fn}.layL{grid-area:layL;display:flex;flex-direction:column;gap:6px}.ins{grid-area:ins}.rt{grid-area:rt}.mn{grid-area:mn}.outs{grid-area:outs;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+@container (max-width:859px){.layL{flex-direction:row;flex-wrap:wrap;align-items:center}}
+.sec{font-size:12px;letter-spacing:.02em;color:#cfd85a;margin:8px 0 2px;font-weight:600}
+.scr{background:#0d1f2b;border:2px solid #4b4955;border-radius:8px;padding:12px;color:#cfeaff;height:100%}
+.scr .sh{font:700 26px "Barlow Condensed",sans-serif;color:#fff}.scr .sm{font-size:13px;color:#8fb3c9;margin-top:6px}
+.klang{margin-top:8px;padding:6px 8px;border-radius:6px;background:#1c3a4d;font-weight:600}
+.lcd.cdyn{background:#2b1a0d;color:#ffcf8a}.lcd.ccond{background:#1a2b10;color:#c6f08a}.lcd.cfunk{background:#0d1f2b}.lcd.cline{background:#25132b;color:#f0b8ff}
+.rt input,.mn input{width:100%;height:34px;accent-color:#cfd85a}
+.mn .lcd{background:#3a2d0a;color:#ffe08a}
+.pane{background:#19181d;border:1px solid #3a3942;border-radius:10px;padding:10px}
+.k{min-height:44px;min-width:44px;padding:6px 12px;border-radius:8px;border:2px solid #4b4955;background:#34333b;color:#eeedf2;font-weight:600;font-size:15px}
+.k.on{border-color:#cfd85a;background:#4a4f1c}.k.red.on{border-color:#ff6b6b;background:#6e1f24}.k.sel{border-color:#ff4fa3;background:#5b1d3c}
+.k.flash{animation:fl 1s infinite}@keyframes fl{50%{border-color:#fff}}
+.lcd{font:700 15px "Barlow Condensed",sans-serif;background:#0d1f2b;color:#9fe0ff;border-radius:6px;padding:4px 6px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mtr{height:10px;border-radius:5px;background:#3a3942;overflow:hidden;margin:6px 0}.mtr i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3ee07a 0 65%,#f5d142 65% 90%,#ff4d4d 90%)}
+.mtr.big{height:16px}
+.lbl{font-size:13px;color:#b8b4c2}
+.gr{display:grid;grid-template-columns:7em 1fr 3.4em;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.gr input,.st input{width:100%;height:34px;accent-color:#cfd85a}
+.gr output{text-align:right;font-variant-numeric:tabular-nums}
+.strips{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+@container (min-width:560px){.strips{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.st{background:#19181d;border:1px solid #3a3942;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.st.sof{border-color:#ff4fa3}
+.st .bt{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.st .k{min-width:0;padding:4px;font-size:14px}
+.st .v{font-size:13px;color:#b8b4c2;text-align:center;font-variant-numeric:tabular-nums}
+.lay{display:flex;gap:6px;flex-wrap:wrap}
+
+.who{font-size:13px;color:#b8b4c2;min-height:1.4em}
+.sofbar{margin-top:8px;padding:6px 10px;border-radius:8px;background:#5b1d3c;color:#fff;font-weight:600;font-size:14px}
+</style>
+
+<style>
+footer.band{padding-top:0;color:var(--mute);font-size:14px}
+label.t{display:flex;gap:8px;align-items:center;min-height:44px}label.t input{width:22px;height:22px;accent-color:var(--tape)}
+.dlg{margin-top:10px;padding:12px;border-radius:10px;background:var(--well)}
+#helpBtn{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:20;min-height:52px;padding:8px 18px;border-radius:26px;border:0;background:var(--tape);color:var(--tapeink);font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#help{position:fixed;right:12px;bottom:76px;z-index:21;width:min(440px,calc(100vw - 24px));max-height:min(72vh,640px);overflow:auto;background:var(--case);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+#help[hidden]{display:none}#help form{display:flex;gap:8px}
+#help input{flex:1;font:16px Barlow,sans-serif;min-height:46px;padding:6px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.qs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.qs button{min-height:36px;padding:4px 10px;border-radius:18px;border:1px solid var(--line);background:var(--bg);font-size:14px}
+.lex{margin-top:12px;padding:12px;border-radius:10px;background:var(--well)}.lex h4{font-size:19px;margin-bottom:4px}.lex p{margin:0}
+.ai{margin-top:12px;padding:12px;border-radius:10px;border-left:6px solid var(--tape);background:var(--well);white-space:pre-wrap}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+</style>
+<footer class="band"><div class="wrap">
+ <div class="row" style="justify-content:space-between"><label class="t"><input type="checkbox" id="teach"> Lehrkraft: alle Lektionen freischalten</label><button class="btn ghost" id="reset">Fortschritt zurücksetzen</button></div>
+ <div id="dlg"></div>
+ <p>Vereinfachtes Modell: 8 statt 16 Fader pro Ebene, nur ein Monitor-Bus, ein DCA, eine Mute Group. Bedienlogik wie am echten M32 (Select, Gain, 48V, Low Cut, Sends on Fader, DCA, Mute Groups). Fortschritt nur in diesem Browser gespeichert.</p>
+</div></footer>
+
+<button id="helpBtn" aria-expanded="false" aria-controls="help">? Nachfragen</button>
+<section id="help" hidden aria-label="Nachfragen">
+ <div class="row" style="margin:0;justify-content:space-between"><h3 style="font-size:22px">Nachfragen</h3><button class="btn ghost" id="helpX" style="min-height:40px;padding:4px 12px">Schließen</button></div>
+ <form id="helpF"><input id="helpQ" type="text" placeholder="z. B. Was ist ein DCA?" autocomplete="off" aria-label="Frage"><button class="btn" type="submit">Fragen</button></form>
+ <div class="qs" id="helpQs"></div><div id="helpOut" aria-live="polite"></div>
+ <p class="note" id="aiNote">Antworten kommen aus dem eingebauten M32-Lexikon.</p>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+/* ---------- Modell ---------- */
+const CH=[null,['Headset 1','funk',-30],['Headset 2','funk',-30],['Headset 3','funk',-30],['Headset 4','funk',-30],['Funk Hand','funk',-30],['Gesang','dyn',-48],['Chor L','cond',-44],['Chor R','cond',-44],['Gitarre DI','line',-34],['Keys L','line',-24],['Keys R','line',-24],['Kick','dyn',-38],['Snare','dyn',-40],['Overhead','cond',-46],['Laptop L','line',-20],['Laptop R','line',-20]];
+const UNITY=75;
+function base(){const s={sel:6,layer:'A',right:'dca',bus1:false,sof:false,mg1:false,dca1:UNITY,busm:UNITY,main:UNITY,ch:[null],knack:0};
+ for(let i=1;i<=16;i++){const[,t,b]=CH[i];s.ch.push({gain:-12-b,p48:t==='cond',lc:t!=='line'&&i!==12,mute:false,f:UNITY,send:0,eq:{l:0,m:0,h:0},comp:false})}return s}
+const lvl=(s,i)=>{const c=s.ch[i],t=CH[i][1];if(t==='cond'&&!c.p48)return-99;return CH[i][2]+c.gain};
+const passes=(s,i)=>lvl(s,i)>-60&&!s.ch[i].mute&&!(s.mg1&&i<=4);
+const inSaal=(s,i)=>passes(s,i)&&s.ch[i].f>0&&(i>4||s.dca1>0)&&s.main>0;
+const inMon=(s,i)=>passes(s,i)&&s.ch[i].send>0&&s.busm>0;
+const pct=d=>Math.max(0,Math.min(100,(d+60)/60*100));
+const db=f=>f===0?'−∞':(f-UNITY)/2.5>0?'+'+((f-UNITY)/2.5).toFixed(0)+' dB':((f-UNITY)/2.5).toFixed(0)+' dB';
+const good=s=>i=>{const l=lvl(s,i);return l>=-24&&l<=-3};
+
+/* ---------- Pult-Ansicht ---------- */
+function con(s,t){const sel=s.sel,c=s.ch[sel],L=lvl(s,sel),off=s.layer==='A'?0:8,showSend=s.sof&&s.bus1;
+ const strip=i=>{const k=s.ch[i],v=showSend?k.send:k.f;return`<div class="st${showSend?' sof':''}"><div class="lcd c${CH[i][1]}">${i}<br>${esc(CH[i][0])}</div><div class="mtr"><i style="width:${pct(lvl(s,i))}%"></i></div>
+  <div class="bt"><button class="k${s.sel===i?' sel':''}" data-a="sel" data-v="${i}">Sel</button><button class="k red${k.mute?' on':''}" data-a="mute" data-v="${i}">Mute</button></div>
+  <input type="range" min="0" max="100" step="5" value="${v}" data-r="f" data-v="${i}" aria-label="${showSend?'Send Bus 1':'Fader'} Kanal ${i}"><div class="v" id="v${i}">${showSend?'Send '+db(v):db(v)}</div></div>`};
+ const saal=[],mon=[],clip=[];for(let i=1;i<=16;i++){if(inSaal(s,i))saal.push(CH[i][0]);if(inMon(s,i))mon.push(CH[i][0]);if(lvl(s,i)>=0)clip.push(CH[i][0])}
+ const eq=(k,lab)=>`<div class="gr"><label for="eq${k}">${lab}</label><input id="eq${k}" type="range" min="-12" max="12" step="1" value="${c.eq[k]}" data-r="eq${k}"><output id="eq${k}o">${c.eq[k]>0?'+':''}${c.eq[k]} dB</output></div>`;
+ const klang=t&&t.sound?t.sound(s):'';
+ return`<div class="m32">
+ <div class="cs pane"><h4>Channel Strip · Kanal ${sel}</h4>
+  <div class="sec">Config / Preamp</div>
+  <div class="gr"><label for="gain">Gain</label><input id="gain" type="range" min="0" max="60" step="1" value="${c.gain}" data-r="gain"><output id="go">${c.gain} dB</output></div>
+  <div class="row" style="margin-top:4px"><button class="k${c.p48?' on':''}" data-a="p48">48V</button><button class="k${c.lc?' on':''}" data-a="lc">Low Cut</button><button class="k${c.comp?' on':''}" data-a="comp">Dyn (Komp.)</button></div>
+  <div class="sec">Equalizer</div>${eq('l','Low (Bass)')}${eq('m','Mid')}${eq('h','High (Höhen)')}</div>
+ <div class="disp"><div class="scr"><div class="sh">${esc(CH[sel][0])}</div><div class="mtr big"><i id="selm" style="width:${pct(L)}%"></i></div>
+  <div id="sell">${L<-90?'kein Signal':L>=0?'ROT – übersteuert!':L>-3?'gelb – sehr laut':L<-24?'zu leise':'Pegel gut'} (${L<-90?'—':L+' dB'})</div>
+  ${klang?`<div class="klang" id="klang">Klang: ${esc(klang)}</div>`:''}<div class="sm">Szene: Musical HP · M32</div></div></div>
+ <div class="fn pane"><h4>Funktionen</h4><div class="row" style="margin-top:0"><button class="k red${s.mg1?' on':''}" data-a="mg1">Mute Grp 1</button></div><div class="lbl">Mute Group 1 = Headsets 1–4</div>
+  <div class="row"><button class="k${s.sof?' on flash':''}" data-a="sof">Sends on Fader</button></div></div>
+ <div class="layL pane"><div class="lbl">Input-Ebene</div><button class="k${s.layer==='A'?' on':''}" data-a="layer" data-v="A">Inputs 1–8</button><button class="k${s.layer==='B'?' on':''}" data-a="layer" data-v="B">Inputs 9–16</button></div>
+ <div class="ins">${showSend?'<div class="sofbar">SENDS ON FADER aktiv: Die Kanalfader regeln gerade Monitor 1, nicht den Saal!</div>':''}<div class="strips">${Array.from({length:8},(_,k)=>strip(k+1+off)).join('')}</div></div>
+ <div class="rt pane"><div class="lbl">Ebene rechts</div><div class="lay"><button class="k${s.right==='dca'?' on':''}" data-a="right" data-v="dca">Group DCA</button><button class="k${s.right==='bus'?' on':''}" data-a="right" data-v="bus">Bus 1–8</button></div>
+  ${s.right==='dca'?`<div class="lcd" style="margin-top:8px">DCA 1<br>Headsets</div><input id="dca" type="range" min="0" max="100" step="5" value="${s.dca1}" data-r="dca" aria-label="DCA 1"><div class="v" id="dcao">${db(s.dca1)}</div>`:
+  `<div class="lcd" style="margin-top:8px">Bus 1<br>Monitor 1</div><button class="k${s.bus1?' sel':''}" data-a="bus1" style="margin:6px 0">Sel</button><input id="busm" type="range" min="0" max="100" step="5" value="${s.busm}" data-r="busm" aria-label="Bus 1 Master"><div class="v" id="busmo">${db(s.busm)}</div>`}</div>
+ <div class="mn pane"><div class="lcd">Main<br>LR</div><input id="main" type="range" min="0" max="100" step="5" value="${s.main}" data-r="main" aria-label="Main LR"><div class="v" id="maino">${db(s.main)}</div></div>
+ <div class="outs"><div class="pane"><h4>Saal (Main)</h4><div class="mtr big"><i style="width:${saal.length?75:0}%"></i></div><div class="who">${saal.length?'hörbar: '+saal.map(esc).join(', '):'still'}</div></div>
+  <div class="pane"><h4>Monitor 1 (Bühne)</h4><div class="mtr big"><i style="width:${mon.length?65:0}%"></i></div><div class="who">${mon.length?'hörbar: '+mon.map(esc).join(', '):'still'}</div></div>
+  ${clip.length?`<div class="sofbar" style="background:#6e1f24">Übersteuert (rot): ${clip.map(esc).join(', ')}</div>`:''}</div></div>`}
+
+/* ---------- Lektionen ---------- */
+const mc=(q,ok,wrong,info)=>({kind:'mc',q,info,opts:[{t:ok,ok:true},...wrong.map(([t,why])=>({t,why}))]});
+const nd=([n,sm])=>`<span class="nd">${n}${sm?`<small>${sm}</small>`:''}</span>`;
+const flow=a=>`<div class="flow">${a.map(nd).join('<span class="ar" aria-hidden="true">→</span>')}</div>`;
+const L=[
+{t:'Aufbau',learn:`<strong>So ist das M32 aufgebaut:</strong><ul><li><b>Kanalzüge links:</b> je Kanal Beschriftung (LCD), Pegel-LEDs, <b>Select</b>, Solo, <b>Mute</b> und Fader.</li><li><b>Ebenen (Layer):</b> Es gibt mehr Kanäle als Fader. Mit den Ebenen-Tasten schaltest du um, z. B. Inputs 1–16 / 17–32.</li><li><b>Kanal-Bereich oben:</b> Gain, 48V, Low Cut, EQ … gelten immer für den Kanal, dessen <b>Select</b> leuchtet.</li><li><b>Rechts:</b> DCAs, Busse (z. B. Monitore) und der <b>Main-Fader</b> (Saal).</li></ul>${flow([['Select drücken'],['Kanal-Bereich','gilt für diesen Kanal'],['Gain, 48V, Low Cut …']])}`,
+ tasks:[
+ mc('Du willst den Gain von Kanal 6 ändern. Was zuerst?','Select bei Kanal 6 drücken',[['Fader 6 hochziehen','Der Fader regelt die Lautstärke im Mix, nicht den Gain. Der Kanal-Bereich gilt für den ausgewählten Kanal.'],['Den Main-Fader bewegen','Der Main-Fader ist die Gesamtlautstärke im Saal.']],'Select = „diesen Kanal bearbeiten“.'),
+ {kind:'con',q:'Wähle Kanal 6 „Gesang“ aus.',init:s=>{s.sel=1},goal:s=>s.sel===6,hints:s=>[[s.sel===6,'Kanalzug 6','Drücke „Sel“ bei Kanal 6.']],info:'Oben im Kanal-Bereich steht jetzt „Gesang“.'},
+ {kind:'con',q:'Wähle Kanal 12 „Kick“ aus.',init:s=>{s.sel=1},goal:s=>s.sel===12,hints:s=>[[s.layer==='B','Ebenen-Tasten','Kanal 12 ist nicht auf dieser Ebene. Schalte auf „Inputs 9–16“.'],[s.sel===12,'Kanalzug 12','Drücke „Sel“ bei Kanal 12.']],info:'Findest du einen Kanal nicht, liegt er meist auf einer anderen Ebene.'},
+ mc('Wofür ist der Main-Fader (Main LR)?','Gesamtlautstärke im Saal',[['Lautstärke der Monitore','Monitore laufen über Busse, nicht über Main.'],['Eingangsverstärkung aller Mikros','Das ist pro Kanal der Gain.']],'Main LR geht bei euch über Out 15/16 zur Frequenzweiche.')]},
+{t:'Einpegeln',learn:`<strong>Einpegeln = Gain richtig einstellen</strong>, bevor gemischt wird.<ul><li>Sprechen oder Spielen lassen, so laut wie in der Show.</li><li>Gain so, dass die Anzeige meist <b>grün</b> ist, laute Stellen kurz <b>gelb</b>, <b>nie rot</b>.</li><li><b>48V</b> nur für Kondensatormikros (z. B. Chor). Vorher Kanal stummschalten, sonst knackt es.</li><li><b>Low Cut</b> bei Gesang/Sprache an: Er filtert Rumpeln und Trittschall.</li></ul>${flow([['Gain','einpegeln'],['Fader','mischen'],['Main','Saal']])}`,
+ tasks:[
+ {kind:'con',q:'Pegle Kanal 6 „Gesang“ ein: Die Anzeige soll im guten Bereich sein (nicht zu leise, nicht rot).',init:s=>{s.ch[6].gain=8;s.sel=1},goal:s=>s.sel===6&&good(s)(6),hints:s=>[[s.sel===6,'Select','Erst Kanal 6 mit „Sel“ auswählen.'],[good(s)(6),'Gain',lvl(s,6)<-24?'Gain hochdrehen, bis die Anzeige „gut“ zeigt.':'Gain runterdrehen – rot heißt übersteuert.']],info:'Gain zuerst, dann mischt man mit dem Fader.'},
+ {kind:'con',story:'Der Schulchor hat sich aufgestellt. Die Chorleiterin fragt: „Ist der Chor schon über die Anlage?“ Links hört man nichts.',q:'„Chor L“ (Kanal 7) bleibt stumm. Bring ihn zum Laufen und pegle ihn ein. Schalte vorher stumm!',init:s=>{s.ch[7].p48=false;s.ch[7].gain=10;s.sel=6},goal:s=>s.ch[7].p48&&good(s)(7)&&!s.ch[7].mute&&s.knack===0,hints:s=>[[s.sel===7,'Select','Kanal 7 auswählen.'],[s.ch[7].p48,'48V','Chor-Mikros sind Kondensatormikros: Mute an Kanal 7, dann 48V einschalten.'],[good(s)(7),'Gain','Gain einstellen, bis „gut“ angezeigt wird.'],[!s.ch[7].mute,'Mute','Am Ende Mute an Kanal 7 wieder aus.']],info:'Reihenfolge: Mute → 48V → warten → Mute aus → Gain.'},
+ {kind:'con',q:'Schalte bei Kanal 6 „Gesang“ den Low Cut ein.',init:s=>{s.ch[6].lc=false;s.sel=1},goal:s=>s.ch[6].lc,hints:s=>[[s.sel===6,'Select','Kanal 6 auswählen.'],[s.ch[6].lc,'Low Cut','Taste „Low Cut“ im Kanal-Bereich drücken.']],info:'Low Cut bei Gesang und Sprache fast immer an, bei Kick und Bass nicht.'},
+ mc('Ein Kanal zeigt rot. Was tust du?','Gain runter',[['Fader runter','Der Fader liegt hinter dem Gain. Die Verzerrung entsteht schon am Eingang.'],['Main runter','Auch dann bleibt das Signal am Eingang verzerrt.']],'Rot = Clip = Verzerrung am Eingang.')]},
+{t:'Mischen',learn:`<strong>Mischen mit Fadern und Mute.</strong><ul><li>Fader-Stellung <b>0 dB</b> („Unity“) ist der Normalwert. Von dort aus etwas lauter oder leiser.</li><li><b>Mute</b> schaltet stumm, egal wo der Fader steht.</li><li>Ganz am Schluss regelt der <b>Main LR</b> die Lautstärke im Saal.</li></ul>`,
+ tasks:[
+ {kind:'con',story:'Morgen ist Schulversammlung. Die Schulleitung möchte gleich das Funkmikro testen: „Hallo, hört man mich?“ – Stille.',q:'Mach „Funk Hand“ (Kanal 5) im Saal hörbar.',init:s=>{s.ch[5].mute=true;s.ch[5].f=0;s.main=0;s.sel=1},goal:s=>inSaal(s,5),hints:s=>[[!s.ch[5].mute,'Kanal 5','Mute an Kanal 5 aus.'],[s.ch[5].f>0,'Fader 5','Fader von Kanal 5 hoch (etwa 0 dB).'],[s.main>0,'Main','Main-Fader hoch.']],info:'Kanal: Mute aus, Fader hoch. Dann Main hoch.'},
+ mc('Was ist der Unterschied zwischen Gain und Fader?','Gain = Eingangspegel (einmal einstellen), Fader = Lautstärke im Mix',[['Kein Unterschied','Gain passt den Eingang ans Signal an, der Fader mischt.'],['Fader = Eingangspegel, Gain = Mix','Genau umgekehrt.']],'Gain stellst du einmal ein, mit dem Fader mischst du während der Show.'),
+ mc('Ein Fader steht auf „0 dB“. Was heißt das?','Normalstellung: Das Signal geht unverändert weiter',[['Der Kanal ist aus','Aus ist „−∞“ ganz unten.'],['Maximale Lautstärke','Über 0 dB geht es noch bis +10 dB.']],'Von 0 dB aus mischen: gute Auflösung, genug Reserve.')]},
+{t:'Monitormix',learn:`<strong>Monitore</strong> sind die Boxen auf der Bühne. Sie bekommen einen eigenen Mix über einen <b>Bus</b>.<ul><li>Rechts die Bus-Ebene wählen, <b>Select</b> beim Monitor-Bus drücken.</li><li><b>Sends on Fader</b> einschalten: Die Kanalfader regeln jetzt den Anteil für diesen Monitor (sie blinken bzw. sind markiert).</li><li>Gewünschte Kanäle hochziehen.</li><li><b>Danach Sends on Fader wieder aus!</b> Sonst denkt man, man mischt den Saal.</li></ul>${flow([['Bus 1 auswählen'],['Sends on Fader an'],['Kanalfader = Monitor-Anteil'],['Sends on Fader aus']])}`,
+ tasks:[
+ {kind:'con',story:'Bandprobe. Die Sängerin dreht sich zu dir: „Ich höre mich auf der Bühne überhaupt nicht!“',q:'Die Sängerin (Kanal 6) will sich auf Monitor 1 hören. Mach das – und schalte Sends on Fader danach wieder aus.',init:s=>{s.sel=1},goal:s=>s.ch[6].send>0&&s.busm>0&&!s.sof,hints:s=>[[s.right==='bus','Ebene rechts','Rechts auf „Bus 1–8“ umschalten.'],[s.bus1,'Bus 1','„Sel Bus 1“ drücken.'],[s.ch[6].send>0,'Sends on Fader','„Sends on Fader“ an, dann Fader 6 hochziehen.'],[!s.sof,'Sends on Fader','Zum Schluss „Sends on Fader“ wieder ausschalten.']],info:'Im Saal hat sich dabei nichts geändert. Nur Monitor 1 hat jetzt Gesang.'},
+ mc('Du ziehst Fader 6 hoch, im Saal ändert sich nichts, aber die Sängerin sagt, ihr Monitor wird lauter.','Sends on Fader ist noch an',[['Kanal 6 ist kaputt','Er funktioniert ja: Im Monitor wird er lauter.'],['Der Main ist zu leise','Dann wäre der ganze Saal leise.']],'Sends on Fader immer wieder ausschalten.'),
+ mc('Monitor 1 ist zu laut, im Saal ist alles gut. Was regelst du?','Den Bus-1-Master (Monitor 1)',[['Main LR','Damit wird der Saal leiser, der Monitor bleibt laut.'],['Alle Kanal-Gains','Gains ändern alles, auch den Saal.']],'Jeder Monitor-Bus hat seinen eigenen Master.')]},
+{t:'Gruppen',learn:`<strong>Mehrere Kanäle gemeinsam bedienen</strong><ul><li><b>Mute Group:</b> Ein Knopf schaltet mehrere Kanäle stumm, z. B. alle Headsets beim Szenenwechsel. Das M32 hat 6 Mute-Group-Tasten.</li><li><b>DCA:</b> Ein Fader regelt mehrere Kanäle gemeinsam lauter oder leiser. Die einzelnen Fader bleiben, wo sie sind. Das M32 hat 8 DCAs.</li></ul>`,
+ tasks:[
+ {kind:'con',story:'Musical: Licht aus, Umbau im Dunkeln. Hinter der Bühne flüstern die Darsteller – und das Publikum hört alles über die Headsets.',q:'Szenenwechsel: Schalte alle Headsets (1–4) mit einem einzigen Tastendruck stumm.',init:s=>{},goal:s=>s.mg1,hints:s=>[[s.mg1,'Mute Group','Taste „Mute Grp 1“ drücken (Headsets 1–4).']],info:'Ein Druck statt vier – und keiner wird vergessen.'},
+ {kind:'con',q:'Die Headsets sind insgesamt zu laut. Mach sie mit DCA 1 etwas leiser – aber nicht aus.',init:s=>{s.right='bus'},goal:s=>s.dca1>0&&s.dca1<=60,hints:s=>[[s.right==='dca','Ebene rechts','Rechts auf „Group DCA“ umschalten.'],[s.dca1<=60,'DCA 1','DCA-1-Fader etwas runter.'],[s.dca1>0,'DCA 1','Nicht ganz runter – dann wären alle Headsets aus.']],info:'Das Verhältnis der Headsets untereinander bleibt gleich.'},
+ mc('Was ist der Unterschied zwischen DCA und Mute Group?','DCA regelt die Lautstärke mehrerer Kanäle, Mute Group schaltet sie stumm',[['Es gibt keinen','Der DCA ist ein Fader, die Mute Group ein Schalter.'],['DCA ist für Licht','DCA ist eine Mischpult-Funktion.']],'Gut fürs Theater: Headsets auf einen DCA, Szenen-Mutes auf Mute Groups.')]},
+{t:'Szenen & App',learn:`<strong>Szenen</strong> speichern alle Einstellungen des Pults (Gains, Fader, Mutes, Routing …).<ul><li>Nach dem Soundcheck die Szene speichern, mit Datum und Veranstaltung im Namen.</li><li><b>Laden überschreibt alles!</b> Nur laden, wenn klar ist, welche Szene gerade gebraucht wird.</li><li><b>iPad-App M32-Mix:</b> Das M32 muss mit einem WLAN-Router verbunden sein, das iPad im selben WLAN.</li><li>Über einen USB-Stick kann das M32 die Show aufnehmen.</li></ul>`,
+ tasks:[
+ mc('Der Soundcheck ist fertig. Was tust du als Nächstes?','Szene speichern (mit Namen und Datum)',[['Pult ausschalten, es merkt sich das','Sicherer ist gespeichert. Sonst ist bei einem Fehler oder Absturz alles weg.'],['Szene von letzter Woche laden','Das überschreibt deinen ganzen Soundcheck!']],'Name z. B. „2026-12-12 Musical HP“.'),
+ mc('Was passiert, wenn man eine Szene lädt?','Alle Einstellungen werden durch die gespeicherten ersetzt',[['Nur die Fader ändern sich','Auch Gains, Mutes, Routing usw.'],['Nichts, bis man Main bewegt','Die Szene wirkt sofort.']],'Darum vor dem Laden fragen: Welche Szene, und ist der aktuelle Stand gespeichert?'),
+ mc('Die iPad-App findet das M32 nicht.','iPad im selben WLAN wie der Router am M32? Router eingeschaltet und angeschlossen?',[['App neu kaufen','Die App funktioniert, ihr fehlt nur die Verbindung.'],['Gain am Pult hochdrehen','Das hat mit der Netzwerkverbindung nichts zu tun.']],'Ohne Netzwerk kein Tablet – das Pult selbst funktioniert trotzdem.')]},
+{t:'Klang & Probleme',learn:`<strong>Klang einstellen – in dieser Reihenfolge:</strong>${flow([['Mikro & Position','richtig ausgerichtet?'],['Gain','nicht zu hoch'],['Low Cut','Rumpeln weg'],['EQ','wenig, gezielt'],['Kompressor','gleicht aus']])}<ul><li><b>EQ:</b> Low = Bass/Wärme, Mid = Mitten/Kern, High = Höhen/Klarheit. Lieber Störendes absenken als alles anheben.</li><li><b>Low Cut</b> gegen Rumpeln, Trittschall, Dröhnen.</li><li><b>Pfeifen</b> (Rückkopplung): zuerst Gain bzw. Lautstärke runter, Mikro richtig ausrichten. Anheben macht es schlimmer.</li><li><b>Kompressor (Dyn)</b> macht laute Stellen leiser – gut bei Rednern, die mal laut, mal leise sprechen.</li></ul>`,
+ tasks:[
+ {kind:'con',story:'Probe für das Schulmusical. Der Musiklehrer steht hinten im Saal und ruft: „Ich versteh kein Wort vom Text!“',q:'Die Sängerin (Kanal 6) klingt dumpf, wie durch ein Kissen. Mach sie klarer.',init:s=>{s.sel=1},sound:s=>{const e=s.ch[6].eq;return e.h>9?'scharf und zischelig – zu viel Höhen':e.h>=3?(e.l>3?'wieder dumpf – zu viel Bass':'klar und verständlich'):e.h<0?'noch dumpfer':'dumpf'},goal:s=>{const e=s.ch[6].eq;return s.sel===6&&e.h>=3&&e.h<=9&&e.l<=3},hints:s=>{const e=s.ch[6].eq;return[[s.sel===6,'Select','Kanal 6 auswählen.'],[e.h>=3,'EQ High','Höhen (High) um etwa +3 bis +6 dB anheben.'],[e.h<=9,'EQ High','Zu viel Höhen – zurück auf +3 bis +6 dB.'],[e.l<=3,'EQ Low','Mehr Bass macht es noch dumpfer – Low zurück auf 0.']]},info:'Dumpf = es fehlen Höhen. Ein paar dB reichen.'},
+ {kind:'con',story:'Abiturfeier. Jeder Redner legt seine Zettel aufs Pult – und jedes Mal donnert es aus den Boxen.',q:'Am Rednerpult (Kanal 5) rumpelt es laut, wenn jemand ans Pult stößt.',init:s=>{s.ch[5].lc=false;s.sel=1},sound:s=>s.ch[5].lc?'sauber, kein Rumpeln':s.ch[5].eq.l<0?'etwas weniger Rumpeln, aber noch da':'rumpelt bei jedem Stoß',goal:s=>s.ch[5].lc,hints:s=>[[s.sel===5,'Select','Kanal 5 auswählen.'],[s.ch[5].lc,'Low Cut','Low Cut einschalten – er filtert tiefes Rumpeln weg.']],info:'Low Cut ist das Werkzeug gegen Trittschall und Rumpeln – bei Sprache fast immer an.'},
+ {kind:'con',story:'Die Sängerin der Schulband hält das Mikro direkt an die Lippen, wie sie es von Konzerten kennt. Jetzt brummt jedes Wort.',q:'Die Sängerin (Kanal 6) singt ganz nah ins Mikro, jetzt dröhnt der Bass.',init:s=>{s.ch[6].lc=false;s.ch[6].eq.l=4;s.sel=1},sound:s=>{const c=s.ch[6];return c.eq.l>2?'dröhnt':c.lc||c.eq.l<=-2?'warm, aber klar':'etwas basslastig'},goal:s=>{const c=s.ch[6];return c.eq.l<=0&&(c.lc||c.eq.l<=-2)},hints:s=>{const c=s.ch[6];return[[s.sel===6,'Select','Kanal 6 auswählen.'],[c.eq.l<=0,'EQ Low','Low ist angehoben – zurück auf 0 oder etwas darunter.'],[c.lc||c.eq.l<=-2,'Low Cut','Low Cut an (oder Low leicht absenken).']]},info:'Nah ans Mikro = mehr Bass (Nahbesprechungseffekt). Low Cut bzw. Low absenken hilft.'},
+ {kind:'con',story:'Soundcheck. Die Sängerin sagt: „Ich bin zu leise!“ Ein Mitschüler dreht den Gain weit auf. Als sie einen Schritt zurücktritt, pfeift es schrill durch die Halle.',q:'Beim Gesang (Kanal 6) pfeift es im Saal, sobald die Sängerin einen Schritt zurück macht. Jemand hat den Gain viel zu hoch gedreht.',init:s=>{s.ch[6].gain+=9;s.sel=1},sound:s=>{const l=lvl(s,6),m=s.ch[6].eq.m;return l>-10?(m>0?'pfeift noch stärker!':'pfeift (Rückkopplung)'):l<-24?'jetzt viel zu leise':'kein Pfeifen mehr'},goal:s=>{const l=lvl(s,6);return l<=-10&&l>=-24&&s.ch[6].eq.m<=0},hints:s=>{const l=lvl(s,6);return[[s.sel===6,'Select','Kanal 6 auswählen.'],[s.ch[6].eq.m<=0,'EQ Mid','Mitten-Anhebung zurücknehmen – Anheben verstärkt das Pfeifen.'],[l<=-10,'Gain','Gain runter, bis das Pfeifen weg ist.'],[l>=-24,'Gain','Jetzt zu leise – Gain wieder etwas hoch.']]},info:'Erst Gain/Lautstärke runter und das Mikro richtig ausrichten. Den EQ nur gezielt absenken.'},
+ {kind:'con',story:'Der Gastredner wird bei spannenden Stellen laut und murmelt dann wieder. Hinten im Saal verstehen die Leute nur die Hälfte.',q:'Ein Redner (Kanal 5) ist mal sehr laut, mal kaum zu hören. Gleiche das aus.',init:s=>{s.sel=1},sound:s=>s.ch[5].comp?'gleichmäßiger':'mal laut, mal leise',goal:s=>s.ch[5].comp,hints:s=>[[s.sel===5,'Select','Kanal 5 auswählen.'],[s.ch[5].comp,'Dynamik','„Dyn (Komp.)“ einschalten – der Kompressor macht laute Stellen leiser.']],info:'Kompressor = automatische Hand am Fader.'},
+ mc('Ein Mikro klingt schlecht. Womit fängst du an?','Mikro und Position prüfen, dann Gain, dann EQ',[['Sofort am EQ drehen','Der EQ kann ein falsch ausgerichtetes Mikro nicht retten.'],['Main lauter','Dann klingt es nur lauter schlecht.']],'Quelle zuerst – EQ zuletzt.'),
+ mc('EQ: Was ist meist besser?','Störendes absenken statt alles anheben',[['Alles anheben, was gefällt','Viel Anheben macht lauter, rauscht und pfeift schneller.'],['EQ nie benutzen','Gezielt eingesetzt hilft er sehr.']],'Kleine Schritte: 2–4 dB reichen meist.')]},
+{t:'Fehlersuche',learn:`<strong>Kein Ton? Dem Signal folgen:</strong>${flow([['Pegel am Kanal?','Gain, 48V, Stagebox'],['Mute / Mute Group?'],['Fader / DCA?'],['Sends on Fader aus?'],['Main?'],['Endstufen?']])}<ul><li>Zeigt der Kanal Pegel, ist alles <b>davor</b> in Ordnung. Dann weiter hinten suchen.</li><li>Immer nur eine Sache ändern, dann prüfen.</li></ul>`,
+ faults:true}
+];
+const FAULTS=[
+ {story:'Musical, zweiter Akt. Die Hauptdarstellerin singt ihr Solo – das Publikum sieht sie, hört aber nichts. Die Regie flüstert hektisch: „Ton! TON!“',q:'„Gesang“ (Kanal 6) ist im Saal nicht zu hören, die Anzeige zuckt aber.',t:6,f:s=>{s.ch[6].mute=true}},
+ {story:'Szenenwechsel geschafft, die nächste Szene beginnt. Max (Headset 2) spricht seinen ersten Satz – nichts. In der letzten Szene war er nicht dran.',q:'Headset 2 ist im Saal nicht zu hören, die Anzeige zuckt.',t:2,f:s=>{s.mg1=true}},
+ {story:'Ein Mitschüler wollte „nur kurz die Musik leiser machen“ und hat rechts am Pult einen Fader gezogen. Seitdem sind alle Headsets weg.',q:'Alle Headsets sind im Saal weg, die Kanäle zeigen Pegel.',t:1,f:s=>{s.dca1=0}},
+ {story:'Der Elternabend gestern lief über dieselbe Anlage. Heute Morgen: Probe, alle Mikros an – aber im Saal ist es totenstill.',q:'Im Saal ist gar nichts zu hören, alle Kanäle zeigen Pegel.',t:6,f:s=>{s.main=0}},
+ {story:'Beim Soundcheck hat die Band ihre Monitore eingestellt. Jetzt beginnt das Konzert, du ziehst den Gesang hoch – und die Sängerin zuckt zusammen, weil ihr Monitor plötzlich laut wird.',q:'Du ziehst Fader 6 („Gesang“) hoch, aber im Saal tut sich nichts.',t:6,f:s=>{s.right='bus';s.bus1=true;s.sof=true;s.ch[6].f=0}},
+ {story:'Weihnachtskonzert. Der Chor stellt sich auf, die Chorleiterin gibt den Ton an. Links hört man den Chor kaum, die Anzeige von „Chor L“ bleibt dunkel.',q:'„Chor L“ (Kanal 7) zeigt keinen Pegel.',t:7,f:s=>{s.ch[7].p48=false}},
+ {story:'Abschlussfeier. Die Schulleiterin tritt ans Mikro, und hinten rufen Eltern: „Lauter!“ Sie spricht normal, das Mikro ist an.',q:'„Funk Hand“ (Kanal 5) ist ganz leise und zeigt kaum Pegel.',t:5,f:s=>{s.ch[5].gain=2}}];
+const faultHints=(s,t)=>[[lvl(s,t)>-60,'Kanal-Bereich (Select, 48V, Gain)',CH[t][1]==='cond'&&!s.ch[t].p48?`Kanal ${t} auswählen: Kondensatormikro braucht 48V.`:`Kanal ${t} auswählen und Gain hochdrehen.`],[good(s)(t)||lvl(s,t)<=-60,'Gain',`Gain bei Kanal ${t} in den guten Bereich.`],[!s.ch[t].mute,'Mute',`Mute an Kanal ${t} aus.`],[!(s.mg1&&t<=4),'Mute Group','Mute Grp 1 ist aktiv – ausschalten.'],[!s.sof,'Sends on Fader','Sends on Fader ist noch an – ausschalten.'],[s.ch[t].f>0,'Kanalfader',`Fader von Kanal ${t} hoch.`],[t>4||s.dca1>0,'DCA','DCA 1 (Headsets) steht ganz unten – hoch.'],[s.main>0,'Main','Main-Fader hoch.']];
+
+/* ---------- Speicher & Navigation ---------- */
+const KEY='khg-m32-kurs-v1';let P={done:[],teacher:false};
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&Array.isArray(v.done))P={done:v.done.filter(Number.isInteger),teacher:!!v.teacher}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const unlocked=i=>P.teacher||i===0||P.done.includes(i-1);
+let cur=0;for(let i=0;i<L.length;i++){if(unlocked(i))cur=i;if(!P.done.includes(i))break}
+const strip=document.getElementById('strip'),stage=document.getElementById('stage');
+function drawStrip(){strip.innerHTML=L.map((l,i)=>`<button class="ls${i===cur?' cur':''}${P.done.includes(i)?' done':''}${unlocked(i)?'':' lock'}" data-l="${i}" ${unlocked(i)?'':'aria-disabled="true"'}><b>${P.done.includes(i)?'✓':i+1}</b>${esc(l.t)}</button>`).join('');const c=strip.querySelector('.cur');if(c)c.scrollIntoView({block:'nearest',inline:'nearest'})}
+strip.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;const i=+b.dataset.l;if(!unlocked(i))return;cur=i;run()});
+
+/* ---------- Lektion ausführen ---------- */
+let RUN=0;
+function run(){drawStrip();const my=++RUN,les=L[cur],li=cur;
+ const tasks=les.faults?shuffle(FAULTS).slice(0,3).map(f=>({kind:'con',fault:f,story:f.story,q:`Störung: ${f.q} Finde den Fehler.`,init:f.f,goal:s=>inSaal(s,f.t)&&good(s)(f.t)&&!s.sof,hints:s=>faultHints(s,f.t),info:'Gefunden – dem Signal gefolgt, Stelle für Stelle.'})):les.tasks.map(t=>t.kind==='mc'?{...t,opts:shuffle(t.opts.map(({st,...o})=>o))}:t);
+ let ti=0,st=null,solved=false,fb='',fbc='',hint=0,tries=0;
+ window.__m={get task(){return tasks[ti]},get st(){return st},get ti(){return ti},tasks,restart:()=>start()};
+ function start(){solved=false;fb='';fbc='';hint=0;tries=0;const t=tasks[ti];if(t&&t.kind==='con'){st=base();t.init(st)}else st=null;draw()}
+ function draw(){
+  if(ti>=tasks.length){stage.innerHTML=`<div class="head"><h2>${li+1} · ${esc(les.t)}</h2></div><div class="done-box"><h3>Lektion geschafft!</h3><div class="row" style="justify-content:center">${li<L.length-1?`<button class="btn" data-a="nextl">Weiter zu Lektion ${li+2}</button>`:'<strong>Kurs abgeschlossen – ab ans echte Pult (mit Lehrkraft).</strong>'}<button class="btn ghost" data-a="again">Lektion wiederholen</button></div></div>`;return}
+  const t=tasks[ti];
+  stage.innerHTML=`<div class="head"><h2>${li+1} · ${esc(les.t)}</h2><div class="prog">${tasks.map((_,k)=>`<i class="${k<ti||(k===ti&&solved)?'on':''}"></i>`).join('')} <span>Aufgabe ${ti+1} von ${tasks.length}</span></div></div>
+  <div class="lgrid${t.kind==='con'?' has':''}"><div class="lL">${t.kind!=='con'?`<div class="learn">${les.learn}</div>`:''}${t.story?`<div class="story"><b>Situation</b>${esc(t.story)}</div>`:''}<p class="q">${esc(t.q)}</p>
+  ${t.kind==='mc'?`<div class="opts">${t.opts.map((o,k)=>`<button class="opt${o.st?' '+o.st:''}" data-o="${k}" ${solved||o.st?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>`:''}
+  <div class="fb ${fbc}" id="fb">${fb}</div>
+  <div class="row">${solved?`<button class="btn" data-a="next" id="nextBtn">${ti<tasks.length-1?'Nächste Aufgabe':'Lektion abschließen'}</button>`:t.kind==='con'?`<button class="btn ghost" data-a="hint">Tipp (${Math.min(hint+1,3)}/3)</button><button class="btn ghost" data-a="restart">Aufgabe neu starten</button>`:''}</div>
+  ${t.kind==='con'?`<details class="learn" style="margin-top:14px"${(ti===0||les.faults)&&matchMedia('(min-width:1500px)').matches?' open':''}><summary>Das Wichtigste zur Lektion (antippen)</summary>${les.learn}</details>`:''}
+  </div>${t.kind==='con'?`<div id="con" class="lR" ${solved?'inert style="opacity:.6"':''}>${con(st,t)}</div>`:''}</div>`;
+  if(solved){const n=document.getElementById('nextBtn');n&&n.focus({preventScroll:true})}}
+ function win(){solved=true;fb=`<strong>Richtig!</strong> ${esc(tasks[ti].info||'')}`;fbc='ok';draw()}
+ function check(){const t=tasks[ti];if(t.kind==='con'&&!solved&&t.goal(st))win()}
+ function act(a,v){const s=st;fb='';fbc='';
+  if(a==='sel'){s.sel=+v;return}
+  if(a==='mute'){s.ch[+v].mute=!s.ch[+v].mute;return}
+  if(a==='layer'){s.layer=v;return}if(a==='right'){s.right=v;return}
+  if(a==='bus1'){s.bus1=!s.bus1;if(!s.bus1)s.sof=false;return}
+  if(a==='sof'){if(!s.sof&&!s.bus1){fb='Erst den Bus auswählen, für den du mischen willst: rechts „Bus 1–8“, dann „Sel Bus 1“.';fbc='info';return}s.sof=!s.sof;return}
+  if(a==='mg1'){s.mg1=!s.mg1;return}
+  const c=s.ch[s.sel];
+  if(a==='p48'){if(CH[s.sel][1]!=='cond'&&!c.p48){fb=`„${esc(CH[s.sel][0])}“ braucht keine 48 V – das ist kein Kondensatormikro.`;fbc='info'}
+   if(!c.mute&&c.f>0){s.knack++;fb='<strong>KNACK!</strong> 48V bei offenem Kanal geschaltet – das hört man laut im Saal. Erst Mute an Kanal '+s.sel+', dann 48V.';fbc='bad';tries++}
+   c.p48=!c.p48;return}
+  if(a==='lc'){c.lc=!c.lc}
+  if(a==='comp'){c.comp=!c.comp}}
+ function liveUpdate(){const kl=document.getElementById('klang'),tt=tasks[ti];if(kl&&tt.sound)kl.textContent='Klang: '+tt.sound(st);const sel=st.sel,Lv=lvl(st,sel),m=document.getElementById('selm');if(m)m.style.width=pct(Lv)+'%';const l=document.getElementById('sell');if(l)l.textContent=`${Lv<-90?'kein Signal':Lv>=0?'ROT – übersteuert!':Lv>-3?'gelb – sehr laut':Lv<-24?'zu leise':'Pegel gut'} (${Lv<-90?'—':Lv+' dB'})`}
+ function onClick(e){if(my!==RUN)return;const b=e.target.closest('button');if(!b||!stage.contains(b)||b.disabled)return;const a=b.dataset.a,t=tasks[ti];
+  if(a==='nextl'){cur=li+1;run();return}if(a==='again'){run();return}
+  if(a==='next'){ti++;if(ti>=tasks.length){if(!P.done.includes(li)){P.done.push(li);save()}drawStrip();draw();return}start();return}
+  if(a==='restart'){start();return}
+  if(a==='hint'){const h=t.hints(st).filter(x=>!x[0]);hint=Math.min(hint+1,3);fb=hint===1?'Folge dem Signal: Eingang (Gain, 48V) → Kanal (Mute, Fader) → Gruppen (DCA, Mute Group) → Main.':h.length?(hint===2?`Schau hier: <strong>${esc(h[0][1])}</strong>.`:esc(h[0][2])):'Eigentlich müsste alles stimmen.';fbc='info';draw();return}
+  if(b.dataset.o!=null){const o=t.opts[+b.dataset.o];if(o.ok){o.st='good';win()}else{o.st='wrong';tries++;fb=esc(o.why);fbc='bad';draw()}return}
+  if(t.kind==='con'&&!solved&&a){act(a,b.dataset.v);draw();check()}}
+ function onInput(e){if(my!==RUN)return;const r=e.target;if(!r.dataset||!r.dataset.r||!st||solved)return;const v=+r.value,k=r.dataset.r;
+  if(k==='gain'){st.ch[st.sel].gain=v;document.getElementById('go').textContent=v+' dB';liveUpdate()}
+  else if(k.startsWith('eq')){const b=k[2];st.ch[st.sel].eq[b]=v;const o=document.getElementById(k+'o');if(o)o.textContent=(v>0?'+':'')+v+' dB';liveUpdate()}
+  else if(k==='f'){const i=+r.dataset.v;if(st.sof&&st.bus1)st.ch[i].send=v;else st.ch[i].f=v;const o=document.getElementById('v'+i);if(o)o.textContent=(st.sof&&st.bus1?'Send ':'')+db(v)}
+  else{st[k==='dca'?'dca1':k]=v;const o=document.getElementById(k+'o');if(o)o.textContent=db(v)}
+  if(tasks[ti].goal(st))win()}
+ function onChange(e){if(my!==RUN||!st||solved)return;if(e.target.dataset&&e.target.dataset.r){const keep=e.target.id;draw();const n=keep&&document.getElementById(keep);if(n)n.focus({preventScroll:true})}}
+ stage.onclick=onClick;stage.oninput=onInput;stage.onchange=onChange;start()}
+
+/* ---------- Footer ---------- */
+const teach=document.getElementById('teach'),dlg=document.getElementById('dlg');teach.checked=P.teacher;
+teach.addEventListener('change',()=>{P.teacher=teach.checked;save();drawStrip()});
+document.getElementById('reset').addEventListener('click',()=>{dlg.innerHTML='<div class="dlg">Wirklich den Fortschritt löschen? <div class="row"><button class="btn" id="yes">Ja, löschen</button><button class="btn ghost" id="no">Abbrechen</button></div></div>';document.getElementById('no').focus()});
+dlg.addEventListener('click',e=>{if(e.target.id==='yes'){P={done:[],teacher:false};teach.checked=false;save();cur=0;dlg.innerHTML='';run()}if(e.target.id==='no')dlg.innerHTML=''});
+
+/* ---------- Nachfragen ---------- */
+const LEX=[['Gain',['gain','vorverstärkung','preamp'],'Eingangsverstärkung pro Kanal. Einmal so einstellen, dass der Pegel meist grün ist, nie rot.'],['Fader',['fader','regler'],'Lautstärke eines Kanals im Mix. 0 dB = Normalstellung.'],['Select',['select','sel','auswählen'],'Wählt einen Kanal aus. Gain, 48V, Low Cut, EQ im Kanal-Bereich gelten dann für ihn.'],['Ebene (Layer)',['ebene','layer','inputs'],'Es gibt mehr Kanäle als Fader. Mit den Ebenen-Tasten schaltest du um, welche Kanäle auf den Fadern liegen.'],['48V (Phantomspeisung)',['48v','48 v','phantom'],'Strom für Kondensatormikros über das XLR-Kabel. Vorher den Kanal stummschalten.'],['Low Cut',['low cut','lowcut','hochpass','trittschall'],'Filtert tiefes Rumpeln weg. Bei Sprache und Gesang an.'],['Mute',['mute','stumm'],'Schaltet einen Kanal stumm, egal wo der Fader steht.'],['Main LR',['main','master','summe'],'Gesamtlautstärke im Saal. Bei euch über Out 15/16 zur Frequenzweiche.'],['Bus',['bus','aux','monitor','monitormix'],'Ein eigener Mix, z. B. für eine Monitorbox auf der Bühne. Jeder Bus hat einen Master-Fader.'],['Sends on Fader',['sends on fader','sof'],'Die Kanalfader regeln dann den Anteil für den gewählten Bus (Monitor). Danach wieder ausschalten!'],['DCA',['dca','vca'],'Ein Fader, der mehrere Kanäle gemeinsam lauter oder leiser macht. Ihre eigenen Fader bleiben stehen.'],['Mute Group',['mute group','mutegroup','mute grp'],'Eine Taste schaltet mehrere Kanäle gleichzeitig stumm, z. B. alle Headsets.'],['Szene',['szene','scene','speichern','laden','show'],'Speichert alle Einstellungen des Pults. Laden überschreibt alles!'],['Clip',['clip','rot','übersteuert'],'Rot = Verzerrung am Eingang. Gain runter.'],['M32-Mix',['app','ipad','tablet','m32-mix','wlan'],'iPad-App zur Fernsteuerung. Dafür braucht es einen WLAN-Router am M32, das iPad muss im selben Netz sein.'],['Stagebox / AES50',['stagebox','aes50','dl32'],'Eingänge auf der Bühne, über ein Netzwerkkabel (AES50) mit dem M32 verbunden.']];
+const norm=t=>t.toLowerCase().replace(/[?!.,;:„“"()]/g,' ').replace(/\b(was|ist|sind|ein|eine|einen|der|die|das|wie|wozu|wofür|bedeutet|heißt|mache|macht|man|ich)\b/g,' ').replace(/\s+/g,' ').trim();
+function lexFind(q){const n=norm(q);if(!n)return[];return LEX.map(e=>{let s=0;for(const k of[e[0].toLowerCase(),...e[1]]){if(n===k)s=Math.max(s,100);else if((' '+n+' ').includes(' '+k+' '))s=Math.max(s,60+k.length);else if(n.length>=4&&(k.includes(n)||n.includes(k)))s=Math.max(s,30)}return[s,e]}).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,2).map(x=>x[1])}
+const hb=document.getElementById('helpBtn'),hp=document.getElementById('help'),hq=document.getElementById('helpQ'),ho=document.getElementById('helpOut'),note=document.getElementById('aiNote');
+document.getElementById('helpQs').innerHTML=['Was ist ein DCA?','Was macht Sends on Fader?','Wozu Low Cut?','Gain oder Fader?','Wie verbinde ich das iPad?'].map(q=>`<button type="button">${esc(q)}</button>`).join('');
+const setOpen=o=>{hp.hidden=!o;hb.setAttribute('aria-expanded',o);if(o)hq.focus()};
+hb.addEventListener('click',()=>setOpen(hp.hidden));document.getElementById('helpX').addEventListener('click',()=>{setOpen(false);hb.focus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!hp.hidden){setOpen(false);hb.focus()}});
+document.getElementById('helpQs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){hq.value=b.textContent;ask()}});
+let samp=null,busy=false;
+(async()=>{try{if(window.claude&&typeof window.claude.use==='function'){samp=await window.claude.use('sample');if(samp)note.textContent='Antworten: M32-Lexikon und zusätzlich Claude (KI). KI kann sich irren – im Zweifel Lehrkraft fragen.'}}catch(e){samp=null}})();
+const CTX='Du hilfst Einsteigern (Schülerinnen und Schüler ab ca. 13 Jahren) im Schul-Technikteam beim Digitalmischpult Midas M32 (mit Stagebox über AES50, Main LR über Out 15/16 zu Frequenzweiche und Endstufen, iPad-App M32-Mix). Antworte auf Deutsch, einfach und kurz (höchstens 120 Wörter), mit konkreten Tasten-/Menünamen des M32, wenn du dir sicher bist. Wenn nicht sicher, sag das. Bis zu 4 Stichpunkte mit „-“, sonst kein Markdown. Frage: ';
+async function ask(){const q=hq.value.trim();if(!q||busy)return;const hits=lexFind(q);
+ ho.innerHTML=hits.map(e=>`<div class="lex"><h4>${esc(e[0])}</h4><p>${esc(e[2])}</p></div>`).join('')||(samp?'':'<div class="lex"><p>Dazu steht nichts im Lexikon. Versuch einen Begriff wie „Gain“, „DCA“, „Bus“ – oder frag eine Lehrkraft.</p></div>');
+ if(!samp)return;const box=document.createElement('div');box.className='ai';box.textContent='Claude denkt nach …';ho.appendChild(box);busy=true;
+ try{const r=await samp(CTX+q,{cache:false,onText:({text})=>{box.textContent=text}});box.textContent=r.text+(r.truncated?' …':'')}
+ catch(e){if(e&&e.code==='not_granted'){samp=null;box.textContent='Die KI-Hilfe ist hier nicht freigegeben. Das Lexikon funktioniert weiter.'}else if(e&&e.code==='rate_limited')box.textContent='Gerade zu viele Fragen – bitte kurz warten.';else box.textContent='Die KI-Hilfe ist gerade nicht erreichbar. Das Lexikon funktioniert weiter.'}finally{busy=false}}
+document.getElementById('helpF').addEventListener('submit',e=>{e.preventDefault();ask()});
+window.__M={L,FAULTS,lexFind,base,lvl,inSaal,get P(){return P}};
+run();
+}
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</body>
+</html>
