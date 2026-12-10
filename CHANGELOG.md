@@ -2,6 +2,14 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-10.10
+**Abitur-Katalog**
+- Eigene Einschätzung je **Teilaufgabe**: runder Knopf am Zeilenende (tippen wechselt ○ → 🙂 → 😐 → 🙁 → ○). Gleiche Teil-A-Aufgaben beider Gruppen zählen gemeinsam. Gespeichert nur im Browser (`abiTask`).
+- „Mein Fortschritt“ ist damit verknüpft: Ein Gruppenfeld zeigt den schlechtesten Wert der bewerteten Teilaufgaben und „n von m bewertet“. Ein Smiley direkt im Gruppenfeld gilt als „von Hand“ und hat Vorrang; nochmal tippen hebt ihn auf. Nicht bewertete Teilaufgaben übernehmen nur die Einschätzung „von Hand“ (grau im Knopf).
+- Der Smiley vor dem Aufgabentitel (Build .6) entfällt – ersetzt durch den Knopf am Zeilenende.
+- **Mehrfachauswahl** per Knöpfen bei Prüfungsteil, Anforderungsbereich, Kontext, Aufgabengruppe, Aufgabentyp und Mein Stand (z. B. AFB II und III, 🙁 und 😐). Jahrgang als Bereich „von – bis“. Alles im teilbaren Link enthalten (außer Mein Stand). Lange Listen (LS-Kapitel, Kategorie, Funktionstyp) bleiben Einzelauswahl; mehrere Kategorien gehen über die Suche mit „+“.
+- Handy: Zeile bleibt ohne seitliches Scrollen, Knopf neben BE/LS.
+
 ## 2026-12-10.9
 **Abitur-Katalog**
 - „Mein Fortschritt“ drucken / als PDF: Querformat, kompakt – alle 13 Jahrgänge auf einer Seite. Ohne Erklärtexte und grauen Hintergrund, kurze Kopfzeile (Jahrgänge, Datum, Legende). Pro Feld nur die gewählte Einschätzung mit Wort („🙂 sicher“), farbig hinterlegt; leere Felder „–“.
