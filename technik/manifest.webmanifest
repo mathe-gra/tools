@@ -1,0 +1,29 @@
+{
+ "name": "KHG Technik-Team",
+ "short_name": "KHG Technik",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f2f0ec",
+ "theme_color": "#17161b",
+ "lang": "de",
+ "description": "Trainer, M32-Kurs und Fehlersuche für das Technik-Team am Kurt-Huber-Gymnasium.",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

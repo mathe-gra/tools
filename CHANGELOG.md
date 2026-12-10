@@ -2,6 +2,17 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-11.3
+**Neu: Bereich Technik-Team** (`/tools/technik/`, nicht auf der Startseite verlinkt, nur über Link/QR-Code)
+- Startseite mit Technik-Trainer Licht & Ton, M32-Grundkurs, „Fehler finden“ und Sicherheitsregeln; Leiste zum Wechseln oben.
+- Als App installierbar (Zum Home-Bildschirm), läuft nach dem ersten Öffnen offline (Service Worker, Cache wird bei jedem Build erneuert).
+- Schriften Barlow und Barlow Condensed zentral in `fonts/` (SIL OFL), Lizenzseite und THIRD_PARTY ergänzt.
+- Datenschutz: Abschnitt „Bereich Technik-Team“ (lokaler Fortschritt, Offline-Speicher).
+
+## 2026-12-11.2
+**Abitur-Katalog**
+- Ausdruck „Mein Fortschritt“: Noch nicht eingeschätzte Felder zeigen drei blasse graue Smileys zum Ankreuzen von Hand (statt „–“). Eingeschätzte Felder wie bisher mit Wort und Farbe. Weiterhin alle 13 Jahrgänge auf einer Seite A4 quer.
+
 ## 2026-12-11.1
 **Abitur-Katalog**
 - Einschätzungs-Knopf am Zeilenende dezenter: ohne Rahmen, kleiner (Tippfläche bleibt groß genug); noch nicht eingeschätzt = grauer Smiley statt Kreis.
