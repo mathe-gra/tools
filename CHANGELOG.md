@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-11.50
+**Technik-Team: Veranstaltung planen – Pult-Ansicht**
+- Kanal antippen springt zu seiner Zeile in Schritt 2 (Zeile leuchtet kurz auf, Namensfeld ist bereit). Die Fader bleiben bewusst nur Anzeige.
+- Handy: Kanäle und Gruppen-Regler (DCA) je als eine Reihe zum seitlichen Wischen wie am echten Pult – statt vier Kanäle pro Zeile über mehrere Bildschirme.
+- Solange nichts eingetragen ist, steht in der Ansicht „Noch leer: In Schritt 1 eine Vorlage wählen oder in Schritt 2 Namen eintragen“.
+
 ## 2026-12-11.49
 **Technik-Team: Tab-Symbol**
 - Tab-Symbol (Favicon) nur noch die drei Regler mit weißem, pinkem und weißem Knopf, ohne K – H – G (bei 16 px klarer). Das Logo in der Menüleiste behält K – H – G (eigene Datei `icons/navlogo.svg`).
