@@ -2,6 +2,17 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-11.40
+**Technik-Team**
+- M32-Kurs: vier neue Lektionen – „Anschlüsse & Stagebox“ (Stagebox-Buchse = Kanal, AES50, OUT 15/16, Matrix), „Ebenen-Tasten“ (echte Ebenen, Fader auf anderer Ebene finden), „Solo & Kopfhörer“ (Vorhören ohne Saal, mehrere Solos, Clear Solo) und „Hall & USB-Aufnahme“ (Send zum Hall-Bus, kein Hall auf Sprache, Aufnahme sauber stoppen, Rechte). Jetzt 12 Lektionen; bisheriger Fortschritt wird übernommen, geschaffte Lektionen bleiben offen.
+- Pult-Simulation: Solo-Taste je Kanal (zwischen Pegel und Display wie am echten Pult), „Clear Solo“ bei den Funktionen (blinkt, solange ein Solo an ist) und Anzeige „Kopfhörer (Solo)“.
+- Logo oben links in der Menüleiste auf allen Technik-Seiten (statt „Start“, führt zur Startseite). Farbig hinterlegte Wörter in Überschriften („Ton & Licht“, „Technik-Team“ …) werden nicht mehr mitten im Kasten umbrochen.
+
+**Übersichtsseiten**
+- Jede Tool-Karte hat einen aufklappbaren Hinweis „Für Lehrkräfte“ (Einsatz, Dauer, Tipps).
+- Handy hochkant: Formel-Trainer, Chuck-a-Luck, Abitur-Katalog und die GeoGebra-Seiten zeigen oben „↻ Tipp: Gerät quer halten“.
+- Mathe 10: Karte heißt jetzt „π annähern: Monte-Carlo und Streifen“.
+
 ## 2026-12-11.39
 **Technik-Team: Banner niedriger**
 - Beide Banner gleich hoch und so beschnitten, dass die Symbolzeile (Partys, Bands, Theater …) wegfällt – unten endet der Banner am Pult. Beim Scrollen weiter niedriger bis zum Schriftzug „Licht · Ton · Bühne“.
