@@ -2,6 +2,27 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-11.24
+**Technik-Team: Veranstaltung planen – Licht (QLC+)**
+- Neuer Abschnitt 5: eigene QLC+-Datei (.qxw) hochladen; Aufbauliste mit Gerät, Typ/Modus, Universum, Startadresse und Kanälen (die Geräte sind mobil und werden jedes Mal neu aufgebaut), Warnung bei überlappenden Adressen.
+- Ablauf festlegen: Programmpunkte mit Bausteinen aus der Datei (Farben, Positionen, Nebel …) und Überblendzeit. Download einer QLC+-Datei mit Ablauf: pro Programmpunkt eine Sammlung, ein Chaser „Ablauf …“ (einmal durch, jeder Punkt bleibt bis „Weiter“), verbunden mit der Cue-Liste auf der Seite SHOW. Vorhandene Funktionen bleiben unverändert.
+- Falsch beschriftete Adressen in der Bedienoberfläche werden beim Download korrigiert (z. B. CX-30 #1 „ID: 370“ → 380). Licht-Aufbauliste mit Ablauf zum Drucken.
+
+**Ladezeit**
+- Ziegenproblem: eingebettete Bilder verkleinert (WebP) – Seite von 922 KB auf 137 KB.
+- Kopfbild (banner.jpg) von 160 KB auf 87 KB.
+
+## 2026-12-11.23
+**Technik-Team: Veranstaltung planen**
+- Farbe pro Kanal einstellbar (wie Gruppe, Rot, Grün, Gelb, Blau, Magenta, Cyan, Weiß) – wird im digitalen M32 angezeigt und in die Szene geschrieben. Beim Hochladen einer Szene werden die Farben übernommen; gespeicherte Planungen enthalten die Farben.
+
+## 2026-12-11.22
+**Technik-Team: neu „Veranstaltung planen“ (Ton)**
+- Neue Seite im Technik-Bereich (Menü und Startkachel): Vorlage wählen (Rede, Schulkonzert, Band, Musical/Theater) oder eine vorhandene M32-Szene hochladen, Belegung der Stagebox-Buchsen 1–16 eintragen (Name, Mikro-Art, Gruppe), Vorschau im digitalen M32 (Kanäle mit Namen und Farben, Gruppen-Regler DCA 1–6, Mute Groups).
+- Download: Szene fürs M32 (.scn) auf Basis der gesicherten Szene vom 12.07.2024 – geändert werden nur Namen, Farben, 48V, Low Cut, DCA- und Mute-Group-Zuordnung und die Kanal-Fader (DCAs starten auf aus); Verkabelung, Ausgänge und Effekte bleiben. Dazu Kanalliste zum Drucken und Planung speichern/öffnen (.json).
+- How-to: Szene am M32 auf USB speichern und vom USB laden.
+- Datenschutz: speichert und sendet nichts; Namen nur in den heruntergeladenen Dateien.
+
 ## 2026-12-11.21
 **Mathe 9 – Selbsttests Mitternachtsformel und Lösungsstrategie**
 - Gegenseitig verlinkt: unten im Mitternachtsformel-Test „Weiter: Welcher Weg ist der schnellste? → Selbsttest Lösungsstrategie“, im Lösungsstrategie-Test „Die Formel selbst üben: Selbsttest Mitternachtsformel →“.
