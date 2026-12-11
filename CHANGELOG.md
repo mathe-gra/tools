@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-11.28
+**Technik-Team: Level-Anzeige wie besprochen (Pult-Optik)**
+- Technik-Trainer: Die 12 Level sind jetzt eckige Leuchttasten mit Themensymbol (XLR-Buchse, Kabel mit zwei Steckern, Signal, Mikro, Scheinwerfer, DMX, Patch, Lampe, Lautsprecher, Funkmikro, Bühne, Lupe), Nummer klein oben rechts. Geschafft = Taste leuchtet pink, aktuelles Level = eingedrückt mit pinkem Rahmen, gesperrt = blass.
+- M32-Kurs: Lektionen als schlichte Kanalzüge auf dunkler Pultleiste – oben SEL (leuchtet bei der aktuellen Lektion), Display mit Nummer und Kurzname, unten Fader. Der Fader steigt mit jeder gelösten Aufgabe; ganz oben mit pinker Kappe = Lektion geschafft. Handy: zwei Reihen à vier, kürzere Fader.
+
 ## 2026-12-11.27
 **Technik-Team: Startseite**
 - Logo (Mischpult-Regler K – H – G, „TECHNIK TEAM“) oben neben der Überschrift; „Technik-Team“ bricht auf schmalen Handys nicht mehr am Bindestrich um.
