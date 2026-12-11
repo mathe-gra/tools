@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-11.39
+**Technik-Team: Banner niedriger**
+- Beide Banner gleich hoch und so beschnitten, dass die Symbolzeile (Partys, Bands, Theater …) wegfällt – unten endet der Banner am Pult. Beim Scrollen weiter niedriger bis zum Schriftzug „Licht · Ton · Bühne“.
+
 ## 2026-12-11.38
 **Technik-Team: Banner ganz oben**
 - Banner steht auf der Startseite ganz oben über die volle Breite (ohne Rand), läuft unten weich ins Dunkel aus (Flightcase/Symbolzeile treten zurück). Darunter die Menüleiste: Sie scrollt mit nach oben und bleibt dann oben fest stehen. Beim Scrollen wird der Banner niedriger und blendet aus. Auf großen Bildschirmen höchstens 72 % der Fensterhöhe.
