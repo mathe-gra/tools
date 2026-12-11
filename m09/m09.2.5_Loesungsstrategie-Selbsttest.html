@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selbsttest Lösungsstrategie – Mathe 9</title>
+<meta name="claude:search" content="Interaktiver Selbsttest für Mathe Klasse 9: bei quadratischen Gleichungen die passende Lösungsstrategie wählen – x ausklammern, nach x² auflösen, Satz vom Nullprodukt, Mitternachtsformel, als Zusatz Satz von Vieta – und lösen.">
+<style>
+:root{--c:#174C86;--bg:#f3f4f6;--ink:#1f2430;--mut:#4b5260;--ok:#1d7a3e;--okbg:#dff3e5;--no:#c0392b;--nobg:#fbe3e0;--ha:#C6EFCE;--hb:#A8D8F5;--hc:#FFD27A;--hd:#F4C2D7}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:1060px;margin:0 auto;padding:14px 16px 40px}
+.back{display:inline-block;color:var(--c);text-decoration:none;font-weight:600;padding:10px 4px;margin:-6px 0 0}
+h1{font-size:26px;margin:4px 0 2px;color:var(--c)}
+.sub{color:var(--mut);margin:0 0 14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.seg{display:inline-flex;border:2px solid var(--c);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:#fff;color:var(--c);font:inherit;font-weight:600;padding:9px 14px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--c);color:#fff}
+.btn{border:0;border-radius:12px;font:inherit;font-weight:700;padding:10px 18px;min-height:44px;cursor:pointer;background:var(--c);color:#fff}
+.btn.sec{background:#fff;color:var(--c);border:2px solid var(--c)}
+.stars{font-size:20px;letter-spacing:2px;color:#c9a227;white-space:nowrap}
+.stars .e{color:#cfd4db}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.box{background:#fff;border:1px solid #d5d9df;border-radius:14px;padding:12px 16px;margin:0 0 12px}
+.lev{color:var(--mut);font-size:14px;margin:0 0 4px}
+.eq{font-size:24px;margin:2px 0 4px;line-height:2}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px 0}
+.lab{min-width:30px}
+.step{font-size:14px;color:var(--mut);font-weight:600;margin:12px 0 0}
+input.in{width:92px;font:inherit;font-size:19px;padding:6px 8px;border:2px solid #cfd4db;border-radius:10px;text-align:center;min-height:44px;background:#fff}
+input.in.ok{border:3px solid var(--ok);background:var(--okbg)}
+input.in.no{border:3px solid var(--no);background:var(--nobg)}
+input.in.wa{background:var(--ha)}input.in.wb{background:var(--hb)}input.in.wc{background:var(--hc)}input.in.wd{background:var(--hd)}
+input.in.wa.ok,input.in.wb.ok,input.in.wc.ok,input.in.wd.ok{background:var(--okbg)}
+input.in.wa.no,input.in.wb.no,input.in.wc.no,input.in.wd.no{background:var(--nobg)}
+.nb{display:inline-flex;gap:6px}
+.nb button{width:52px;min-height:44px;border:2px solid #cfd4db;border-radius:10px;background:#fff;font:inherit;font-size:19px;font-weight:700;color:var(--ink);cursor:pointer}
+.nb button[aria-pressed="true"]{border-color:var(--c);background:var(--c);color:#fff}
+.nb.ok button[aria-pressed="true"]{border-color:var(--ok);background:var(--ok)}
+.nb.no button[aria-pressed="true"]{border-color:var(--no);background:var(--no)}
+.st{display:none}.st.on{display:block}.st.done .step{color:var(--ok)}input.in.sm{width:72px;font-size:18px;min-height:40px;padding:4px 6px}.mf{font-size:22px;margin:12px 0}.mf .fr>span{padding:.15em .3em}
+input.in.wide{width:150px}
+.fw{display:inline-flex;flex-direction:column;align-items:center;gap:4px}.fw:has(.pv:empty){gap:0}
+.pv{font-size:21px;color:var(--ink);min-height:0}.pv:empty{display:none}.pv .ph{display:inline-block;min-width:.7em;border:1.5px dashed #9aa3ad;border-radius:3px;height:.95em;vertical-align:middle}
+.kb{display:none;flex-wrap:wrap;gap:6px;margin:4px 0 2px}.kb.on{display:flex}.kb .kx,.kb .ki{display:none}.kb.x .kx,.kb.i .ki{display:inline-block}.kb button{min-width:46px;min-height:44px;border:2px solid #cfd4db;border-radius:10px;background:#fff;font:inherit;font-size:20px;font-weight:700;color:var(--ink);cursor:pointer;touch-action:manipulation}.kb button:active{background:#eef1f5}
+.res{display:none;font-size:20px;margin:12px 0 2px;color:var(--ok)}.res.on{display:block}
+.msg{min-height:26px;margin:10px 0 4px;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.no{color:var(--no)}
+.score{display:flex;flex-wrap:wrap;gap:16px;background:#eef1f5;border-radius:10px;padding:8px 12px;font-weight:700}
+.chk{display:flex;align-items:center;gap:8px;margin:8px 0;cursor:pointer;min-height:36px}
+.chk input{width:22px;height:22px}
+.help,.sol{display:none;border-left:4px solid var(--c);padding:6px 12px;margin:6px 0;background:#f8f9fb;border-radius:0 10px 10px 0}
+.help.show,.sol.show{display:block}
+.note{color:var(--mut);font-size:14px}
+svg.g{width:100%;height:auto;background:#fff;border:1px solid #d5d9df;border-radius:14px;touch-action:manipulation}
+.cap{font-size:15px;color:var(--mut);margin:6px 2px}
+/* Formelsatz */
+.m{white-space:nowrap;font-family:"Times New Roman",Times,serif;font-size:1.08em}
+.m i{font-style:italic}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em;font-size:.92em}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .18em .05em}
+.fr>span:last-child{padding:.05em .18em 0}
+.rt{display:inline-flex;align-items:stretch;vertical-align:middle}
+.rt>.s{flex:0 0 .8em;width:.8em;height:auto;align-self:stretch;overflow:visible;margin:0 -1px 0 .12em}
+.rt>.u{border-top:1.5px solid currentColor;padding:.12em .12em 0 .1em}
+.ha,.hb,.hc,.hd{border-radius:3px;padding:0 .12em}.ha{background:var(--ha)}.hb{background:var(--hb)}.hc{background:var(--hc)}.hd{background:var(--hd)}
+sup,sub{font-size:.68em}
+noscript div{margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;color:#5a1010}
+</style>
+<style>
+.sb{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.sb button{min-height:44px;border:2px solid #cfd4db;border-radius:10px;background:#fff;font:inherit;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;padding:6px 12px;text-align:left}
+.sb button[aria-pressed="true"]{border-color:var(--c);background:var(--c);color:#fff}
+.sb.ok button[aria-pressed="true"]{border-color:var(--ok);background:var(--ok)}
+.sb.wa button[aria-pressed="true"]{border-color:#b7791f;background:#b7791f}
+.sb.no button[aria-pressed="true"]{border-color:var(--no);background:var(--no)}
+.sb button small{display:block;font-weight:500;font-size:13px;opacity:.85}
+.msg.info{color:#8a5a00}
+.pb{display:none}.pb.on{display:block}.pb.done .step{color:var(--ok)}
+table.stt{border-collapse:collapse;width:100%;table-layout:fixed;overflow-wrap:break-word;margin:6px 0;font-size:15px}table.stt .m,.sol p.m{white-space:normal}table.stt td:first-child{width:32%}table.stt td{padding:4px 6px;border-bottom:1px solid #e3e6ea;vertical-align:top}
+</style>
+</head>
+<body>
+<noscript><div><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript><div id="mgbar" role="navigation" aria-label="Übersicht und Teilen"><span></span><button type="button" class="sh mgb" data-u="https://mathe-gra.github.io/tools/k/9sl/" data-q="../k/9sl/qr.svg" data-t="Selbsttest Lösungsstrategie" aria-label="Selbsttest Lösungsstrategie teilen" title="Teilen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Teilen</button></div><style>#mgbar{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:1200px;margin:0 auto;padding:8px 12px 0;box-sizing:border-box;position:relative;z-index:5}.mgb{display:inline-flex!important;align-items:center;gap:5px;font:600 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;color:#174C86!important;background:#fff!important;border:1px solid #c9cfd8!important;border-radius:999px!important;min-height:34px;padding:0 13px!important;text-decoration:none!important;cursor:pointer;margin:0!important;box-shadow:none!important}.mgb svg{width:15px!important;height:15px!important}@media print{#mgbar{display:none!important}}</style>
+<div class="wrap">
+<a class="back" href="index.html">‹ Mathe 9</a>
+<h1>Selbsttest: Lösungsstrategie</h1>
+<p class="sub">II.5 Allgemeine quadratische Funktionen und Gleichungen · Welcher Weg ist der schnellste?</p>
+
+<div class="bar">
+  <div class="seg" role="group" aria-label="Level">
+    <button type="button" data-l="1" aria-pressed="true">Level 1</button>
+    <button type="button" data-l="2" aria-pressed="false">Level 2</button>
+    <button type="button" data-l="3" aria-pressed="false">Level 3</button>
+    <button type="button" data-l="4" aria-pressed="false">★ Vieta</button>
+  </div>
+  <span class="stars" id="stars" aria-label="Sterne"></span>
+</div>
+
+<div class="cols">
+<div>
+  <div class="box">
+    <p class="lev" id="levinfo"></p>
+    <div class="eq">Löse <span class="m" id="eq"></span></div>
+
+    <div class="pb" id="p_strat">
+      <p class="step">① Welche Strategie passt am besten?</p>
+      <div class="sb" id="sb" role="group" aria-label="Strategie">
+        <button type="button" data-s="ausk" aria-pressed="false">x ausklammern<small>dann Satz vom Nullprodukt</small></button>
+        <button type="button" data-s="wurz" aria-pressed="false">Nach x² auflösen<small>dann Wurzel ziehen</small></button>
+        <button type="button" data-s="null" aria-pressed="false">Satz vom Nullprodukt<small>Produkt = 0 steht schon da</small></button>
+        <button type="button" data-s="mf" aria-pressed="false">Mitternachtsformel<small>geht immer</small></button>
+        <button type="button" data-s="vieta" aria-pressed="false" id="bVieta">★ Satz von Vieta<small>Summe und Produkt der Lösungen</small></button>
+      </div>
+    </div>
+
+    <div class="pb" id="p_ausk">
+      <p class="step">② x ausklammern</p>
+      <div class="row mf"><span class="m"><i>x</i> · (</span><input class="in sm" id="iA1" inputmode="decimal" autocomplete="off" aria-label="Faktor vor x in der Klammer"><span class="m"><i>x</i> +</span><input class="in sm" id="iA2" inputmode="decimal" autocomplete="off" aria-label="Zahl in der Klammer"><span class="m">) = 0</span></div>
+      <p class="note" style="margin:0">Ein Produkt ist 0, wenn ein Faktor 0 ist: <span class="m"><i>x</i> = 0</span> oder die Klammer = 0.</p>
+    </div>
+    <div class="pb" id="p_q">
+      <p class="step">② Nach <span class="m"><i>x</i><sup>2</sup></span> auflösen</p>
+      <div class="row"><span class="m lab"><i>x</i><sup>2</sup> =</span><input class="in" id="iQ" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <div class="pb" id="p_abc">
+      <p class="step">② <i>a</i>, <i>b</i>, <i>c</i> ablesen (vorher vereinfachen erlaubt)</p>
+      <div class="row">
+        <span class="m lab"><span class="ha"><i>a</i></span> =</span><input class="in wa" id="ia" inputmode="decimal" autocomplete="off">
+        <span class="m lab"><span class="hb"><i>b</i></span> =</span><input class="in wb" id="ib" inputmode="decimal" autocomplete="off">
+        <span class="m lab"><span class="hc"><i>c</i></span> =</span><input class="in wc" id="ic" inputmode="decimal" autocomplete="off">
+      </div>
+    </div>
+    <div class="pb" id="p_D">
+      <p class="step">③ Diskriminante</p>
+      <div class="row"><span class="m lab"><span class="hd"><i>D</i></span> = <i>b</i><sup>2</sup> − 4<i>ac</i> =</span><input class="in wd" id="iD" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <div class="pb" id="p_sp">
+      <p class="step">② Satz von Vieta (erst normieren: <span class="m"><i>x</i><sup>2</sup> + <i>px</i> + <i>q</i> = 0</span>)</p>
+      <div class="row"><span class="m lab"><i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> = −<i>p</i> =</span><input class="in" id="iS" inputmode="decimal" autocomplete="off"></div>
+      <div class="row"><span class="m lab"><i>x</i><sub>1</sub> · <i>x</i><sub>2</sub> = <i>q</i> =</span><input class="in" id="iP" inputmode="decimal" autocomplete="off"></div>
+      <p class="note" style="margin:0">Dann zwei Zahlen suchen, die diese Summe und dieses Produkt haben.</p>
+    </div>
+    <div class="pb" id="p_n">
+      <p class="step">Anzahl der Lösungen</p>
+      <div class="row"><div class="nb" id="nb" role="group" aria-label="Anzahl der Lösungen">
+        <button type="button" data-n="0" aria-pressed="false">0</button><button type="button" data-n="1" aria-pressed="false">1</button><button type="button" data-n="2" aria-pressed="false">2</button>
+      </div></div>
+    </div>
+    <div class="pb" id="p_x">
+      <p class="step">Lösungen</p>
+      <div class="row">
+        <span class="m lab" id="lx1"><i>x</i><sub>1</sub> =</span><span class="fw"><input class="in" id="ix1" inputmode="decimal" autocomplete="off" aria-describedby="pv1"><span class="pv m" id="pv1" aria-live="polite"></span></span>
+        <span class="m lab" id="lx2"><i>x</i><sub>2</sub> =</span><span class="fw"><input class="in" id="ix2" inputmode="decimal" autocomplete="off" aria-describedby="pv2"><span class="pv m" id="pv2" aria-live="polite"></span></span>
+      </div>
+      <p class="note" id="xnote" style="margin:0">Brüche als 1/2, Wurzeln mit √ (z. B. √5). Enter = prüfen.</p>
+    </div>
+    <div class="kb" id="kb" role="group" aria-label="Eingabehilfe">
+      <button type="button" data-ins="−" aria-label="minus">−</button><button type="button" class="kx" data-ins="/" aria-label="Bruchstrich">/</button><button type="button" class="kx" data-ins="√" aria-label="Wurzelzeichen">√</button><button type="button" class="ki" data-ins="(">(</button><button type="button" class="ki" data-ins=")">)</button><button type="button" class="ki" data-ins="+">+</button><button type="button" data-del="1" aria-label="Zeichen löschen">⌫</button>
+    </div>
+    <p class="res m" id="res"></p>
+
+    <div class="bar" style="margin-top:6px">
+      <button class="btn" type="button" id="check">Überprüfen</button>
+      <button class="btn sec" type="button" id="new">Neue Aufgabe</button>
+      <button class="btn sec" type="button" id="reset">Neustart</button>
+    </div>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    <div class="score"><span id="sc">Richtig: 0 von 0</span><span id="se">Serie: 0</span><span id="be">Bestwert: 0</span></div>
+    <label class="chk"><input type="checkbox" id="cH"> Hilfe (Welche Strategie wann?)</label>
+    <div class="help" id="help"></div>
+    <label class="chk"><input type="checkbox" id="cL"> Lösung</label>
+    <div class="sol" id="sol"></div>
+  </div>
+</div>
+
+<div>
+  <svg class="g" id="g" viewBox="0 0 420 420" role="img" aria-label="Graph der zugehörigen Funktion"></svg>
+  <p class="cap" id="cap"></p>
+  <p class="note">Kompatibel mit Safari (iPad, iPhone), Chrome, Edge und Firefox. Der Fortschritt wird nicht gespeichert.</p>
+</div>
+</div>
+</div>
+
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var SQ='<svg class="s" viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 12.5 L3 11 L5.5 19.4 L10 0.75" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>';
+var F=function(n,d){return '<span class="fr"><span>'+n+'</span><span>'+d+'</span></span>'};
+var R=function(x){return '<span class="rt">'+SQ+'<span class="u">'+x+'</span></span>'};
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a||1}
+function fmt(v){ // Zahl schön: ganz, Bruch oder Dezimal
+  if(Math.abs(v-Math.round(v))<1e-7)return String(Math.round(v)).replace('-','−');
+  for(var q=2;q<=12;q++){var p=v*q;if(Math.abs(p-Math.round(p))<1e-7){var P=Math.round(p),g=gcd(P,q);return (P<0?'−':'')+Math.abs(P/g)+'/'+(q/g)}}
+  return v.toFixed(2).replace('.',',').replace('-','−');
+}
+function dez(v){var t=(+v.toFixed(4)).toString().replace('.',',');return t.replace('-','−')}
+function zf(v,d){if(!d)return fmt(v);if(d==='dez')return dez(v);var f=fmt(v);if(f.indexOf('/')<0)return f;var m=f.match(/^(−?)(\d+)\/(\d+)$/);return m[1]+F(m[2],m[3])}
+function vereinf(a,b,c){var q=1;for(;q<=120;q++){if([a,b,c].every(function(v){return Math.abs(v*q-Math.round(v*q))<1e-7}))break}
+  if(q>120)return null;var A=Math.round(a*q),B=Math.round(b*q),C=Math.round(c*q),g=gcd(gcd(A,B),C)*(A<0?-1:1);
+  var f=q/g;return Math.abs(f-1)<1e-12?null:{q:q,g:g,A:A,B:B,C:C,a:A/g,b:B/g,c:C/g}}
+function term(a,b,c,d){ // a x² + b x + c als HTML
+  var s='',first=true;
+  function part(k,v){if(k===0)return;var sg=k<0?'−':'+',ab=Math.abs(k);
+    var co=(v&&ab===1)?'':zf(ab,d);
+    if(first){s+=(k<0?'−':'')+co+v;first=false}else s+=' '+sg+' '+co+v}
+  part(a,'<i>x</i><sup>2</sup>');part(b,'<i>x</i>');part(c,'');
+  return first?'0':s;
+}
+function parse(s){ // Zahl, Bruch oder Term mit √, Klammern und + − · / (z. B. (3+√5)/2, 1−√2, 2√3)
+  s=(s||'').trim().replace(/[−–]/g,'-').replace(/[·×]/g,'*').replace(/:/g,'/').replace(/\s+/g,'').replace(/,/g,'.').replace(/sqrt|wurzel/gi,'√');
+  if(s==='')return null;
+  var i=0;
+  function num(){var m=s.slice(i).match(/^\d+(\.\d+)?|^\.\d+/);if(!m)return null;i+=m[0].length;return parseFloat(m[0])}
+  function fac(){var c=s[i];
+    if(c==='+'){i++;return fac()} if(c==='-'){i++;return -fac()}
+    if(c==='√'){i++;var v=fac();return v<0?NaN:Math.sqrt(v)}
+    if(c==='('){i++;var v2=expr();if(s[i]!==')')throw 0;i++;return v2}
+    var n=num();if(n===null)throw 0;return n}
+  function term(){var v=fac();for(;;){var c=s[i];
+    if(c==='*'){i++;v*=fac()}else if(c==='/'){i++;var d=fac();if(d===0)throw 0;v/=d}
+    else if(c==='√'||c==='('){v*=fac()}else return v}}
+  function expr(){var v=term();for(;;){var c=s[i];if(c==='+'){i++;v+=term()}else if(c==='-'){i++;v-=term()}else return v}}
+  try{var v=expr();if(i!==s.length||!isFinite(v))return NaN;return v}catch(e){return NaN}
+}
+function texPV(src){ // Eingabe als Formel anzeigen: a/b als Bruch, √ über Zahl oder Klammer; unvollständig = Platzhalter
+  var s=(src||'').replace(/[−–]/g,'-').replace(/[·×*]/g,'·').replace(/:/g,'/').replace(/\s+/g,'').replace(/sqrt|wurzel/gi,'√'),i=0;
+  var H='<span class="ph"></span>';
+  function strip(n){return n.t==='par'?n.a:n}
+  function out(n){switch(n.t){case 'num':return n.v.replace('.',',');case 'hole':return H;case 'neg':return '−'+out(n.a);
+    case 'par':return '('+out(n.a)+(n.open?'':')');case 'sqrt':return R(out(strip(n.a)));case 'fr':return F(out(strip(n.a)),out(strip(n.b)));
+    case 'bin':return out(n.a)+' '+(n.op==='-'?'−':n.op)+' '+out(n.b);case 'mul':return out(n.a)+(n.dot?' · ':'')+out(n.b)}}
+  function fac(){var c=s[i];
+    if(i>=s.length)return {t:'hole'};
+    if(c==='-'){i++;return {t:'neg',a:fac()}} if(c==='+'){i++;return fac()}
+    if(c==='√'){i++;return {t:'sqrt',a:fac()}}
+    if(c==='('){i++;var e=expr(),open=s[i]!==')';if(!open)i++;return {t:'par',a:e,open:open}}
+    var m=s.slice(i).match(/^[\d.,]+/);if(m){i+=m[0].length;return {t:'num',v:m[0]}}
+    i++;return {t:'hole'}}
+  function term(){var v=fac();for(;;){var c=s[i];
+    if(c==='/'){i++;v={t:'fr',a:v,b:fac()}}else if(c==='·'){i++;v={t:'mul',a:v,b:fac(),dot:true}}
+    else if(c==='√'||c==='('){v={t:'mul',a:v,b:fac()}}else return v}}
+  function expr(){var v=term();for(;;){var c=s[i];if(c==='+'||c==='-'){i++;v={t:'bin',op:c,a:v,b:term()}}else return v}}
+  var v=expr(),n=0;while(i<s.length&&n++<20){var r=expr();v={t:'mul',a:v,b:r}}
+  return out(v);
+}
+function updPV(id){var v=$(id).value,pv=$('pv'+id.slice(-1));pv.innerHTML=/[√\/(]|sqrt|wurzel/i.test(v)?texPV(v):''}
+var ex=function(x,y){return x!==null&&!isNaN(x)&&Math.abs(x-y)<1e-6*Math.max(1,Math.abs(y))};
+var near=function(x,y){return x!==null&&!isNaN(x)&&Math.abs(x-y)<0.011};
+function mark(el,ok){el.classList.remove('ok','no');if(ok!==null)el.classList.add(ok?'ok':'no')}
+function isRat(v){for(var q=1;q<=120;q++)if(Math.abs(v*q-Math.round(v*q))<1e-7)return true;return false}
+function drawGraph(show){
+  var g=$('g'),W=420,H=420,a=T.a,b=T.b,c=T.c,xs=-b/(2*a),ys=c-b*b/(4*a);
+  var xmin=Math.floor(Math.min(-1,xs-4,(T.roots[0]!==undefined?T.roots[0]:xs)-1.5)),xmax=Math.ceil(Math.max(1,xs+4,(T.roots.length?T.roots[T.roots.length-1]:xs)+1.5));
+  if(xmax-xmin<8){var d=(8-(xmax-xmin))/2;xmin=Math.floor(xmin-d);xmax=Math.ceil(xmax+d)}
+  var ylo=Math.min(-2,ys-1),yhi=Math.max(2,ys+1);if(a>0)yhi=Math.max(yhi,ys+Math.abs(a)*9);else ylo=Math.min(ylo,ys-Math.abs(a)*9);
+  ylo=Math.floor(ylo);yhi=Math.ceil(yhi);
+  var sx=function(x){return 30+(x-xmin)/(xmax-xmin)*(W-50)},sy=function(y){return H-30-(y-ylo)/(yhi-ylo)*(H-50)};
+  var stepx=(xmax-xmin)>16?2:1,stepy=Math.max(1,Math.ceil((yhi-ylo)/16));
+  var s='';
+  for(var x=Math.ceil(xmin);x<=xmax;x++)s+='<line x1="'+sx(x)+'" y1="'+sy(ylo)+'" x2="'+sx(x)+'" y2="'+sy(yhi)+'" stroke="#bfc5cd" stroke-width="1" stroke-dasharray="1.5 3.5"/>';
+  for(var y=Math.ceil(ylo);y<=yhi;y++)if(y%stepy===0)s+='<line x1="'+sx(xmin)+'" y1="'+sy(y)+'" x2="'+sx(xmax)+'" y2="'+sy(y)+'" stroke="#bfc5cd" stroke-width="1" stroke-dasharray="1.5 3.5"/>';
+  s+='<line x1="'+sx(xmin)+'" y1="'+sy(0)+'" x2="'+(sx(xmax)+8)+'" y2="'+sy(0)+'" stroke="#000" stroke-width="1.3"/><path d="M'+(sx(xmax)+8)+' '+sy(0)+' l-8 -4 v8z"/>';
+  s+='<line x1="'+sx(0)+'" y1="'+sy(ylo)+'" x2="'+sx(0)+'" y2="'+(sy(yhi)-8)+'" stroke="#000" stroke-width="1.3"/><path d="M'+sx(0)+' '+(sy(yhi)-8)+' l-4 8 h8z"/>';
+  s+='<text x="'+(sx(xmax)+4)+'" y="'+(sy(0)+18)+'" font-style="italic" font-family="Times New Roman" font-size="17">x</text><text x="'+(sx(0)+7)+'" y="'+(sy(yhi)-2)+'" font-style="italic" font-family="Times New Roman" font-size="17">y</text>';
+  for(var x2=Math.ceil(xmin);x2<=xmax;x2++)if(x2!==0&&x2%stepx===0)s+='<text x="'+sx(x2)+'" y="'+(sy(0)+15)+'" text-anchor="middle" font-size="11" fill="#333">'+fmt(x2)+'</text>';
+  for(var y2=Math.ceil(ylo);y2<=yhi;y2++)if(y2!==0&&y2%(stepy*2)===0)s+='<text x="'+(sx(0)-5)+'" y="'+(sy(y2)+4)+'" text-anchor="end" font-size="11" fill="#333">'+fmt(y2)+'</text>';
+  if(show){var pts=[];for(var i=0;i<=200;i++){var X=xmin+(xmax-xmin)*i/200,Y=a*X*X+b*X+c;if(Y>yhi+3||Y<ylo-3)continue;pts.push(sx(X).toFixed(1)+','+sy(Y).toFixed(1))}
+    s+='<clipPath id="cp"><rect x="0" y="0" width="'+W+'" height="'+H+'"/></clipPath><polyline clip-path="url(#cp)" points="'+pts.join(' ')+'" fill="none" stroke="#1f5fbf" stroke-width="2.6"/>';
+    T.roots.forEach(function(r){s+='<circle cx="'+sx(r)+'" cy="'+sy(0)+'" r="6" fill="#1d7a3e"/><text x="'+sx(r)+'" y="'+(sy(0)-12)+'" text-anchor="middle" font-size="14" font-weight="700" fill="#1d7a3e">'+fmt(r)+'</text>'});
+    $('cap').innerHTML='Graph von <span class="m"><i>f</i>(<i>x</i>) = '+term(a,b,c)+'</span>: '+(T.D>0?'zwei Nullstellen (<i>D</i> &gt; 0).':T.D===0?'eine Nullstelle, der Scheitel liegt auf der x-Achse (<i>D</i> = 0).':'keine Nullstelle (<i>D</i> &lt; 0).');
+  }else $('cap').innerHTML='Der Graph von <span class="m"><i>f</i>(<i>x</i>) = <i>ax</i><sup>2</sup> + <i>bx</i> + <i>c</i></span> erscheint, wenn alles richtig ist. Seine Nullstellen sind die Lösungen.';
+  g.innerHTML=s;
+}
+var lev=1,T=null,stat={r:0,n:0,s:0,b:0},stars={1:0,2:0,3:0,4:0},counted=false;
+var NAME={ausk:'x ausklammern',wurz:'nach x² auflösen',null:'Satz vom Nullprodukt',mf:'Mitternachtsformel',vieta:'Satz von Vieta'};
+var PFAD={ausk:['ausk','x'],wurz:['q','n','x'],null:['x'],mf:['abc','D','n','x'],vieta:['sp','x']};
+var ALLE=['strat','ausk','q','abc','D','sp','n','x'];
+var strat=null,pfad=[],si=0,kf=1,nSel=null,fehler=false,fertig=false,notBest=false,lastIn='ix1';
+
+function fac(p,q){ // (px − q)
+  var co=p===1?'':(p===-1?'−':fmt(p));if(q===0)return co+'<i>x</i>';
+  return '('+co+'<i>x</i> '+(q>0?'−':'+')+' '+fmt(Math.abs(q))+')'}
+function wurzel(v){ // √v schön: Quadratzahl/Bruchquadrat → Zahl, sonst √v
+  var r=Math.sqrt(v);if(isRat(r))return fmt(r);return R(fmt(v))}
+function basis(typ){ // ganzzahlige Grundaufgabe; liefert a,b,c, ggf. Produktform
+  var a,b,c,t={typ:typ};
+  if(typ==='c0'){do{a=pick([1,2,3,-1,-2,4]);b=ri(-9,9)}while(b===0||gcd(a,b)!==1);c=0}
+  else if(typ==='b0'){a=pick([1,1,2,3,-1,-2,4]);var sq=lev===1?[1,4,9,16,25,36,49,-4,-9]:[1,4,9,16,25,36,49,-4,-9,-1,2,3,5,9/4,1/4,25/4];var sv;
+    do{sv=pick(sq);c=-a*sv}while(Math.abs(c-Math.round(c))>1e-9);b=0}
+  else if(typ==='prod'){var p1=pick([1,1,1,2,3]),p2=pick([1,1,2]),q1,q2;do{q1=ri(-6,6);q2=ri(-6,6)}while(q1===0||q2===0||Math.abs(q1/p1-q2/p2)<1e-9||gcd(p1,q1)!==1||gcd(p2,q2)!==1);
+    a=p1*p2;b=-(p1*q2+p2*q1);c=q1*q2;t.f=[[p1,q1],[p2,q2]]}
+  else if(typ==='vieta'){var r1,r2;do{r1=ri(-8,8);r2=ri(-8,8)}while(r1===r2||r1===0||r2===0||r1+r2===0);a=1;b=-(r1+r2);c=r1*r2}
+  else{ // allgemein, b ≠ 0, c ≠ 0
+    var k=pick(['zwei','zwei','zwei','eine','keine']);a=pick([2,3,-1,-2,1,5]);
+    if(k==='zwei'){var u,w;do{u=ri(-5,5);w=ri(-5,5)}while(u===w||u===0||w===0||u+w===0);if(Math.random()<.35&&Math.abs(a)>1){b=-(a*u+w);c=u*w}else{b=-a*(u+w);c=a*u*w}}
+    else if(k==='eine'){var e=ri(-4,4)||2;b=-2*a*e;c=a*e*e}
+    else{var d=ri(-3,3)||1,ee=ri(1,4)*(a>0?1:-1);b=-2*a*d;c=a*d*d+ee}
+    if(b===0||c===0)return basis(typ);var g=gcd(gcd(a,b),c);if(lev===3&&g>1){a/=g;b/=g;c/=g}}
+  t.a=a;t.b=b;t.c=c;return t}
+function gen(){
+  var typ=pick(lev===1?['c0','b0','prod']:lev===4?['vieta','vieta','vieta','c0','b0','allg']:['c0','b0','prod','allg','allg']);
+  var t=basis(typ),k=1,mode=null;
+  if(lev===3){if(Math.random()<.35){k=pick([0.5,0.1,0.2]);mode='dez'}else k=pick([2,3,4,-1,-2,5])}
+  var r9=function(v){return Math.round(v*1e9)/1e9};
+  var D0=t.b*t.b-4*t.a*t.c;
+  t.roots=D0<-1e-12?[]:(Math.abs(D0)<1e-12?[-t.b/(2*t.a)]:[(-t.b-Math.sqrt(D0))/(2*t.a),(-t.b+Math.sqrt(D0))/(2*t.a)].sort(function(p,q){return p-q}));
+  t.a=r9(t.a*k);t.b=r9(t.b*k);t.c=r9(t.c*k);t.D=r9(t.b*t.b-4*t.a*t.c);t.mode=mode;t.k=k;
+  if(typ==='prod')t.html=(k===1?'':(k===-1?'−':zf(k,mode)))+fac(t.f[0][0],t.f[0][1])+fac(t.f[1][0],t.f[1][1])+' = 0';
+  else t.html=term(t.a,t.b,t.c,mode)+' = 0';
+  // Bewertung der Strategien
+  var ganz=t.roots.length>0&&t.roots.every(function(r){return Math.abs(r-Math.round(r))<1e-9});
+  t.best=typ==='c0'?['ausk']:typ==='b0'?['wurz']:typ==='prod'?['null']:typ==='vieta'?['vieta']:['mf'];
+  if(typ==='allg'&&lev===4&&ganz&&Math.abs(t.a)===Math.abs(t.k))t.best.push('vieta');
+  t.ok=['mf'].concat(t.best);if(lev===4&&ganz)t.ok.push('vieta');
+  return t}
+function why(s){var t=T.typ;
+  if(s==='ausk')return t==='prod'?'Das Produkt steht schon da – ausklammern ist ein Umweg.':'Ausklammern klappt nur, wenn jedes Glied ein x enthält, also c = 0 ist.';
+  if(s==='wurz')return t==='prod'?'Das Produkt steht schon da – auflösen wäre ein Umweg.':'Nach x² auflösen geht nur ohne x-Glied, also wenn b = 0 ist.';
+  if(s==='null')return 'Der Satz vom Nullprodukt braucht ein Produkt = 0 – hier steht keins.';
+  if(s==='vieta')return 'Vieta lohnt sich nur bei ganzzahligen Lösungen (normierte Gleichung x² + px + q = 0).';
+  return ''}
+function clearMarks(){document.querySelectorAll('input.in').forEach(function(e){mark(e,null)});['sb','nb'].forEach(function(i){$(i).classList.remove('ok','no','wa')});$('msg').textContent='';$('msg').className='msg'}
+function showPB(){ALLE.forEach(function(n){var e=$('p_'+n),idx=n==='strat'?0:pfad.indexOf(n)+1;var on=n==='strat'||(strat&&idx>0&&idx<=si);e.classList.toggle('on',!!on);e.classList.toggle('done',!!on&&(idx<si||fertig))})}
+function newTask(){
+  T=gen();counted=false;strat=null;pfad=[];si=0;kf=1;nSel=null;fehler=false;fertig=false;notBest=false;
+  $('eq').innerHTML=T.html;
+  document.querySelectorAll('input.in').forEach(function(e){e.value='';e.disabled=false});
+  [].forEach.call($('sb').children,function(b){b.setAttribute('aria-pressed','false');b.disabled=false});
+  [].forEach.call($('nb').children,function(b){b.setAttribute('aria-pressed','false');b.disabled=false});
+  $('bVieta').style.display=lev===4?'':'none';
+  $('lx1').innerHTML='<i>x</i><sub>1</sub> =';$('lx2').style.display=$('ix2').parentNode.style.display='';
+  $('kb').classList.remove('on');$('res').classList.remove('on');$('res').innerHTML='';$('pv1').innerHTML=$('pv2').innerHTML='';
+  showPB();clearMarks();drawGraph(false);$('cap').innerHTML='Der Graph erscheint, wenn alles richtig ist. Seine Nullstellen sind die Lösungen.';
+  $('cL').checked=false;$('sol').classList.remove('show');renderHelp();
+  $('levinfo').textContent={1:'Level 1: Sonderfälle – c = 0, b = 0 oder Produkt = 0',2:'Level 2: Sonderfälle und allgemeine Gleichungen gemischt',3:'Level 3: erst vereinfachen lohnt sich (gemeinsamer Faktor, Kommazahlen)',4:'★ Zusatz: normierte Gleichungen – Satz von Vieta (nicht im Lehrplan der 9. Klasse)'}[lev];
+  $('check').disabled=false;
+}
+function wahl(s){if(si!==0||fertig)return;strat=s;[].forEach.call($('sb').children,function(b){b.setAttribute('aria-pressed',String(b.dataset.s===s))});$('sb').classList.remove('ok','no','wa')}
+$('sb').addEventListener('click',function(e){var b=e.target.closest('button');if(b)wahl(b.dataset.s)});
+function setN(n){if(pfad[si-1]!=='n'||fertig)return;nSel=n;[].forEach.call($('nb').children,function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===n))});$('nb').classList.remove('ok','no')}
+$('nb').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setN(+b.dataset.n)});
+function lock(ids){ids.forEach(function(i){$(i).disabled=true});if(ids.indexOf(lastIn)>=0)$('kb').classList.remove('on')}
+var FOK={ausk:'iA1',q:'iQ',abc:'ia',D:'iD',sp:'iS',x:'ix1'};
+function weiter(){si++;if(si>pfad.length){fertigMachen();return}
+  if(pfad[si-1]==='x'){var n=T.roots.length;$('lx2').style.display=$('ix2').parentNode.style.display=n===2?'':'none';$('lx1').innerHTML=n===1?'<i>x</i> =':'<i>x</i><sub>1</sub> ='}
+  showPB();var f=FOK[pfad[si-1]];if(f)setTimeout(function(){$(f).focus()},50)}
+function fertigMachen(){
+  fertig=true;showPB();$('check').disabled=true;$('kb').classList.remove('on');
+  if(!counted){counted=true;stat.n++}
+  if(!fehler){stat.r++;if(!notBest){stat.s++;stat.b=Math.max(stat.b,stat.s);stars[lev]=Math.min(5,stars[lev]+1)}else stat.s=0}
+  var n=T.roots.length,ir=T.roots.some(function(r){return !isRat(r)}),eq=ir?' ≈ ':' = ';
+  $('res').innerHTML=n===0?'Keine Lösung: <i>L</i> = { }':ir?'<i>x</i><sub>1</sub> ≈ '+fmt(T.roots[0])+'; <i>x</i><sub>2</sub> ≈ '+fmt(T.roots[1]):'<i>L</i> = {'+T.roots.map(fmt).join('; ')+'}';$('res').classList.add('on');
+  $('msg').className='msg ok';
+  $('msg').textContent=(fehler?'Geschafft – mit Korrektur. ':notBest?'Richtig gelöst – mit '+NAME[T.best[0]]+' wäre es schneller gegangen. ':'Richtig – und der schnellste Weg! ')+(stars[lev]>=5&&lev<3?'Level geschafft – weiter mit Level '+(lev+1)+'.':'Weiter mit „Neue Aufgabe“.');
+  updScore();drawGraph(true)}
+function falsch(t){if(!fehler){fehler=true;stat.s=0;if(!counted){counted=true;stat.n++}updScore()}$('msg').className='msg no';$('msg').textContent=t}
+function zahl(id){return parse($(id).value)}
+function check(){
+  if(fertig)return;$('msg').textContent='';$('msg').className='msg';
+  if(si===0){
+    if(!strat){$('msg').className='msg no';$('msg').textContent='Wähle eine Strategie.';return}
+    if(T.ok.indexOf(strat)<0){$('sb').classList.add('no');falsch('Passt nicht: '+why(strat));return}
+    [].forEach.call($('sb').children,function(b){b.disabled=true});pfad=PFAD[strat];
+    if(T.best.indexOf(strat)>=0)$('sb').classList.add('ok');
+    else{$('sb').classList.add('wa');notBest=true;$('msg').className='msg info';$('msg').textContent='Geht – schneller wäre: '+NAME[T.best[0]]+'. Du kannst trotzdem so weiterrechnen.'}
+    weiter();return}
+  var st=pfad[si-1];
+  if(st==='ausk'){var u=zahl('iA1'),v=zahl('iA2'),ok=u!==null&&!isNaN(u)&&u!==0&&v!==null&&ex(v/u,T.b/T.a);
+    mark($('iA1'),ok);mark($('iA2'),ok);if(ok){lock(['iA1','iA2']);weiter()}else falsch('In der Klammer bleibt, was nach dem Ausklammern von x übrig ist: a·x + b.');}
+  else if(st==='q'){var q=zahl('iQ'),o=ex(q,-T.c/T.a);mark($('iQ'),o);if(o){lock(['iQ']);weiter()}else falsch('Erst c auf die andere Seite, dann durch a teilen (Vorzeichen!).');}
+  else if(st==='abc'){var A=zahl('ia'),B=zahl('ib'),C=zahl('ic');kf=1;if(A!==null&&!isNaN(A)&&A!==0&&ex(B,A/T.a*T.b)&&ex(C,A/T.a*T.c))kf=A/T.a;
+    var oA=ex(A,kf*T.a),oB=ex(B,kf*T.b),oC=ex(C,kf*T.c);mark($('ia'),oA);mark($('ib'),oB);mark($('ic'),oC);
+    if(oA&&oB&&oC){lock(['ia','ib','ic']);weiter()}else falsch(T.typ==='prod'?'Erst ausmultiplizieren, dann a, b, c ablesen.':'a, b, c prüfen – Vorzeichen mitnehmen; fehlt ein Glied, ist die Zahl 0.');}
+  else if(st==='D'){var D=zahl('iD'),oD=ex(D,kf*kf*T.D);mark($('iD'),oD);if(oD){lock(['iD']);weiter()}else falsch('D = b² − 4ac – Klammern bei negativen Zahlen.');}
+  else if(st==='sp'){var S=zahl('iS'),P=zahl('iP'),oS=ex(S,-T.b/T.a),oP=ex(P,T.c/T.a);mark($('iS'),oS);mark($('iP'),oP);
+    if(oS&&oP){lock(['iS','iP']);weiter()}else falsch('Erst durch a teilen (normieren); dann x₁ + x₂ = −p und x₁ · x₂ = q.');}
+  else if(st==='n'){var n=T.roots.length;if(nSel===null){$('msg').className='msg no';$('msg').textContent='Wähle die Anzahl der Lösungen.';return}
+    var oN=nSel===n;$('nb').classList.add(oN?'ok':'no');if(!oN){falsch(strat==='wurz'?'x² = positive Zahl: zwei Lösungen, = 0: eine, negativ: keine.':'D > 0 zwei, D = 0 eine, D < 0 keine Lösung.');return}
+    [].forEach.call($('nb').children,function(b){b.disabled=true});if(n===0){si=pfad.length;fertigMachen()}else weiter()}
+  else if(st==='x'){var n3=T.roots.length,ok2;
+    if(n3===1){var x=parse($('ix1').value);ok2=near(x,T.roots[0]);mark($('ix1'),ok2)}
+    else{var x1=parse($('ix1').value),x2=parse($('ix2').value);var g1=near(x1,T.roots[0])||near(x1,T.roots[1]),g2=(near(x2,T.roots[0])||near(x2,T.roots[1]))&&!near(x1,x2);mark($('ix1'),g1);mark($('ix2'),g2);ok2=g1&&g2}
+    if(ok2){lock(['ix1','ix2']);weiter()}else falsch(strat==='wurz'?'Wurzel ziehen – an ± denken.':strat==='vieta'?'Zwei Zahlen mit dieser Summe und diesem Produkt suchen.':'Lösungen prüfen.');}
+}
+function updScore(){$('sc').textContent='Richtig: '+stat.r+' von '+stat.n;$('se').textContent='Serie: '+stat.s;$('be').textContent='Bestwert: '+stat.b;
+  var s=stars[lev];$('stars').innerHTML='★'.repeat(s)+'<span class="e">'+'★'.repeat(5-s)+'</span>'}
+function renderHelp(){
+  var h='<table class="stt"><tr><td><b>Kein Glied ohne x</b> (<span class="m"><i>c</i> = 0</span>)</td><td><b>x ausklammern</b>, Satz vom Nullprodukt: <span class="m">2<i>x</i><sup>2</sup> − 6<i>x</i> = 0 ⇒ <i>x</i>(2<i>x</i> − 6) = 0 ⇒ <i>x</i> = 0 oder <i>x</i> = 3</span></td></tr>'+
+   '<tr><td><b>Kein x-Glied</b> (<span class="m"><i>b</i> = 0</span>)</td><td><b>Nach x² auflösen</b>, Wurzel ziehen: <span class="m">3<i>x</i><sup>2</sup> − 12 = 0 ⇒ <i>x</i><sup>2</sup> = 4 ⇒ <i>x</i> = ±2</span>; ist <span class="m"><i>x</i><sup>2</sup></span> negativ: keine Lösung</td></tr>'+
+   '<tr><td><b>Produkt = 0</b></td><td><b>Satz vom Nullprodukt</b>: jeden Faktor = 0 setzen: <span class="m">(<i>x</i> − 2)(<i>x</i> + 5) = 0 ⇒ <i>x</i> = 2 oder <i>x</i> = −5</span></td></tr>'+
+   '<tr><td><b>Sonst</b></td><td><b>Mitternachtsformel</b> – geht immer</td></tr>'+
+   (lev===4?'<tr><td><b>★ Normiert, ganze Lösungen</b></td><td><b>Satz von Vieta</b>: bei <span class="m"><i>x</i><sup>2</sup> + <i>px</i> + <i>q</i> = 0</span> gilt <span class="m"><i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> = −<i>p</i></span> und <span class="m"><i>x</i><sub>1</sub> · <i>x</i><sub>2</sub> = <i>q</i></span>. Beispiel: <span class="m"><i>x</i><sup>2</sup> − 5<i>x</i> + 6 = 0</span>: Summe 5, Produkt 6 ⇒ 2 und 3</td></tr>':'')+'</table>'+
+   '<p class="note" style="margin:4px 0">Erst vereinfachen: Haben alle Zahlen einen gemeinsamen Teiler, durch ihn teilen; bei Kommazahlen mit 10 multiplizieren. Die Lösungen ändern sich dadurch nicht.</p>';
+  $('help').innerHTML=h;
+  var t=T,a=t.a,b=t.b,c=t.c,L='',V=vereinf(a,b,c),z=function(v){return zf(v,t.mode)};
+  L+='<p style="margin:4px 0">Schnellster Weg: <b>'+t.best.map(function(s){return NAME[s]}).join(' oder ')+'</b></p><p class="m" style="font-size:19px;margin:4px 0">';
+  if(V&&t.typ!=='prod'){L+=term(a,b,c,t.mode)+' = 0'+(V.q>1?' &nbsp;| · '+V.q+' ⇒ '+term(V.A,V.B,V.C)+' = 0':'')+(V.g!==1?' &nbsp;| : '+(V.g<0?'('+fmt(V.g)+')':fmt(V.g))+' ⇒ '+term(V.a,V.b,V.c)+' = 0':'')+'<br>';a=V.a;b=V.b;c=V.c;z=fmt}
+  if(t.typ==='c0'){var ax=(a===1?'':a===-1?'−':fmt(a))+'<i>x</i>';L+='<i>x</i> · ('+ax+' '+(b<0?'−':'+')+' '+fmt(Math.abs(b))+') = 0 ⇒ <i>x</i> = 0 oder '+ax+' = '+fmt(-b)+' ⇒ <i>x</i> = '+fmt(-b/a)}
+  else if(t.typ==='b0')L+=(Math.abs(a-1)<1e-12?'':term(a,0,0)+' = '+z(-c)+' ⇒ ')+'<i>x</i><sup>2</sup> = '+fmt(-c/a)+(-c/a<0?' &lt; 0 ⇒ keine Lösung':' ⇒ <i>x</i> = ±'+wurzel(-c/a));
+  else if(t.typ==='prod')L+='Jeder Faktor = 0: '+t.f.map(function(f){return fac(f[0],f[1]).replace(/^\(|\)$/g,'')+' = 0'}).join(' oder ')+' ⇒ <i>x</i> = '+t.roots.map(fmt).join(' oder <i>x</i> = ');
+  else if(t.best.indexOf('vieta')>=0&&t.typ==='vieta')L+='<i>p</i> = '+fmt(b/a)+', <i>q</i> = '+fmt(c/a)+': Summe '+fmt(-b/a)+', Produkt '+fmt(c/a)+' ⇒ <i>x</i> = '+t.roots.map(fmt).join(' und ')+'<br>Probe: '+fmt(t.roots[0])+' + '+(t.roots[1]<0?'('+fmt(t.roots[1])+')':fmt(t.roots[1]))+' = '+fmt(-b/a)+'; '+fmt(t.roots[0])+' · '+(t.roots[1]<0?'('+fmt(t.roots[1])+')':fmt(t.roots[1]))+' = '+fmt(c/a);
+  else{var D=b*b-4*a*c,p=function(v){return v<0?'('+fmt(v)+')':fmt(v)};L+='<i>a</i> = '+fmt(a)+'; <i>b</i> = '+fmt(b)+'; <i>c</i> = '+fmt(c)+'<br><i>D</i> = '+p(b)+'<sup>2</sup> − 4 · '+p(a)+' · '+p(c)+' = '+fmt(D)+'<br>'+(D<0?'<i>D</i> &lt; 0 ⇒ keine Lösung':'<i>x</i><sub>1,2</sub> = '+F(fmt(-b)+' ± '+R(fmt(D)),fmt(2*a))+' ⇒ <i>x</i> = '+t.roots.map(fmt).join(' oder <i>x</i> = '))}
+  $('sol').innerHTML=L+'</p>'}
+function setLev(l){lev=l;[].forEach.call(document.querySelectorAll('.seg button'),function(b){b.setAttribute('aria-pressed',String(+b.dataset.l===l))});updScore();newTask()}
+[].forEach.call(document.querySelectorAll('.seg button'),function(b){b.onclick=function(){setLev(+b.dataset.l)}});
+$('check').onclick=check;$('new').onclick=newTask;
+$('reset').onclick=function(){stat={r:0,n:0,s:0,b:0};stars={1:0,2:0,3:0,4:0};setLev(1)};
+$('cH').onchange=function(){$('help').classList.toggle('show',this.checked)};
+$('cL').onchange=function(){$('sol').classList.toggle('show',this.checked);if(this.checked){if(!fertig){if(!fehler){fehler=true;stat.s=0}if(!counted){counted=true;stat.n++}updScore()}drawGraph(true)}else if(!fertig)drawGraph(false)};
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'){e.preventDefault();check()}});
+document.querySelectorAll('input.in').forEach(function(el){el.addEventListener('input',function(){mark(el,null);if(/^ix/.test(el.id))updPV(el.id)});
+  el.addEventListener('focus',function(){lastIn=el.id;var kb=$('kb'),x=/^ix/.test(el.id);el.closest('.row').insertAdjacentElement('afterend',kb);kb.classList.add('on');kb.classList.toggle('x',x||el.id==='iQ');kb.classList.toggle('i',x)})});
+$('kb').addEventListener('pointerdown',function(e){if(e.target.closest('button'))e.preventDefault()});
+$('kb').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var el=$(lastIn);if(!el||el.disabled)return;
+  var st=el.selectionStart==null?el.value.length:el.selectionStart,en=el.selectionEnd==null?st:el.selectionEnd;
+  if(b.dataset.del){if(st===en&&st>0)st--;el.value=el.value.slice(0,st)+el.value.slice(en);en=st}
+  else{var t=b.dataset.ins;el.value=el.value.slice(0,st)+t+el.value.slice(en);st=en=st+t.length}
+  mark(el,null);if(/^ix/.test(el.id))updPV(el.id);el.focus();try{el.setSelectionRange(st,en)}catch(_){}});
+setLev(1);
+</script>
+<div id="shbox" role="dialog" aria-modal="true" aria-labelledby="shT" hidden><div class="shc"><button type="button" class="shx" aria-label="Schließen">✕</button><h2 id="shT"></h2><p class="shs">Diesen Link oder QR-Code weitergeben.</p><img id="shQ" alt="QR-Code" width="220" height="220"><p class="shl" id="shL"></p><div class="shb"><button type="button" id="shC">Link kopieren</button><button type="button" id="shN" hidden>Teilen …</button></div><p class="shm" id="shM" role="status"></p></div></div>
+<style>.sh{position:relative;z-index:2;display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:11.5px;font-weight:700;color:#4f5664;border:1px solid #d9d3c7;border-radius:6px;padding:0 8px;min-height:26px;background:#faf8f4;cursor:pointer}.sh svg{width:13px;height:13px}.shi{padding:0 7px;min-width:30px;justify-content:center}.shi svg{width:15px;height:15px}.sh:hover{border-color:var(--c,#174C86);color:var(--c,#174C86)}.shp{font-size:14px;min-height:40px;padding:0 14px;border-radius:999px}.shp svg{width:16px;height:16px}.pshare{display:flex;justify-content:flex-end;margin:14px 0 -6px}
+#shbox{font:16px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;position:fixed;inset:0;background:rgba(20,24,34,.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}#shbox[hidden]{display:none}.shc{position:relative;background:#fff;color:#1f2430;max-width:420px;width:100%;border-radius:18px;padding:22px 22px 18px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.3)}.shc h2{font-size:19px;margin:0 30px 2px;display:block}.shs{margin:0 0 12px;color:#5a6270;font-size:14px}#shQ{width:min(220px,60vw);height:auto;display:block;margin:0 auto}.shl{font-family:ui-monospace,Menlo,monospace;font-size:15px;word-break:break-all;margin:10px 0}.shb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.shb button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid var(--c,#174C86);background:var(--c,#174C86);color:#fff;cursor:pointer}.shb #shN{background:#fff;color:var(--c,#174C86)}.shx{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;background:none;font-size:20px;cursor:pointer;color:#5a6270}.shm{min-height:20px;margin:8px 0 0;font-size:14px;color:#1d7a3e;font-weight:600}</style>
+<script>(function(){var box=document.getElementById('shbox'),cur=null,last=null;function $(i){return document.getElementById(i)}
+document.addEventListener('click',function(e){var b=e.target.closest('.sh');if(!b)return;e.preventDefault();e.stopPropagation();last=b;cur={u:b.dataset.u,t:b.dataset.t};$('shT').textContent=cur.t;$('shQ').src=b.dataset.q;$('shQ').alt='QR-Code: '+cur.t;$('shL').textContent=cur.u.replace(/^https:\/\//,'').replace(/\/$/,'');$('shM').textContent='';$('shN').hidden=!navigator.share;box.hidden=false;$('shC').focus()},true);
+function zu(){box.hidden=true;if(last)last.focus()}box.addEventListener('click',function(e){if(e.target===box||e.target.closest('.shx'))zu()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!box.hidden)zu()});
+$('shC').addEventListener('click',function(){var u=cur.u;function ok(){$('shM').textContent='Link kopiert.'}function no(){$('shM').textContent='Kopieren nicht möglich – Link oben markieren.'}try{navigator.clipboard.writeText(u).then(ok,no)}catch(x){no()}});
+$('shN').addEventListener('click',function(){try{navigator.share({title:cur.t,url:cur.u}).catch(function(){})}catch(x){}});})();</script></body>
+</html>
