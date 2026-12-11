@@ -2,6 +2,14 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-11.5
+**Neu: Mathe 9, II.5**
+- Selbsttest Mitternachtsformel (HTML): vier Level (a = 1; a ≠ 1 mit zwei, einer oder keiner Lösung; erst auf allgemeine Form bringen; **Level 4: Lösungen als Bruch oder mit Wurzel, auf zwei Nachkommastellen gerundet**), Schritte a, b, c → Diskriminante → Anzahl → Einsetzen → Lösungen, Hilfe, Lösungsweg (mit „≈“ bei nicht aufgehender Wurzel), Sterne/Serie, Graph mit Nullstellen. Geprüft: 320 Aufgaben automatisch durchgerechnet (Diskriminante und Nullstellen stimmen, Level 3 auch mit vertauschten Seiten, Level 4 mit gerundeten Eingaben), 5 Geräteprofile. Level 4 hier ergänzt – Datei bitte ins Fachprojekt zurückspielen.
+
+**Übersichtsseiten**
+- „neu“ läuft automatisch ab: Jedes Tool hat im Katalog ein Aufnahmedatum; das Abzeichen erscheint 42 Tage lang (`NEU_TAGE` in build_site.py).
+- Kompaktere Karten: kleineres Symbol, weniger Innenabstand, Etiketten und die Links „GeoGebra“ / „.ggb-Datei“ als kleine Knöpfe in einer gemeinsamen Zeile statt eigener großer Knöpfe; Karten etwas schmaler (ab 250 px).
+
 ## 2026-12-11.4
 **Mathe 9**
 - Beweispuzzle Mitternachtsformel: neue Fassung aus dem Fachprojekt übernommen – Wurzelzeichen als Grafik (sauber auf allen Geräten), Klammern und Formelsatz überarbeitet, Kartenbuchstaben A–G wie auf AB E (erscheinen nach dem Lösen), Merke mit Reihenfolge G – D – B – C – E – A – F, a, b, c farbig markiert. Auf iPhone, iPad hoch/quer, Android und Laptop geprüft.
