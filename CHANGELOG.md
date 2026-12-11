@@ -2,6 +2,27 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-11.34
+**Alle Tools: Home oben links**
+- In jedem Tool steht oben links ein Knopf mit Haus-Symbol und dem Namen der Übersicht (z. B. „⌂ Mathe 12“), rechts „Teilen“ – überall gleich und ganz am Rand. Die eigenen Rück-Links in Abitur-Katalog, Beweispuzzle und den beiden Selbsttests Mathe 9 entfallen dafür (vorher doppelt bzw. dunkelblau auf dunkel kaum lesbar).
+
+**Abitur-Katalog**
+- KI-Frage: Knopf „⧉ Kopieren“ oben rechts über dem Text – kopiert ihn erneut (falls das automatische Kopieren nicht ging oder man ihn noch einmal braucht).
+- Datei bereinigt: Sie steckte doppelt in einer Hülle (zwei Dokument-Anfänge, Rück-Link davor). Auf dem iPad ließ sich die Seite dadurch seitlich verschieben; jetzt ein sauberes Dokument. Textfeld der KI-Frage mit eigener Gestaltung (hell und dunkel).
+
+## 2026-12-11.33
+**Übersichtsseiten (Start, Jahrgänge, GeoGebra-Seiten)**
+- Nutzen die Breite des Geräts: Inhalt bis 1400 px statt 1000 px, Rand wächst mit (4 % der Breite, mindestens 20 px), Kopfbereich bündig mit dem Inhalt. Auf dem iPad quer passen jetzt drei Tool-Karten nebeneinander. Einleitungstext bleibt lesbar schmal (max. 900 px).
+
+## 2026-12-11.32
+**Technik-Team: Startseite auf dem iPad**
+- Nutzt die Breite (bis 1400 px statt 980 px) wie die anderen Technik-Seiten; Menü und Inhalt beginnen bündig. Die drei Kacheln füllen die Zeile ohne leere vierte Spalte.
+
+## 2026-12-11.31
+**Technik-Trainer**
+- Level-Tasten enger zusammen (Handy: kleinere Tasten, weniger Abstand – auf dem iPhone 13 fünf statt vier sichtbar); lange Namen wie „Signal/Strom“ brechen am Schrägstrich um.
+- „Nachfragen“ schließen nach „Fehler finden“: Das Menü zeigt danach wieder „Trainer“ als aktiv.
+
 ## 2026-12-11.30
 **Technik-Team: Sicherheit als eigene Ansicht**
 - „Sicherheit“ im Menü zeigt jetzt nur die Sicherheitsregeln (Überschrift „Sicherheit“, Link „‹ Zum Trainer“). Vorher lief darunter der Trainer mit „1 · Stecker erkennen“ weiter, als wäre etwas offen.
