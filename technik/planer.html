@@ -1,0 +1,2404 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veranstaltung planen – Ton</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f0ec,#131217);--case:light-dark(#fff,#1e1d24);--ink:light-dark(#17161b,#f1eff4);--mute:light-dark(#5e5b66,#a9a5b3);--line:light-dark(#d8d4cd,#36343e);--tape:light-dark(#c4006a,#ff4fa3);--ok:light-dark(#0a7a3d,#45d989);--well:light-dark(#ebe8e2,#16151b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--tape);outline-offset:2px}
+.band{padding:clamp(18px,3vw,36px) max(4vw,14px)}.wrap{max-width:1150px;margin:0 auto}
+h1{font-size:clamp(34px,6vw,56px)}h1 span{background:var(--tape);color:#fff;padding:0 .15em;margin-left:.1em}
+.lead{color:var(--mute);max-width:70ch;margin:6px 0 0}
+.card{background:var(--case);border:1px solid var(--line);border-radius:16px;padding:16px clamp(14px,2.4vw,24px);margin:16px 0}
+.card h2{font-size:28px;display:flex;gap:10px;align-items:center}.card h2 b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--case);font-size:18px}
+.note{color:var(--mute);font-size:14px;margin:6px 0}
+.arts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.arts button{border:2px solid var(--line);background:var(--well);border-radius:12px;padding:10px 16px;font-weight:700;min-height:48px}
+.arts button[aria-pressed=true]{border-color:var(--tape);background:var(--tape);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+input[type=text],select{border:1.5px solid var(--line);background:var(--case);border-radius:9px;padding:7px 9px;min-height:40px}
+.ev{min-width:min(100%,320px)}
+table.b{width:100%;border-collapse:collapse;margin-top:8px}
+table.b th{font:700 13px Barlow;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);text-align:left;padding:6px 4px;border-bottom:2px solid var(--line)}
+table.b td{padding:4px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.b td.nr{font:700 18px "Barlow Condensed";width:42px;text-align:center}
+table.b input[type=text],table.b select{width:100%;max-width:100%}
+table.b .mv{white-space:nowrap}.mv button{border:1px solid var(--line);background:var(--well);border-radius:8px;width:34px;height:34px;margin-left:2px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tag{font:700 11px Barlow;padding:1px 6px;border-radius:5px;background:#e7a400;color:#000;margin-left:4px}
+.fix td{color:var(--mute)}
+.chk{display:flex;gap:8px;align-items:center;min-height:40px}
+.chk input{width:22px;height:22px}
+/* digitaler M32 */
+.desk{background:#1b1a20;border-radius:14px;padding:12px;color:#d9d7e0;overflow-x:auto}
+.lay{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.lay button{border:1px solid #000;background:#3a3940;color:#d9d7e0;border-radius:6px;padding:6px 10px;font:700 13px Barlow}
+.lay button[aria-pressed=true]{background:#e7a400;color:#000}
+.zone{display:flex;gap:14px;align-items:flex-start}
+.strips{display:grid;grid-template-columns:repeat(8,minmax(62px,1fr));gap:5px;flex:1}
+.dcas{display:grid;grid-template-columns:repeat(3,minmax(62px,1fr));gap:5px;padding-left:12px;border-left:2px solid #3a3940;flex:0 0 auto;min-width:210px}
+.st{display:flex;flex-direction:column;align-items:center;gap:5px;padding:4px 0}
+.sel{width:20px;height:20px;border-radius:50%;background:#3a3940;border:1px solid #000}
+.lcd{width:100%;height:44px;border-radius:4px;display:flex;flex-direction:column;justify-content:center;align-items:center;font:700 12px "Barlow Condensed";line-height:1.05;text-align:center;padding:0 2px;overflow-wrap:anywhere;hyphens:none;background:#2c2b33;color:#77757f}
+.lcd small{font-size:10px;opacity:.8}
+.mut{width:34px;height:16px;border-radius:4px;background:#5a2328;font:700 8px Barlow;color:#ffb3b8;display:grid;place-items:center}
+.p48{font:700 9px Barlow;color:#e7a400;height:11px}
+.fd{width:6px;height:46px;background:#0d0c10;border-radius:3px;position:relative}.fd i{position:absolute;left:-8px;width:22px;height:9px;border-radius:2px;background:#bdbcc4;bottom:var(--b)}
+.c-WH{background:#f1f0f4;color:#111}.c-RD{background:#ff5a5f;color:#111}.c-GN{background:#8ee07f;color:#111}.c-YE{background:#ffe066;color:#111}.c-BL{background:#6f9bff;color:#111}.c-MG{background:#ff7ad1;color:#111}.c-CY{background:#6fe3ff;color:#111}
+.mg{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.mg span{background:#5a2328;color:#ffb3b8;border-radius:5px;padding:4px 8px;font:700 11px Barlow}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:700;min-height:48px;background:var(--tape);color:#fff}
+.btn.sec{background:var(--case);color:var(--ink);border:2px solid var(--line)}
+.warn{border-left:4px solid #e7a400;background:var(--well);padding:8px 12px;border-radius:0 10px 10px 0;font-size:14px}
+ol.abend{margin:6px 0 0;padding-left:22px}ol.abend li{margin:4px 0}
+@media(max-width:1100px){.zone{flex-direction:column}.strips{width:100%}.dcas{border-left:0;padding-left:0;border-top:2px solid #3a3940;padding-top:10px;width:100%;grid-template-columns:repeat(6,minmax(62px,1fr))}}
+@media(max-width:760px){.dcas{grid-template-columns:repeat(3,minmax(62px,1fr))}.strips{grid-template-columns:repeat(4,minmax(62px,1fr))}
+ table.b thead{display:none}table.b tr{display:grid;grid-template-columns:36px minmax(0,1fr) minmax(0,1fr);gap:4px;padding:6px 0;border-bottom:1px solid var(--line)}table.b td{border:0;padding:2px}table.b td.mv{grid-column:1/-1;text-align:right}}
+.cue{background:var(--well);border-radius:12px;padding:10px;margin:8px 0;list-style-position:outside}
+.cue .row{margin:4px 0}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{background:var(--case);border:1.5px solid var(--line);border-radius:999px;padding:4px 6px 4px 10px;font-size:14px;display:inline-flex;gap:6px;align-items:center}.chip button{border:0;background:var(--line);border-radius:50%;width:24px;height:24px;line-height:1}
+.cue select{max-width:100%}.cue input.cn{flex:1 1 220px}.cue input.fd{width:5em}
+/* Druck: Kanalliste */
+#druck{display:none}
+@media print{body>*{display:none!important}#druck{display:block!important;color:#000;font:11pt/1.35 Barlow,Arial,sans-serif;padding:0}
+ #druck h1{font-size:20pt;margin:0 0 2mm}#druck table{width:100%;border-collapse:collapse}#druck td,#druck th{border:1px solid #888;padding:1.2mm 2mm;text-align:left}#druck th{background:#eee}
+ @page{size:A4;margin:12mm}}
+</style>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#17161b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KHG Technik">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>.appnav{position:sticky;top:0;z-index:30;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px max(4vw,10px);background:#17161b;font:600 15px Barlow,system-ui,sans-serif}.appnav::-webkit-scrollbar{display:none}.appnav a{flex:none;color:#f1eff4;text-decoration:none;padding:8px 12px;border-radius:9px;min-height:28px;display:flex;align-items:center}.appnav a[aria-current=page]{background:#c4006a;color:#fff}.appnav a:focus-visible{outline:3px solid #ff4fa3;outline-offset:1px}@media(max-width:430px){.appnav{gap:0;padding:5px 6px;font-size:14.5px}.appnav a{padding:8px 9px}}.refnav{top:46px!important}.simL,.lgrid.has .lL{top:56px!important}@media print{.appnav{display:none}}</style>
+<meta name="build" content="2026-12-11.26">
+</head>
+<body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
+<nav class="appnav" aria-label="Bereiche"><a href="index.html">Start</a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html" aria-current="page">Planen</a><a href="trainer.html">Trainer</a><a href="m32.html">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var l=c.offsetLeft-8,r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
+<header class="band"><div class="wrap">
+<h1>Veranstaltung planen <span>Ton &amp; Licht</span></h1>
+<p class="lead">Ton: Fragen beantworten, im digitalen M32 ansehen, Szene herunterladen – am Abend USB-Stick ins Pult, Szene laden, Gruppen-Regler (DCA) hochziehen. Licht: eure QLC+-Datei hochladen, Ablauf festlegen – am Abend nur noch „Weiter“ drücken.</p>
+</div></header>
+<main class="band" style="padding-top:0"><div class="wrap">
+
+<section class="card"><h2><b>1</b>Was findet statt?</h2>
+<div class="row"><label for="ev">Name der Veranstaltung</label><input type="text" id="ev" class="ev" maxlength="40" placeholder="z. B. Musical 2027" autocomplete="off"></div>
+<p class="note">Vorlage wählen – sie füllt die Belegung unten vor. Danach alles frei änderbar.</p>
+<div class="arts" id="arts" role="group" aria-label="Art der Veranstaltung">
+<button type="button" data-a="rede" aria-pressed="false">Rede / Vortrag</button><button type="button" data-a="konzert" aria-pressed="false">Schulkonzert</button><button type="button" data-a="band" aria-pressed="false">Band</button><button type="button" data-a="musical" aria-pressed="false">Musical / Theater</button><button type="button" data-a="leer" aria-pressed="false">Leer beginnen</button>
+</div>
+<div class="row" style="margin-top:14px"><label class="btn sec" style="display:inline-flex;align-items:center">Vorhandene Szene (.scn) hochladen<input type="file" id="ldScn" accept=".scn,text/plain" hidden></label><span class="note" id="basisInfo">Grundlage: gesicherte Szene vom 12.07.2024</span></div>
+<p class="note">Eine Szene vom Pult (z. B. die letzte Veranstaltung) wird zur Grundlage: Verkabelung, Lautsprecher und Effekte daraus bleiben, die Namen der Kanäle 1–16 werden unten übernommen.</p></section>
+
+<section class="card"><h2><b>2</b>Wer oder was hängt an welcher Buchse?</h2>
+<p class="note">Buchse an der Stagebox = Kanal am Pult. Leerer Name = Buchse frei. Namen höchstens 12 Zeichen (so viel passt ins Pult-Display). Umlaute werden zu ae, oe, ue.</p>
+<table class="b"><thead><tr><th>Buchse</th><th>Name im Display</th><th>Mikro / Quelle</th><th>Gruppe (DCA)</th><th>Farbe</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+<label class="chk"><input type="checkbox" id="zusp" checked> Musik vom Laptop oder USB-Stick (Zuspieler) – liegt fest auf Kanal 29/30 (Klinke hinten am Pult) und USB</label>
+</section>
+
+<section class="card"><h2><b>3</b>So sieht es am Pult aus</h2>
+<p class="note">Digitaler Nachbau des M32: Kanäle mit Namen und Farben, rechts die Gruppen-Regler (DCA). Am Abend bewegt man vor allem die DCAs.</p>
+<div class="desk"><div class="lay" role="group" aria-label="Ebene"><button type="button" data-l="0" aria-pressed="true">Inputs 1–16</button><button type="button" data-l="1" aria-pressed="false">Inputs 17–32</button></div>
+<div class="zone"><div class="strips" id="strips"></div><div class="dcas" id="dcas"></div></div></div>
+</section>
+
+<section class="card"><h2><b>4</b>Herunterladen</h2>
+<div class="btns"><button class="btn" type="button" id="dlScn">Szene fürs M32 (.scn)</button><button class="btn sec" type="button" id="print">Kanalliste drucken</button><button class="btn sec" type="button" id="dlJson">Planung speichern</button><label class="btn sec" style="display:inline-flex;align-items:center">Planung öffnen<input type="file" id="ldJson" accept=".json,application/json" hidden></label></div>
+<details class="card" style="margin:14px 0 0;background:var(--well)"><summary style="font-weight:700;cursor:pointer;min-height:36px">How-to: Szene am M32 auf USB speichern und vom USB laden</summary>
+<h3 style="font-size:20px;margin:10px 0 4px">Szene vom Pult auf USB speichern (Sicherung / Vorlage)</h3>
+<ol class="abend"><li>USB-Stick (FAT32) oben in die USB-Buchse des M32 stecken.</li><li>Im Bereich <b>Show Control</b> die Taste <b>VIEW</b> drücken → Seite <b>Scenes</b>.</li><li>Gewünschte Szene auswählen (bzw. die aktuelle Einstellung vorher als Szene speichern: <b>Save</b>).</li><li>Taste <b>UTILITY</b> → <b>Export</b> → auf dem Stick speichern. Die Datei endet auf <b>.scn</b>.</li><li>Stick am Laptop öffnen, Datei hier unter „Vorhandene Szene hochladen“ auswählen.</li></ol>
+<h3 style="font-size:20px;margin:10px 0 4px">Neue Szene ins Pult laden</h3>
+<ol class="abend"><li>Heruntergeladene .scn-Datei auf den Stick kopieren (oberste Ebene, kurzer Dateiname).</li><li>Stick ins M32 → <b>Show Control: VIEW</b> → <b>Scenes</b>.</li><li>Einen freien Szenen-Platz wählen → <b>UTILITY</b> → <b>Import</b> → Datei vom Stick wählen.</li><li>Szene auswählen → <b>Load</b> (bzw. <b>Go</b>) → bestätigen.</li></ol>
+<p class="note">Bezeichnungen können je nach Pult-Software leicht abweichen. Alternative am Laptop: kostenloses Programm <b>M32-Edit</b> – Szene öffnen, prüfen und per Netzwerk ans Pult senden.</p></details>
+<h3 style="margin-top:16px;font-size:22px">Am Abend</h3>
+<ol class="abend"><li>Szene-Datei auf einen USB-Stick kopieren, Stick oben ins M32.</li><li>Am Pult: <b>Scenes</b> → Import vom USB-Stick → Szene laden.</li><li>Kanalliste neben das Pult legen. Mikros laut Liste an die Stagebox stecken, 48V ist schon eingestellt.</li><li>Die Gruppen-Regler (DCA) stehen beim Laden auf aus – zum Sprechen/Spielen langsam hochziehen. Mute Group 1 schaltet alle Headsets auf einmal stumm.</li></ol>
+<p class="warn"><b>Erst testen:</b> Neue Vorlagen vor der Veranstaltung einmal in einer Probe laden (oder am Laptop in M32-Edit öffnen) und durchklicken. Grundlage ist eure gesicherte Szene vom 12.07.2024 – Verkabelung, Lautsprecher-Ausgänge und Effekte bleiben unverändert.</p>
+<p class="note">Datenschutz: Alles bleibt auf diesem Gerät. Die Seite speichert und sendet nichts; Namen stehen nur in den Dateien, die du herunterlädst.</p>
+</section>
+
+<section class="card" id="licht"><h2><b>5</b>Licht (QLC+)</h2>
+<p class="note">Grundlage ist die KHG-Lichtdatei (Stand 18.11.2025) mit allen Geräten, Adressen und fertigen Bausteinen (Farben, Positionen, Nebel …) – sie lädt automatisch. Hier legst du nur den <b>Ablauf</b> fest: pro Programmpunkt die Bausteine, die leuchten sollen. Wer eine neuere eigene Datei hat, kann sie stattdessen hochladen (optional).</p>
+<div class="row"><label class="btn sec" style="display:inline-flex;align-items:center">Eigene QLC+-Datei hochladen (optional)<input type="file" id="ldQxw" accept=".qxw,.xml,application/xml,text/xml" hidden></label><span class="note" id="qxwInfo">KHG-Lichtdatei wird geladen …</span></div>
+<div id="lichtBox" hidden>
+<h3 style="font-size:20px;margin:12px 0 4px">Aufbau: Geräte und DMX-Adressen</h3>
+<p class="note">Die Lichtgeräte sind mobil – beim Aufbau an jedem Gerät diese Startadresse und diesen Modus einstellen.</p>
+<div style="overflow-x:auto"><table class="b" id="patch"></table></div>
+<p class="note" id="fixNote"></p>
+<h3 style="font-size:20px;margin:14px 0 4px">Ablauf</h3>
+<p class="note">Programmpunkte in der Reihenfolge des Abends. Am Abend: „Weiter“ in der Cue-Liste (Seite SHOW) schaltet zum nächsten Punkt.</p>
+<ol id="cues" style="padding-left:20px;margin:6px 0"></ol>
+<div class="btns"><button class="btn sec" type="button" id="cueAdd">+ Programmpunkt</button><button class="btn" type="button" id="dlQxw">QLC+-Datei mit Ablauf (.qxw)</button><button class="btn sec" type="button" id="printL">Licht-Aufbauliste drucken</button></div>
+</div></section>
+</div></main>
+<div id="druck"></div>
+<script type="text/plain" id="basis">#4.0# "BackupMidas_2024" "" %000000000 1                                                                                       
+/config/chlink OFF OFF OFF OFF OFF OFF OFF OFF OFF OFF OFF OFF OFF OFF ON ON
+/config/auxlink OFF OFF OFF ON
+/config/fxlink ON ON ON ON
+/config/buslink OFF OFF OFF OFF OFF OFF OFF OFF
+/config/mtxlink ON ON OFF
+/config/mute OFF OFF OFF OFF OFF OFF
+/config/linkcfg ON ON ON ON
+/config/mono LR+M OFF
+/config/solo   0.0 LRAFL 0.0 PFL PFL PFL OFF OFF OFF -20 OFF OFF OFF   0.3 OFF OFF OFF
+/config/talk ON EXT
+/config/talk/A -12.0 OFF OFF %000000000000000000
+/config/talk/B -12.0 OFF ON %000000000000000000
+/config/osc -21.0 67.0 1k00 F1 SINE 8
+/config/userrout/out 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+/config/userrout/in 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+/config/routing REC
+/config/routing/IN A1-8 A9-16 AN17-24 AN25-32 AUX1-4
+/config/routing/AES50A OUT1-8 OUT9-16 OUT1-8 OUT9-16 P161-8 P169-16
+/config/routing/AES50B OUT1-8 OUT9-16 OUT1-8 OUT9-16 P161-8 P169-16
+/config/routing/CARD AN1-8 AN9-16 AN17-24 AN25-32
+/config/routing/OUT OUT1-4 OUT5-8 OUT9-12 OUT13-16
+/config/routing/PLAY CARD1-8 CARD9-16 CARD17-24 CARD25-32 AUX1-4
+/config/userctrl/A CY
+/config/userctrl/A/enc "X001" "X101" "X201" "X300"
+/config/userctrl/A/btn "O40" "O42" "X201" "X300" "P0051" "P0052" "P0053" "P0058"
+/config/userctrl/B GN
+/config/userctrl/B/enc "DG" "DJ" "DK" "DL"
+/config/userctrl/B/btn "P0010" "P0011" "P0012" "P0013" "A0" "A1" "P0000" "P0000"
+/config/userctrl/C YE
+/config/userctrl/C/enc "U2" "U1" "-" "U0"
+/config/userctrl/C/btn "U11" "U10" "P0036" "U09" "U00" "U06" "U02" "U05"
+/config/tape 0.0 0.0 ON
+/config/amixenable ON ON
+/config/dp48 %0000 0 AESA
+/config/dp48/assign 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+/config/dp48/link 1 1 1 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 0 0 0 0
+/config/dp48/grpname "" "" "" "" "" "" "" "" "" "" "" ""
+/ch/01/config "Female Vox" 42 RD 1
+/ch/01/delay OFF   0.3
+/ch/01/preamp +0.0 OFF ON 24 263
+/ch/01/gate OFF GATE -80.0 60.0 10 50.2  258 0
+/ch/01/gate/filter OFF 3.0 990.9
+/ch/01/dyn OFF COMP PEAK LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/ch/01/dyn/filter OFF 3.0 990.9
+/ch/01/insert OFF POST OFF
+/ch/01/eq OFF
+/ch/01/eq/1 PEQ 124.7 +0.00 2.0
+/ch/01/eq/2 PEQ 496.6 +0.00 2.0
+/ch/01/eq/3 PEQ 1k97 +0.00 2.0
+/ch/01/eq/4 HShv 10k02 +0.00 2.0
+/ch/01/mix ON   -oo ON +0 OFF   -oo
+/ch/01/mix/01 ON   -oo +0 EQ-> 0
+/ch/01/mix/02 ON   -oo
+/ch/01/mix/03 ON   -oo +0 EQ-> 0
+/ch/01/mix/04 ON   -oo
+/ch/01/mix/05 ON   -oo +0 EQ-> 0
+/ch/01/mix/06 ON   -oo
+/ch/01/mix/07 ON   -oo +0 EQ-> 0
+/ch/01/mix/08 ON   -oo
+/ch/01/mix/09 ON   -oo +0 POST 0
+/ch/01/mix/10 ON   -oo
+/ch/01/mix/11 ON   -oo +0 POST 0
+/ch/01/mix/12 ON   -oo
+/ch/01/mix/13 ON   -oo +0 POST 0
+/ch/01/mix/14 ON   -oo
+/ch/01/mix/15 ON   -oo +0 POST 0
+/ch/01/mix/16 ON   -oo
+/ch/01/grp %00000000 %000000
+/ch/01/automix OFF  +0.0
+/ch/02/config "Female Vox" 42 RD 2
+/ch/02/delay OFF   0.3
+/ch/02/preamp +0.0 OFF ON 24 263
+/ch/02/gate OFF GATE -80.0 60.0 10 50.2  258 0
+/ch/02/gate/filter OFF 3.0 990.9
+/ch/02/dyn OFF COMP PEAK LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/ch/02/dyn/filter OFF 3.0 990.9
+/ch/02/insert OFF POST OFF
+/ch/02/eq OFF
+/ch/02/eq/1 PEQ 124.7 +0.00 2.0
+/ch/02/eq/2 PEQ 496.6 +0.00 2.0
+/ch/02/eq/3 PEQ 1k97 +0.00 2.0
+/ch/02/eq/4 HShv 10k02 +0.00 2.0
+/ch/02/mix ON   -oo ON +0 OFF   -oo
+/ch/02/mix/01 ON   -oo +0 EQ-> 0
+/ch/02/mix/02 ON   -oo
+/ch/02/mix/03 ON   -oo +0 EQ-> 0
+/ch/02/mix/04 ON   -oo
+/ch/02/mix/05 ON   -oo +0 EQ-> 0
+/ch/02/mix/06 ON   -oo
+/ch/02/mix/07 ON   -oo +0 EQ-> 0
+/ch/02/mix/08 ON   -oo
+/ch/02/mix/09 ON   -oo +0 POST 0
+/ch/02/mix/10 ON   -oo
+/ch/02/mix/11 ON   -oo +0 POST 0
+/ch/02/mix/12 ON   -oo
+/ch/02/mix/13 ON   -oo +0 POST 0
+/ch/02/mix/14 ON   -oo
+/ch/02/mix/15 ON   -oo +0 POST 0
+/ch/02/mix/16 ON   -oo
+/ch/02/grp %00000000 %000000
+/ch/02/automix OFF  +0.0
+/ch/03/config "Female Vox" 42 RD 3
+/ch/03/delay OFF   0.3
+/ch/03/preamp +0.0 OFF ON 24 271
+/ch/03/gate OFF GATE -80.0 60.0 10 50.2  258 0
+/ch/03/gate/filter OFF 3.0 990.9
+/ch/03/dyn OFF COMP PEAK LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/ch/03/dyn/filter OFF 3.0 990.9
+/ch/03/insert OFF POST OFF
+/ch/03/eq OFF
+/ch/03/eq/1 PEQ 124.7 +0.00 2.0
+/ch/03/eq/2 PEQ 496.6 +0.00 2.0
+/ch/03/eq/3 PEQ 1k97 +0.00 2.0
+/ch/03/eq/4 HShv 10k02 +0.00 2.0
+/ch/03/mix ON   -oo ON +0 OFF   -oo
+/ch/03/mix/01 ON   -oo +0 EQ-> 0
+/ch/03/mix/02 ON   -oo
+/ch/03/mix/03 ON   -oo +0 EQ-> 0
+/ch/03/mix/04 ON   -oo
+/ch/03/mix/05 ON   -oo +0 EQ-> 0
+/ch/03/mix/06 ON   -oo
+/ch/03/mix/07 ON   -oo +0 EQ-> 0
+/ch/03/mix/08 ON   -oo
+/ch/03/mix/09 ON   -oo +0 POST 0
+/ch/03/mix/10 ON   -oo
+/ch/03/mix/11 ON   -oo +0 POST 0
+/ch/03/mix/12 ON   -oo
+/ch/03/mix/13 ON   -oo +0 POST 0
+/ch/03/mix/14 ON   -oo
+/ch/03/mix/15 ON   -oo +0 POST 0
+/ch/03/mix/16 ON   -oo
+/ch/03/grp %00000000 %000000
+/ch/03/automix OFF  +0.0
+/ch/04/config "Female Vox" 42 RD 4
+/ch/04/delay OFF   0.3
+/ch/04/preamp +0.0 OFF ON 24 255
+/ch/04/gate OFF GATE -80.0 60.0 10 50.2  258 0
+/ch/04/gate/filter OFF 3.0 990.9
+/ch/04/dyn OFF COMP PEAK LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/ch/04/dyn/filter OFF 3.0 990.9
+/ch/04/insert OFF POST OFF
+/ch/04/eq OFF
+/ch/04/eq/1 PEQ 124.7 +0.00 2.0
+/ch/04/eq/2 PEQ 496.6 +0.00 2.0
+/ch/04/eq/3 PEQ 1k97 +0.00 2.0
+/ch/04/eq/4 HShv 10k02 +0.00 2.0
+/ch/04/mix ON   -oo ON +0 OFF   -oo
+/ch/04/mix/01 ON   -oo +0 EQ-> 0
+/ch/04/mix/02 ON   -oo
+/ch/04/mix/03 ON   -oo +0 EQ-> 0
+/ch/04/mix/04 ON   -oo
+/ch/04/mix/05 ON   -oo +0 EQ-> 0
+/ch/04/mix/06 ON   -oo
+/ch/04/mix/07 ON   -oo +0 EQ-> 0
+/ch/04/mix/08 ON   -oo
+/ch/04/mix/09 ON   -oo +0 POST 0
+/ch/04/mix/10 ON   -oo
+/ch/04/mix/11 ON   -oo +0 POST 0
+/ch/04/mix/12 ON   -oo
+/ch/04/mix/13 ON   -oo +0 POST 0
+/ch/04/mix/14 ON   -oo
+/ch/04/mix/15 ON   -oo +0 POST 0
+/ch/04/mix/16 ON   -oo
+/ch/04/grp %00000000 %000000
+/ch/04/automix OFF  +0.0
+/ch/05/config "Female Vox" 42 RD 5
+/ch/05/delay OFF   0.3
+/ch/05/preamp +0.0 OFF ON 24 271
+/ch/05/gate OFF GATE -80.0 60.0 10 50.2  258 0
+/ch/05/gate/filter OFF 3.0 990.9
+/ch/05/dyn OFF COMP PEAK LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/ch/05/dyn/filter OFF 3.0 990.9
+/ch/05/insert OFF POST OFF
+/ch/05/eq OFF
+/ch/05/eq/1 PEQ 124.7 +0.00 2.0
+/ch/05/eq/2 PEQ 496.6 +0.00 2.0
+/ch/05/eq/3 PEQ 1k97 +0.00 2.0
+/ch/05/eq/4 HShv 10k02 +0.00 2.0
+/ch/05/mix ON   -oo ON +0 OFF   -oo
+/ch/05/mix/01 ON   -oo +0 EQ-> 0
+/ch/05/mix/02 ON   -oo
+/ch/05/mix/03 ON   -oo +0 EQ-> 0
+/ch/05/mix/04 ON   -oo
+/ch/05/mix/05 ON   -oo +0 EQ-> 0
+/ch/05/mix/06 ON   -oo
+/ch/05/mix/07 ON   -oo +0 EQ-> 0
+/ch/05/mix/08 ON   -oo
+/ch/05/mix/09 ON   -oo +0 POST 0
+/ch/05/mix/10 ON   -oo
+/ch/05/mix/11 ON   -oo +0 POST 0
+/ch/05/mix/12 ON   -oo
+/ch/05/mix/13 ON   -oo +0 POST 0
+/ch/05/mix/14 ON   -oo
+/ch/05/mix/15 ON   -oo +0 POST 0
+/ch/05/mix/16 ON   -oo
+/ch/05/grp %00000000 %000000
+/ch/05/automix OFF  +0.0
+/ch/06/config "Female Vox" 42 RD 6
+/ch/06/delay OFF   0.3
+/ch/06/preamp +0.0 OFF ON 24 263
+/ch/06/gate OFF GATE -80.0 60.0 10 50.2  258 0
+/ch/06/gate/filter OFF 3.0 990.9
+/ch/06/dyn OFF COMP PEAK LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/ch/06/dyn/filter OFF 3.0 990.9
+/ch/06/insert OFF POST OFF
+/ch/06/eq OFF
+/ch/06/eq/1 PEQ 124.7 +0.00 2.0
+/ch/06/eq/2 PEQ 496.6 +0.00 2.0
+/ch/06/eq/3 PEQ 1k97 +0.00 2.0
+/ch/06/eq/4 HShv 10k02 +0.00 2.0
+/ch/06/mix ON   -oo ON +0 OFF   -oo
+/ch/06/mix/01 ON   -oo +0 EQ-> 0
+/ch/06/mix/02 ON   -oo
+/ch/06/mix/03 ON   -oo +0 EQ-> 0
+/ch/06/mix/04 ON   -oo
+/ch/06/mix/05 ON   -oo +0 EQ-> 0
+/ch/06/mix/06 ON   -oo
+/ch/06/mix/07 ON   -oo +0 EQ-> 0
+/ch/06/mix/08 ON   -oo
+/ch/06/mix/09 ON   -oo +0 POST 0
+/ch/06/mix/10 ON   -oo
+/ch/06/mix/11 ON   -oo +0 POST 0
+/ch/06/mix/12 ON   -oo
+/ch/06/mix/13 ON   -oo +0 POST 0
+/ch/06/mix/14 ON   -oo
+/ch/06/mix/15 ON   -oo +0 POST 0
+/ch/06/mix/16 ON   -oo
+/ch/06/grp %00000000 %000000
+/ch/06/automix OFF  +0.0
+/ch/07/config "Female Vox" 42 RD 7
+/ch/07/delay OFF   0.3
+/ch/07/preamp +0.0 OFF ON 24 255
+/ch/07/gate OFF GATE -80.0 60.0 10 50.2  258 0
+/ch/07/gate/filter OFF 3.0 990.9
+/ch/07/dyn OFF COMP PEAK LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/ch/07/dyn/filter OFF 3.0 990.9
+/ch/07/insert OFF POST OFF
+/ch/07/eq OFF
+/ch/07/eq/1 PEQ 124.7 +0.00 2.0
+/ch/07/eq/2 PEQ 496.6 +0.00 2.0
+/ch/07/eq/3 PEQ 1k97 +0.00 2.0
+/ch/07/eq/4 HShv 10k02 +0.00 2.0
+/ch/07/mix ON   -oo ON +0 OFF   -oo
+/ch/07/mix/01 ON   -oo +0 EQ-> 0
+/ch/07/mix/02 ON   -oo
+/ch/07/mix/03 ON   -oo +0 EQ-> 0
+/ch/07/mix/04 ON   -oo
+/ch/07/mix/05 ON   -oo +0 EQ-> 0
+/ch/07/mix/06 ON   -oo
+/ch/07/mix/07 ON   -oo +0 EQ-> 0
+/ch/07/mix/08 ON   -oo
+/ch/07/mix/09 ON   -oo +0 POST 0
+/ch/07/mix/10 ON   -oo
+/ch/07/mix/11 ON   -oo +0 POST 0
+/ch/07/mix/12 ON   -oo
+/ch/07/mix/13 ON   -oo +0 POST 0
+/ch/07/mix/14 ON   -oo
+/ch/07/mix/15 ON   -oo +0 POST 0
+/ch/07/mix/16 ON   -oo
+/ch/07/grp %00000000 %000000
+/ch/07/automix OFF  +0.0
+/ch/08/config "Female Vox" 42 RD 8
+/ch/08/delay OFF   0.3
+/ch/08/preamp +0.0 OFF ON 24 201
+/ch/08/gate OFF GATE -80.0 60.0 10 50.2  258 0
+/ch/08/gate/filter OFF 3.0 990.9
+/ch/08/dyn OFF COMP PEAK LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/ch/08/dyn/filter OFF 3.0 990.9
+/ch/08/insert OFF POST OFF
+/ch/08/eq OFF
+/ch/08/eq/1 PEQ 124.7 +0.00 2.0
+/ch/08/eq/2 PEQ 496.6 +0.00 2.0
+/ch/08/eq/3 PEQ 1k97 +0.00 2.0
+/ch/08/eq/4 HShv 10k02 +0.00 2.0
+/ch/08/mix ON   -oo ON +0 OFF   -oo
+/ch/08/mix/01 ON   -oo +0 EQ-> 0
+/ch/08/mix/02 ON   -oo
+/ch/08/mix/03 ON   -oo +0 EQ-> 0
+/ch/08/mix/04 ON   -oo
+/ch/08/mix/05 ON   -oo +0 EQ-> 0
+/ch/08/mix/06 ON   -oo
+/ch/08/mix/07 ON   -oo +0 EQ-> 0
+/ch/08/mix/08 ON   -oo
+/ch/08/mix/09 ON   -oo +0 POST 0
+/ch/08/mix/10 ON   -oo
+/ch/08/mix/11 ON   -oo +0 POST 0
+/ch/08/mix/12 ON   -oo
+/ch/08/mix/13 ON   -oo +0 POST 0
+/ch/08/mix/14 ON   -oo
+/ch/08/mix/15 ON   -oo +0 POST 0
+/ch/08/mix/16 ON   -oo
+/ch/08/grp %00000000 %000000
+/ch/08/automix OFF  +0.0
+/ch/09/config "Female Vox" 42 RD 9
+/ch/09/delay OFF   0.3
+/ch/09/preamp +0.0 OFF ON 24 263
+/ch/09/gate OFF GATE -80.0 60.0 10 50.2  258 0
+/ch/09/gate/filter OFF 3.0 990.9
+/ch/09/dyn OFF COMP PEAK LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/ch/09/dyn/filter OFF 3.0 990.9
+/ch/09/insert OFF POST OFF
+/ch/09/eq OFF
+/ch/09/eq/1 PEQ 124.7 +0.00 2.0
+/ch/09/eq/2 PEQ 496.6 +0.00 2.0
+/ch/09/eq/3 PEQ 1k97 +0.00 2.0
+/ch/09/eq/4 HShv 10k02 +0.00 2.0
+/ch/09/mix ON   -oo ON +0 OFF   -oo
+/ch/09/mix/01 ON   -oo +0 EQ-> 0
+/ch/09/mix/02 ON   -oo
+/ch/09/mix/03 ON   -oo +0 EQ-> 0
+/ch/09/mix/04 ON   -oo
+/ch/09/mix/05 ON   -oo +0 EQ-> 0
+/ch/09/mix/06 ON   -oo
+/ch/09/mix/07 ON   -oo +0 EQ-> 0
+/ch/09/mix/08 ON   -oo
+/ch/09/mix/09 ON   -oo +0 POST 0
+/ch/09/mix/10 ON   -oo
+/ch/09/mix/11 ON   -oo +0 POST 0
+/ch/09/mix/12 ON   -oo
+/ch/09/mix/13 ON   -oo +0 POST 0
+/ch/09/mix/14 ON   -oo
+/ch/09/mix/15 ON   -oo +0 POST 0
+/ch/09/mix/16 ON   -oo
+/ch/09/grp %00000000 %000000
+/ch/09/automix OFF  +0.0
+/ch/10/config "Female Vox" 42 RD 10
+/ch/10/delay OFF   0.3
+/ch/10/preamp +0.0 OFF ON 24 263
+/ch/10/gate OFF GATE -80.0 60.0 10 50.2  258 0
+/ch/10/gate/filter OFF 3.0 990.9
+/ch/10/dyn OFF COMP PEAK LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/ch/10/dyn/filter OFF 3.0 990.9
+/ch/10/insert OFF POST OFF
+/ch/10/eq OFF
+/ch/10/eq/1 PEQ 124.7 +0.00 2.0
+/ch/10/eq/2 PEQ 496.6 +0.00 2.0
+/ch/10/eq/3 PEQ 1k97 +0.00 2.0
+/ch/10/eq/4 HShv 10k02 +0.00 2.0
+/ch/10/mix ON   -oo ON +0 OFF   -oo
+/ch/10/mix/01 ON   -oo +0 EQ-> 0
+/ch/10/mix/02 ON   -oo
+/ch/10/mix/03 ON   -oo +0 EQ-> 0
+/ch/10/mix/04 ON   -oo
+/ch/10/mix/05 ON   -oo +0 EQ-> 0
+/ch/10/mix/06 ON   -oo
+/ch/10/mix/07 ON   -oo +0 EQ-> 0
+/ch/10/mix/08 ON   -oo
+/ch/10/mix/09 ON   -oo +0 POST 0
+/ch/10/mix/10 ON   -oo
+/ch/10/mix/11 ON   -oo +0 POST 0
+/ch/10/mix/12 ON   -oo
+/ch/10/mix/13 ON   -oo +0 POST 0
+/ch/10/mix/14 ON   -oo
+/ch/10/mix/15 ON   -oo +0 POST 0
+/ch/10/mix/16 ON   -oo
+/ch/10/grp %00000000 %000000
+/ch/10/automix OFF  +0.0
+/ch/11/config "" 1 OFF 11
+/ch/11/delay OFF   0.3
+/ch/11/preamp +0.0 OFF OFF 24  20
+/ch/11/gate OFF GATE -80.0 60.0 10 50.2  258 0
+/ch/11/gate/filter OFF 3.0 990.9
+/ch/11/dyn OFF COMP PEAK LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/ch/11/dyn/filter OFF 3.0 990.9
+/ch/11/insert OFF POST OFF
+/ch/11/eq OFF
+/ch/11/eq/1 PEQ 124.7 +0.00 2.0
+/ch/11/eq/2 PEQ 496.6 +0.00 2.0
+/ch/11/eq/3 PEQ 1k97 +0.00 2.0
+/ch/11/eq/4 HShv 10k02 +0.00 2.0
+/ch/11/mix ON   -oo ON +0 OFF   -oo
+/ch/11/mix/01 ON   -oo +0 EQ-> 0
+/ch/11/mix/02 ON   -oo
+/ch/11/mix/03 ON   -oo +0 EQ-> 0
+/ch/11/mix/04 ON   -oo
+/ch/11/mix/05 ON   -oo +0 EQ-> 0
+/ch/11/mix/06 ON   -oo
+/ch/11/mix/07 ON   -oo +0 EQ-> 0
+/ch/11/mix/08 ON   -oo
+/ch/11/mix/09 ON   -oo +0 POST 0
+/ch/11/mix/10 ON   -oo
+/ch/11/mix/11 ON   -oo +0 POST 0
+/ch/11/mix/12 ON   -oo
+/ch/11/mix/13 ON   -oo +0 POST 0
+/ch/11/mix/14 ON   -oo
+/ch/11/mix/15 ON   -oo +0 POST 0
+/ch/11/mix/16 ON   -oo
+/ch/11/grp %00000000 %000000
+/ch/11/automix OFF  +0.0
+/ch/12/config "CondMic" 42 BL 12
+/ch/12/delay OFF   0.3
+/ch/12/preamp +0.0 OFF OFF 24  20
+/ch/12/gate OFF GATE -80.0 60.0 10 50.2  258 0
+/ch/12/gate/filter OFF 3.0 990.9
+/ch/12/dyn OFF COMP PEAK LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/ch/12/dyn/filter OFF 3.0 990.9
+/ch/12/insert OFF POST OFF
+/ch/12/eq OFF
+/ch/12/eq/1 PEQ 124.7 +0.00 2.0
+/ch/12/eq/2 PEQ 496.6 +0.00 2.0
+/ch/12/eq/3 PEQ 1k97 +0.00 2.0
+/ch/12/eq/4 HShv 10k02 +0.00 2.0
+/ch/12/mix ON   -oo ON +0 OFF   -oo
+/ch/12/mix/01 ON   -oo +0 EQ-> 0
+/ch/12/mix/02 ON   -oo
+/ch/12/mix/03 ON   -oo +0 EQ-> 0
+/ch/12/mix/04 ON   -oo
+/ch/12/mix/05 ON   -oo +0 EQ-> 0
+/ch/12/mix/06 ON   -oo
+/ch/12/mix/07 ON   -oo +0 EQ-> 0
+/ch/12/mix/08 ON   -oo
+/ch/12/mix/09 ON   -oo +0 POST 0
+/ch/12/mix/10 ON   -oo
+/ch/12/mix/11 ON   -oo +0 POST 0
+/ch/12/mix/12 ON   -oo
+/ch/12/mix/13 ON   -oo +0 POST 0
+/ch/12/mix/14 ON   -oo
+/ch/12/mix/15 ON   -oo +0 POST 0
+/ch/12/mix/16 ON   -oo
+/ch/12/grp %00000000 %000000
+/ch/12/automix OFF  +0.0
+/ch/13/config "Key" 30 GN 13
+/ch/13/delay OFF   0.3
+/ch/13/preamp +0.0 OFF OFF 24  20
+/ch/13/gate OFF GATE -80.0 60.0 10 50.2  258 0
+/ch/13/gate/filter OFF 3.0 990.9
+/ch/13/dyn OFF COMP PEAK LOG -13.0 5.0 1 0.00 6 10.0  151 POST 0 100 OFF
+/ch/13/dyn/filter OFF 3.0 990.9
+/ch/13/insert OFF POST OFF
+/ch/13/eq ON
+/ch/13/eq/1 PEQ 124.7 +0.00 2.0
+/ch/13/eq/2 PEQ 496.6 +0.00 2.0
+/ch/13/eq/3 PEQ 1k97 +0.00 2.0
+/ch/13/eq/4 HShv 10k02 +0.00 2.0
+/ch/13/mix ON   -oo ON +0 OFF   -oo
+/ch/13/mix/01 ON   -oo +0 EQ-> 0
+/ch/13/mix/02 ON   -oo
+/ch/13/mix/03 ON   -oo +0 EQ-> 0
+/ch/13/mix/04 ON   -oo
+/ch/13/mix/05 ON   -oo +0 EQ-> 0
+/ch/13/mix/06 ON   -oo
+/ch/13/mix/07 ON   -oo +0 EQ-> 0
+/ch/13/mix/08 ON   -oo
+/ch/13/mix/09 ON   -oo +0 POST 0
+/ch/13/mix/10 ON   -oo
+/ch/13/mix/11 ON   -oo +0 POST 0
+/ch/13/mix/12 ON   -oo
+/ch/13/mix/13 ON   -oo +0 POST 0
+/ch/13/mix/14 ON   -oo
+/ch/13/mix/15 ON   -oo +0 POST 0
+/ch/13/mix/16 ON   -oo
+/ch/13/grp %00000000 %000000
+/ch/13/automix OFF  +0.0
+/ch/14/config "Clarinet" 38 GN 14
+/ch/14/delay OFF   0.3
+/ch/14/preamp +0.0 OFF OFF 24  20
+/ch/14/gate OFF GATE -80.0 60.0 10 50.2  258 0
+/ch/14/gate/filter OFF 3.0 990.9
+/ch/14/dyn OFF COMP PEAK LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/ch/14/dyn/filter OFF 3.0 990.9
+/ch/14/insert OFF POST OFF
+/ch/14/eq OFF
+/ch/14/eq/1 PEQ 105.0 +0.00 2.3
+/ch/14/eq/2 PEQ 496.6 +0.00 2.0
+/ch/14/eq/3 PEQ 1k97 +0.00 2.0
+/ch/14/eq/4 HShv 10k02 +0.00 2.0
+/ch/14/mix ON   -oo ON +0 OFF   -oo
+/ch/14/mix/01 ON   -oo +0 EQ-> 0
+/ch/14/mix/02 ON -81.0
+/ch/14/mix/03 ON   -oo +0 EQ-> 0
+/ch/14/mix/04 ON   -oo
+/ch/14/mix/05 ON   -oo +0 EQ-> 0
+/ch/14/mix/06 ON   -oo
+/ch/14/mix/07 ON   -oo +0 EQ-> 0
+/ch/14/mix/08 ON   -oo
+/ch/14/mix/09 ON   -oo +0 POST 0
+/ch/14/mix/10 ON   -oo
+/ch/14/mix/11 ON   -oo +0 POST 0
+/ch/14/mix/12 ON   -oo
+/ch/14/mix/13 ON   -oo +0 POST 0
+/ch/14/mix/14 ON   -oo
+/ch/14/mix/15 ON   -oo +0 POST 0
+/ch/14/mix/16 ON   -oo
+/ch/14/grp %00000000 %000000
+/ch/14/automix OFF  +0.0
+/ch/15/config "Flute" 38 GN 15
+/ch/15/delay OFF   0.3
+/ch/15/preamp +0.0 OFF OFF 24  20
+/ch/15/gate OFF GATE -80.0 60.0 10 50.2  258 0
+/ch/15/gate/filter OFF 3.0 990.9
+/ch/15/dyn OFF COMP PEAK LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/ch/15/dyn/filter OFF 3.0 990.9
+/ch/15/insert OFF POST OFF
+/ch/15/eq OFF
+/ch/15/eq/1 PEQ 124.7 +0.00 2.0
+/ch/15/eq/2 PEQ 496.6 +0.00 2.0
+/ch/15/eq/3 PEQ 1k97 +0.00 2.0
+/ch/15/eq/4 HShv 10k02 +0.00 2.0
+/ch/15/mix ON   -oo ON +0 OFF   -oo
+/ch/15/mix/01 ON   -oo +0 EQ-> 0
+/ch/15/mix/02 ON   -oo
+/ch/15/mix/03 ON   -oo +0 EQ-> 0
+/ch/15/mix/04 ON   -oo
+/ch/15/mix/05 ON   -oo +0 EQ-> 0
+/ch/15/mix/06 ON   -oo
+/ch/15/mix/07 ON   -oo +0 EQ-> 0
+/ch/15/mix/08 ON   -oo
+/ch/15/mix/09 ON   -oo +0 POST 0
+/ch/15/mix/10 ON   -oo
+/ch/15/mix/11 ON   -oo +0 POST 0
+/ch/15/mix/12 ON   -oo
+/ch/15/mix/13 ON   -oo +0 POST 0
+/ch/15/mix/14 ON   -oo
+/ch/15/mix/15 ON   -oo +0 POST 0
+/ch/15/mix/16 ON   -oo
+/ch/15/grp %00000000 %000000
+/ch/15/automix OFF  +0.0
+/ch/16/config "Cello" 39 GN 16
+/ch/16/delay OFF   0.3
+/ch/16/preamp +0.0 OFF OFF 24  20
+/ch/16/gate OFF GATE -80.0 60.0 10 50.2  258 0
+/ch/16/gate/filter OFF 3.0 990.9
+/ch/16/dyn OFF COMP PEAK LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/ch/16/dyn/filter OFF 3.0 990.9
+/ch/16/insert OFF POST OFF
+/ch/16/eq OFF
+/ch/16/eq/1 PEQ 124.7 +0.00 2.0
+/ch/16/eq/2 PEQ 496.6 +0.00 2.0
+/ch/16/eq/3 PEQ 1k97 +0.00 2.0
+/ch/16/eq/4 HShv 10k02 +0.00 2.0
+/ch/16/mix ON   -oo ON +0 OFF   -oo
+/ch/16/mix/01 ON   -oo +0 EQ-> 0
+/ch/16/mix/02 ON   -oo
+/ch/16/mix/03 ON   -oo +0 EQ-> 0
+/ch/16/mix/04 ON   -oo
+/ch/16/mix/05 ON   -oo +0 EQ-> 0
+/ch/16/mix/06 ON   -oo
+/ch/16/mix/07 ON   -oo +0 EQ-> 0
+/ch/16/mix/08 ON   -oo
+/ch/16/mix/09 ON   -oo +0 POST 0
+/ch/16/mix/10 ON   -oo
+/ch/16/mix/11 ON   -oo +0 POST 0
+/ch/16/mix/12 ON   -oo
+/ch/16/mix/13 ON   -oo +0 POST 0
+/ch/16/mix/14 ON   -oo
+/ch/16/mix/15 ON   -oo +0 POST 0
+/ch/16/mix/16 ON   -oo
+/ch/16/grp %00000000 %000000
+/ch/16/automix OFF  +0.0
+/ch/17/config "Talkback A" 45 RDi 17
+/ch/17/delay OFF   0.3
+/ch/17/preamp +0.0 OFF ON 24  79
+/ch/17/gate OFF GATE -80.0 60.0 10 50.2  258 0
+/ch/17/gate/filter OFF 3.0 990.9
+/ch/17/dyn OFF COMP PEAK LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/ch/17/dyn/filter OFF 3.0 990.9
+/ch/17/insert OFF POST OFF
+/ch/17/eq OFF
+/ch/17/eq/1 PEQ 124.7 +0.00 2.0
+/ch/17/eq/2 PEQ 496.6 +0.00 2.0
+/ch/17/eq/3 PEQ 1k97 +0.00 2.0
+/ch/17/eq/4 HShv 10k02 +0.00 2.0
+/ch/17/mix ON   -oo ON +0 OFF   -oo
+/ch/17/mix/01 ON   -oo +0 EQ-> 0
+/ch/17/mix/02 ON   -oo
+/ch/17/mix/03 ON   -oo +0 EQ-> 0
+/ch/17/mix/04 ON   -oo
+/ch/17/mix/05 ON   -oo +0 EQ-> 0
+/ch/17/mix/06 ON   -oo
+/ch/17/mix/07 ON   -oo +0 EQ-> 0
+/ch/17/mix/08 ON   -oo
+/ch/17/mix/09 ON   -oo +0 POST 0
+/ch/17/mix/10 ON   -oo
+/ch/17/mix/11 ON   -oo +0 POST 0
+/ch/17/mix/12 ON   -oo
+/ch/17/mix/13 ON   -oo +0 POST 0
+/ch/17/mix/14 ON   -oo
+/ch/17/mix/15 ON   -oo +0 POST 0
+/ch/17/mix/16 ON   -oo
+/ch/17/grp %00000000 %000000
+/ch/17/automix OFF  +0.0
+/ch/18/config "" 1 OFFi 18
+/ch/18/delay OFF   0.3
+/ch/18/preamp +0.0 OFF OFF 24  20
+/ch/18/gate OFF GATE -80.0 60.0 10 50.2  258 0
+/ch/18/gate/filter OFF 3.0 990.9
+/ch/18/dyn OFF COMP PEAK LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/ch/18/dyn/filter OFF 3.0 990.9
+/ch/18/insert OFF POST OFF
+/ch/18/eq OFF
+/ch/18/eq/1 PEQ 124.7 +0.00 2.0
+/ch/18/eq/2 PEQ 496.6 +0.00 2.0
+/ch/18/eq/3 PEQ 1k97 +0.00 2.0
+/ch/18/eq/4 HShv 10k02 +0.00 2.0
+/ch/18/mix ON   -oo ON +0 OFF   -oo
+/ch/18/mix/01 ON   -oo +0 EQ-> 0
+/ch/18/mix/02 ON   -oo
+/ch/18/mix/03 ON   -oo +0 EQ-> 0
+/ch/18/mix/04 ON   -oo
+/ch/18/mix/05 ON   -oo +0 EQ-> 0
+/ch/18/mix/06 ON   -oo
+/ch/18/mix/07 ON   -oo +0 EQ-> 0
+/ch/18/mix/08 ON   -oo
+/ch/18/mix/09 ON   -oo +0 POST 0
+/ch/18/mix/10 ON   -oo
+/ch/18/mix/11 ON   -oo +0 POST 0
+/ch/18/mix/12 ON   -oo
+/ch/18/mix/13 ON   -oo +0 POST 0
+/ch/18/mix/14 ON   -oo
+/ch/18/mix/15 ON   -oo +0 POST 0
+/ch/18/mix/16 ON   -oo
+/ch/18/grp %00000000 %000000
+/ch/18/automix OFF  +0.0
+/ch/19/config "" 1 OFFi 19
+/ch/19/delay OFF   0.3
+/ch/19/preamp +0.0 OFF OFF 24  20
+/ch/19/gate OFF GATE -80.0 60.0 10 50.2  258 0
+/ch/19/gate/filter OFF 3.0 990.9
+/ch/19/dyn OFF COMP PEAK LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/ch/19/dyn/filter OFF 3.0 990.9
+/ch/19/insert OFF POST OFF
+/ch/19/eq OFF
+/ch/19/eq/1 PEQ 124.7 +0.00 2.0
+/ch/19/eq/2 PEQ 496.6 +0.00 2.0
+/ch/19/eq/3 PEQ 1k97 +0.00 2.0
+/ch/19/eq/4 HShv 10k02 +0.00 2.0
+/ch/19/mix ON   -oo ON +0 OFF   -oo
+/ch/19/mix/01 ON   -oo +0 EQ-> 0
+/ch/19/mix/02 ON   -oo
+/ch/19/mix/03 ON   -oo +0 EQ-> 0
+/ch/19/mix/04 ON   -oo
+/ch/19/mix/05 ON   -oo +0 EQ-> 0
+/ch/19/mix/06 ON   -oo
+/ch/19/mix/07 ON   -oo +0 EQ-> 0
+/ch/19/mix/08 ON   -oo
+/ch/19/mix/09 ON   -oo +0 POST 0
+/ch/19/mix/10 ON   -oo
+/ch/19/mix/11 ON   -oo +0 POST 0
+/ch/19/mix/12 ON   -oo
+/ch/19/mix/13 ON   -oo +0 POST 0
+/ch/19/mix/14 ON   -oo
+/ch/19/mix/15 ON   -oo +0 POST 0
+/ch/19/mix/16 ON   -oo
+/ch/19/grp %00000000 %000000
+/ch/19/automix OFF  +0.0
+/ch/20/config "" 1 OFFi 20
+/ch/20/delay OFF   0.3
+/ch/20/preamp +0.0 OFF OFF 24  20
+/ch/20/gate OFF GATE -80.0 60.0 10 50.2  258 0
+/ch/20/gate/filter OFF 3.0 990.9
+/ch/20/dyn OFF COMP PEAK LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/ch/20/dyn/filter OFF 3.0 990.9
+/ch/20/insert OFF POST OFF
+/ch/20/eq OFF
+/ch/20/eq/1 PEQ 124.7 +0.00 2.0
+/ch/20/eq/2 PEQ 496.6 +0.00 2.0
+/ch/20/eq/3 PEQ 1k97 +0.00 2.0
+/ch/20/eq/4 HShv 10k02 +0.00 2.0
+/ch/20/mix ON   -oo ON +0 OFF   -oo
+/ch/20/mix/01 ON   -oo +0 EQ-> 0
+/ch/20/mix/02 ON   -oo
+/ch/20/mix/03 ON   -oo +0 EQ-> 0
+/ch/20/mix/04 ON   -oo
+/ch/20/mix/05 ON   -oo +0 EQ-> 0
+/ch/20/mix/06 ON   -oo
+/ch/20/mix/07 ON   -oo +0 EQ-> 0
+/ch/20/mix/08 ON   -oo
+/ch/20/mix/09 ON   -oo +0 POST 0
+/ch/20/mix/10 ON   -oo
+/ch/20/mix/11 ON   -oo +0 POST 0
+/ch/20/mix/12 ON   -oo
+/ch/20/mix/13 ON   -oo +0 POST 0
+/ch/20/mix/14 ON   -oo
+/ch/20/mix/15 ON   -oo +0 POST 0
+/ch/20/mix/16 ON   -oo
+/ch/20/grp %00000000 %000000
+/ch/20/automix OFF  +0.0
+/ch/21/config "" 1 OFF 21
+/ch/21/delay OFF   0.3
+/ch/21/preamp +0.0 OFF OFF 24  20
+/ch/21/gate OFF GATE -80.0 60.0 10 50.2  258 0
+/ch/21/gate/filter OFF 3.0 990.9
+/ch/21/dyn OFF COMP PEAK LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/ch/21/dyn/filter OFF 3.0 990.9
+/ch/21/insert OFF POST OFF
+/ch/21/eq OFF
+/ch/21/eq/1 PEQ 124.7 +0.00 2.0
+/ch/21/eq/2 PEQ 496.6 +0.00 2.0
+/ch/21/eq/3 PEQ 1k97 +0.00 2.0
+/ch/21/eq/4 HShv 10k02 +0.00 2.0
+/ch/21/mix ON   -oo ON +0 OFF   -oo
+/ch/21/mix/01 ON   -oo +0 EQ-> 0
+/ch/21/mix/02 ON   -oo
+/ch/21/mix/03 ON   -oo +0 EQ-> 0
+/ch/21/mix/04 ON   -oo
+/ch/21/mix/05 ON   -oo +0 EQ-> 0
+/ch/21/mix/06 ON   -oo
+/ch/21/mix/07 ON   -oo +0 EQ-> 0
+/ch/21/mix/08 ON   -oo
+/ch/21/mix/09 ON   -oo +0 POST 0
+/ch/21/mix/10 ON   -oo
+/ch/21/mix/11 ON   -oo +0 POST 0
+/ch/21/mix/12 ON   -oo
+/ch/21/mix/13 ON   -oo +0 POST 0
+/ch/21/mix/14 ON   -oo
+/ch/21/mix/15 ON   -oo +0 POST 0
+/ch/21/mix/16 ON   -oo
+/ch/21/grp %00000000 %000000
+/ch/21/automix OFF  +0.0
+/ch/22/config "" 1 OFF 22
+/ch/22/delay OFF   0.3
+/ch/22/preamp +0.0 OFF OFF 24  20
+/ch/22/gate OFF GATE -80.0 60.0 10 50.2  258 0
+/ch/22/gate/filter OFF 3.0 990.9
+/ch/22/dyn OFF COMP PEAK LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/ch/22/dyn/filter OFF 3.0 990.9
+/ch/22/insert OFF POST OFF
+/ch/22/eq OFF
+/ch/22/eq/1 PEQ 124.7 +0.00 2.0
+/ch/22/eq/2 PEQ 496.6 +0.00 2.0
+/ch/22/eq/3 PEQ 1k97 +0.00 2.0
+/ch/22/eq/4 HShv 10k02 +0.00 2.0
+/ch/22/mix ON   -oo ON +0 OFF   -oo
+/ch/22/mix/01 ON   -oo +0 EQ-> 0
+/ch/22/mix/02 ON   -oo
+/ch/22/mix/03 ON   -oo +0 EQ-> 0
+/ch/22/mix/04 ON   -oo
+/ch/22/mix/05 ON   -oo +0 EQ-> 0
+/ch/22/mix/06 ON   -oo
+/ch/22/mix/07 ON   -oo +0 EQ-> 0
+/ch/22/mix/08 ON   -oo
+/ch/22/mix/09 ON   -oo +0 POST 0
+/ch/22/mix/10 ON   -oo
+/ch/22/mix/11 ON   -oo +0 POST 0
+/ch/22/mix/12 ON   -oo
+/ch/22/mix/13 ON   -oo +0 POST 0
+/ch/22/mix/14 ON   -oo
+/ch/22/mix/15 ON   -oo +0 POST 0
+/ch/22/mix/16 ON   -oo
+/ch/22/grp %00000000 %000000
+/ch/22/automix OFF  +0.0
+/ch/23/config "" 1 OFF 23
+/ch/23/delay OFF   0.3
+/ch/23/preamp +0.0 OFF OFF 24  20
+/ch/23/gate OFF GATE -80.0 60.0 10 50.2  258 0
+/ch/23/gate/filter OFF 3.0 990.9
+/ch/23/dyn OFF COMP PEAK LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/ch/23/dyn/filter OFF 3.0 990.9
+/ch/23/insert OFF POST OFF
+/ch/23/eq OFF
+/ch/23/eq/1 PEQ 124.7 +0.00 2.0
+/ch/23/eq/2 PEQ 496.6 +0.00 2.0
+/ch/23/eq/3 PEQ 1k97 +0.00 2.0
+/ch/23/eq/4 HShv 10k02 +0.00 2.0
+/ch/23/mix ON   -oo ON +0 OFF   -oo
+/ch/23/mix/01 ON   -oo +0 EQ-> 0
+/ch/23/mix/02 ON   -oo
+/ch/23/mix/03 ON   -oo +0 EQ-> 0
+/ch/23/mix/04 ON   -oo
+/ch/23/mix/05 ON   -oo +0 EQ-> 0
+/ch/23/mix/06 ON   -oo
+/ch/23/mix/07 ON   -oo +0 EQ-> 0
+/ch/23/mix/08 ON   -oo
+/ch/23/mix/09 ON   -oo +0 POST 0
+/ch/23/mix/10 ON   -oo
+/ch/23/mix/11 ON   -oo +0 POST 0
+/ch/23/mix/12 ON   -oo
+/ch/23/mix/13 ON   -oo +0 POST 0
+/ch/23/mix/14 ON   -oo
+/ch/23/mix/15 ON   -oo +0 POST 0
+/ch/23/mix/16 ON   -oo
+/ch/23/grp %00000000 %000000
+/ch/23/automix OFF  +0.0
+/ch/24/config "" 1 OFF 24
+/ch/24/delay OFF   0.3
+/ch/24/preamp +0.0 OFF OFF 24  20
+/ch/24/gate OFF GATE -80.0 60.0 10 50.2  258 0
+/ch/24/gate/filter OFF 3.0 990.9
+/ch/24/dyn OFF COMP PEAK LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/ch/24/dyn/filter OFF 3.0 990.9
+/ch/24/insert OFF POST OFF
+/ch/24/eq OFF
+/ch/24/eq/1 PEQ 124.7 +0.00 2.0
+/ch/24/eq/2 PEQ 496.6 +0.00 2.0
+/ch/24/eq/3 PEQ 1k97 +0.00 2.0
+/ch/24/eq/4 HShv 10k02 +0.00 2.0
+/ch/24/mix ON   -oo ON +0 OFF   -oo
+/ch/24/mix/01 ON   -oo +0 EQ-> 0
+/ch/24/mix/02 ON   -oo
+/ch/24/mix/03 ON   -oo +0 EQ-> 0
+/ch/24/mix/04 ON   -oo
+/ch/24/mix/05 ON   -oo +0 EQ-> 0
+/ch/24/mix/06 ON   -oo
+/ch/24/mix/07 ON   -oo +0 EQ-> 0
+/ch/24/mix/08 ON   -oo
+/ch/24/mix/09 ON   -oo +0 POST 0
+/ch/24/mix/10 ON   -oo
+/ch/24/mix/11 ON   -oo +0 POST 0
+/ch/24/mix/12 ON   -oo
+/ch/24/mix/13 ON   -oo +0 POST 0
+/ch/24/mix/14 ON   -oo
+/ch/24/mix/15 ON   -oo +0 POST 0
+/ch/24/mix/16 ON   -oo
+/ch/24/grp %00000000 %000000
+/ch/24/automix OFF  +0.0
+/ch/25/config "" 1 OFF 25
+/ch/25/delay OFF   0.3
+/ch/25/preamp +0.0 OFF OFF 24  20
+/ch/25/gate OFF GATE -80.0 60.0 10 50.2  258 0
+/ch/25/gate/filter OFF 3.0 990.9
+/ch/25/dyn OFF COMP PEAK LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/ch/25/dyn/filter OFF 3.0 990.9
+/ch/25/insert OFF POST OFF
+/ch/25/eq OFF
+/ch/25/eq/1 PEQ 124.7 +0.00 2.0
+/ch/25/eq/2 PEQ 496.6 +0.00 2.0
+/ch/25/eq/3 PEQ 1k97 +0.00 2.0
+/ch/25/eq/4 HShv 10k02 +0.00 2.0
+/ch/25/mix ON   -oo ON +0 OFF   -oo
+/ch/25/mix/01 ON   -oo +0 EQ-> 0
+/ch/25/mix/02 ON   -oo
+/ch/25/mix/03 ON   -oo +0 EQ-> 0
+/ch/25/mix/04 ON   -oo
+/ch/25/mix/05 ON   -oo +0 EQ-> 0
+/ch/25/mix/06 ON   -oo
+/ch/25/mix/07 ON   -oo +0 EQ-> 0
+/ch/25/mix/08 ON   -oo
+/ch/25/mix/09 ON   -oo +0 POST 0
+/ch/25/mix/10 ON   -oo
+/ch/25/mix/11 ON   -oo +0 POST 0
+/ch/25/mix/12 ON   -oo
+/ch/25/mix/13 ON   -oo +0 POST 0
+/ch/25/mix/14 ON   -oo
+/ch/25/mix/15 ON   -oo +0 POST 0
+/ch/25/mix/16 ON   -oo
+/ch/25/grp %00000000 %000000
+/ch/25/automix OFF  +0.0
+/ch/26/config "" 1 OFF 26
+/ch/26/delay OFF   0.3
+/ch/26/preamp +0.0 OFF OFF 24  20
+/ch/26/gate OFF GATE -80.0 60.0 10 50.2  258 0
+/ch/26/gate/filter OFF 3.0 990.9
+/ch/26/dyn OFF COMP PEAK LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/ch/26/dyn/filter OFF 3.0 990.9
+/ch/26/insert OFF POST OFF
+/ch/26/eq OFF
+/ch/26/eq/1 PEQ 124.7 +0.00 2.0
+/ch/26/eq/2 PEQ 496.6 +0.00 2.0
+/ch/26/eq/3 PEQ 1k97 +0.00 2.0
+/ch/26/eq/4 HShv 10k02 +0.00 2.0
+/ch/26/mix ON   -oo ON +0 OFF   -oo
+/ch/26/mix/01 ON   -oo +0 EQ-> 0
+/ch/26/mix/02 ON   -oo
+/ch/26/mix/03 ON   -oo +0 EQ-> 0
+/ch/26/mix/04 ON   -oo
+/ch/26/mix/05 ON   -oo +0 EQ-> 0
+/ch/26/mix/06 ON   -oo
+/ch/26/mix/07 ON   -oo +0 EQ-> 0
+/ch/26/mix/08 ON   -oo
+/ch/26/mix/09 ON   -oo +0 POST 0
+/ch/26/mix/10 ON   -oo
+/ch/26/mix/11 ON   -oo +0 POST 0
+/ch/26/mix/12 ON   -oo
+/ch/26/mix/13 ON   -oo +0 POST 0
+/ch/26/mix/14 ON   -oo
+/ch/26/mix/15 ON   -oo +0 POST 0
+/ch/26/mix/16 ON   -oo
+/ch/26/grp %00000000 %000000
+/ch/26/automix OFF  +0.0
+/ch/27/config "" 1 OFF 27
+/ch/27/delay OFF   0.3
+/ch/27/preamp +0.0 OFF OFF 24  20
+/ch/27/gate OFF GATE -80.0 60.0 10 50.2  258 0
+/ch/27/gate/filter OFF 3.0 990.9
+/ch/27/dyn OFF COMP PEAK LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/ch/27/dyn/filter OFF 3.0 990.9
+/ch/27/insert OFF POST OFF
+/ch/27/eq OFF
+/ch/27/eq/1 PEQ 124.7 +0.00 2.0
+/ch/27/eq/2 PEQ 496.6 +0.00 2.0
+/ch/27/eq/3 PEQ 1k97 +0.00 2.0
+/ch/27/eq/4 HShv 10k02 +0.00 2.0
+/ch/27/mix ON   -oo ON +0 OFF   -oo
+/ch/27/mix/01 ON   -oo +0 EQ-> 0
+/ch/27/mix/02 ON   -oo
+/ch/27/mix/03 ON   -oo +0 EQ-> 0
+/ch/27/mix/04 ON   -oo
+/ch/27/mix/05 ON   -oo +0 EQ-> 0
+/ch/27/mix/06 ON   -oo
+/ch/27/mix/07 ON   -oo +0 EQ-> 0
+/ch/27/mix/08 ON   -oo
+/ch/27/mix/09 ON   -oo +0 POST 0
+/ch/27/mix/10 ON   -oo
+/ch/27/mix/11 ON   -oo +0 POST 0
+/ch/27/mix/12 ON   -oo
+/ch/27/mix/13 ON   -oo +0 POST 0
+/ch/27/mix/14 ON   -oo
+/ch/27/mix/15 ON   -oo +0 POST 0
+/ch/27/mix/16 ON   -oo
+/ch/27/grp %00000000 %000000
+/ch/27/automix OFF  +0.0
+/ch/28/config "" 1 OFF 28
+/ch/28/delay OFF   0.3
+/ch/28/preamp +0.0 OFF OFF 24  20
+/ch/28/gate OFF GATE -80.0 60.0 10 50.2  258 0
+/ch/28/gate/filter OFF 3.0 990.9
+/ch/28/dyn OFF COMP PEAK LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/ch/28/dyn/filter OFF 3.0 990.9
+/ch/28/insert OFF POST OFF
+/ch/28/eq OFF
+/ch/28/eq/1 PEQ 124.7 +0.00 2.0
+/ch/28/eq/2 PEQ 496.6 +0.00 2.0
+/ch/28/eq/3 PEQ 1k97 +0.00 2.0
+/ch/28/eq/4 HShv 10k02 +0.00 2.0
+/ch/28/mix ON   -oo ON +0 OFF   -oo
+/ch/28/mix/01 ON   -oo +0 EQ-> 0
+/ch/28/mix/02 ON   -oo
+/ch/28/mix/03 ON   -oo +0 EQ-> 0
+/ch/28/mix/04 ON   -oo
+/ch/28/mix/05 ON   -oo +0 EQ-> 0
+/ch/28/mix/06 ON   -oo
+/ch/28/mix/07 ON   -oo +0 EQ-> 0
+/ch/28/mix/08 ON   -oo
+/ch/28/mix/09 ON   -oo +0 POST 0
+/ch/28/mix/10 ON   -oo
+/ch/28/mix/11 ON   -oo +0 POST 0
+/ch/28/mix/12 ON   -oo
+/ch/28/mix/13 ON   -oo +0 POST 0
+/ch/28/mix/14 ON   -oo
+/ch/28/mix/15 ON   -oo +0 POST 0
+/ch/28/mix/16 ON   -oo
+/ch/28/grp %00000000 %000000
+/ch/28/automix OFF  +0.0
+/ch/29/config "Jack L" 56 OFFi 37
+/ch/29/delay OFF   0.3
+/ch/29/preamp -0.3 OFF OFF 24  20
+/ch/29/gate OFF GATE -80.0 60.0 10 50.2  258 0
+/ch/29/gate/filter OFF 3.0 990.9
+/ch/29/dyn OFF COMP PEAK LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/ch/29/dyn/filter OFF 3.0 990.9
+/ch/29/insert OFF POST OFF
+/ch/29/eq OFF
+/ch/29/eq/1 PEQ 124.7 +0.00 2.0
+/ch/29/eq/2 PEQ 496.6 +0.00 2.0
+/ch/29/eq/3 PEQ 1k97 +0.00 2.0
+/ch/29/eq/4 HShv 10k02 +0.00 2.0
+/ch/29/mix ON   -oo ON -100 OFF   -oo
+/ch/29/mix/01 ON   -oo -100 EQ-> 0
+/ch/29/mix/02 ON   -oo
+/ch/29/mix/03 ON   -oo -100 EQ-> 0
+/ch/29/mix/04 ON   -oo
+/ch/29/mix/05 ON   -oo -100 EQ-> 0
+/ch/29/mix/06 ON   -oo
+/ch/29/mix/07 ON   -oo -100 EQ-> 0
+/ch/29/mix/08 ON   -oo
+/ch/29/mix/09 ON   -oo -100 POST 0
+/ch/29/mix/10 ON   -oo
+/ch/29/mix/11 ON   -oo -100 POST 0
+/ch/29/mix/12 ON   -oo
+/ch/29/mix/13 ON   -oo -100 POST 0
+/ch/29/mix/14 ON   -oo
+/ch/29/mix/15 ON   -oo -100 POST 0
+/ch/29/mix/16 ON   -oo
+/ch/29/grp %00000000 %000000
+/ch/29/automix OFF  +0.0
+/ch/30/config "Jack R" 57 OFFi 38
+/ch/30/delay OFF   0.3
+/ch/30/preamp -0.3 OFF OFF 24  20
+/ch/30/gate OFF GATE -80.0 60.0 10 50.2  258 0
+/ch/30/gate/filter OFF 3.0 990.9
+/ch/30/dyn OFF COMP PEAK LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/ch/30/dyn/filter OFF 3.0 990.9
+/ch/30/insert OFF POST OFF
+/ch/30/eq OFF
+/ch/30/eq/1 PEQ 124.7 +0.00 2.0
+/ch/30/eq/2 PEQ 496.6 +0.00 2.0
+/ch/30/eq/3 PEQ 1k97 +0.00 2.0
+/ch/30/eq/4 HShv 10k02 +0.00 2.0
+/ch/30/mix ON   -oo ON +100 OFF   -oo
+/ch/30/mix/01 ON   -oo +100 EQ-> 0
+/ch/30/mix/02 ON   -oo
+/ch/30/mix/03 ON   -oo +100 EQ-> 0
+/ch/30/mix/04 ON   -oo
+/ch/30/mix/05 ON   -oo +100 EQ-> 0
+/ch/30/mix/06 ON   -oo
+/ch/30/mix/07 ON   -oo +100 EQ-> 0
+/ch/30/mix/08 ON   -oo
+/ch/30/mix/09 ON   -oo +100 POST 0
+/ch/30/mix/10 ON   -oo
+/ch/30/mix/11 ON   -oo +100 POST 0
+/ch/30/mix/12 ON   -oo
+/ch/30/mix/13 ON   -oo +100 POST 0
+/ch/30/mix/14 ON   -oo
+/ch/30/mix/15 ON   -oo +100 POST 0
+/ch/30/mix/16 ON   -oo
+/ch/30/grp %00000000 %000000
+/ch/30/automix OFF  +0.0
+/ch/31/config "Input L" 54 GNi 31
+/ch/31/delay OFF   0.3
+/ch/31/preamp +0.0 OFF OFF 24  61
+/ch/31/gate OFF GATE -80.0 60.0 10 50.2  258 0
+/ch/31/gate/filter OFF 3.0 990.9
+/ch/31/dyn OFF COMP PEAK LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/ch/31/dyn/filter OFF 3.0 990.9
+/ch/31/insert OFF POST OFF
+/ch/31/eq ON
+/ch/31/eq/1 VEQ 52.6 +6.25 0.5
+/ch/31/eq/2 PEQ 496.6 +0.00 2.0
+/ch/31/eq/3 LShv 8k14 +5.25 0.7
+/ch/31/eq/4 PEQ 19k32 -9.00 1.9
+/ch/31/mix ON   -oo ON -100 OFF   -oo
+/ch/31/mix/01 ON   -oo -100 EQ-> 0
+/ch/31/mix/02 ON   -oo
+/ch/31/mix/03 ON   -oo -100 EQ-> 0
+/ch/31/mix/04 ON   -oo
+/ch/31/mix/05 ON   -oo -100 EQ-> 0
+/ch/31/mix/06 ON   -oo
+/ch/31/mix/07 ON   -oo -100 EQ-> 0
+/ch/31/mix/08 ON   -oo
+/ch/31/mix/09 ON   -oo -100 POST 0
+/ch/31/mix/10 ON   -oo
+/ch/31/mix/11 ON   -oo -100 POST 0
+/ch/31/mix/12 ON   -oo
+/ch/31/mix/13 ON   -oo -100 POST 0
+/ch/31/mix/14 ON   -oo
+/ch/31/mix/15 ON   -oo -100 POST 0
+/ch/31/mix/16 ON   -oo
+/ch/31/grp %00000000 %000000
+/ch/31/automix OFF  +0.0
+/ch/32/config "Input R" 54 GNi 32
+/ch/32/delay OFF   0.3
+/ch/32/preamp +0.0 OFF OFF 24  61
+/ch/32/gate OFF GATE -80.0 60.0 10 50.2  258 0
+/ch/32/gate/filter OFF 3.0 990.9
+/ch/32/dyn OFF COMP PEAK LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/ch/32/dyn/filter OFF 3.0 990.9
+/ch/32/insert OFF POST OFF
+/ch/32/eq ON
+/ch/32/eq/1 VEQ 52.6 +6.25 0.5
+/ch/32/eq/2 PEQ 496.6 +0.00 2.0
+/ch/32/eq/3 LShv 8k14 +5.25 0.7
+/ch/32/eq/4 PEQ 19k32 -9.00 1.9
+/ch/32/mix ON   -oo ON +100 OFF   -oo
+/ch/32/mix/01 ON   -oo +100 EQ-> 0
+/ch/32/mix/02 ON   -oo
+/ch/32/mix/03 ON   -oo +100 EQ-> 0
+/ch/32/mix/04 ON   -oo
+/ch/32/mix/05 ON   -oo +100 EQ-> 0
+/ch/32/mix/06 ON   -oo
+/ch/32/mix/07 ON   -oo +100 EQ-> 0
+/ch/32/mix/08 ON   -oo
+/ch/32/mix/09 ON   -oo +100 POST 0
+/ch/32/mix/10 ON   -oo
+/ch/32/mix/11 ON   -oo +100 POST 0
+/ch/32/mix/12 ON   -oo
+/ch/32/mix/13 ON   -oo +100 POST 0
+/ch/32/mix/14 ON   -oo
+/ch/32/mix/15 ON   -oo +100 POST 0
+/ch/32/mix/16 ON   -oo
+/ch/32/grp %00000000 %000000
+/ch/32/automix OFF  +0.0
+/auxin/01/config "" 55 GN 33
+/auxin/01/preamp +0.0 OFF
+/auxin/01/eq OFF
+/auxin/01/eq/1 PEQ 124.7 +0.00 2.0
+/auxin/01/eq/2 PEQ 496.6 +0.00 2.0
+/auxin/01/eq/3 PEQ 1k97 +0.00 2.0
+/auxin/01/eq/4 HShv 10k02 +0.00 2.0
+/auxin/01/mix ON   -oo ON +0 OFF   -oo
+/auxin/01/mix/01 ON   -oo +0 EQ-> 0
+/auxin/01/mix/02 ON   -oo
+/auxin/01/mix/03 ON   -oo +0 EQ-> 0
+/auxin/01/mix/04 ON   -oo
+/auxin/01/mix/05 ON   -oo +0 EQ-> 0
+/auxin/01/mix/06 ON   -oo
+/auxin/01/mix/07 ON   -oo +0 EQ-> 0
+/auxin/01/mix/08 ON   -oo
+/auxin/01/mix/09 ON   -oo +0 POST 0
+/auxin/01/mix/10 ON   -oo
+/auxin/01/mix/11 ON   -oo +0 POST 0
+/auxin/01/mix/12 ON   -oo
+/auxin/01/mix/13 ON   -oo +0 POST 0
+/auxin/01/mix/14 ON   -oo
+/auxin/01/mix/15 ON   -oo +0 POST 0
+/auxin/01/mix/16 ON   -oo
+/auxin/01/grp %00000000 %000000
+/auxin/02/config "" 55 GN 34
+/auxin/02/preamp +0.0 OFF
+/auxin/02/eq OFF
+/auxin/02/eq/1 PEQ 124.7 +0.00 2.0
+/auxin/02/eq/2 PEQ 496.6 +0.00 2.0
+/auxin/02/eq/3 PEQ 1k97 +0.00 2.0
+/auxin/02/eq/4 HShv 10k02 +0.00 2.0
+/auxin/02/mix ON   -oo ON +0 OFF   -oo
+/auxin/02/mix/01 ON   -oo +0 EQ-> 0
+/auxin/02/mix/02 ON   -oo
+/auxin/02/mix/03 ON   -oo +0 EQ-> 0
+/auxin/02/mix/04 ON   -oo
+/auxin/02/mix/05 ON   -oo +0 EQ-> 0
+/auxin/02/mix/06 ON   -oo
+/auxin/02/mix/07 ON   -oo +0 EQ-> 0
+/auxin/02/mix/08 ON   -oo
+/auxin/02/mix/09 ON   -oo +0 POST 0
+/auxin/02/mix/10 ON   -oo
+/auxin/02/mix/11 ON   -oo +0 POST 0
+/auxin/02/mix/12 ON   -oo
+/auxin/02/mix/13 ON   -oo +0 POST 0
+/auxin/02/mix/14 ON   -oo
+/auxin/02/mix/15 ON   -oo +0 POST 0
+/auxin/02/mix/16 ON   -oo
+/auxin/02/grp %00000000 %000000
+/auxin/03/config "" 55 GN 35
+/auxin/03/preamp +0.0 OFF
+/auxin/03/eq OFF
+/auxin/03/eq/1 PEQ 124.7 +0.00 2.0
+/auxin/03/eq/2 PEQ 496.6 +0.00 2.0
+/auxin/03/eq/3 PEQ 1k97 +0.00 2.0
+/auxin/03/eq/4 HShv 10k02 +0.00 2.0
+/auxin/03/mix ON   -oo ON +0 OFF   -oo
+/auxin/03/mix/01 ON   -oo +0 EQ-> 0
+/auxin/03/mix/02 ON   -oo
+/auxin/03/mix/03 ON   -oo +0 EQ-> 0
+/auxin/03/mix/04 ON   -oo
+/auxin/03/mix/05 ON   -oo +0 EQ-> 0
+/auxin/03/mix/06 ON   -oo
+/auxin/03/mix/07 ON   -oo +0 EQ-> 0
+/auxin/03/mix/08 ON   -oo
+/auxin/03/mix/09 ON   -oo +0 POST 0
+/auxin/03/mix/10 ON   -oo
+/auxin/03/mix/11 ON   -oo +0 POST 0
+/auxin/03/mix/12 ON   -oo
+/auxin/03/mix/13 ON   -oo +0 POST 0
+/auxin/03/mix/14 ON   -oo
+/auxin/03/mix/15 ON   -oo +0 POST 0
+/auxin/03/mix/16 ON   -oo
+/auxin/03/grp %00000000 %000000
+/auxin/04/config "" 55 GN 36
+/auxin/04/preamp +0.0 OFF
+/auxin/04/eq OFF
+/auxin/04/eq/1 PEQ 124.7 +0.00 2.0
+/auxin/04/eq/2 PEQ 496.6 +0.00 2.0
+/auxin/04/eq/3 PEQ 1k97 +0.00 2.0
+/auxin/04/eq/4 HShv 10k02 +0.00 2.0
+/auxin/04/mix ON   -oo ON +0 OFF   -oo
+/auxin/04/mix/01 ON   -oo +0 EQ-> 0
+/auxin/04/mix/02 ON   -oo
+/auxin/04/mix/03 ON   -oo +0 EQ-> 0
+/auxin/04/mix/04 ON   -oo
+/auxin/04/mix/05 ON   -oo +0 EQ-> 0
+/auxin/04/mix/06 ON   -oo
+/auxin/04/mix/07 ON   -oo +0 EQ-> 0
+/auxin/04/mix/08 ON   -oo
+/auxin/04/mix/09 ON   -oo +0 POST 0
+/auxin/04/mix/10 ON   -oo
+/auxin/04/mix/11 ON   -oo +0 POST 0
+/auxin/04/mix/12 ON   -oo
+/auxin/04/mix/13 ON   -oo +0 POST 0
+/auxin/04/mix/14 ON   -oo
+/auxin/04/mix/15 ON   -oo +0 POST 0
+/auxin/04/mix/16 ON   -oo
+/auxin/04/grp %00000000 %000000
+/auxin/05/config "" 55 GN 37
+/auxin/05/preamp +0.0 OFF
+/auxin/05/eq OFF
+/auxin/05/eq/1 PEQ 124.7 +0.00 2.0
+/auxin/05/eq/2 PEQ 496.6 +0.00 2.0
+/auxin/05/eq/3 PEQ 1k97 +0.00 2.0
+/auxin/05/eq/4 HShv 10k02 +0.00 2.0
+/auxin/05/mix ON   -oo ON +0 OFF   -oo
+/auxin/05/mix/01 ON   -oo +0 EQ-> 0
+/auxin/05/mix/02 ON   -oo
+/auxin/05/mix/03 ON   -oo +0 EQ-> 0
+/auxin/05/mix/04 ON   -oo
+/auxin/05/mix/05 ON   -oo +0 EQ-> 0
+/auxin/05/mix/06 ON   -oo
+/auxin/05/mix/07 ON   -oo +0 EQ-> 0
+/auxin/05/mix/08 ON   -oo
+/auxin/05/mix/09 ON   -oo +0 POST 0
+/auxin/05/mix/10 ON   -oo
+/auxin/05/mix/11 ON   -oo +0 POST 0
+/auxin/05/mix/12 ON   -oo
+/auxin/05/mix/13 ON   -oo +0 POST 0
+/auxin/05/mix/14 ON   -oo
+/auxin/05/mix/15 ON   -oo +0 POST 0
+/auxin/05/mix/16 ON   -oo
+/auxin/05/grp %00000000 %000000
+/auxin/06/config "" 55 GN 38
+/auxin/06/preamp +0.0 OFF
+/auxin/06/eq OFF
+/auxin/06/eq/1 PEQ 124.7 +0.00 2.0
+/auxin/06/eq/2 PEQ 496.6 +0.00 2.0
+/auxin/06/eq/3 PEQ 1k97 +0.00 2.0
+/auxin/06/eq/4 HShv 10k02 +0.00 2.0
+/auxin/06/mix ON   -oo ON +0 OFF   -oo
+/auxin/06/mix/01 ON   -oo +0 EQ-> 0
+/auxin/06/mix/02 ON   -oo
+/auxin/06/mix/03 ON   -oo +0 EQ-> 0
+/auxin/06/mix/04 ON   -oo
+/auxin/06/mix/05 ON   -oo +0 EQ-> 0
+/auxin/06/mix/06 ON   -oo
+/auxin/06/mix/07 ON   -oo +0 EQ-> 0
+/auxin/06/mix/08 ON   -oo
+/auxin/06/mix/09 ON   -oo +0 POST 0
+/auxin/06/mix/10 ON   -oo
+/auxin/06/mix/11 ON   -oo +0 POST 0
+/auxin/06/mix/12 ON   -oo
+/auxin/06/mix/13 ON   -oo +0 POST 0
+/auxin/06/mix/14 ON   -oo
+/auxin/06/mix/15 ON   -oo +0 POST 0
+/auxin/06/mix/16 ON   -oo
+/auxin/06/grp %00000000 %000000
+/auxin/07/config "USB L" 60 YE 39
+/auxin/07/preamp +0.0 OFF
+/auxin/07/eq OFF
+/auxin/07/eq/1 PEQ 124.7 +0.00 2.0
+/auxin/07/eq/2 PEQ 496.6 +0.00 2.0
+/auxin/07/eq/3 PEQ 1k97 +0.00 2.0
+/auxin/07/eq/4 HShv 10k02 +0.00 2.0
+/auxin/07/mix ON   -oo ON -100 OFF   -oo
+/auxin/07/mix/01 ON   -oo -100 EQ-> 0
+/auxin/07/mix/02 ON   -oo
+/auxin/07/mix/03 ON   -oo -100 EQ-> 0
+/auxin/07/mix/04 ON   -oo
+/auxin/07/mix/05 ON   -oo -100 EQ-> 0
+/auxin/07/mix/06 ON   -oo
+/auxin/07/mix/07 ON   -oo -100 EQ-> 0
+/auxin/07/mix/08 ON   -oo
+/auxin/07/mix/09 ON   -oo -100 POST 0
+/auxin/07/mix/10 ON   -oo
+/auxin/07/mix/11 ON   -oo -100 POST 0
+/auxin/07/mix/12 ON   -oo
+/auxin/07/mix/13 ON   -oo -100 POST 0
+/auxin/07/mix/14 ON   -oo
+/auxin/07/mix/15 ON   -oo -100 POST 0
+/auxin/07/mix/16 ON   -oo
+/auxin/07/grp %00000000 %000000
+/auxin/08/config "USB R" 60 YE 40
+/auxin/08/preamp +0.0 OFF
+/auxin/08/eq OFF
+/auxin/08/eq/1 PEQ 124.7 +0.00 2.0
+/auxin/08/eq/2 PEQ 496.6 +0.00 2.0
+/auxin/08/eq/3 PEQ 1k97 +0.00 2.0
+/auxin/08/eq/4 HShv 10k02 +0.00 2.0
+/auxin/08/mix ON   -oo ON +100 OFF   -oo
+/auxin/08/mix/01 ON   -oo +100 EQ-> 0
+/auxin/08/mix/02 ON   -oo
+/auxin/08/mix/03 ON   -oo +100 EQ-> 0
+/auxin/08/mix/04 ON   -oo
+/auxin/08/mix/05 ON   -oo +100 EQ-> 0
+/auxin/08/mix/06 ON   -oo
+/auxin/08/mix/07 ON   -oo +100 EQ-> 0
+/auxin/08/mix/08 ON   -oo
+/auxin/08/mix/09 ON   -oo +100 POST 0
+/auxin/08/mix/10 ON   -oo
+/auxin/08/mix/11 ON   -oo +100 POST 0
+/auxin/08/mix/12 ON   -oo
+/auxin/08/mix/13 ON   -oo +100 POST 0
+/auxin/08/mix/14 ON   -oo
+/auxin/08/mix/15 ON   -oo +100 POST 0
+/auxin/08/mix/16 ON   -oo
+/auxin/08/grp %00000000 %000000
+/fxrtn/01/config "" 61 MG
+/fxrtn/01/eq OFF
+/fxrtn/01/eq/1 PEQ 124.7 +0.00 2.0
+/fxrtn/01/eq/2 PEQ 496.6 +0.00 2.0
+/fxrtn/01/eq/3 PEQ 1k97 +0.00 2.0
+/fxrtn/01/eq/4 HShv 10k02 +0.00 2.0
+/fxrtn/01/mix ON   -oo ON -100 OFF   -oo
+/fxrtn/01/mix/01 ON   -oo -100 POST 0
+/fxrtn/01/mix/02 ON   -oo
+/fxrtn/01/mix/03 ON   -oo -100 POST 0
+/fxrtn/01/mix/04 ON   -oo
+/fxrtn/01/mix/05 ON   -oo -100 POST 0
+/fxrtn/01/mix/06 ON   -oo
+/fxrtn/01/mix/07 ON   -oo -100 POST 0
+/fxrtn/01/mix/08 ON   -oo
+/fxrtn/01/mix/09 ON   -oo -100 POST 0
+/fxrtn/01/mix/10 ON   -oo
+/fxrtn/01/mix/11 ON   -oo -100 POST 0
+/fxrtn/01/mix/12 ON   -oo
+/fxrtn/01/mix/13 ON   -oo -100 POST 0
+/fxrtn/01/mix/14 ON   -oo
+/fxrtn/01/mix/15 ON   -oo -100 POST 0
+/fxrtn/01/mix/16 ON   -oo
+/fxrtn/01/grp %00000000 %000000
+/fxrtn/02/config "" 61 MG
+/fxrtn/02/eq OFF
+/fxrtn/02/eq/1 PEQ 124.7 +0.00 2.0
+/fxrtn/02/eq/2 PEQ 496.6 +0.00 2.0
+/fxrtn/02/eq/3 PEQ 1k97 +0.00 2.0
+/fxrtn/02/eq/4 HShv 10k02 +0.00 2.0
+/fxrtn/02/mix ON   -oo ON +100 OFF   -oo
+/fxrtn/02/mix/01 ON   -oo +100 POST 0
+/fxrtn/02/mix/02 ON   -oo
+/fxrtn/02/mix/03 ON   -oo +100 POST 0
+/fxrtn/02/mix/04 ON   -oo
+/fxrtn/02/mix/05 ON   -oo +100 POST 0
+/fxrtn/02/mix/06 ON   -oo
+/fxrtn/02/mix/07 ON   -oo +100 POST 0
+/fxrtn/02/mix/08 ON   -oo
+/fxrtn/02/mix/09 ON   -oo +100 POST 0
+/fxrtn/02/mix/10 ON   -oo
+/fxrtn/02/mix/11 ON   -oo +100 POST 0
+/fxrtn/02/mix/12 ON   -oo
+/fxrtn/02/mix/13 ON   -oo +100 POST 0
+/fxrtn/02/mix/14 ON   -oo
+/fxrtn/02/mix/15 ON   -oo +100 POST 0
+/fxrtn/02/mix/16 ON   -oo
+/fxrtn/02/grp %00000000 %000000
+/fxrtn/03/config "" 61 MG
+/fxrtn/03/eq OFF
+/fxrtn/03/eq/1 PEQ 124.7 +0.00 2.0
+/fxrtn/03/eq/2 PEQ 496.6 +0.00 2.0
+/fxrtn/03/eq/3 PEQ 1k97 +0.00 2.0
+/fxrtn/03/eq/4 HShv 10k02 +0.00 2.0
+/fxrtn/03/mix ON   -oo ON -100 OFF   -oo
+/fxrtn/03/mix/01 ON   -oo -100 POST 0
+/fxrtn/03/mix/02 ON   -oo
+/fxrtn/03/mix/03 ON   -oo -100 POST 0
+/fxrtn/03/mix/04 ON   -oo
+/fxrtn/03/mix/05 ON   -oo -100 POST 0
+/fxrtn/03/mix/06 ON   -oo
+/fxrtn/03/mix/07 ON   -oo -100 POST 0
+/fxrtn/03/mix/08 ON   -oo
+/fxrtn/03/mix/09 ON   -oo -100 POST 0
+/fxrtn/03/mix/10 ON   -oo
+/fxrtn/03/mix/11 ON   -oo -100 POST 0
+/fxrtn/03/mix/12 ON   -oo
+/fxrtn/03/mix/13 ON   -oo -100 POST 0
+/fxrtn/03/mix/14 ON   -oo
+/fxrtn/03/mix/15 ON   -oo -100 POST 0
+/fxrtn/03/mix/16 ON   -oo
+/fxrtn/03/grp %00000000 %000000
+/fxrtn/04/config "" 61 MG
+/fxrtn/04/eq OFF
+/fxrtn/04/eq/1 PEQ 124.7 +0.00 2.0
+/fxrtn/04/eq/2 PEQ 496.6 +0.00 2.0
+/fxrtn/04/eq/3 PEQ 1k97 +0.00 2.0
+/fxrtn/04/eq/4 HShv 10k02 +0.00 2.0
+/fxrtn/04/mix ON   -oo ON +100 OFF   -oo
+/fxrtn/04/mix/01 ON   -oo +100 POST 0
+/fxrtn/04/mix/02 ON   -oo
+/fxrtn/04/mix/03 ON   -oo +100 POST 0
+/fxrtn/04/mix/04 ON   -oo
+/fxrtn/04/mix/05 ON   -oo +100 POST 0
+/fxrtn/04/mix/06 ON   -oo
+/fxrtn/04/mix/07 ON   -oo +100 POST 0
+/fxrtn/04/mix/08 ON   -oo
+/fxrtn/04/mix/09 ON   -oo +100 POST 0
+/fxrtn/04/mix/10 ON   -oo
+/fxrtn/04/mix/11 ON   -oo +100 POST 0
+/fxrtn/04/mix/12 ON   -oo
+/fxrtn/04/mix/13 ON   -oo +100 POST 0
+/fxrtn/04/mix/14 ON   -oo
+/fxrtn/04/mix/15 ON   -oo +100 POST 0
+/fxrtn/04/mix/16 ON   -oo
+/fxrtn/04/grp %00000000 %000000
+/fxrtn/05/config "" 61 MG
+/fxrtn/05/eq OFF
+/fxrtn/05/eq/1 PEQ 124.7 +0.00 2.0
+/fxrtn/05/eq/2 PEQ 496.6 +0.00 2.0
+/fxrtn/05/eq/3 PEQ 1k97 +0.00 2.0
+/fxrtn/05/eq/4 HShv 10k02 +0.00 2.0
+/fxrtn/05/mix ON   -oo ON -100 OFF   -oo
+/fxrtn/05/mix/01 ON   -oo -100 POST 0
+/fxrtn/05/mix/02 ON   -oo
+/fxrtn/05/mix/03 ON   -oo -100 POST 0
+/fxrtn/05/mix/04 ON   -oo
+/fxrtn/05/mix/05 ON   -oo -100 POST 0
+/fxrtn/05/mix/06 ON   -oo
+/fxrtn/05/mix/07 ON   -oo -100 POST 0
+/fxrtn/05/mix/08 ON   -oo
+/fxrtn/05/mix/09 ON   -oo -100 POST 0
+/fxrtn/05/mix/10 ON   -oo
+/fxrtn/05/mix/11 ON   -oo -100 POST 0
+/fxrtn/05/mix/12 ON   -oo
+/fxrtn/05/mix/13 ON   -oo -100 POST 0
+/fxrtn/05/mix/14 ON   -oo
+/fxrtn/05/mix/15 ON   -oo -100 POST 0
+/fxrtn/05/mix/16 ON   -oo
+/fxrtn/05/grp %00000000 %000000
+/fxrtn/06/config "" 61 MG
+/fxrtn/06/eq OFF
+/fxrtn/06/eq/1 PEQ 124.7 +0.00 2.0
+/fxrtn/06/eq/2 PEQ 496.6 +0.00 2.0
+/fxrtn/06/eq/3 PEQ 1k97 +0.00 2.0
+/fxrtn/06/eq/4 HShv 10k02 +0.00 2.0
+/fxrtn/06/mix ON   -oo ON +100 OFF   -oo
+/fxrtn/06/mix/01 ON   -oo +100 POST 0
+/fxrtn/06/mix/02 ON   -oo
+/fxrtn/06/mix/03 ON   -oo +100 POST 0
+/fxrtn/06/mix/04 ON   -oo
+/fxrtn/06/mix/05 ON   -oo +100 POST 0
+/fxrtn/06/mix/06 ON   -oo
+/fxrtn/06/mix/07 ON   -oo +100 POST 0
+/fxrtn/06/mix/08 ON   -oo
+/fxrtn/06/mix/09 ON   -oo +100 POST 0
+/fxrtn/06/mix/10 ON   -oo
+/fxrtn/06/mix/11 ON   -oo +100 POST 0
+/fxrtn/06/mix/12 ON   -oo
+/fxrtn/06/mix/13 ON   -oo +100 POST 0
+/fxrtn/06/mix/14 ON   -oo
+/fxrtn/06/mix/15 ON   -oo +100 POST 0
+/fxrtn/06/mix/16 ON   -oo
+/fxrtn/06/grp %00000000 %000000
+/fxrtn/07/config "" 61 MG
+/fxrtn/07/eq OFF
+/fxrtn/07/eq/1 PEQ 124.7 +0.00 2.0
+/fxrtn/07/eq/2 PEQ 496.6 +0.00 2.0
+/fxrtn/07/eq/3 PEQ 1k97 +0.00 2.0
+/fxrtn/07/eq/4 HShv 10k02 +0.00 2.0
+/fxrtn/07/mix ON   -oo ON -100 OFF   -oo
+/fxrtn/07/mix/01 ON   -oo -100 POST 0
+/fxrtn/07/mix/02 ON   -oo
+/fxrtn/07/mix/03 ON   -oo -100 POST 0
+/fxrtn/07/mix/04 ON   -oo
+/fxrtn/07/mix/05 ON   -oo -100 POST 0
+/fxrtn/07/mix/06 ON   -oo
+/fxrtn/07/mix/07 ON   -oo -100 POST 0
+/fxrtn/07/mix/08 ON   -oo
+/fxrtn/07/mix/09 ON   -oo -100 POST 0
+/fxrtn/07/mix/10 ON   -oo
+/fxrtn/07/mix/11 ON   -oo -100 POST 0
+/fxrtn/07/mix/12 ON   -oo
+/fxrtn/07/mix/13 ON   -oo -100 POST 0
+/fxrtn/07/mix/14 ON   -oo
+/fxrtn/07/mix/15 ON   -oo -100 POST 0
+/fxrtn/07/mix/16 ON   -oo
+/fxrtn/07/grp %00000000 %000000
+/fxrtn/08/config "" 61 MG
+/fxrtn/08/eq OFF
+/fxrtn/08/eq/1 PEQ 124.7 +0.00 2.0
+/fxrtn/08/eq/2 PEQ 496.6 +0.00 2.0
+/fxrtn/08/eq/3 PEQ 1k97 +0.00 2.0
+/fxrtn/08/eq/4 HShv 10k02 +0.00 2.0
+/fxrtn/08/mix ON   -oo ON +100 OFF   -oo
+/fxrtn/08/mix/01 ON   -oo +100 POST 0
+/fxrtn/08/mix/02 ON   -oo
+/fxrtn/08/mix/03 ON   -oo +100 POST 0
+/fxrtn/08/mix/04 ON   -oo
+/fxrtn/08/mix/05 ON   -oo +100 POST 0
+/fxrtn/08/mix/06 ON   -oo
+/fxrtn/08/mix/07 ON   -oo +100 POST 0
+/fxrtn/08/mix/08 ON   -oo
+/fxrtn/08/mix/09 ON   -oo +100 POST 0
+/fxrtn/08/mix/10 ON   -oo
+/fxrtn/08/mix/11 ON   -oo +100 POST 0
+/fxrtn/08/mix/12 ON   -oo
+/fxrtn/08/mix/13 ON   -oo +100 POST 0
+/fxrtn/08/mix/14 ON   -oo
+/fxrtn/08/mix/15 ON   -oo +100 POST 0
+/fxrtn/08/mix/16 ON   -oo
+/fxrtn/08/grp %00000000 %000000
+/bus/01/config "MixBus 1" 71 CY
+/bus/01/dyn OFF COMP RMS LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/bus/01/dyn/filter OFF 3.0 990.9
+/bus/01/insert OFF PRE OFF
+/bus/01/eq OFF
+/bus/01/eq/1 LShv 79.6 +0.00 2.0
+/bus/01/eq/2 PEQ 158.9 +0.00 2.0
+/bus/01/eq/3 PEQ 496.6 +0.00 2.0
+/bus/01/eq/4 PEQ 1k97 +0.00 2.0
+/bus/01/eq/5 PEQ 5k02 +0.00 2.0
+/bus/01/eq/6 HShv 10k02 +0.00 2.0
+/bus/01/mix ON   -oo OFF +0 OFF   -oo
+/bus/01/mix/01 ON   -oo +0 POST 0
+/bus/01/mix/02 ON   -oo
+/bus/01/mix/03 ON   -oo +0 POST 0
+/bus/01/mix/04 ON   -oo
+/bus/01/mix/05 ON   -oo +0 POST 0
+/bus/01/mix/06 ON   -oo
+/bus/01/grp %00000000 %000000
+/bus/02/config "MixBus 2" 71 CY
+/bus/02/dyn OFF COMP RMS LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/bus/02/dyn/filter OFF 3.0 990.9
+/bus/02/insert OFF PRE OFF
+/bus/02/eq OFF
+/bus/02/eq/1 LShv 79.6 +0.00 2.0
+/bus/02/eq/2 PEQ 158.9 +0.00 2.0
+/bus/02/eq/3 PEQ 496.6 +0.00 2.0
+/bus/02/eq/4 PEQ 1k97 +0.00 2.0
+/bus/02/eq/5 PEQ 5k02 +0.00 2.0
+/bus/02/eq/6 HShv 10k02 +0.00 2.0
+/bus/02/mix ON   -oo OFF +0 OFF   -oo
+/bus/02/mix/01 ON   -oo +0 POST 0
+/bus/02/mix/02 ON   -oo
+/bus/02/mix/03 ON   -oo +0 POST 0
+/bus/02/mix/04 ON   -oo
+/bus/02/mix/05 ON   -oo +0 POST 0
+/bus/02/mix/06 ON   -oo
+/bus/02/grp %00000000 %000000
+/bus/03/config "MixBus 3" 71 CY
+/bus/03/dyn OFF COMP RMS LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/bus/03/dyn/filter OFF 3.0 990.9
+/bus/03/insert OFF PRE OFF
+/bus/03/eq OFF
+/bus/03/eq/1 LShv 79.6 +0.00 2.0
+/bus/03/eq/2 PEQ 158.9 +0.00 2.0
+/bus/03/eq/3 PEQ 496.6 +0.00 2.0
+/bus/03/eq/4 PEQ 1k97 +0.00 2.0
+/bus/03/eq/5 PEQ 5k02 +0.00 2.0
+/bus/03/eq/6 HShv 10k02 +0.00 2.0
+/bus/03/mix ON   -oo OFF +0 OFF   -oo
+/bus/03/mix/01 ON   -oo +0 POST 0
+/bus/03/mix/02 ON   -oo
+/bus/03/mix/03 ON   -oo +0 POST 0
+/bus/03/mix/04 ON   -oo
+/bus/03/mix/05 ON   -oo +0 POST 0
+/bus/03/mix/06 ON   -oo
+/bus/03/grp %00000000 %000000
+/bus/04/config "MixBus 4" 71 CY
+/bus/04/dyn OFF COMP RMS LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/bus/04/dyn/filter OFF 3.0 990.9
+/bus/04/insert OFF PRE OFF
+/bus/04/eq OFF
+/bus/04/eq/1 LShv 79.6 +0.00 2.0
+/bus/04/eq/2 PEQ 158.9 +0.00 2.0
+/bus/04/eq/3 PEQ 496.6 +0.00 2.0
+/bus/04/eq/4 PEQ 1k97 +0.00 2.0
+/bus/04/eq/5 PEQ 5k02 +0.00 2.0
+/bus/04/eq/6 HShv 10k02 +0.00 2.0
+/bus/04/mix ON   -oo OFF +0 OFF   -oo
+/bus/04/mix/01 ON   -oo +0 POST 0
+/bus/04/mix/02 ON   -oo
+/bus/04/mix/03 ON   -oo +0 POST 0
+/bus/04/mix/04 ON   -oo
+/bus/04/mix/05 ON   -oo +0 POST 0
+/bus/04/mix/06 ON   -oo
+/bus/04/grp %00000000 %000000
+/bus/05/config "MixBus 5" 71 CY
+/bus/05/dyn OFF COMP RMS LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/bus/05/dyn/filter OFF 3.0 990.9
+/bus/05/insert OFF PRE OFF
+/bus/05/eq OFF
+/bus/05/eq/1 LShv 79.6 +0.00 2.0
+/bus/05/eq/2 PEQ 158.9 +0.00 2.0
+/bus/05/eq/3 PEQ 496.6 +0.00 2.0
+/bus/05/eq/4 PEQ 1k97 +0.00 2.0
+/bus/05/eq/5 PEQ 5k02 +0.00 2.0
+/bus/05/eq/6 HShv 10k02 +0.00 2.0
+/bus/05/mix ON   -oo OFF +0 OFF   -oo
+/bus/05/mix/01 ON   -oo +0 POST 0
+/bus/05/mix/02 ON   -oo
+/bus/05/mix/03 ON   -oo +0 POST 0
+/bus/05/mix/04 ON   -oo
+/bus/05/mix/05 ON   -oo +0 POST 0
+/bus/05/mix/06 ON   -oo
+/bus/05/grp %00000000 %000000
+/bus/06/config "MixBus 6" 71 CY
+/bus/06/dyn OFF COMP RMS LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/bus/06/dyn/filter OFF 3.0 990.9
+/bus/06/insert OFF PRE OFF
+/bus/06/eq OFF
+/bus/06/eq/1 LShv 79.6 +0.00 2.0
+/bus/06/eq/2 PEQ 158.9 +0.00 2.0
+/bus/06/eq/3 PEQ 496.6 +0.00 2.0
+/bus/06/eq/4 PEQ 1k97 +0.00 2.0
+/bus/06/eq/5 PEQ 5k02 +0.00 2.0
+/bus/06/eq/6 HShv 10k02 +0.00 2.0
+/bus/06/mix ON   -oo OFF +0 OFF   -oo
+/bus/06/mix/01 ON   -oo +0 POST 0
+/bus/06/mix/02 ON   -oo
+/bus/06/mix/03 ON   -oo +0 POST 0
+/bus/06/mix/04 ON   -oo
+/bus/06/mix/05 ON   -oo +0 POST 0
+/bus/06/mix/06 ON   -oo
+/bus/06/grp %00000000 %000000
+/bus/07/config "MixBus 7" 71 CY
+/bus/07/dyn OFF COMP RMS LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/bus/07/dyn/filter OFF 3.0 990.9
+/bus/07/insert OFF PRE OFF
+/bus/07/eq OFF
+/bus/07/eq/1 LShv 79.6 +0.00 2.0
+/bus/07/eq/2 PEQ 158.9 +0.00 2.0
+/bus/07/eq/3 PEQ 496.6 +0.00 2.0
+/bus/07/eq/4 PEQ 1k97 +0.00 2.0
+/bus/07/eq/5 PEQ 5k02 +0.00 2.0
+/bus/07/eq/6 HShv 10k02 +0.00 2.0
+/bus/07/mix ON   -oo OFF +0 OFF   -oo
+/bus/07/mix/01 ON   -oo +0 POST 0
+/bus/07/mix/02 ON   -oo
+/bus/07/mix/03 ON   -oo +0 POST 0
+/bus/07/mix/04 ON   -oo
+/bus/07/mix/05 ON   -oo +0 POST 0
+/bus/07/mix/06 ON   -oo
+/bus/07/grp %00000000 %000000
+/bus/08/config "MixBus 8" 71 CY
+/bus/08/dyn OFF COMP RMS LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/bus/08/dyn/filter OFF 3.0 990.9
+/bus/08/insert OFF PRE OFF
+/bus/08/eq OFF
+/bus/08/eq/1 LShv 79.6 +0.00 2.0
+/bus/08/eq/2 PEQ 158.9 +0.00 2.0
+/bus/08/eq/3 PEQ 496.6 +0.00 2.0
+/bus/08/eq/4 PEQ 1k97 +0.00 2.0
+/bus/08/eq/5 PEQ 5k02 +0.00 2.0
+/bus/08/eq/6 HShv 10k02 +0.00 2.0
+/bus/08/mix ON   -oo OFF +0 OFF   -oo
+/bus/08/mix/01 ON   -oo +0 POST 0
+/bus/08/mix/02 ON   -oo
+/bus/08/mix/03 ON   -oo +0 POST 0
+/bus/08/mix/04 ON   -oo
+/bus/08/mix/05 ON   -oo +0 POST 0
+/bus/08/mix/06 ON   -oo
+/bus/08/grp %00000000 %000000
+/bus/09/config "PinkNoise" 71 MG
+/bus/09/dyn OFF COMP RMS LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/bus/09/dyn/filter OFF 3.0 990.9
+/bus/09/insert OFF PRE OFF
+/bus/09/eq OFF
+/bus/09/eq/1 LShv 79.6 +0.00 2.0
+/bus/09/eq/2 PEQ 158.9 +0.00 2.0
+/bus/09/eq/3 PEQ 496.6 +0.00 2.0
+/bus/09/eq/4 PEQ 1k97 +0.00 2.0
+/bus/09/eq/5 PEQ 5k02 +0.00 2.0
+/bus/09/eq/6 HShv 10k02 +0.00 2.0
+/bus/09/mix ON   -oo ON +0 OFF   -oo
+/bus/09/mix/01 ON   -oo +0 POST 0
+/bus/09/mix/02 ON   -oo
+/bus/09/mix/03 ON   -oo +0 POST 0
+/bus/09/mix/04 ON   -oo
+/bus/09/mix/05 ON   -oo +0 POST 0
+/bus/09/mix/06 ON   -oo
+/bus/09/grp %00000000 %000000
+/bus/10/config "MixBus 10" 71 CY
+/bus/10/dyn OFF COMP RMS LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/bus/10/dyn/filter OFF 3.0 990.9
+/bus/10/insert OFF PRE OFF
+/bus/10/eq OFF
+/bus/10/eq/1 LShv 79.6 +0.00 2.0
+/bus/10/eq/2 PEQ 158.9 +0.00 2.0
+/bus/10/eq/3 PEQ 496.6 +0.00 2.0
+/bus/10/eq/4 PEQ 1k97 +0.00 2.0
+/bus/10/eq/5 PEQ 5k02 +0.00 2.0
+/bus/10/eq/6 HShv 10k02 +0.00 2.0
+/bus/10/mix ON   -oo OFF +0 OFF   -oo
+/bus/10/mix/01 ON   -oo +0 POST 0
+/bus/10/mix/02 ON   -oo
+/bus/10/mix/03 ON   -oo +0 POST 0
+/bus/10/mix/04 ON   -oo
+/bus/10/mix/05 ON   -oo +0 POST 0
+/bus/10/mix/06 ON   -oo
+/bus/10/grp %00000000 %000000
+/bus/11/config "MixBus 11" 71 CY
+/bus/11/dyn OFF COMP RMS LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/bus/11/dyn/filter OFF 3.0 990.9
+/bus/11/insert OFF PRE OFF
+/bus/11/eq OFF
+/bus/11/eq/1 LShv 79.6 +0.00 2.0
+/bus/11/eq/2 PEQ 158.9 +0.00 2.0
+/bus/11/eq/3 PEQ 496.6 +0.00 2.0
+/bus/11/eq/4 PEQ 1k97 +0.00 2.0
+/bus/11/eq/5 PEQ 5k02 +0.00 2.0
+/bus/11/eq/6 HShv 10k02 +0.00 2.0
+/bus/11/mix ON   -oo OFF +0 OFF   -oo
+/bus/11/mix/01 ON   -oo +0 POST 0
+/bus/11/mix/02 ON   -oo
+/bus/11/mix/03 ON   -oo +0 POST 0
+/bus/11/mix/04 ON   -oo
+/bus/11/mix/05 ON   -oo +0 POST 0
+/bus/11/mix/06 ON   -oo
+/bus/11/grp %00000000 %000000
+/bus/12/config "MixBus 12" 71 CY
+/bus/12/dyn OFF COMP RMS LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/bus/12/dyn/filter OFF 3.0 990.9
+/bus/12/insert OFF PRE OFF
+/bus/12/eq OFF
+/bus/12/eq/1 LShv 79.6 +0.00 2.0
+/bus/12/eq/2 PEQ 158.9 +0.00 2.0
+/bus/12/eq/3 PEQ 496.6 +0.00 2.0
+/bus/12/eq/4 PEQ 1k97 +0.00 2.0
+/bus/12/eq/5 PEQ 5k02 +0.00 2.0
+/bus/12/eq/6 HShv 10k02 +0.00 2.0
+/bus/12/mix ON   -oo OFF +0 OFF   -oo
+/bus/12/mix/01 ON   -oo +0 POST 0
+/bus/12/mix/02 ON   -oo
+/bus/12/mix/03 ON   -oo +0 POST 0
+/bus/12/mix/04 ON   -oo
+/bus/12/mix/05 ON   -oo +0 POST 0
+/bus/12/mix/06 ON   -oo
+/bus/12/grp %00000000 %000000
+/bus/13/config "Fx 1" 71 MG
+/bus/13/dyn OFF COMP RMS LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/bus/13/dyn/filter OFF 3.0 990.9
+/bus/13/insert OFF PRE OFF
+/bus/13/eq OFF
+/bus/13/eq/1 LShv 79.6 +0.00 2.0
+/bus/13/eq/2 PEQ 158.9 +0.00 2.0
+/bus/13/eq/3 PEQ 496.6 +0.00 2.0
+/bus/13/eq/4 PEQ 1k97 +0.00 2.0
+/bus/13/eq/5 PEQ 5k02 +0.00 2.0
+/bus/13/eq/6 HShv 10k02 +0.00 2.0
+/bus/13/mix ON   0.0 OFF +0 OFF   -oo
+/bus/13/mix/01 ON   -oo +0 POST 0
+/bus/13/mix/02 ON   -oo
+/bus/13/mix/03 ON   -oo +0 POST 0
+/bus/13/mix/04 ON   -oo
+/bus/13/mix/05 ON   -oo +0 POST 0
+/bus/13/mix/06 ON   -oo
+/bus/13/grp %00000000 %000000
+/bus/14/config "Fx 2" 71 MG
+/bus/14/dyn OFF COMP RMS LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/bus/14/dyn/filter OFF 3.0 990.9
+/bus/14/insert OFF PRE OFF
+/bus/14/eq OFF
+/bus/14/eq/1 LShv 79.6 +0.00 2.0
+/bus/14/eq/2 PEQ 158.9 +0.00 2.0
+/bus/14/eq/3 PEQ 496.6 +0.00 2.0
+/bus/14/eq/4 PEQ 1k97 +0.00 2.0
+/bus/14/eq/5 PEQ 5k02 +0.00 2.0
+/bus/14/eq/6 HShv 10k02 +0.00 2.0
+/bus/14/mix ON   0.0 OFF +0 OFF   -oo
+/bus/14/mix/01 ON   -oo +0 POST 0
+/bus/14/mix/02 ON   -oo
+/bus/14/mix/03 ON   -oo +0 POST 0
+/bus/14/mix/04 ON   -oo
+/bus/14/mix/05 ON   -oo +0 POST 0
+/bus/14/mix/06 ON   -oo
+/bus/14/grp %00000000 %000000
+/bus/15/config "Fx 3" 71 MG
+/bus/15/dyn OFF COMP RMS LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/bus/15/dyn/filter OFF 3.0 990.9
+/bus/15/insert OFF PRE OFF
+/bus/15/eq OFF
+/bus/15/eq/1 LShv 79.6 +0.00 2.0
+/bus/15/eq/2 PEQ 158.9 +0.00 2.0
+/bus/15/eq/3 PEQ 496.6 +0.00 2.0
+/bus/15/eq/4 PEQ 1k97 +0.00 2.0
+/bus/15/eq/5 PEQ 5k02 +0.00 2.0
+/bus/15/eq/6 HShv 10k02 +0.00 2.0
+/bus/15/mix ON   0.0 OFF +0 OFF   -oo
+/bus/15/mix/01 ON   -oo +0 POST 0
+/bus/15/mix/02 ON   -oo
+/bus/15/mix/03 ON   -oo +0 POST 0
+/bus/15/mix/04 ON   -oo
+/bus/15/mix/05 ON   -oo +0 POST 0
+/bus/15/mix/06 ON   -oo
+/bus/15/grp %00000000 %000000
+/bus/16/config "Fx 4" 71 MG
+/bus/16/dyn OFF COMP RMS LOG 0.0 3.0 1 0.00 10 10.0  151 POST 0 100 OFF
+/bus/16/dyn/filter OFF 3.0 990.9
+/bus/16/insert OFF PRE OFF
+/bus/16/eq OFF
+/bus/16/eq/1 LShv 79.6 +0.00 2.0
+/bus/16/eq/2 PEQ 158.9 +0.00 2.0
+/bus/16/eq/3 PEQ 496.6 +0.00 2.0
+/bus/16/eq/4 PEQ 1k97 +0.00 2.0
+/bus/16/eq/5 PEQ 5k02 +0.00 2.0
+/bus/16/eq/6 HShv 10k02 +0.00 2.0
+/bus/16/mix ON  +0.2 OFF +0 OFF   -oo
+/bus/16/mix/01 ON   -oo +0 POST 0
+/bus/16/mix/02 ON   -oo
+/bus/16/mix/03 ON   -oo +0 POST 0
+/bus/16/mix/04 ON   -oo
+/bus/16/mix/05 ON   -oo +0 POST 0
+/bus/16/mix/06 ON   -oo
+/bus/16/grp %00000000 %000000
+/mtx/01/config "Buehne L" 64 MG
+/mtx/01/preamp OFF
+/mtx/01/dyn OFF COMP RMS LOG 0.0 3.0 1 0.00 10 10.0  151 POST 100 OFF
+/mtx/01/dyn/filter OFF 3.0 990.9
+/mtx/01/insert OFF PRE OFF
+/mtx/01/eq OFF
+/mtx/01/eq/1 LShv 79.6 +0.00 2.0
+/mtx/01/eq/2 PEQ 158.9 +0.00 2.0
+/mtx/01/eq/3 PEQ 496.6 +0.00 2.0
+/mtx/01/eq/4 PEQ 1k97 +0.00 2.0
+/mtx/01/eq/5 PEQ 5k02 +0.00 2.0
+/mtx/01/eq/6 HShv 10k02 +0.00 2.0
+/mtx/01/mix ON  +1.2
+/mtx/01/grp %00000000 %000000
+/mtx/02/config "Buehne R" 65 MG
+/mtx/02/preamp OFF
+/mtx/02/dyn OFF COMP RMS LOG 0.0 3.0 1 0.00 10 10.0  151 POST 100 OFF
+/mtx/02/dyn/filter OFF 3.0 990.9
+/mtx/02/insert OFF PRE OFF
+/mtx/02/eq OFF
+/mtx/02/eq/1 LShv 79.6 +0.00 2.0
+/mtx/02/eq/2 PEQ 158.9 +0.00 2.0
+/mtx/02/eq/3 PEQ 496.6 +0.00 2.0
+/mtx/02/eq/4 PEQ 1k97 +0.00 2.0
+/mtx/02/eq/5 PEQ 5k02 +0.00 2.0
+/mtx/02/eq/6 HShv 10k02 +0.00 2.0
+/mtx/02/mix ON  +1.2
+/mtx/02/grp %00000000 %000000
+/mtx/03/config "SaalMitte L" 64 MG
+/mtx/03/preamp OFF
+/mtx/03/dyn OFF COMP RMS LOG 0.0 3.0 1 0.00 10 10.0  151 POST 100 OFF
+/mtx/03/dyn/filter OFF 3.0 990.9
+/mtx/03/insert OFF PRE OFF
+/mtx/03/eq OFF
+/mtx/03/eq/1 LShv 79.6 +0.00 2.0
+/mtx/03/eq/2 PEQ 158.9 +0.00 2.0
+/mtx/03/eq/3 PEQ 496.6 +0.00 2.0
+/mtx/03/eq/4 PEQ 1k97 +0.00 2.0
+/mtx/03/eq/5 PEQ 5k02 +0.00 2.0
+/mtx/03/eq/6 HShv 10k02 +0.00 2.0
+/mtx/03/mix ON   -oo
+/mtx/03/grp %00000000 %000000
+/mtx/04/config "SaalMitte R" 65 MG
+/mtx/04/preamp OFF
+/mtx/04/dyn OFF COMP RMS LOG 0.0 3.0 1 0.00 10 10.0  151 POST 100 OFF
+/mtx/04/dyn/filter OFF 3.0 990.9
+/mtx/04/insert OFF PRE OFF
+/mtx/04/eq OFF
+/mtx/04/eq/1 LShv 79.6 +0.00 2.0
+/mtx/04/eq/2 PEQ 158.9 +0.00 2.0
+/mtx/04/eq/3 PEQ 496.6 +0.00 2.0
+/mtx/04/eq/4 PEQ 1k97 +0.00 2.0
+/mtx/04/eq/5 PEQ 5k02 +0.00 2.0
+/mtx/04/eq/6 HShv 10k02 +0.00 2.0
+/mtx/04/mix ON   -oo
+/mtx/04/grp %00000000 %000000
+/mtx/05/config "MonitorBand" 63 MG
+/mtx/05/preamp OFF
+/mtx/05/dyn OFF COMP RMS LOG 0.0 3.0 1 0.00 10 10.0  151 POST 100 OFF
+/mtx/05/dyn/filter OFF 3.0 990.9
+/mtx/05/insert OFF PRE OFF
+/mtx/05/eq OFF
+/mtx/05/eq/1 LShv 79.6 +0.00 2.0
+/mtx/05/eq/2 PEQ 158.9 +0.00 2.0
+/mtx/05/eq/3 PEQ 496.6 +0.00 2.0
+/mtx/05/eq/4 PEQ 1k97 +0.00 2.0
+/mtx/05/eq/5 PEQ 5k02 +0.00 2.0
+/mtx/05/eq/6 HShv 10k02 +0.00 2.0
+/mtx/05/mix ON  -9.0
+/mtx/05/grp %00000000 %000000
+/mtx/06/config "MonitorStage" 63 MG
+/mtx/06/preamp OFF
+/mtx/06/dyn OFF COMP RMS LOG 0.0 3.0 1 0.00 10 10.0  151 POST 100 OFF
+/mtx/06/dyn/filter OFF 3.0 990.9
+/mtx/06/insert OFF PRE OFF
+/mtx/06/eq OFF
+/mtx/06/eq/1 LShv 79.6 +0.00 2.0
+/mtx/06/eq/2 PEQ 158.9 +0.00 2.0
+/mtx/06/eq/3 PEQ 496.6 +0.00 2.0
+/mtx/06/eq/4 PEQ 1k97 +0.00 2.0
+/mtx/06/eq/5 PEQ 5k02 +0.00 2.0
+/mtx/06/eq/6 HShv 10k02 +0.00 2.0
+/mtx/06/mix ON  -9.2
+/mtx/06/grp %00000000 %000000
+/main/st/config "" 66 WH
+/main/st/dyn OFF COMP RMS LOG -3.0 3.0 1 0.00 10 10.0  151 POST 100 OFF
+/main/st/dyn/filter OFF 3.0 990.9
+/main/st/insert OFF PRE OFF
+/main/st/eq OFF
+/main/st/eq/1 LShv 79.6 +0.00 2.0
+/main/st/eq/2 PEQ 158.9 +0.00 2.0
+/main/st/eq/3 PEQ 496.6 +0.00 2.0
+/main/st/eq/4 PEQ 1k97 +0.00 2.0
+/main/st/eq/5 PEQ 5k02 +0.00 2.0
+/main/st/eq/6 HShv 10k02 +0.00 2.0
+/main/st/mix ON  +0.4 +0
+/main/st/mix/01 ON   0.0 +0 POST 0
+/main/st/mix/02 ON   0.0
+/main/st/mix/03 ON   0.0 +0 POST 0
+/main/st/mix/04 ON   0.0
+/main/st/mix/05 ON   0.0 +0 POST 0
+/main/st/mix/06 ON   0.0
+/main/st/grp %00000000 %000000
+/main/m/config "" 67 WH
+/main/m/dyn OFF COMP RMS LOG 0.0 3.0 1 0.00 10 10.0  151 POST 100 OFF
+/main/m/dyn/filter OFF 3.0 990.9
+/main/m/insert OFF PRE OFF
+/main/m/eq OFF
+/main/m/eq/1 LShv 79.6 +0.00 2.0
+/main/m/eq/2 PEQ 158.9 +0.00 2.0
+/main/m/eq/3 PEQ 496.6 +0.00 2.0
+/main/m/eq/4 PEQ 1k97 +0.00 2.0
+/main/m/eq/5 PEQ 5k02 +0.00 2.0
+/main/m/eq/6 HShv 10k02 +0.00 2.0
+/main/m/mix ON   -oo
+/main/m/mix/01 ON   -oo +0 POST 0
+/main/m/mix/02 ON   -oo
+/main/m/mix/03 ON   -oo +0 POST 0
+/main/m/mix/04 ON   -oo
+/main/m/mix/05 ON   -oo +0 POST 0
+/main/m/mix/06 ON   -oo
+/main/m/grp %00000000 %000000
+/dca/1 ON   -oo
+/dca/1/config "DCA 1" 70 WH
+/dca/2 ON   -oo
+/dca/2/config "DCA 2" 70 WH
+/dca/3 ON   -oo
+/dca/3/config "DCA 3" 70 WH
+/dca/4 ON   -oo
+/dca/4/config "DCA 4" 70 WH
+/dca/5 ON   -oo
+/dca/5/config "DCA 5" 70 WH
+/dca/6 ON   -oo
+/dca/6/config "DCA 6" 70 WH
+/dca/7 ON -85.3
+/dca/7/config "DCA 7" 70 WH
+/dca/8 ON -85.8
+/dca/8/config "DCA 8" 70 WH
+/fx/1 VRM
+/fx/1/source MIX13 MIX13
+/fx/1/par 20 1.94 24 30 22 0.0 1.10 0.69 97 10k4 28 34 OFF 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+/fx/2 HALL
+/fx/2/source MIX14 MIX14
+/fx/2/par 20 1.57 60 5k74 25 0.0 83 7k2 0.95 25 50 30 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+/fx/3 DLY
+/fx/3/source MIX15 MIX15
+/fx/3/par 100 223 ST 1 1 13 10 20k0 97 30 30 20k0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+/fx/4 CRS
+/fx/4/source MIX16 MIX16
+/fx/4/par 0.50 15 15 19.9 19.9 100 97 15k1 120 100 85 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+/fx/5 GEQ2
+/fx/5/par 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+/fx/6 GEQ2
+/fx/6/par 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+/fx/7 GEQ2
+/fx/7/par 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+/fx/8 GEQ
+/fx/8/par 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+/outputs/main/01 20 POST OFF
+/outputs/main/01/delay OFF   0.3
+/outputs/main/02 21 POST OFF
+/outputs/main/02/delay OFF   0.3
+/outputs/main/03 22 POST OFF
+/outputs/main/03/delay OFF   0.3
+/outputs/main/04 23 POST OFF
+/outputs/main/04/delay OFF   0.3
+/outputs/main/05 24 POST OFF
+/outputs/main/05/delay OFF   0.3
+/outputs/main/06 25 POST OFF
+/outputs/main/06/delay OFF   0.3
+/outputs/main/07 10 POST OFF
+/outputs/main/07/delay OFF   0.3
+/outputs/main/08 11 POST OFF
+/outputs/main/08/delay OFF   0.3
+/outputs/main/09 12 POST OFF
+/outputs/main/09/delay OFF   0.3
+/outputs/main/10 13 POST OFF
+/outputs/main/10/delay OFF   0.3
+/outputs/main/11 14 POST OFF
+/outputs/main/11/delay OFF   0.3
+/outputs/main/12 15 POST OFF
+/outputs/main/12/delay OFF   0.3
+/outputs/main/13 16 POST OFF
+/outputs/main/13/delay OFF   0.3
+/outputs/main/14 17 POST OFF
+/outputs/main/14/delay OFF   0.3
+/outputs/main/15 1 POST OFF
+/outputs/main/15/delay OFF   0.3
+/outputs/main/16 2 POST OFF
+/outputs/main/16/delay OFF   0.3
+/outputs/aux/01 0 POST OFF
+/outputs/aux/02 0 POST OFF
+/outputs/aux/03 0 POST OFF
+/outputs/aux/04 0 POST OFF
+/outputs/aux/05 0 POST OFF
+/outputs/aux/06 0 POST OFF
+/outputs/p16/01 26 <-EQ OFF
+/outputs/p16/01/iQ OFF none Linear 0
+/outputs/p16/02 27 <-EQ OFF
+/outputs/p16/02/iQ OFF none Linear 0
+/outputs/p16/03 28 <-EQ OFF
+/outputs/p16/03/iQ OFF none Linear 0
+/outputs/p16/04 29 <-EQ OFF
+/outputs/p16/04/iQ OFF none Linear 0
+/outputs/p16/05 30 <-EQ OFF
+/outputs/p16/05/iQ OFF none Linear 0
+/outputs/p16/06 31 <-EQ OFF
+/outputs/p16/06/iQ OFF none Linear 0
+/outputs/p16/07 32 <-EQ OFF
+/outputs/p16/07/iQ OFF none Linear 0
+/outputs/p16/08 33 <-EQ OFF
+/outputs/p16/08/iQ OFF none Linear 0
+/outputs/p16/09 34 <-EQ OFF
+/outputs/p16/09/iQ OFF none Linear 0
+/outputs/p16/10 35 <-EQ OFF
+/outputs/p16/10/iQ OFF none Linear 0
+/outputs/p16/11 36 <-EQ OFF
+/outputs/p16/11/iQ OFF none Linear 0
+/outputs/p16/12 37 <-EQ OFF
+/outputs/p16/12/iQ OFF none Linear 0
+/outputs/p16/13 38 <-EQ OFF
+/outputs/p16/13/iQ OFF none Linear 0
+/outputs/p16/14 39 <-EQ OFF
+/outputs/p16/14/iQ OFF none Linear 0
+/outputs/p16/15 40 <-EQ OFF
+/outputs/p16/15/iQ OFF none Linear 0
+/outputs/p16/16 41 <-EQ OFF
+/outputs/p16/16/iQ OFF none Linear 0
+/outputs/aes/01 1 POST OFF
+/outputs/aes/02 2 POST OFF
+/outputs/rec/01 1 <-EQ
+/outputs/rec/02 2 <-EQ
+/headamp/000 +0.0 OFF
+/headamp/001 +0.0 OFF
+/headamp/002 +0.0 OFF
+/headamp/003 +0.0 OFF
+/headamp/004 +0.0 OFF
+/headamp/005 +0.0 OFF
+/headamp/006 +0.0 OFF
+/headamp/007 +0.0 OFF
+/headamp/008 +0.0 OFF
+/headamp/009 +0.0 OFF
+/headamp/010 +0.0 OFF
+/headamp/011 +0.0 OFF
+/headamp/012 +0.0 OFF
+/headamp/013 +0.0 OFF
+/headamp/014 +0.0 OFF
+/headamp/015 +0.0 OFF
+/headamp/016 +32.0 OFF
+/headamp/017 +0.0 OFF
+/headamp/018 +0.0 OFF
+/headamp/019 +0.0 OFF
+/headamp/020 +0.0 OFF
+/headamp/021 +0.0 OFF
+/headamp/022 +0.0 OFF
+/headamp/023 +0.0 OFF
+/headamp/024 +0.0 OFF
+/headamp/025 +0.0 OFF
+/headamp/026 +0.0 OFF
+/headamp/027 +0.0 OFF
+/headamp/028 +0.0 OFF
+/headamp/029 +0.0 OFF
+/headamp/030 +22.0 OFF
+/headamp/031 +22.0 OFF
+/headamp/032 +32.0 OFF
+/headamp/033 +30.5 OFF
+/headamp/034 +32.0 OFF
+/headamp/035 +32.0 OFF
+/headamp/036 +32.0 OFF
+/headamp/037 +18.0 OFF
+/headamp/038 +32.0 OFF
+/headamp/039 +32.0 OFF
+/headamp/040 +32.0 OFF
+/headamp/041 +18.5 OFF
+/headamp/042 +0.0 OFF
+/headamp/043 +36.0 OFF
+/headamp/044 +13.0 OFF
+/headamp/045 +40.0 OFF
+/headamp/046 +36.5 OFF
+/headamp/047 +32.0 OFF
+/headamp/048 +0.0 OFF
+/headamp/049 +0.0 OFF
+/headamp/050 +0.0 OFF
+/headamp/051 +0.0 OFF
+/headamp/052 +0.0 OFF
+/headamp/053 +0.0 OFF
+/headamp/054 +0.0 OFF
+/headamp/055 +0.0 OFF
+/headamp/056 +0.0 OFF
+/headamp/057 +0.0 OFF
+/headamp/058 +0.0 OFF
+/headamp/059 +0.0 OFF
+/headamp/060 +0.0 OFF
+/headamp/061 +0.0 OFF
+/headamp/062 +0.0 OFF
+/headamp/063 +0.0 OFF
+/headamp/064 +0.0 OFF
+/headamp/065 +0.0 OFF
+/headamp/066 +0.0 OFF
+/headamp/067 +0.0 OFF
+/headamp/068 +0.0 OFF
+/headamp/069 +0.0 OFF
+/headamp/070 +0.0 OFF
+/headamp/071 +0.0 OFF
+/headamp/072 +0.0 OFF
+/headamp/073 +0.0 OFF
+/headamp/074 +0.0 OFF
+/headamp/075 +0.0 OFF
+/headamp/076 +0.0 OFF
+/headamp/077 +0.0 OFF
+/headamp/078 +0.0 OFF
+/headamp/079 +0.0 OFF
+/headamp/080 +0.0 OFF
+/headamp/081 +0.0 OFF
+/headamp/082 +0.0 OFF
+/headamp/083 +0.0 OFF
+/headamp/084 +0.0 OFF
+/headamp/085 +0.0 OFF
+/headamp/086 +0.0 OFF
+/headamp/087 +0.0 OFF
+/headamp/088 +0.0 OFF
+/headamp/089 +0.0 OFF
+/headamp/090 +0.0 OFF
+/headamp/091 +0.0 OFF
+/headamp/092 +0.0 OFF
+/headamp/093 +0.0 OFF
+/headamp/094 +0.0 OFF
+/headamp/095 +0.0 OFF
+/headamp/096 +0.0 OFF
+/headamp/097 +0.0 OFF
+/headamp/098 +0.0 OFF
+/headamp/099 +0.0 OFF
+/headamp/100 +0.0 OFF
+/headamp/101 +0.0 OFF
+/headamp/102 +0.0 OFF
+/headamp/103 +0.0 OFF
+/headamp/104 +0.0 OFF
+/headamp/105 +0.0 OFF
+/headamp/106 +0.0 OFF
+/headamp/107 +0.0 OFF
+/headamp/108 +0.0 OFF
+/headamp/109 +0.0 OFF
+/headamp/110 +0.0 OFF
+/headamp/111 +0.0 OFF
+/headamp/112 +0.0 OFF
+/headamp/113 +0.0 OFF
+/headamp/114 +0.0 OFF
+/headamp/115 +0.0 OFF
+/headamp/116 +0.0 OFF
+/headamp/117 +0.0 OFF
+/headamp/118 +0.0 OFF
+/headamp/119 +0.0 OFF
+/headamp/120 +0.0 OFF
+/headamp/121 +0.0 OFF
+/headamp/122 +0.0 OFF
+/headamp/123 +0.0 OFF
+/headamp/124 +0.0 OFF
+/headamp/125 +0.0 OFF
+/headamp/126 +0.0 OFF
+/headamp/127 +0.0 OFF
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* Quellen-Arten: 48V, Low Cut, Standard-Gruppe */
+const TYP={hs:{n:'Funk-Headset',p:0,lc:1,g:2},hand:{n:'Funk-Handmikro',p:0,lc:1,g:1},rede:{n:'Mikro Rednerpult',p:0,lc:1,g:1},dyn:{n:'Mikro (dynamisch)',p:0,lc:1,g:3},cond:{n:'Kondensatormikro (48V)',p:1,lc:1,g:4},di:{n:'Instrument (DI/Line)',p:0,lc:0,g:5},inst:{n:'Instrument mit Mikro',p:0,lc:1,g:5}};
+/* DCA-Gruppen mit Pult-Farbe */
+const GRP=[null,{n:'Sprache',c:'WH'},{n:'Rollen',c:'RD'},{n:'Gesang',c:'MG'},{n:'Chor',c:'YE'},{n:'Instrumente',c:'GN'},{n:'Zuspieler',c:'CY'}];
+const VORL={rede:[['Rednerpult','rede'],['Funk Hand 1','hand'],['Funk Hand 2','hand']],
+ konzert:[['Moderation','hand'],['Chor L','cond'],['Chor R','cond'],['Solo','dyn'],['Klavier L','cond',5],['Klavier R','cond',5],['Geige','inst']],
+ band:[['Gesang 1','dyn'],['Gesang 2','dyn'],['Gitarre','di'],['Bass','di'],['Keys L','di'],['Keys R','di'],['Kick','inst'],['Snare','inst'],['Overhead L','cond',5],['Overhead R','cond',5],['Moderation','hand']],
+ musical:[['Rolle 1','hs'],['Rolle 2','hs'],['Rolle 3','hs'],['Rolle 4','hs'],['Rolle 5','hs'],['Rolle 6','hs'],['Rolle 7','hs'],['Rolle 8','hs'],['Moderation','hand'],['Keys L','di'],['Keys R','di']],leer:[]};
+let R=[],lay=0;
+const FARBEN=[['','wie Gruppe'],['RD','Rot'],['GN','Grün'],['YE','Gelb'],['BL','Blau'],['MG','Magenta'],['CY','Cyan'],['WH','Weiß']];
+function leer(){return {name:'',typ:'dyn',g:0,col:''}}
+function setVorlage(a){R=Array.from({length:16},leer);(VORL[a]||[]).forEach(([n,t,g],i)=>{R[i]={name:n,typ:t,g:g||TYP[t].g,col:''}});
+ [...$('arts').children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.a===a)));if(!$('ev').value)$('ev').value={rede:'Vortrag',konzert:'Schulkonzert',band:'Band',musical:'Musical',leer:''}[a];drawRows();draw()}
+function ascii(s){return s.replace(/Ä/g,'Ae').replace(/Ö/g,'Oe').replace(/Ü/g,'Ue').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\x20-\x7e]/g,'').replace(/"/g,"'")}
+const lcdName=s=>ascii(s).trim().slice(0,12);
+function drawRows(){
+ const tOpt=t=>Object.entries(TYP).map(([k,v])=>`<option value="${k}"${k===t?' selected':''}>${v.n}</option>`).join('');
+ const fOpt=c=>FARBEN.map(([k,n])=>`<option value="${k}"${k===(c||'')?' selected':''}>${n}</option>`).join('');
+ const gOpt=g=>GRP.map((v,i)=>i===0?`<option value="0"${g===0?' selected':''}>– keine –</option>`:`<option value="${i}"${i===g?' selected':''}>DCA ${i}: ${v.n}</option>`).join('');
+ let h=R.map((r,i)=>`<tr><td class="nr">${i+1}</td><td><input type="text" data-i="${i}" data-k="name" value="${esc(r.name)}" maxlength="20" autocomplete="off" aria-label="Name Buchse ${i+1}"></td>
+  <td><select data-i="${i}" data-k="typ" aria-label="Mikro Buchse ${i+1}">${tOpt(r.typ)}</select></td><td><select data-i="${i}" data-k="g" aria-label="Gruppe Buchse ${i+1}">${gOpt(r.g)}</select></td><td><select data-i="${i}" data-k="col" aria-label="Farbe Buchse ${i+1}">${fOpt(r.col)}</select></td>
+  <td class="mv"><button type="button" data-m="-1" data-i="${i}" aria-label="nach oben">↑</button><button type="button" data-m="1" data-i="${i}" aria-label="nach unten">↓</button><button type="button" data-m="0" data-i="${i}" aria-label="leeren">✕</button></td></tr>`).join('');
+ h+=`<tr class="fix"><td class="nr">17</td><td colspan="5">Talkback (Regie-Mikro) – bleibt wie gespeichert</td></tr><tr class="fix"><td class="nr">29/30</td><td colspan="5">Zuspieler Laptop (Klinke hinten am Pult) – ${$('zusp')&&!$('zusp').checked?'nicht benutzt':'DCA 6: Zuspieler'}</td></tr>`;
+ $('rows').innerHTML=h}
+$('rows').addEventListener('input',e=>{const t=e.target,i=+t.dataset.i;if(isNaN(i))return;const k=t.dataset.k;
+ if(k==='name'){R[i].name=t.value;if(t.value&&!R[i].g){R[i].g=TYP[R[i].typ].g;const s=t.closest('tr').querySelector('[data-k=g]');s.value=R[i].g}}
+ else if(k==='typ'){R[i].typ=t.value;R[i].g=TYP[t.value].g;t.closest('tr').querySelector('[data-k=g]').value=R[i].g}
+ else if(k==='g')R[i].g=+t.value;
+ else if(k==='col')R[i].col=t.value;draw()});
+$('rows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,m=+b.dataset.m;
+ if(m===0)R[i]=leer();else{const j=i+m;if(j<0||j>15)return;[R[i],R[j]]=[R[j],R[i]]}drawRows();draw();const f=document.querySelector(`#rows button[data-i="${m===0?i:i+m}"][data-m="${m}"]`);f&&f.focus()});
+$('zusp').onchange=()=>{drawRows();draw()};
+$('arts').onclick=e=>{const b=e.target.closest('button');if(b)setVorlage(b.dataset.a)};
+document.querySelector('.lay').onclick=e=>{const b=e.target.closest('button');if(!b)return;lay=+b.dataset.l;[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw()};
+/* Belegung aller 32 Kanäle für Anzeige und Datei */
+function plan(){const ch=[];for(let i=0;i<16;i++){const r=R[i],on=!!lcdName(r.name);const g=on?r.g:0;ch.push({nr:i+1,name:on?lcdName(r.name):'',on,typ:r.typ,g,col:on?(r.col||(g?GRP[g].c:'WH')):'',p48:on&&TYP[r.typ].p,lc:on?TYP[r.typ].lc:0})}
+ const z=$('zusp').checked;for(let n=17;n<=32;n++){const fix={17:'Talkback A',29:'Laptop L',30:'Laptop R',31:'Input L',32:'Input R'}[n]||'';const g=(n===29||n===30)&&z?6:0;ch.push({nr:n,name:fix,on:!!fix,fixed:true,g,col:g?GRP[6].c:(fix?'WH':'')})}return ch}
+function used(ch){const u=new Set(ch.filter(c=>c.g).map(c=>c.g));if($('zusp').checked)u.add(6);return u}
+function draw(){const ch=plan(),u=used(ch);
+ $('strips').innerHTML=ch.slice(lay*16,lay*16+16).map(c=>{const col=c.col;return`<div class="st"><span class="sel"></span><div class="lcd${c.on?' c-'+col:''}"><small>${c.nr}</small>${esc(c.name||'')}</div><span class="p48">${c.p48?'48V':''}</span><span class="mut">MUTE</span><span class="fd" style="--b:${c.on&&!c.fixed?'34px':'0'}"><i></i></span></div>`}).join('');
+ $('dcas').innerHTML=GRP.slice(1).map((g,k)=>{const on=u.has(k+1);return`<div class="st"><span class="sel"></span><div class="lcd${on?' c-'+g.c:''}"><small>DCA ${k+1}</small>${on?esc(g.n):''}</div><span class="p48"></span><span class="mut">MUTE</span><span class="fd" style="--b:0"><i></i></span></div>`}).join('')+
+  `<div class="mg">${ch.some(c=>c.g===2)?'<span>Mute Grp 1 = alle Rollen</span>':''}${ch.some(c=>c.g===5)?'<span>Mute Grp 2 = Instrumente</span>':''}</div>`}
+/* Szene erzeugen: Basis-Szene, nur Namen, Farben, 48V, Low Cut, DCA, Mute Groups, Fader */
+function bits(set,n){let s='';for(let k=n;k>=1;k--)s+=set.has(k)?'1':'0';return '%'+s}
+let BASIS=$('basis').textContent.replace(/^\s+/,'');
+function szene(){const ch=plan(),u=used(ch),L=BASIS.split(/\r?\n/);
+ const ev=ascii($('ev').value||'Veranstaltung').trim().slice(0,24)||'Veranstaltung';
+ const out=L.map(line=>{
+  if(line.startsWith('#4.0#'))return line.replace(/"[^"]*"/,'"'+ev+'"');
+  let m=line.match(/^\/ch\/(\d\d)\/(config|preamp|mix|grp) (.*)$/);
+  if(m){const c=ch[+m[1]-1],k=m[2],rest=m[3];if(c.fixed&&!(c.g))return line;
+   if(k==='config'){const p=rest.match(/^"[^"]*" (\d+) (\S+) (\d+)$/);if(!p)return line;const col=c.on?c.col:'OFF';return`/ch/${m[1]}/config "${c.fixed?c.name:c.name}" ${p[1]} ${c.fixed?p[2].replace(/^[A-Z]+/,col):col} ${p[3]}`}
+   if(c.fixed)return k==='grp'?`/ch/${m[1]}/grp ${bits(new Set([c.g]),8)} %000000`:line;
+   if(k==='preamp'){return line.replace(/^(\/ch\/\d\d\/preamp \S+ \S+ )(ON|OFF)/,(x,p)=>p+(c.lc?'ON':'OFF'))}
+   if(k==='mix'&&!/\/mix\//.test(line)){return line.replace(/^(\/ch\/\d\d\/mix )(ON|OFF)(\s+)(-oo|[+-]?\d+\.\d)/,(a,p,o,s,f)=>p+'ON'+'  '+(c.on?' 0.0':' -oo'))}
+   if(k==='grp'){const mg=new Set();if(c.g===2)mg.add(1);if(c.g===5)mg.add(2);return`/ch/${m[1]}/grp ${bits(new Set(c.g?[c.g]:[]),8)} ${bits(mg,6)}`}
+   return line}
+  m=line.match(/^\/headamp\/(\d{3}) (\S+) (ON|OFF)$/);
+  if(m){const idx=+m[1];if(idx>=32&&idx<48){const c=ch[idx-32];return`/headamp/${m[1]} ${m[2]} ${c.p48?'ON':'OFF'}`}return line}
+  m=line.match(/^\/dca\/(\d)\/config "[^"]*" (\d+) (\S+)$/);
+  if(m){const k=+m[1],on=u.has(k)&&k<=6;return`/dca/${k}/config "${on?GRP[k].n:'DCA '+k}" ${m[2]} ${on?GRP[k].c:'WH'}`}
+  m=line.match(/^\/auxin\/0([78])\/grp /);
+  if(m)return line.replace(/ %\d{8} /,' '+bits(new Set($('zusp').checked?[6]:[]),8)+' ');
+  return line});
+ return out.join('\n')}
+function datei(name,text,typ){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:typ}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+const fname=ext=>'KHG_'+(ascii($('ev').value||'Veranstaltung').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'')||'Veranstaltung')+'_'+new Date().toISOString().slice(0,10)+ext;
+$('dlScn').onclick=()=>datei(fname('.scn'),szene(),'text/plain');
+$('dlJson').onclick=()=>datei(fname('.json'),JSON.stringify({ev:$('ev').value,zusp:$('zusp').checked,rows:R},null,1),'application/json');
+$('ldJson').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);$('ev').value=d.ev||'';$('zusp').checked=d.zusp!==false;R=Array.from({length:16},(_,i)=>{const r=(d.rows||[])[i]||{};return{name:String(r.name||''),typ:TYP[r.typ]?r.typ:'dyn',g:Math.max(0,Math.min(6,+r.g||0)),col:FARBEN.some(f=>f[0]===r.col)?r.col:''}});drawRows();draw()}catch(x){alert('Die Datei ist keine gespeicherte Planung.')}});e.target.value=''};
+$('print').onclick=()=>{const ch=plan();$('druck').innerHTML=`<h1>${esc($('ev').value||'Veranstaltung')} – Kanalliste Ton</h1><p>Stand ${new Date().toLocaleDateString('de-DE')} · Szene-Datei: ${esc(fname('.scn'))}</p>
+ <table><tr><th>Buchse / Kanal</th><th>Name im Display</th><th>Mikro / Quelle</th><th>48V</th><th>Gruppe (DCA)</th></tr>${ch.filter(c=>c.on&&!c.fixed).map(c=>`<tr><td>${c.nr}</td><td>${esc(c.name)}</td><td>${esc(TYP[c.typ].n)}</td><td>${c.p48?'ja':''}</td><td>${c.g?'DCA '+c.g+': '+GRP[c.g].n:''}</td></tr>`).join('')}
+ ${$('zusp').checked?'<tr><td>29/30</td><td>Laptop L/R</td><td>Zuspieler (Klinke hinten am Pult)</td><td></td><td>DCA 6: Zuspieler</td></tr>':''}</table>
+ <h2 style="font-size:14pt;margin:5mm 0 1mm">Am Abend</h2><ol><li>USB-Stick ins M32 → Scenes → Szene laden.</li><li>Mikros laut Liste an die Stagebox.</li><li>DCAs langsam hochziehen. Mute Group 1 = alle Rollen stumm${ch.some(c=>c.g===5)?', Mute Group 2 = Instrumente stumm':''}.</li></ol>`;window.print()};
+const COL2G={WH:1,RD:2,MG:3,YE:4,GN:5,CY:6};
+$('ldScn').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{
+ if(!/^#\d+\.\d+#/.test(t.trim())||!/\/ch\/01\/config/.test(t)){alert('Das ist keine M32-Szene (.scn).');return}
+ BASIS=t.replace(/^\s+/,'');R=Array.from({length:16},leer);
+ for(let i=0;i<16;i++){const nn=String(i+1).padStart(2,'0'),m=t.match(new RegExp('^/ch/'+nn+'/config "([^"]*)" \\d+ ([A-Z]+)','m'));
+  const ph=t.match(new RegExp('^/headamp/0'+(32+i)+' \\S+ (ON|OFF)','m'));
+  if(m&&m[1]){const p48=ph&&ph[1]==='ON',c=m[2].replace(/i$/,'');R[i]={name:m[1],typ:p48?'cond':'dyn',g:COL2G[c]||0,col:FARBEN.some(f=>f[0]===c)?c:''}}}
+ const nm=(t.match(/^#[^"]*"([^"]*)"/)||[])[1]||f.name;$('basisInfo').textContent='Grundlage: '+nm+' (hochgeladen)';
+ [...$('arts').children].forEach(b=>b.setAttribute('aria-pressed','false'));drawRows();draw()});e.target.value=''};
+
+/* ---------- Licht: QLC+ ---------- */
+const QNS='http://www.qlcplus.org/Workspace';let QX=null,QF=[],QNAME='',CUES=[];
+const qel=(p,t)=>[...p.getElementsByTagNameNS(QNS,t)];
+const kid=(p,t)=>[...p.children].find(c=>c.localName===t);
+function ladeQxw(t,name){
+ const d=new DOMParser().parseFromString(t,'application/xml');if(d.getElementsByTagName('parsererror').length||d.documentElement.localName!=='Workspace'){alert('Das ist keine QLC+-Datei (.qxw).');return}
+ QX=d;QNAME=name;const eng=kid(d.documentElement,'Engine');
+ QF=[...eng.children].filter(c=>c.localName==='Function'&&c.getAttribute('Path')!==null||c.localName==='Function').map(c=>({id:c.getAttribute('ID'),typ:c.getAttribute('Type'),name:c.getAttribute('Name'),path:c.getAttribute('Path')||'Sonstiges'})).filter(x=>x.name&&!/^Ablauf /.test(x.path)&&x.name!=='unused'&&!/^Neuer Effekt/.test(x.name));
+ drawPatch();if(!CUES.length)CUES=[{n:'Einlass',f:[]},{n:'Programmpunkt 1',f:[]},{n:'Ende / Licht aus',f:[]}];drawCues();
+ $('qxwInfo').textContent=(name==='khg_licht_basis.qxw'?'KHG-Lichtdatei (Stand 18.11.2025)':name)+' · '+QF.length+' Bausteine';$('lichtBox').hidden=false}
+$('ldQxw').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>ladeQxw(t,f.name));e.target.value=''};
+let basisGeladen=false;function ladeBasisLicht(){if(basisGeladen||QX)return;basisGeladen=true;fetch('khg_licht_basis.qxw').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{if(!QX)ladeQxw(t,'khg_licht_basis.qxw')}).catch(()=>{basisGeladen=false;$('qxwInfo').textContent='KHG-Lichtdatei nicht erreichbar (offline?) – eigene Datei hochladen.'})}
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){ladeBasisLicht();io.disconnect()}},{rootMargin:'400px'});io.observe($('licht'))}else ladeBasisLicht();
+function fixtures(){const eng=kid(QX.documentElement,'Engine');return [...eng.children].filter(c=>c.localName==='Fixture').map(x=>{const g=t=>{const e=kid(x,t);return e?e.textContent:''};return{id:g('ID'),name:g('Name'),man:g('Manufacturer'),model:g('Model'),mode:g('Mode'),uni:+g('Universe')+1,addr:+g('Address')+1,ch:+g('Channels')}}).sort((a,b)=>a.uni-b.uni||a.addr-b.addr)}
+const typ=f=>f.man===f.model||f.man==='Generic'?f.model:(f.man+' '+f.model).trim();
+function unis(){const m={};qel(QX.documentElement,'Universe').forEach(u=>{const o=kid(u,'Output');if(u.getAttribute('ID')!==null)m[+u.getAttribute('ID')+1]=o?o.getAttribute('UID'):''});return m}
+function drawPatch(){const fx=fixtures(),U=unis();let last=0,lu=-1;
+ $('patch').innerHTML='<thead><tr><th>Gerät</th><th>Typ / Modus</th><th>Universum</th><th>Startadresse</th><th>Kanäle</th></tr></thead><tbody>'+fx.map(f=>{if(f.uni!==lu){lu=f.uni;last=0}const ov=f.addr<=last;last=Math.max(last,f.addr+f.ch-1);return`<tr><td>${esc(f.name)}</td><td>${esc(typ(f))}${f.mode?' · '+esc(f.mode):''}</td><td>${f.uni}</td><td><b>${f.addr}</b>${ov?' ⚠':''}</td><td>${f.ch}</td></tr>`}).join('')+'</tbody>';
+ const caps=qel(QX.documentElement,'VirtualConsole').length?[...QX.getElementsByTagNameNS(QNS,'*')].map(e=>e.getAttribute&&e.getAttribute('Caption')).filter(c=>c&&/\(ID: ?\d+\)/.test(c)):[];
+ const bad=caps.filter(c=>{const m=c.match(/^(.*?) \(ID: ?(\d+)\)/),f=m&&fx.find(x=>x.name===m[1]);return f&&f.addr!==+m[2]});
+ $('fixNote').textContent=(fx.some((f,i)=>i&&fx[i-1].uni===f.uni&&f.addr<fx[i-1].addr+fx[i-1].ch)?'⚠ = Adressbereich überschneidet sich mit dem Gerät darüber – prüfen. ':'')+(bad.length?'Korrigiert beim Herunterladen: '+bad.length+' Beschriftung(en) mit falscher Adresse in der Bedienoberfläche ('+bad.join(', ')+').':'')}
+function fOpts(){const by={};QF.forEach(x=>{(by[x.path]=by[x.path]||[]).push(x)});return '<option value="">+ Baustein wählen …</option>'+Object.keys(by).sort().map(p=>`<optgroup label="${esc(p)}">${by[p].map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</optgroup>`).join('')}
+function drawCues(){const o=fOpts();$('cues').innerHTML=CUES.map((c,i)=>`<li class="cue"><div class="row"><input type="text" class="cn" data-c="${i}" value="${esc(c.n)}" aria-label="Programmpunkt ${i+1}" maxlength="40"><label>Überblenden <input type="text" class="fd" data-c="${i}" data-k="t" value="${c.t??2}" inputmode="decimal" aria-label="Überblendzeit in Sekunden"> s</label>
+ <span class="mv"><button type="button" data-cm="-1" data-c="${i}" aria-label="nach oben">↑</button><button type="button" data-cm="1" data-c="${i}" aria-label="nach unten">↓</button><button type="button" data-cm="0" data-c="${i}" aria-label="löschen">✕</button></span></div>
+ <div class="chips">${c.f.map(id=>{const x=QF.find(q=>q.id===id);return x?`<span class="chip">${esc(x.name)}<button type="button" data-rm="${id}" data-c="${i}" aria-label="entfernen">×</button></span>`:''}).join('')||'<span class="note">dunkel (nichts an)</span>'}</div>
+ <select data-c="${i}" data-k="add" aria-label="Baustein hinzufügen">${o}</select></li>`).join('')}
+$('cues').addEventListener('input',e=>{const t=e.target,i=+t.dataset.c;if(isNaN(i))return;if(t.classList.contains('cn'))CUES[i].n=t.value;if(t.dataset.k==='t')CUES[i].t=t.value});
+$('cues').addEventListener('change',e=>{const t=e.target,i=+t.dataset.c;if(t.dataset.k==='add'&&t.value){if(!CUES[i].f.includes(t.value))CUES[i].f.push(t.value);drawCues()}});
+$('cues').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.c;
+ if(b.dataset.rm){CUES[i].f=CUES[i].f.filter(x=>x!==b.dataset.rm);drawCues();return}
+ const m=+b.dataset.cm;if(m===0){CUES.splice(i,1)}else{const j=i+m;if(j<0||j>=CUES.length)return;[CUES[i],CUES[j]]=[CUES[j],CUES[i]]}drawCues()});
+$('cueAdd').onclick=()=>{CUES.push({n:'Programmpunkt '+(CUES.length+1),f:[]});drawCues()};
+function qxwMitAblauf(){const d=QX.cloneNode(true),eng=kid(d.documentElement,'Engine'),ev=($('ev').value||'Veranstaltung').trim();
+ const ids=[...eng.children].filter(c=>c.localName==='Function').map(c=>+c.getAttribute('ID')).filter(n=>n<4294967295);let nid=Math.max(-1,...ids)+1;
+ const mk=(tag,attrs,txt)=>{const e=d.createElementNS(QNS,tag);Object.entries(attrs||{}).forEach(([k,v])=>e.setAttribute(k,v));if(txt!=null)e.textContent=txt;return e};
+ const path='Ablauf '+ev,colIds=[];
+ CUES.forEach((c,i)=>{const id=nid++;colIds.push(id);const f=mk('Function',{ID:id,Type:'Collection',Name:(i+1)+' '+(c.n||'Punkt'),Path:path});c.f.forEach((x,k)=>f.appendChild(mk('Step',{Number:k},x)));eng.appendChild(f)});
+ const chId=nid++,ch=mk('Function',{ID:chId,Type:'Chaser',Name:'Ablauf '+ev,Path:path});
+ ch.appendChild(mk('Speed',{FadeIn:0,FadeOut:0,Duration:0}));ch.appendChild(mk('Direction',{},'Forward'));ch.appendChild(mk('RunOrder',{},'SingleShot'));ch.appendChild(mk('SpeedModes',{FadeIn:'PerStep',FadeOut:'PerStep',Duration:'PerStep'}));
+ colIds.forEach((id,i)=>{const t=Math.max(0,Math.round(parseFloat(String(CUES[i].t??2).replace(',','.'))*1000)||0);ch.appendChild(mk('Step',{Number:i,FadeIn:t,Hold:4294967294,FadeOut:t},id))});
+ eng.appendChild(ch);
+ // Cue-Liste auf der Seite SHOW (sonst die erste) mit dem Ablauf verbinden
+ const cls=[...d.getElementsByTagNameNS(QNS,'CueList')];let cl=cls.find(c=>{let p=c.parentNode;while(p&&p.getAttribute){if(p.getAttribute('Caption')==='SHOW')return true;p=p.parentNode}return false})||cls[0];
+ if(cl){const cc=kid(cl,'Chaser');if(cc)cc.textContent=chId;cl.setAttribute('Caption','Ablauf '+ev);let p=cl.parentNode,mp=null;while(p&&p.getAttribute){const m=kid(p,'Multipage');if(m&&!mp)mp=m;p=p.parentNode}if(mp)mp.setAttribute('CurrentPage','0')}
+ // falsche Adress-Beschriftungen korrigieren
+ const fx=fixtures();[...d.getElementsByTagNameNS(QNS,'*')].forEach(e=>{const c=e.getAttribute('Caption');const m=c&&c.match(/^(.*?) \(ID: ?(\d+)\)(.*)$/);if(m){const f=fx.find(x=>x.name===m[1]);if(f&&f.addr!==+m[2])e.setAttribute('Caption',`${m[1]} (ID: ${f.addr})${m[3]}`)}});
+ return {xml:'<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE Workspace>\n'+new XMLSerializer().serializeToString(d.documentElement),cl:!!cl}}
+$('dlQxw').onclick=()=>{if(!QX)return;const r=qxwMitAblauf();datei(fname('.qxw'),r.xml,'application/xml');if(!r.cl)alert('Hinweis: In der Datei gibt es keine Cue-Liste auf der Bedienoberfläche. Der Ablauf liegt als Chaser „Ablauf …“ in den Funktionen.')};
+$('printL').onclick=()=>{if(!QX)return;const fx=fixtures();$('druck').innerHTML=`<h1>${esc($('ev').value||'Veranstaltung')} – Licht</h1><p>QLC+-Datei: ${esc(fname('.qxw'))}</p>
+ <h2 style="font-size:14pt;margin:4mm 0 1mm">Aufbau: DMX-Adressen</h2><table><tr><th>Gerät</th><th>Typ / Modus</th><th>Universum</th><th>Startadresse</th><th>Kanäle</th></tr>${fx.map(f=>`<tr><td>${esc(f.name)}</td><td>${esc(typ(f))}${f.mode?' · '+esc(f.mode):''}</td><td>${f.uni}</td><td><b>${f.addr}</b></td><td>${f.ch}</td></tr>`).join('')}</table>
+ <h2 style="font-size:14pt;margin:4mm 0 1mm">Ablauf (QLC+: Seite SHOW → Cue-Liste → Weiter)</h2><table><tr><th>#</th><th>Programmpunkt</th><th>Licht</th><th>Überblenden</th></tr>${CUES.map((c,i)=>`<tr><td>${i+1}</td><td>${esc(c.n)}</td><td>${c.f.map(id=>esc((QF.find(q=>q.id===id)||{}).name||'')).join(', ')||'dunkel'}</td><td>${esc(String(c.t??2))} s</td></tr>`).join('')}</table>`;window.print()};
+
+setVorlage('leer');
+</script>
+</body>
+</html>
