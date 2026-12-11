@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-11.19
+**Mathe 9 – Selbsttest Lösungsstrategie**
+- Keine Lösung (x² negativ bzw. D < 0): Die leeren Felder „Lösungen x₁ = …, x₂ = …“ werden nicht mehr eingeblendet; es bleibt „Keine Lösung: L = { }“.
+
 ## 2026-12-11.18
 **Neu: Mathe 9, II.5 – Selbsttest Lösungsstrategie**
 - Erst die passende Strategie wählen, dann lösen: x ausklammern (c = 0), nach x² auflösen (b = 0), Satz vom Nullprodukt (Produkt = 0 steht da), Mitternachtsformel (geht immer). Je nach Strategie erscheinen die passenden Felder (Klammer, x² = …, a/b/c und D, Anzahl, Lösungen).

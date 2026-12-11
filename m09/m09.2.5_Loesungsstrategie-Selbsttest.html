@@ -325,7 +325,7 @@ function why(s){var t=T.typ;
   if(s==='vieta')return 'Vieta lohnt sich nur bei ganzzahligen Lösungen (normierte Gleichung x² + px + q = 0).';
   return ''}
 function clearMarks(){document.querySelectorAll('input.in').forEach(function(e){mark(e,null)});['sb','nb'].forEach(function(i){$(i).classList.remove('ok','no','wa')});$('msg').textContent='';$('msg').className='msg'}
-function showPB(){ALLE.forEach(function(n){var e=$('p_'+n),idx=n==='strat'?0:pfad.indexOf(n)+1;var on=n==='strat'||(strat&&idx>0&&idx<=si);e.classList.toggle('on',!!on);e.classList.toggle('done',!!on&&(idx<si||fertig))})}
+function showPB(){ALLE.forEach(function(n){var e=$('p_'+n),idx=n==='strat'?0:pfad.indexOf(n)+1;var on=n==='strat'||(strat&&idx>0&&idx<=si&&!(n==='x'&&T.roots.length===0));e.classList.toggle('on',!!on);e.classList.toggle('done',!!on&&(idx<si||fertig))})}
 function newTask(){
   T=gen();counted=false;strat=null;pfad=[];si=0;kf=1;nSel=null;fehler=false;fertig=false;notBest=false;
   $('eq').innerHTML=T.html;
