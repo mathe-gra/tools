@@ -2,6 +2,17 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-11.12
+**Mathe 9 – Selbsttest Mitternachtsformel**
+- Keine Lösung (D < 0): nach Schritt ③ ist Schluss – keine Felder „Einsetzen“ und „x = …“ mehr, stattdessen „D < 0 ⇒ keine Lösung: L = { }“.
+- Eine Lösung (D = 0): nur ein Feld „x = …“, am Ende „L = {…}“. Zwei Lösungen: x₁, x₂ und „L = {…; …}“ (bei Wurzeln „≈“).
+- Eingabehilfe bei Wurzel-Lösungen: Tasten √ ( ) / + − ⌫ unter den Feldern (fehlen auf der iPad-/iPhone-Tastatur), breitere Felder. Lösungen exakt eingeben, z. B. (3+√5)/2, 1−√2, 2√3, oder wie bisher auf zwei Nachkommastellen gerundet.
+- Geprüft: 120 Aufgaben (Level 2 und 4) automatisch durchgespielt, davon 22 mit Wurzel exakt eingegeben; Eingabetasten, iPhone und iPad. Datei bitte ins Fachprojekt zurückspielen.
+
+## 2026-12-11.11
+**Technik-Team**
+- Eigenes Tab-Symbol (Favicon) für alle Technik-Seiten: „KHG“ weiß, darunter „TT“ im magentafarbenen Balken auf dunklem Grund, angelehnt an das App-Symbol (SVG, dazu PNG 32 px). Bisher zeigte der Browser nur die Weltkugel.
+
 ## 2026-12-11.10
 **Mathe 10 – Zufalls-Simulator**
 - Gerätewechsel: Statt die alten Einstellungen mitzunehmen (bisher z. B. „Summe ≥ 10“ bei Münze, Glücksrad oder Urne → Fehlermeldung), setzt jedes Gerät eine passende Startaufgabe: Würfel 3-mal, mindestens einmal die höchste Augenzahl · Münze 3-mal, mindestens 2-mal Zahl · Glücksrad 1-mal, erster Sektor · Urne 2-mal ohne Zurücklegen, genau 2-mal die erste Farbe · Zufallszahlen 1–7, 5-mal, mindestens zwei gleich (Wochentage). Beim Wechsel der Seitenzahl passt sich die Augenzahl an (W20 → „20“). Beispiele aus „Beispiel laden“ bleiben unverändert.
