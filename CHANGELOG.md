@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-11.43
+**Alle Tools**
+- Tipp „Gerät quer halten“ erscheint am Handy im Hochformat bei jedem Laden für 5 Sekunden (vorher nur einmal pro Sitzung).
+
 ## 2026-12-11.42
 **Alle Tools: Leiste oben schlanker**
 - Oben nur noch zwei kleine runde Symbol-Knöpfe: ⌂ (zur Übersicht des Jahrgangs, Name als Tooltip und für Vorlesehilfen) und Teilen. Durchsichtig in der Farbe des Tools – passt zu hellen und dunklen Tools, braucht kaum Platz.

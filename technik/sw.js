@@ -1,5 +1,5 @@
-// Offline-Speicher Technik-Team – wird von build_site.py erzeugt (Build 2026-12-11.42)
-const CACHE='khg-technik-2026-12-11.42-a46eb9b2';
+// Offline-Speicher Technik-Team – wird von build_site.py erzeugt (Build 2026-12-11.43)
+const CACHE='khg-technik-2026-12-11.43-9b07d1e3';
 const FILES=["./", "banner/banner1_1000.webp", "banner/banner1_1600.webp", "banner/banner2_1000.webp", "banner/banner2_1600.webp", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/favicon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/logo.svg", "index.html", "khg_licht_basis.qxw", "m32.html", "manifest.webmanifest", "mzh.jpg", "planer.html", "trainer.html", "../fonts/fonts.css", "../fonts/barlow-condensed-latin-600-normal.woff2", "../fonts/barlow-condensed-latin-700-normal.woff2", "../fonts/barlow-condensed-latin-ext-600-normal.woff2", "../fonts/barlow-condensed-latin-ext-700-normal.woff2", "../fonts/barlow-latin-400-normal.woff2", "../fonts/barlow-latin-600-normal.woff2", "../fonts/barlow-latin-700-normal.woff2", "../fonts/barlow-latin-ext-400-normal.woff2", "../fonts/barlow-latin-ext-600-normal.woff2", "../fonts/barlow-latin-ext-700-normal.woff2"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('khg-technik-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
