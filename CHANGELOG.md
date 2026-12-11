@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.6
+**Technik-Team: „Fehler finden“ als eigene Ansicht**
+- „Fehler finden“ im Menü öffnet jetzt eine eigene Seite (Überschrift „Fehler finden“, Link „‹ Zum Trainer“): Bereich wählen (Ton, Licht, Bild, Strom, Pausenhalle) und die Fragen groß in der Seitenmitte durchgehen. Trainer-Leiste, Überblick und Lehrkraft-Schalter sind dort ausgeblendet – wie bei „Sicherheit“. Vorher öffnete sich der Trainer mit dem kleinen Nachfragen-Fenster unten rechts.
+- Im Trainer bleibt „? Nachfragen“ unten rechts wie bisher (Fehler finden und Begriff erklären).
+
 ## 2026-12-12.5
 **Technik-Team: Überschriften repariert**
 - „Licht & Ton“ (Planer, Trainer) und „Midas“ (M32-Kurs) brachen wieder mitten im Kasten um, im Trainer und M32-Kurs war der Kasten pink statt Petrol (Übungsraum). Ursache: Beim Entfernen des Logo-Rings (Build .48) blieb ein Rest einer CSS-Regel stehen und machte die Regel für die Überschriften unwirksam. Behoben auf allen vier Technik-Seiten.
