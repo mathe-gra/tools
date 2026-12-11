@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-11.21
+**Mathe 9 – Selbsttests Mitternachtsformel und Lösungsstrategie**
+- Gegenseitig verlinkt: unten im Mitternachtsformel-Test „Weiter: Welcher Weg ist der schnellste? → Selbsttest Lösungsstrategie“, im Lösungsstrategie-Test „Die Formel selbst üben: Selbsttest Mitternachtsformel →“.
+
 ## 2026-12-11.20
 **Mathe 9 – Selbsttest Lösungsstrategie**
 - Neu: Feld „Vereinfachen (freiwillig)“ unter der Gleichung – ganze Gleichung durch eine Zahl teilen oder mit ihr multiplizieren (z. B. 2x² − 50 = 0 | : 2 ⇒ x² − 25 = 0, auch mehrmals und mit −1). Die vereinfachte Gleichung erscheint darunter; alle Schritte werden mit ihr wie mit dem Original geprüft.
