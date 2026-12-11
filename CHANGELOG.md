@@ -2,6 +2,22 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-11.47
+**Technik-Team: Banner einheitlich**
+- Beide Banner im Pink des Logos (#C4006A): Kästen H und TEAM sowie „LICHT · TON · BÜHNE“ (in Banner 1 vorher weiß, die Pinktöne wichen leicht voneinander ab). Banner 2 in neuer Fassung mit korrektem „MIDAS“ auf dem Pult.
+
+## 2026-12-11.46
+**Technik-Team: neue Banner**
+- Beide Banner der Startseite ersetzt: Schriftzug jetzt „TECHNIK TEAM“ wie im Logo (Regler K – H – G), ohne Symbolzeile. Wechsel, Ausblenden beim Scrollen und Größen (WebP 1000/1600 px, 74–167 KB) wie bisher.
+
+## 2026-12-11.45
+**Technik-Team: M32-Kurs**
+- Lektionen als eine Reihe Kanalzüge, die man seitlich wischt – wie am echten Pult. Die aktuelle Lektion steht beim Öffnen in der Mitte; ein weicher Rand zeigt, dass es links oder rechts weitergeht. Am Handy nur noch eine Reihe statt drei (etwa 170 statt 520 Pixel hoch). Ab 1000 px Breite (iPad quer, Laptop) stehen alle 12 nebeneinander ohne Wischen.
+- Überblick-Text an die 12 Lektionen angepasst (er stammte noch aus der Zeit mit 8 Lektionen: Silber-Vorbereitung jetzt Lektionen 1, 4, 6, 7; USB-Aufnahme ist inzwischen Teil des Kurses).
+
+**Technik-Trainer und M32-Kurs**
+- „Überblick“ ist nur beim ersten Besuch ausgeklappt, danach zugeklappt (vorher bei jedem Besuch offen, solange noch nichts gelöst war).
+
 ## 2026-12-11.44
 **Alle Übersichtsseiten: Kopf schrumpft beim Scrollen zur Leiste**
 - Das Banner schiebt sich beim Scrollen nach oben, bis ein schmaler Streifen (52 px) stehen bleibt; darin das Fachsymbol (Mathe blau, Sport grün, Informatik lila) und der Seitentitel, rechts das Teilen-Symbol. Tipp aufs Symbol führt zur Startseite, direkt zum Abschnitt des Fachs.
