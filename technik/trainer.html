@@ -59,7 +59,7 @@ body.nurref .kicker{display:none}body.nurref h1 span{background:var(--tape)!impo
 <meta name="apple-mobile-web-app-title" content="KHG Technik">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>.appnav{position:sticky;top:0;z-index:30;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px max(4vw,10px);background:#17161b;font:600 15px Barlow,system-ui,sans-serif}.appnav::-webkit-scrollbar{display:none}.appnav a{flex:none;color:#f1eff4;text-decoration:none;padding:8px 12px;border-radius:9px;min-height:28px;display:flex;align-items:center}.appnav a[aria-current=page]{background:#c4006a;color:#fff}.appnav a:focus-visible{outline:3px solid #ff4fa3;outline-offset:1px}@media(max-width:430px){.appnav{gap:0;padding:5px 6px;font-size:14.5px}.appnav a{padding:8px 9px}}.refnav{top:46px!important}.simL,.lgrid.has .lL{top:56px!important}@media print{.appnav{display:none}}</style>
-<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Technik-Trainer Licht &amp; Ton"><meta property="og:description" content="Übungsraum: Licht- und Tonpult üben – mit Sicherheitsregeln"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-12.5">
+<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Technik-Trainer Licht &amp; Ton"><meta property="og:description" content="Übungsraum: Licht- und Tonpult üben – mit Sicherheitsregeln"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-12.8">
 </head>
 <body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
 <nav class="appnav" aria-label="Bereiche"><a href="index.html" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb" aria-current="page">Trainer</a><a href="m32.html" class="ueb">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
@@ -74,6 +74,7 @@ h1 span{background:var(--tape);color:var(--tapeink);padding:0 .18em;transform:ro
 .strip{display:flex;gap:8px;overflow-x:auto;padding:14px 14px 10px;margin:0 -14px;scroll-padding-left:14px;scroll-snap-type:x proximity}.sock:not(.lock):not(.done) .key{color:#ff7ab5;background:radial-gradient(circle at 50% 40%,#45303c,#232228 70%)}.sock:not(.lock):not(.done) .key svg{filter:drop-shadow(0 0 4px rgba(255,79,163,.85))}.sock.cur:not(.done) .key{color:#ffd1e6;background:radial-gradient(circle at 50% 40%,#6a2a4b,#2a1f27 72%);box-shadow:0 1px 0 #0d0c10,0 0 14px rgba(255,61,139,.45),inset 0 3px 6px rgba(0,0,0,.5);animation:glimm 2.4s ease-in-out infinite}@media(min-width:700px){.strip{gap:2px}.sock{width:70px}}@keyframes glimm{50%{box-shadow:0 1px 0 #0d0c10,0 0 22px rgba(255,61,139,.75),inset 0 3px 6px rgba(0,0,0,.5)}}@media(prefers-reduced-motion:reduce){.sock.cur .key{animation:none}}.sock.lock .key{color:#55535d}.sock.lock{opacity:.55}
 .sock{flex:none;width:74px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;padding:6px 2px;cursor:pointer;color:inherit}.sock .key{position:relative;width:60px;height:60px;border-radius:14px;background:linear-gradient(#3a3940,#232228);border:2px solid #0d0c10;box-shadow:0 4px 0 #0d0c10,0 6px 8px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.13);display:grid;place-items:center;color:#8f8e98;transition:transform .12s,box-shadow .12s}.sock .key svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.sock .key i{position:absolute;right:5px;top:3px;font:700 12px "Barlow Condensed",sans-serif;font-style:normal;color:currentColor}.sock .lab{font:600 13px/1.15 Barlow,sans-serif;text-align:center;color:var(--mute)}.sock.done .key{background:radial-gradient(circle at 50% 38%,#ff5fa6,#c4006a 72%);border-color:#7a0042;box-shadow:0 4px 0 #7a0042,0 0 16px rgba(255,61,139,.75),inset 0 0 10px rgba(255,255,255,.35);color:#fff}.sock.cur .key{transform:translateY(3px);box-shadow:0 1px 0 #0d0c10,inset 0 3px 6px rgba(0,0,0,.6);outline:3px solid var(--tape);outline-offset:4px}.sock.cur.done .key{box-shadow:0 1px 0 #7a0042,0 0 14px rgba(255,61,139,.7),inset 0 3px 6px rgba(0,0,0,.35)}.sock.cur .lab{color:var(--ink);font-weight:700}.sock:active:not(.lock) .key{transform:translateY(3px)}.sock:focus-visible{outline:none}.sock:focus-visible .key{outline:3px solid #ff4fa3;outline-offset:4px}.sock.lock{opacity:.42;cursor:not-allowed}@media(max-width:600px){.strip{gap:2px}.sock{width:66px;gap:6px}.sock .key{width:54px;height:54px;border-radius:13px}.sock .key svg{width:27px;height:27px}.sock .lab{font-size:12px}}
 body.nurref header .tt .sub,body.nurref #strip,body.nurref #about,body.nurref main,body.nurref #ref>summary{display:none}
+body.nurfehler header .tt .sub,body.nurfehler #strip,body.nurfehler #about,body.nurfehler main,body.nurfehler #ref,body.nurfehler #helpBtn,body.nurfehler #help,body.nurfehler .kicker,body.nurfehler footer .row{display:none!important}body.nurfehler h1 span{background:var(--tape)!important}#fehlerSeite .refback{display:block;margin:4px 0 10px}#fehlerSeite .refback a{font-weight:700;color:var(--tape);text-decoration:none}.fintro{color:var(--mute);margin:0 0 12px;max-width:760px}.fcard{background:var(--case);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px);max-width:900px}.fcard .tsopts button{font-size:18px;min-height:56px;padding:8px 22px}
 .refback{display:none}body.nurref .refback{display:block;margin:4px 0 10px}body.nurref .refback a{font-weight:700;color:var(--tape);text-decoration:none}
 </style>
 <header class="band"><div class="wrap">
@@ -136,7 +137,7 @@ main.band{padding-top:6px}
 <li>Schritte 1–4: Vorbereitung auf Bronze.</li>
 <li>Schritte 5–12 und der M32-Grundkurs: Vorbereitung auf Silber.</li>
 <li>Der Trainer ersetzt keine Praxis. Abgenommen wird immer an der echten Anlage, mit Checkliste.</li></ul></details>
-<div class="refback"><a href="trainer.html" id="refBack">‹ Zum Trainer</a></div><details class="about" id="ref"><summary>Nachschlagen: Stecker, Aufbauten, Signalwege, Begriffe, Regeln</summary><div id="refBody"><p>Wird geladen …</p></div></details></div></div>
+<div class="refback"><a href="trainer.html" id="refBack">‹ Zum Trainer</a></div><details class="about" id="ref"><summary>Nachschlagen: Stecker, Aufbauten, Signalwege, Begriffe, Regeln</summary><div id="refBody"><p>Wird geladen …</p></div></details><div id="fehlerSeite" hidden><div class="refback fb"><a href="trainer.html" id="fehlerBack">‹ Zum Trainer</a></div><p class="fintro">Schritt für Schritt zur Ursache: erst den Bereich wählen, dann die Fragen der Reihe nach beantworten.</p><div class="fcard" id="fehlerSlot"></div></div></div></div>
 <script>/* Überblick nur beim ersten Besuch offen, danach zu */try{if(!localStorage.getItem('khg-technik-trainer-v1')&&!localStorage.getItem('khg-trainer-ueberblick'))document.getElementById('about').open=true;localStorage.setItem('khg-trainer-ueberblick','1')}catch(e){document.getElementById('about').open=true}</script>
 <main class="band"><div class="wrap"><section class="card" id="stage" aria-live="polite"></section></div></main>
 
@@ -229,6 +230,7 @@ label.t input{width:22px;height:22px;accent-color:var(--tape)}
 .lex p{margin:0 0 8px}
 .ai{margin-top:12px;padding:12px;border-radius:10px;border-left:6px solid var(--tape);background:var(--well);white-space:pre-wrap}
 .note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.pultsw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.pultsw span{font-weight:700}.qio{margin:8px 0;display:flex;flex-direction:column;gap:6px}.qvc.aus{opacity:.45}.cues{margin:4px 0;padding-left:0;list-style:none}.cues li{padding:6px 10px;border-radius:8px;margin:3px 0;background:var(--well);font-size:14px}.cues li.cur{background:color-mix(in srgb,var(--ok) 26%,var(--case));outline:2px solid var(--ok)}
 </style>
 <button id="toTop" type="button" aria-label="Nach oben" title="Nach oben" hidden>↑</button>
 <button id="helpBtn" aria-expanded="false" aria-controls="help">? Nachfragen</button>
@@ -801,20 +803,97 @@ const TON={
  stat(s){const o=this.out(s);return`<span>Höhen: ${o.t>0?'klingt':'still'}</span><span>Bass: ${o.b>0?'klingt':'still'}</span><span>Funk: ${this.rf(s)?'Signal':'kein Signal'}</span>`}
 };
 
+/* ---------- QLC+ am Laptop (Interface + DMX-Splitter, getrennt vom Element) ---------- */
+const QCUES=[['Einlass','Bühne 40 %, Washs blau',40,'Blau'],['Auftritt','Bühne 100 %, Washs pink',100,'Pink'],['Applaus','Bühne 100 %, Washs weiß',100,'Weiß']];
+const QCOL={Pink:'#ff3d9a',Blau:'#2f6bff',Rot:'#ff3030',Weiß:'#f4f4ff',Grün:'#2fd36b'};
+const QLC={
+ goal:'Starte QLC+ mit der KHG-Datei und fahr die Show: Cue-Liste SHOW bis Cue 2 „Auftritt“ (Bühne hell, Washs pink). Zieh zusätzlich die Deckenstrahler auf mindestens 50 %.',
+ init(on){return{plug:{netz:on,usb:on,split:on},lap:on,app:on,file:on,outOn:on,run:on,bo:false,cue:on?1:-1,deck:on?60:0,bl:0,bm:0,br:0,wo:null,fog:0,sel:null,ask:false}},
+ ok(s){return s.plug.netz&&s.lap&&s.app&&s.file&&s.outOn&&s.plug.usb&&s.plug.split&&s.run&&!s.bo},
+ lamps(s){const ok=this.ok(s),c=s.cue>=0?QCUES[s.cue]:null,stg=c?c[2]:0,col=s.wo||(c?c[3]:null),f=v=>ok?v:0;
+  return{bl:f(Math.max(stg,s.bl)),bm:f(Math.max(stg,s.bm)),br:f(Math.max(stg,s.br)),deck:f(s.deck),wash:ok&&col&&col!=='Schwarz'?100:0,col:col||'',fog:f(s.fog)}},
+ goalOn(s){const l=this.lamps(s);return s.cue===1&&l.bl>0&&l.bm>0&&l.br>0&&l.deck>=50&&l.wash>0&&l.col==='Pink'},
+ goalOff(s){return!s.lap&&!s.plug.split&&s.cue<0&&!s.deck&&!s.bl&&!s.bm&&!s.br},
+ checks(s){return[[s.plug.split,'DMX-Splitter','Der DMX-Splitter am Bühnenrand braucht Strom – sonst geht kein Signal zu den Lampen.'],[s.plug.usb,'Laptop','USB-Kabel vom DMX-Interface in den Laptop stecken.'],[s.plug.netz,'Laptop','Netzteil des Laptops einstecken – bei leerem Akku geht er mitten in der Show aus.'],[s.lap,'Laptop','Laptop einschalten.'],[s.app,'QLC+','QLC+ starten.'],[s.file,'QLC+','Die KHG-Datei öffnen (khg_licht_basis.qxw).'],[s.outOn,'QLC+ Eingänge/Ausgänge','Unter „Eingänge/Ausgänge“ beim Universum 1 den Haken „Ausgang“ beim DMX-Interface setzen.'],[s.run,'QLC+','Oben auf ▶ (Betrieb) schalten – im Bearbeiten-Modus reagieren die Knöpfe nicht.'],[!s.bo,'QLC+','BLACKOUT ist an – ausschalten.'],[s.cue===1,'Cue-Liste SHOW','In der Cue-Liste SHOW mit „Go“ bis Cue 2 „Auftritt“ weiterschalten.'],[s.deck>=50,'Deckenstrahler','Regler „Decke“ auf mindestens 50 % ziehen.'],[!s.wo||s.wo==='Pink','Moving Washs','Bei den Washs ist eine Farbtaste gedrückt, die die Cue überschreibt – Taste nochmal antippen.']].filter(c=>!c[0])},
+ offChecks(s){return[[s.cue<0,'Cue-Liste SHOW','Cue-Liste mit ■ Stop beenden.'],[!(s.deck||s.bl||s.bm||s.br),'Regler','Alle Regler runter.'],[!s.app,'QLC+','QLC+ beenden (Datei nicht verändert speichern).'],[!s.lap,'Laptop','Laptop herunterfahren.'],[!s.plug.split,'DMX-Splitter','Splitter vom Strom nehmen.']].filter(c=>!c[0])},
+ faults:[
+  ['out','Laptop läuft, QLC+ zeigt die Show, die Regler stehen oben – trotzdem ist alles dunkel.',s=>{s.outOn=false}],
+  ['run','Die Regie ruft „Weiter!“, aber „Go“ reagiert nicht, und das Licht ist aus.',s=>{s.run=false}],
+  ['usb','QLC+ meldet: DMX-Interface nicht gefunden. Alles dunkel.',s=>{s.plug.usb=false}],
+  ['split','Alles dunkel, in QLC+ sieht alles normal aus.',s=>{s.plug.split=false}],
+  ['bo','Alles dunkel, obwohl die Cue „Auftritt“ läuft.',s=>{s.bo=true}],
+  ['col','Die Bühnenstrahler leuchten, die Moving Washs bleiben dunkel.',s=>{s.wo='Schwarz'}],
+  ['cue','Die Regie fragt: „Warum ist es noch so dunkel und blau? Die Band spielt schon!“',s=>{s.cue=0}]],
+ act(s,a,v,phase){const off=phase==='off';
+  if(a==='qplug'){if(s.sel===v){s.sel=null;return}if(s.plug[v]){s.plug[v]=false;return}s.plug[v]=true;return}
+  if(a==='lap'){if(!s.lap){s.lap=true;return}if(s.app)return{msg:'Erst QLC+ beenden, dann den Laptop herunterfahren.'};s.lap=false;return}
+  if(!s.lap)return{msg:'Der Laptop ist aus.'};
+  if(a==='app'){if(!s.app){s.app=true;s.file=false;s.run=false;return}if(off&&(s.cue>=0||s.deck||s.bl||s.bm||s.br))return{msg:'Erst die Cue-Liste stoppen und alle Regler runter – sonst bleibt das Licht beim Beenden einfach stehen oder geht schlagartig aus.'};s.app=false;s.file=false;s.run=false;s.cue=-1;return}
+  if(!s.app)return{msg:'QLC+ ist noch nicht gestartet.'};
+  if(a==='file'){s.file=true;return}
+  if(!s.file)return{msg:'Zuerst die KHG-Datei öffnen – sonst gibt es keine Bedienoberfläche.'};
+  if(a==='out'){s.outOn=!s.outOn;return}
+  if(a==='mode'){s.run=!s.run;if(!s.run)s.cue=-1;return}
+  if(a==='qbo'){s.bo=!s.bo;return}
+  if(!s.run)return{msg:'QLC+ steht im Bearbeiten-Modus (✎). Oben auf ▶ Betrieb schalten, dann reagieren Knöpfe und Regler.'};
+  if(a==='go'){s.cue=Math.min(QCUES.length-1,s.cue+1);return}
+  if(a==='back'){if(s.cue>0)s.cue--;return}
+  if(a==='stop'){s.cue=-1;return}
+  if(a==='wcol'){s.wo=s.wo===v?null:v;return}
+  if(a==='fog'){s.fog=+v;return}},
+ slide(s,k,v){if(!s.lap||!s.app||!s.file||!s.run){return}s[k]=v},
+ panel(s){const pl=(k,lab)=>`<button class="sk${s.plug[k]?' full':''}" data-a="qplug" data-v="${k}"><b>${lab}</b>${s.plug[k]?'steckt':'leer'}</button>`;
+  const vcOn=s.lap&&s.app&&s.file&&s.run;
+  const fad=(k,lab)=>`<div class="fad"><label for="f-${k}">${lab}</label><input type="range" id="f-${k}" min="0" max="100" step="5" value="${s[k]}" data-r="${k}"${vcOn?'':' disabled'}><output id="o-${k}">${s[k]}</output></div>`;
+  let app='';
+  if(!s.lap)app='<div class="scr off">Laptop aus</div>';
+  else if(!s.app)app='<div class="scr off">Desktop</div><div class="row"><button class="tog" data-a="app">QLC+ starten</button></div>';
+  else if(!s.file)app=`<div class="scr">QLC+ · leer</div><div class="row"><button class="tog" data-a="file">Datei öffnen: khg_licht_basis.qxw</button><button class="tog" data-a="app">QLC+ beenden</button></div>`;
+  else app=`<div class="scr">QLC+ · khg_licht_basis.qxw · ${s.run?'▶ Betrieb':'✎ Bearbeiten'}${s.bo?' <span class="bo">BLACKOUT</span>':''}</div>
+   <div class="row" style="margin-top:0"><button class="tog${s.run?' on':''}" data-a="mode">${s.run?'▶ Betrieb':'✎ Bearbeiten'}</button><button class="tog red${s.bo?' on':''}" data-a="qbo">BLACKOUT</button><button class="tog" data-a="app">QLC+ beenden</button></div>
+   <div class="qio"><b>Eingänge/Ausgänge · Universum 1</b><button class="tog${s.outOn?' on':''}" data-a="out">${s.outOn?'☑':'☐'} Ausgang: DMX-Interface (USB)${s.plug.usb?'':' – nicht gefunden'}</button></div>
+   <div class="qvc${vcOn?'':' aus'}"><p class="tape">SHOW · Cue-Liste</p><ol class="cues">${QCUES.map((c,i)=>`<li class="${i===s.cue?'cur':''}"><b>${i+1} ${c[0]}</b> – ${c[1]}</li>`).join('')}</ol>
+    <div class="row" style="margin-top:4px"><button class="tog" data-a="back">◀ Zurück</button><button class="tog on" data-a="go">Go ▶ (Weiter)</button><button class="tog" data-a="stop">■ Stop</button></div>
+    <p class="tape">Dimmer</p>${fad('deck','Decke (alle 4)')}${fad('bl','Bühne L #7')}${fad('bm','Bühne M #9')}${fad('br','Bühne R #8')}
+    <p class="tape">Moving Washs · Farbe</p><div class="row" style="margin-top:0">${['Pink','Blau','Rot','Weiß','Schwarz'].map(c=>`<button class="tog${s.wo===c?' on':''}" data-a="wcol" data-v="${c}">${c==='Schwarz'?'BLACK':c}</button>`).join('')}</div>
+    <p class="tape">Nebel</p><div class="row" style="margin-top:0">${[0,25,50].map(v=>`<button class="tog${s.fog===v?' on':''}" data-a="fog" data-v="${v}">${v?v+' %':'OFF'}</button>`).join('')}</div></div>`;
+  return`<div class="dev"><div class="box"><h3>Laptop, Interface & Splitter</h3><div class="socks">${pl('netz','Laptop-Netzteil')}${pl('usb','USB DMX-Interface')}${pl('split','Strom DMX-Splitter')}</div>
+   <p class="note">Weg: Laptop → USB → DMX-Interface → DMX-Splitter → Lampen. Getrennt vom Element.</p></div>
+   <div class="box console"><h3>Laptop mit QLC+</h3><div class="row" style="margin-top:0"><button class="tog${s.lap?' on':''}" data-a="lap">⏻ Laptop</button></div>${app}</div></div>`},
+ pic(s){const l=this.lamps(s),a=x=>(x/100).toFixed(2),wc=QCOL[l.col]||'#000';
+  return`<svg viewBox="0 0 600 230" role="img" aria-label="Bühne: Strahler ${l.bm>0?'hell':'dunkel'}, Decke ${l.deck>0?'an':'aus'}, Washs ${l.wash?l.col:'dunkel'}"><rect width="600" height="230" fill="#0b0b12"/><rect x="60" y="40" width="480" height="170" fill="#16141d"/><rect x="40" y="18" width="520" height="22" fill="#26232e"/>
+  ${[[150,l.bl],[300,l.bm],[450,l.br]].map(([x,v])=>`<polygon points="${x},40 ${x-70},210 ${x+70},210" fill="#ffd98a" opacity="${a(v*.45)}"/><circle cx="${x}" cy="30" r="11" fill="${v>0?'#ffe2a0':'#3a3842'}"/>`).join('')}
+  ${[90,210,390,510].map(x=>`<polygon points="${x},40 ${x-45},210 ${x+45},210" fill="#fff1d0" opacity="${a(l.deck*.18)}"/>`).join('')}
+  <polygon points="40,60 40,80 330,210 250,210" fill="${wc}" opacity="${a(l.wash*.5)}"/><polygon points="560,60 560,80 270,210 350,210" fill="${wc}" opacity="${a(l.wash*.5)}"/>
+  <rect x="30" y="58" width="16" height="24" rx="3" fill="${l.wash?wc:'#3a3842'}"/><rect x="554" y="58" width="16" height="24" rx="3" fill="${l.wash?wc:'#3a3842'}"/>
+  <rect x="60" y="150" width="480" height="60" fill="#cfd3e0" opacity="${a(l.fog*.35)}"/><rect x="60" y="200" width="480" height="10" fill="#2b2833"/></svg>`},
+ stat(s){const l=this.lamps(s);return`<span>Bühne: ${l.bm>0?'hell':'dunkel'}</span><span>Decke: ${l.deck>0?l.deck+' %':'aus'}</span><span>Washs: ${l.wash?l.col:'dunkel'}</span><span>Cue: ${s.cue>=0?(s.cue+1)+' '+QCUES[s.cue][0]:'–'}</span>`}
+};
+const QSTORY={build:'Bandabend, Samstag 18 Uhr. Das Licht läuft heute über den Laptop mit QLC+. Die Regie: „Erst Einlass-Licht, wenn die Band rauskommt, auf ‚Weiter‘ – und mach die Decke halb an.“',
+ off:'23:00 Uhr, die Band ist fertig. Du fährst die Lichtanlage in der richtigen Reihenfolge herunter.',
+ out:'Am Nachmittag wurde der Laptop für eine Präsentation benutzt und QLC+ neu eingerichtet. Jetzt bleibt alles dunkel.',
+ run:'Jemand hat in der Pause in QLC+ „nur schnell“ einen Knopf verschoben.',
+ usb:'Beim Kabelaufräumen ist jemand am Laptop hängen geblieben.',
+ split:'Die Reinigungskräfte haben am Bühnenrand eine Steckdose gebraucht.',
+ bo:'Ein Schüler hat beim Warten am Laptop herumgetippt.',
+ col:'Die Regie: „Die Washs sind aus! Eben waren sie noch pink.“',
+ cue:'Die Band hat angefangen, aber das Licht steht noch auf Einlass.'};
+let PULT='el';try{PULT=localStorage.getItem('khg-trainer-lichtpult')==='qlc'?'qlc':'el'}catch(e){}
+
 function simRun(si){
- const my=++RUN;const S=si===7?LICHT:TON,phases=['build','off','fault','fault','fault'];
+ const my=++RUN;const Q=si===7&&PULT==='qlc',S=si===7?(Q?QLC:LICHT):TON,phases=['build','off','fault','fault','fault'];
  let pi=0,st,fault,used=[],hint=0,msg='',mc='',hard='',won=false;
  window.__sim={get st(){return st},get pi(){return pi},get hard(){return hard},get won(){return won},get fault(){return fault}};
  function start(){hint=0;msg='';mc='';hard='';won=false;const ph=phases[pi];
   st=S.init(ph!=='build');if(ph==='fault'){const left=S.faults.filter(f=>!used.includes(f[0]));fault=pick(left.length?left:S.faults);used.push(fault[0]);fault[2](st)}else fault=null;draw()}
  const goalText=()=>phases[pi]==='build'?S.goal:phases[pi]==='off'?'Die Veranstaltung ist vorbei. Schalte alles in der richtigen Reihenfolge aus.':`Störung ${pi-1} von 3: ${fault[1]} Finde den Fehler und behebe ihn.`;
  const labels=['Aufbauen','Ausschalten','Fehler 1','Fehler 2','Fehler 3'];
- const storyText=()=>{const T=STORY[si===7?'licht':'ton'],ph=phases[pi];return ph==='fault'?T[fault[0]]:T[ph]};
+ const storyText=()=>{const T=Q?QSTORY:STORY[si===7?'licht':'ton'],ph=phases[pi];return ph==='fault'?T[fault[0]]:T[ph]};
  function draw(){
   if(pi>=phases.length){stage.innerHTML=`<div class="head"><h2>${si+1} · ${esc(STEPS[si].t)}</h2></div><div class="done-box"><h3>Geschafft!</h3><p>Aufbauen, Ausschalten und drei Fehler – alles erledigt.</p><div class="row" style="justify-content:center">${si<STEPS.length-1?`<button class="btn" data-a="nextstep">Weiter zu Schritt ${si+2}</button>`:''}<button class="btn ghost" data-a="again">Nochmal üben</button></div></div>`;return}
   const ph=phases[pi];
   stage.innerHTML=`<div class="head"><h2>${si+1} · ${esc(STEPS[si].t)}</h2><div class="prog">${labels.map((l,i)=>`<i class="${i<pi?'on':''}" title="${l}"></i>`).join('')} <span>${labels[pi]}</span></div></div>
-  <p class="intro">${esc(STEPS[si].intro)}</p><details class="dia"><summary>Schaubild</summary>${DIAG[si===7?'licht':'ton']()}${si===8?DIAG.weiche():''}</details>
+  <p class="intro">${esc(STEPS[si].intro)}</p>${si===7?`<div class="pultsw" role="group" aria-label="Lichtpult wählen"><span>Pult:</span><button type="button" class="tog${Q?'':' on'}" data-a="pult" data-v="el" aria-pressed="${!Q}">ETC Element</button><button type="button" class="tog${Q?' on':''}" data-a="pult" data-v="qlc" aria-pressed="${Q}">QLC+ am Laptop</button></div>`:''}<details class="dia"><summary>Schaubild</summary>${DIAG[si===7?'licht':'ton']()}${si===8?DIAG.weiche():''}</details>
   <div class="simgrid"><div class="simL">${storyText()?`<div class="story"><b>Situation</b>${esc(storyText())}</div>`:''}<p class="goal">${esc(goalText())}</p>
   <div class="pic" id="pic">${S.pic(st)}</div><div class="stat" id="stat">${S.stat(st)}</div>
   ${hard?`<div class="hard"><strong>Fehler:</strong> ${esc(hard)}<div class="row"><button class="btn" data-a="restart">Diese Runde neu starten</button></div></div>`:''}
@@ -831,6 +910,7 @@ function simRun(si){
   if(a==='restart'){if(phases[pi]==='fault'){const f=fault;st=S.init(true);f[2](st);hint=0;msg='';mc='';hard='';won=false;draw()}else start();return}
   if(a==='hint'){const ph=phases[pi],list=ph==='off'?S.offChecks(st):S.checks(st);hint=Math.min(hint+1,3);
    msg=hint===1?'Folge dem Signal von der Quelle zum Ziel und prüfe zuerst das Einfachste: Strom, Schalter, Mute oder Blackout, Fader.':list.length?(hint===2?`Schau dir diesen Bereich genauer an: <strong>${esc(list[0][1])}</strong>.`:esc(list[0][2])):'Eigentlich müsste alles stimmen.';mc='info';draw();return}
+  if(a==='pult'){PULT=b.dataset.v==='qlc'?'qlc':'el';try{localStorage.setItem('khg-trainer-lichtpult',PULT)}catch(_){}open();return}
   if(hard||won)return;
   const r=S.act(st,a,b.dataset.v,phases[pi]);msg='';mc='';
   if(r&&r.hard){hard=r.hard;draw();return}if(r&&r.msg){msg=esc(r.msg);mc='bad'}
@@ -963,16 +1043,18 @@ window.__TS={TS,get state(){return ts}};
  box.addEventListener('input',e=>{if(e.target.id!=='lexQ')return;const q=lexNorm(e.target.value).trim().split(/\s+/).filter(Boolean);let n=0;box.querySelectorAll('.lexrow').forEach(r=>{const on=q.every(w=>r.dataset.s.includes(w));r.hidden=!on;if(on)n++});document.getElementById('lexN').textContent=q.length?(n?`${n} Treffer`:'Nichts gefunden – anderes Wort probieren (z. B. Kurzform wie „DI“ oder „XLR“).'):''});
  window.__REF={show};
 })();
-window.__T={lexFind,DIAG,STEPS,LICHT,TON,dmxTask,get P(){return P},get cur(){return cur}};
+window.__T={lexFind,DIAG,STEPS,LICHT,TON,QLC,dmxTask,get P(){return P},get cur(){return cur}};
 open();
 }
 </script>
 <script>(function(){function go(){var h=location.hash;
-if(h==='#fehler'){var p=document.getElementById('help');if(p&&p.hidden)document.getElementById('helpBtn').click();var b=document.querySelector('[data-hm=ts]');if(b)b.click();}
+if(h==='#fehler'){fehlerAn();}
 else if(h==='#regeln'){document.body.classList.add('nurref');var h1=document.querySelector('header h1');if(h1&&!h1.dataset.t){h1.dataset.t=h1.innerHTML;h1.innerHTML='Sicherheit <span>Technik-Team</span>'}var r=document.getElementById('ref');if(r){r.open=true;setTimeout(function(){if(window.__REF)window.__REF.show('regeln');scrollTo(0,0);},80);}}
-if(h!=='#regeln')nurAus();}
+if(h!=='#regeln')nurAus();if(h!=='#fehler')fehlerAus();}
+function fehlerAn(){var p=document.getElementById('help');if(p&&!p.hidden)document.getElementById('helpX').click();var b=document.querySelector('[data-hm=ts]');if(b)b.click();document.getElementById('fehlerSlot').appendChild(document.getElementById('tsBox'));document.getElementById('fehlerSeite').hidden=false;document.body.classList.add('nurfehler');var h1=document.querySelector('header h1');if(h1&&!h1.dataset.f){h1.dataset.f=h1.innerHTML;h1.innerHTML='Fehler finden <span>Technik-Team</span>'}scrollTo(0,0)}
+function fehlerAus(){if(!document.body.classList.contains('nurfehler'))return;document.body.classList.remove('nurfehler');document.getElementById('fehlerSeite').hidden=true;var lex=document.getElementById('lexBox');lex.parentNode.insertBefore(document.getElementById('tsBox'),lex);var h1=document.querySelector('header h1');if(h1&&h1.dataset.f){h1.innerHTML=h1.dataset.f;delete h1.dataset.f}}
 function nurAus(){document.body.classList.remove('nurref');var h1=document.querySelector('header h1');if(h1&&h1.dataset.t){h1.innerHTML=h1.dataset.t;delete h1.dataset.t}}
-addEventListener('hashchange',go);document.getElementById('helpX').addEventListener('click',function(){if(location.hash==='#fehler'){history.replaceState(null,'','trainer.html');if(window.__navMark)window.__navMark()}});document.getElementById('refBack').addEventListener('click',function(e){e.preventDefault();history.pushState(null,'','trainer.html');nurAus();document.getElementById('ref').open=false;scrollTo(0,0);if(window.__navMark)window.__navMark()});if(document.readyState!=='loading')setTimeout(go,50);else addEventListener('DOMContentLoaded',()=>setTimeout(go,50));
+addEventListener('hashchange',go);document.getElementById('helpX').addEventListener('click',function(){if(location.hash==='#fehler'){history.replaceState(null,'','trainer.html');if(window.__navMark)window.__navMark()}});document.getElementById('fehlerBack').addEventListener('click',function(e){e.preventDefault();history.pushState(null,'','trainer.html');fehlerAus();scrollTo(0,0);if(window.__navMark)window.__navMark()});document.getElementById('refBack').addEventListener('click',function(e){e.preventDefault();history.pushState(null,'','trainer.html');nurAus();document.getElementById('ref').open=false;scrollTo(0,0);if(window.__navMark)window.__navMark()});if(document.readyState!=='loading')setTimeout(go,50);else addEventListener('DOMContentLoaded',()=>setTimeout(go,50));
 document.querySelectorAll('.appnav a').forEach(function(a){a.addEventListener('click',function(){if(a.getAttribute('href')===('trainer.html'+location.hash)&&location.hash)setTimeout(go,0)})});})();</script>
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
