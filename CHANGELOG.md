@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-11.6
+**Neu: Kurzlinks und QR-Codes**
+- Jedes Tool, jede Jahrgangsseite und der Technik-Bereich haben einen festen Kurzlink `mathe-gra.github.io/tools/k/<code>/` (z. B. `k/9sm/` → Selbsttest Mitternachtsformel) und einen QR-Code als SVG.
+- Codes dauerhaft in `daten/kurzlinks.json`, werden für neue Tools beim Bauen automatisch vergeben und ändern sich nie.
+- Seite „Links & QR-Codes“ für Lehrkräfte unter `/k/` (nicht auf der Startseite verlinkt): Link kopieren, QR anzeigen und als SVG herunterladen.
+
 ## 2026-12-11.5
 **Neu: Mathe 9, II.5**
 - Selbsttest Mitternachtsformel (HTML): vier Level (a = 1; a ≠ 1 mit zwei, einer oder keiner Lösung; erst auf allgemeine Form bringen; **Level 4: Lösungen als Bruch oder mit Wurzel, auf zwei Nachkommastellen gerundet**), Schritte a, b, c → Diskriminante → Anzahl → Einsetzen → Lösungen, Hilfe, Lösungsweg (mit „≈“ bei nicht aufgehender Wurzel), Sterne/Serie, Graph mit Nullstellen. Geprüft: 320 Aufgaben automatisch durchgerechnet (Diskriminante und Nullstellen stimmen, Level 3 auch mit vertauschten Seiten, Level 4 mit gerundeten Eingaben), 5 Geräteprofile. Level 4 hier ergänzt – Datei bitte ins Fachprojekt zurückspielen.
