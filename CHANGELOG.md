@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-11.8
+**Tools: Rückweg und Teilen**
+- Jedes HTML-Tool bekommt beim Bauen ganz oben eine schmale Leiste im Textfluss (überdeckt nichts): „‹ Mathe …“ zurück zur Übersicht – nur wo das Tool selbst keinen Rücklink hat (9 Tools) – und „Teilen“ mit demselben Fenster wie auf den Karten (Kurzlink, QR, Kopieren, System-Teilen). Die Tool-Dateien im Fachprojekt bleiben unverändert.
+- GeoGebra-Seiten: Knopf „Teilen“ oben rechts.
+- Karten: Teilen-Knopf nur noch als Symbol (Tooltip „Teilen“), damit die Etikettenzeile am iPad nicht dreizeilig wird; auf den Jahrgangsseiten sitzt „Teilen“ rechts in der Zeile „Zeigen: Alle · Entdecken · Üben“.
+- Prüfung: Warnungen „kein Rückweg“ entfallen.
+
 ## 2026-12-11.7
 **Neu: Teilen-Knopf**
 - Auf jeder Karte (neben den Etiketten) und oben auf jeder Jahrgangsseite und der Startseite: Knopf „Teilen“ mit Symbol. Öffnet ein Fenster mit großem QR-Code (z. B. für den Beamer), dem Kurzlink, „Link kopieren“ und – wo das Gerät es anbietet (iPad/iPhone) – dem Teilen-Menü des Systems. Geteilt wird der feste Kurzlink, auf der Startseite `mathe-gra.github.io/tools`. Keine Verbindung zu fremden Diensten.
