@@ -77,6 +77,7 @@ noscript div{margin:12px;padding:14px 16px;border:2px solid #c82323;border-radiu
     <button type="button" data-l="1" aria-pressed="true">Level 1</button>
     <button type="button" data-l="2" aria-pressed="false">Level 2</button>
     <button type="button" data-l="3" aria-pressed="false">Level 3</button>
+    <button type="button" data-l="4" aria-pressed="false">Level 4</button>
   </div>
   <span class="stars" id="stars" aria-label="Sterne"></span>
 </div>
@@ -115,7 +116,7 @@ noscript div{margin:12px;padding:14px 16px;border:2px solid #c82323;border-radiu
         <span class="m lab" id="lx2"><i>x</i><sub>2</sub> =</span><input class="in" id="ix2" inputmode="decimal" autocomplete="off">
       </div>
     </div>
-    <p class="note">Brüche als 1/2 oder Dezimalzahl mit Komma. Enter = prüfen.</p>
+    <p class="note">Brüche als 1/2 oder Dezimalzahl mit Komma (bei Wurzeln auf zwei Nachkommastellen gerundet). Enter = prüfen.</p>
 
     <div class="bar" style="margin-top:6px">
       <button class="btn" type="button" id="check">Überprüfen</button>
@@ -144,7 +145,7 @@ var $=function(id){return document.getElementById(id)};
 var SQ='<svg class="s" viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 12.5 L3 11 L5.5 19.4 L10 0.75" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>';
 var F=function(n,d){return '<span class="fr"><span>'+n+'</span><span>'+d+'</span></span>'};
 var R=function(x){return '<span class="rt">'+SQ+'<span class="u">'+x+'</span></span>'};
-var lev=1,T=null,nSel=null,stat={r:0,n:0,s:0,b:0},stars={1:0,2:0,3:0},counted=false;
+var lev=1,T=null,nSel=null,stat={r:0,n:0,s:0,b:0},stars={1:0,2:0,3:0,4:0},counted=false;
 function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
 function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
 function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a||1}
@@ -164,6 +165,17 @@ function term(a,b,c){ // a x² + b x + c als HTML
 function gen(){
   var a,b,c,r1,r2,kind;
   if(lev===1){a=1;do{r1=ri(-6,6);r2=ri(-6,6)}while(r1===r2||(r1===0&&r2===0));b=-(r1+r2);c=r1*r2;
+  }else if(lev===4){
+    kind=pick(['bruch','bruch','wurzel','wurzel','wurzel','eine','keine']);
+    if(kind==='bruch'){ // a(x - p/q)(x - r) mit ganzen b, c: (q x - p)(x - r)·k
+      var q=pick([2,3,4]),pp,k=pick([1,1,-1]);do{pp=ri(-7,7)}while(pp===0||gcd(pp,q)!==1);
+      do{r1=ri(-5,5)}while(r1*q===pp);
+      a=k*q;b=k*(-q*r1-pp);c=k*pp*r1;
+    }else if(kind==='wurzel'){ // D > 0, aber keine Quadratzahl
+      var DD;do{a=pick([1,1,2,-1,3,-2]);b=ri(-8,8);c=ri(-9,9);DD=b*b-4*a*c}while(DD<=0||Math.abs(Math.round(Math.sqrt(DD))**2-DD)<1e-9||c===0);
+    }else if(kind==='eine'){var q2=pick([2,3]),p2;do{p2=ri(-7,7)}while(gcd(p2,q2)!==1);a=q2*q2*pick([1,-1]);b=-2*q2*p2*Math.sign(a);c=p2*p2*Math.sign(a);}
+    else{a=pick([1,2,-1,-2,3]);var dd=ri(-3,3),ee=ri(1,4)*(a>0?1:-1);b=-2*a*dd;c=a*dd*dd+ee}
+    if(Math.abs(b)>30||Math.abs(c)>40)return gen();
   }else{
     a=pick([2,3,-1,-2]);kind=pick(['zwei','zwei','eine','keine']);
     if(kind==='zwei'){do{r1=ri(-5,5);r2=ri(-5,5)}while(r1===r2);b=-a*(r1+r2);c=a*r1*r2}
@@ -202,7 +214,7 @@ function newTask(){
   [].forEach.call($('nb').children,function(b){b.setAttribute('aria-pressed','false');b.disabled=false});
   show(1);clearMarks();drawGraph(false);
   $('cL').checked=false;$('sol').classList.remove('show');renderHelp();
-  $('levinfo').textContent={1:'Level 1: a = 1, zwei ganzzahlige Lösungen',2:'Level 2: a ≠ 1, zwei, eine oder keine Lösung',3:'Level 3: erst auf die allgemeine Form bringen'}[lev];
+  $('levinfo').textContent={1:'Level 1: a = 1, zwei ganzzahlige Lösungen',2:'Level 2: a ≠ 1, zwei, eine oder keine Lösung',3:'Level 3: erst auf die allgemeine Form bringen',4:'Level 4: Lösungen als Bruch oder mit Wurzel – auf zwei Nachkommastellen runden'}[lev];
   $('s0').style.fontWeight=lev===3?'800':'600';
   $('check').disabled=false;
 }
@@ -215,7 +227,7 @@ function fertigMachen(){
   if(!counted){counted=true;stat.n++}
   if(!fehler){stat.r++;stat.s++;stat.b=Math.max(stat.b,stat.s);stars[lev]=Math.min(5,stars[lev]+1)}
   $('msg').className='msg ok';
-  $('msg').textContent=(fehler?'Geschafft – mit Korrektur. ':'Richtig! ')+(stars[lev]>=5&&lev<3?'Level geschafft – weiter mit Level '+(lev+1)+'.':'Weiter mit „Neue Aufgabe“.');
+  $('msg').textContent=(fehler?'Geschafft – mit Korrektur. ':'Richtig! ')+(stars[lev]>=5&&lev<4?'Level geschafft – weiter mit Level '+(lev+1)+'.':'Weiter mit „Neue Aufgabe“.');
   updScore();drawGraph(true);
 }
 function falsch(t){if(!fehler){fehler=true;stat.s=0;if(!counted){counted=true;stat.n++}updScore()}$('msg').className='msg no';$('msg').textContent=t}
@@ -266,8 +278,8 @@ function renderHelp(){
   L+='<span class="ha"><i>a</i> = '+fmt(a)+'</span>; <span class="hb"><i>b</i> = '+fmt(b)+'</span>; <span class="hc"><i>c</i> = '+fmt(c)+'</span></p>';
   L+='<p class="m" style="font-size:19px;margin:4px 0"><span class="hd"><i>D</i></span> = '+p(b)+'<sup>2</sup> − 4 · '+p(a)+' · '+p(c)+' = '+fmt(T.D)+'</p>';
   if(T.D<0)L+='<p style="margin:4px 0"><span class="m"><i>D</i> &lt; 0</span> ⇒ keine Lösung (Wurzel aus negativer Zahl).</p>';
-  else{L+='<p class="m" style="font-size:19px;margin:4px 0"><i>x</i><sub>1,2</sub> = '+F(fmt(-b)+' ± '+R(fmt(T.D)),'2 · '+p(a))+' = '+F(fmt(-b)+' ± '+fmt(Math.sqrt(T.D)),fmt(2*a))+'</p>';
-    L+='<p style="margin:4px 0">'+(T.D===0?'<span class="m"><i>D</i> = 0</span> ⇒ eine Lösung: <span class="m"><i>x</i> = '+fmt(T.roots[0])+'</span>':'<span class="m"><i>D</i> &gt; 0</span> ⇒ zwei Lösungen: <span class="m"><i>x</i><sub>1</sub> = '+fmt(T.roots[0])+'; <i>x</i><sub>2</sub> = '+fmt(T.roots[1])+'</span>')+'</p>'}
+  else{var sqOk=Math.abs(Math.sqrt(T.D)-Math.round(Math.sqrt(T.D)))<1e-9,eqs=sqOk?' = ':' ≈ ';L+='<p class="m" style="font-size:19px;margin:4px 0"><i>x</i><sub>1,2</sub> = '+F(fmt(-b)+' ± '+R(fmt(T.D)),'2 · '+p(a))+eqs+F(fmt(-b)+' ± '+fmt(Math.sqrt(T.D)),fmt(2*a))+'</p>';
+    L+='<p style="margin:4px 0">'+(T.D===0?'<span class="m"><i>D</i> = 0</span> ⇒ eine Lösung: <span class="m"><i>x</i> = '+fmt(T.roots[0])+'</span>':'<span class="m"><i>D</i> &gt; 0</span> ⇒ zwei Lösungen: <span class="m"><i>x</i><sub>1</sub>'+eqs+fmt(T.roots[0])+'; <i>x</i><sub>2</sub>'+eqs+fmt(T.roots[1])+'</span>')+'</p>'}
   $('sol').innerHTML=L;
 }
 function drawGraph(show){
@@ -296,7 +308,7 @@ function drawGraph(show){
 function setLev(l){lev=l;[].forEach.call(document.querySelectorAll('.seg button'),function(b){b.setAttribute('aria-pressed',String(+b.dataset.l===l))});updScore();newTask()}
 [].forEach.call(document.querySelectorAll('.seg button'),function(b){b.onclick=function(){setLev(+b.dataset.l)}});
 $('check').onclick=check;$('new').onclick=newTask;
-$('reset').onclick=function(){stat={r:0,n:0,s:0,b:0};stars={1:0,2:0,3:0};setLev(1)};
+$('reset').onclick=function(){stat={r:0,n:0,s:0,b:0};stars={1:0,2:0,3:0,4:0};setLev(1)};
 $('cH').onchange=function(){$('help').classList.toggle('show',this.checked)};
 $('cL').onchange=function(){$('sol').classList.toggle('show',this.checked);if(this.checked){if(!fertig){if(!fehler){fehler=true;stat.s=0}if(!counted){counted=true;stat.n++}updScore()}drawGraph(true)}else if(!fertig)drawGraph(false)};
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'){e.preventDefault();check()}});
