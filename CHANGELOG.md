@@ -2,6 +2,26 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-11.17
+**Mathe 9 – Selbsttest Mitternachtsformel**
+- Neues **Level 5**: Koeffizienten als Kommazahl (z. B. 0,1x² − 0,2x − 1,5 = 0) oder Bruch (gestapelt dargestellt), Lösungen ganz oder einfach.
+- **Erst vereinfachen erlaubt – in allen Leveln:** Wer die Gleichung vorher mit einer Zahl multipliziert oder durch einen gemeinsamen Teiler teilt (auch mit −1), gibt in Schritt ① die neuen a, b, c ein; Diskriminante und Einsetzen werden dann mit diesen Zahlen geprüft. Hilfe mit Tipp, Lösung zeigt den Weg „| · 10 ⇒ … | : 3 ⇒ …“ und daneben die Rechnung ohne Vereinfachen.
+- Prüfung von a, b, c, D und Einsetzen jetzt exakt (vorher Toleranz 0,01 – bei Kommazahlen zu grob). Brüche wie (½)² werden in der Lösung geklammert.
+- Geprüft: 200 Aufgaben aus allen fünf Leveln automatisch durchgespielt, dabei zufällig vereinfacht (· 2, · 10, · ½, · (−1)); 6 Geräteprofile.
+
+## 2026-12-11.16
+**Mathe 9 – Selbsttest Mitternachtsformel**
+- iPhone: Die Zahlentastatur hat kein Minuszeichen – negative a, b, c, D usw. ließen sich nicht eingeben. Unter dem aktiven Feld erscheint jetzt eine Tastenleiste: „−“ und ⌫ bei allen Feldern, „/“ bei den Lösungen, √ ( ) + zusätzlich bei Wurzel-Lösungen.
+
+**Technik-Team**
+- App-Symbol: Balken jetzt „TECHNIK TEAM“ statt „TECHNIK“.
+
+## 2026-12-11.15
+**Technik-Team: neues Logo**
+- App-Symbol (Home-Bildschirm iPhone/iPad/Android): Mischpult mit drei Reglern, auf den Knöpfen K – H – G (H pink), darunter „TECHNIK“ im pinken Balken, schwarzer Grund. Android-Variante mit Schutzrand.
+- Tab-Symbol (Favicon) passend dazu: drei Regler mit pinkem Mittelknopf und pinker Balken – ersetzt „KHG / TT“.
+- Vorlagen als SVG in `technik/icons/` (logo.svg, favicon.svg); alle Größen erzeugt `werkzeuge/technik_icons.py`. Schon installierte Home-Bildschirm-Symbole ändern sich erst nach erneutem „Zum Home-Bildschirm“.
+
 ## 2026-12-11.14
 **Mathe 10 – Formel-Trainer**
 - Altes iPhone SE (320 px): lief 20 px über den Rand (lange Formel `=ZÄHLENWENN(…)` auf einer Kachel, großer Titel). Formeln brechen jetzt um, Titel auf sehr schmalen Geräten kleiner. Jetzt ohne seitliches Scrollen von 320 bis 430 px Breite.

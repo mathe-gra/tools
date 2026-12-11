@@ -25,7 +25,7 @@ h1{font-size:26px;margin:4px 0 2px;color:var(--c)}
 @media(max-width:820px){.cols{grid-template-columns:1fr}}
 .box{background:#fff;border:1px solid #d5d9df;border-radius:14px;padding:12px 16px;margin:0 0 12px}
 .lev{color:var(--mut);font-size:14px;margin:0 0 4px}
-.eq{font-size:24px;margin:2px 0 4px}
+.eq{font-size:24px;margin:2px 0 4px;line-height:2}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px 0}
 .lab{min-width:30px}
 .step{font-size:14px;color:var(--mut);font-weight:600;margin:12px 0 0}
@@ -44,7 +44,7 @@ input.in.wa.no,input.in.wb.no,input.in.wc.no,input.in.wd.no{background:var(--nob
 input.in.wide{width:150px}
 .fw{display:inline-flex;flex-direction:column;align-items:center;gap:4px}.fw:has(.pv:empty){gap:0}
 .pv{font-size:21px;color:var(--ink);min-height:0}.pv:empty{display:none}.pv .ph{display:inline-block;min-width:.7em;border:1.5px dashed #9aa3ad;border-radius:3px;height:.95em;vertical-align:middle}
-.kb{display:none;flex-wrap:wrap;gap:6px;margin:4px 0 2px}.kb.on{display:flex}.kb button{min-width:46px;min-height:44px;border:2px solid #cfd4db;border-radius:10px;background:#fff;font:inherit;font-size:20px;font-weight:700;color:var(--ink);cursor:pointer;touch-action:manipulation}.kb button:active{background:#eef1f5}
+.kb{display:none;flex-wrap:wrap;gap:6px;margin:4px 0 2px}.kb.on{display:flex}.kb .kx,.kb .ki{display:none}.kb.x .kx,.kb.i .ki{display:inline-block}.kb button{min-width:46px;min-height:44px;border:2px solid #cfd4db;border-radius:10px;background:#fff;font:inherit;font-size:20px;font-weight:700;color:var(--ink);cursor:pointer;touch-action:manipulation}.kb button:active{background:#eef1f5}
 .res{display:none;font-size:20px;margin:12px 0 2px;color:var(--ok)}.res.on{display:block}
 .msg{min-height:26px;margin:10px 0 4px;font-weight:600}
 .msg.ok{color:var(--ok)}.msg.no{color:var(--no)}
@@ -83,6 +83,7 @@ noscript div{margin:12px;padding:14px 16px;border:2px solid #c82323;border-radiu
     <button type="button" data-l="2" aria-pressed="false">Level 2</button>
     <button type="button" data-l="3" aria-pressed="false">Level 3</button>
     <button type="button" data-l="4" aria-pressed="false">Level 4</button>
+    <button type="button" data-l="5" aria-pressed="false">Level 5</button>
   </div>
   <span class="stars" id="stars" aria-label="Sterne"></span>
 </div>
@@ -121,7 +122,7 @@ noscript div{margin:12px;padding:14px 16px;border:2px solid #c82323;border-radiu
         <span class="m lab" id="lx2"><i>x</i><sub>2</sub> =</span><span class="fw"><input class="in" id="ix2" inputmode="decimal" autocomplete="off" aria-describedby="pv2"><span class="pv m" id="pv2" aria-live="polite"></span></span>
       </div>
       <div class="kb" id="kb" role="group" aria-label="Eingabehilfe">
-        <button type="button" data-ins="√" aria-label="Wurzelzeichen">√</button><button type="button" data-ins="(">(</button><button type="button" data-ins=")">)</button><button type="button" data-ins="/" aria-label="Bruchstrich">/</button><button type="button" data-ins="+">+</button><button type="button" data-ins="−" aria-label="minus">−</button><button type="button" data-del="1" aria-label="Zeichen löschen">⌫</button>
+        <button type="button" data-ins="−" aria-label="minus">−</button><button type="button" class="kx" data-ins="/" aria-label="Bruchstrich">/</button><button type="button" class="ki" data-ins="√" aria-label="Wurzelzeichen">√</button><button type="button" class="ki" data-ins="(">(</button><button type="button" class="ki" data-ins=")">)</button><button type="button" class="ki" data-ins="+">+</button><button type="button" data-del="1" aria-label="Zeichen löschen">⌫</button>
       </div>
       <p class="note" id="xnote">Brüche als 1/2 oder Dezimalzahl mit Komma. Enter = prüfen.</p>
     </div>
@@ -154,19 +155,24 @@ var $=function(id){return document.getElementById(id)};
 var SQ='<svg class="s" viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 12.5 L3 11 L5.5 19.4 L10 0.75" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>';
 var F=function(n,d){return '<span class="fr"><span>'+n+'</span><span>'+d+'</span></span>'};
 var R=function(x){return '<span class="rt">'+SQ+'<span class="u">'+x+'</span></span>'};
-var lev=1,T=null,nSel=null,stat={r:0,n:0,s:0,b:0},stars={1:0,2:0,3:0,4:0},counted=false;
+var lev=1,T=null,nSel=null,stat={r:0,n:0,s:0,b:0},stars={1:0,2:0,3:0,4:0,5:0},counted=false;
 function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
 function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
 function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a||1}
 function fmt(v){ // Zahl schön: ganz, Bruch oder Dezimal
-  if(Math.abs(v-Math.round(v))<1e-9)return String(Math.round(v)).replace('-','−');
-  for(var q=2;q<=12;q++){var p=v*q;if(Math.abs(p-Math.round(p))<1e-9){var P=Math.round(p),g=gcd(P,q);return (P<0?'−':'')+Math.abs(P/g)+'/'+(q/g)}}
+  if(Math.abs(v-Math.round(v))<1e-7)return String(Math.round(v)).replace('-','−');
+  for(var q=2;q<=12;q++){var p=v*q;if(Math.abs(p-Math.round(p))<1e-7){var P=Math.round(p),g=gcd(P,q);return (P<0?'−':'')+Math.abs(P/g)+'/'+(q/g)}}
   return v.toFixed(2).replace('.',',').replace('-','−');
 }
-function term(a,b,c){ // a x² + b x + c als HTML
+function dez(v){var t=(+v.toFixed(4)).toString().replace('.',',');return t.replace('-','−')}
+function zf(v,d){if(!d)return fmt(v);if(d==='dez')return dez(v);var f=fmt(v);if(f.indexOf('/')<0)return f;var m=f.match(/^(−?)(\d+)\/(\d+)$/);return m[1]+F(m[2],m[3])}
+function vereinf(a,b,c){var q=1;for(;q<=120;q++){if([a,b,c].every(function(v){return Math.abs(v*q-Math.round(v*q))<1e-7}))break}
+  if(q>120)return null;var A=Math.round(a*q),B=Math.round(b*q),C=Math.round(c*q),g=gcd(gcd(A,B),C)*(A<0?-1:1);
+  var f=q/g;return Math.abs(f-1)<1e-12?null:{q:q,g:g,A:A,B:B,C:C,a:A/g,b:B/g,c:C/g}}
+function term(a,b,c,d){ // a x² + b x + c als HTML
   var s='',first=true;
   function part(k,v){if(k===0)return;var sg=k<0?'−':'+',ab=Math.abs(k);
-    var co=(v&&ab===1)?'':fmt(ab);
+    var co=(v&&ab===1)?'':zf(ab,d);
     if(first){s+=(k<0?'−':'')+co+v;first=false}else s+=' '+sg+' '+co+v}
   part(a,'<i>x</i><sup>2</sup>');part(b,'<i>x</i>');part(c,'');
   return first?'0':s;
@@ -174,6 +180,18 @@ function term(a,b,c){ // a x² + b x + c als HTML
 function gen(){
   var a,b,c,r1,r2,kind;
   if(lev===1){a=1;do{r1=ri(-6,6);r2=ri(-6,6)}while(r1===r2||(r1===0&&r2===0));b=-(r1+r2);c=r1*r2;
+  }else if(lev===5){ // ganzzahlige Grundgleichung mit Faktor m (Dezimalzahl oder Bruch) – erst vereinfachen lohnt sich
+    var mode=pick(['dez','dez','bruch']),m=mode==='dez'?pick([0.5,0.1,0.2,1.5,0.5]):pick([1/2,1/3,2/3,1/4]);
+    var a0=pick([1,2,-1,-2,3]),k5=pick(['zwei','zwei','eine','keine']),b0,c0;
+    if(k5==='zwei'){do{r1=ri(-5,5);r2=ri(-5,5)}while(r1===r2);b0=-a0*(r1+r2);c0=a0*r1*r2}
+    else if(k5==='eine'){r1=ri(-4,4);b0=-2*a0*r1;c0=a0*r1*r1}
+    else{var d5=ri(-3,3),e5=ri(1,4)*(a0>0?1:-1);b0=-2*a0*d5;c0=a0*d5*d5+e5}
+    if(Math.abs(b0)>20||Math.abs(c0)>30||(b0===0&&c0===0))return gen();
+    if([a0,b0,c0].every(function(v){return Math.abs(v*m-Math.round(v*m))<1e-9}))return gen(); // mindestens eine Kommazahl/ein Bruch
+    var r6=function(v){return Math.round(v*1e9)/1e9};
+    var t5={a:r6(a0*m),b:r6(b0*m),c:r6(c0*m),D:r6(m*m*(b0*b0-4*a0*c0)),mode:mode};
+    var D0=b0*b0-4*a0*c0;t5.roots=D0<0?[]:(D0===0?[-b0/(2*a0)]:[(-b0-Math.sqrt(D0))/(2*a0),(-b0+Math.sqrt(D0))/(2*a0)].sort(function(p,q){return p-q}));
+    t5.html=term(t5.a,t5.b,t5.c,mode)+' = 0';return t5;
   }else if(lev===4){
     kind=pick(['bruch','bruch','wurzel','wurzel','wurzel','eine','keine']);
     if(kind==='bruch'){ // a(x - p/q)(x - r) mit ganzen b, c: (q x - p)(x - r)·k
@@ -241,13 +259,15 @@ function texPV(src){ // Eingabe als Formel anzeigen: a/b als Bruch, √ über Za
   return out(v);
 }
 function updPV(id){var v=$(id).value,pv=$('pv'+id.slice(-1));pv.innerHTML=/[√\/(]|sqrt|wurzel/i.test(v)?texPV(v):''}
+var ex=function(x,y){return x!==null&&!isNaN(x)&&Math.abs(x-y)<1e-6*Math.max(1,Math.abs(y))};
 var near=function(x,y){return x!==null&&!isNaN(x)&&Math.abs(x-y)<0.011};
 function mark(el,ok){el.classList.remove('ok','no');if(ok!==null)el.classList.add(ok?'ok':'no')}
 function clearMarks(){['ia','ib','ic','iD','iNb','iND','iDen','ix1','ix2'].forEach(function(i){mark($(i),null)});$('nb').classList.remove('ok','no');$('msg').textContent='';$('msg').className='msg'}
-var step=1,sgn=1,fehler=false,fertig=false;
+var step=1,sgn=1,fehler=false,fertig=false,lastIn='ix1';
 var IDS=['ia','ib','ic','iD','iNb','iND','iDen','ix1','ix2'];
 function showDone(k){for(var n=1;n<=5;n++){var e=$('st'+n);e.classList.toggle('on',n<=k);e.classList.toggle('done',n<=k)}}
-function irr(){return T.D>0&&Math.abs(Math.sqrt(T.D)-Math.round(Math.sqrt(T.D)))>1e-9}
+function isRat(v){for(var q=1;q<=120;q++)if(Math.abs(v*q-Math.round(v*q))<1e-7)return true;return false}
+function irr(){return T.D>0&&!isRat(Math.sqrt(T.D))}
 function show(k){for(var n=1;n<=5;n++){var e=$('st'+n);e.classList.toggle('on',n<=k);e.classList.toggle('done',n<k)}}
 function newTask(){
   T=gen();counted=false;nSel=null;step=1;sgn=1;fehler=false;fertig=false;
@@ -257,13 +277,13 @@ function newTask(){
   show(1);clearMarks();drawGraph(false);
   $('lx1').innerHTML='<i>x</i><sub>1</sub> =';$('lx2').style.display=$('ix2').style.display='';$('kb').classList.remove('on');$('ix1').classList.remove('wide');$('ix2').classList.remove('wide');$('res').classList.remove('on');$('pv1').innerHTML=$('pv2').innerHTML='';$('res').innerHTML='';
   $('cL').checked=false;$('sol').classList.remove('show');renderHelp();
-  $('levinfo').textContent={1:'Level 1: a = 1, zwei ganzzahlige Lösungen',2:'Level 2: a ≠ 1, zwei, eine oder keine Lösung',3:'Level 3: erst auf die allgemeine Form bringen',4:'Level 4: Lösungen als Bruch oder mit Wurzel – exakt mit √ oder auf zwei Nachkommastellen gerundet'}[lev];
-  $('s0').style.fontWeight=lev===3?'800':'600';
+  $('levinfo').textContent={1:'Level 1: a = 1, zwei ganzzahlige Lösungen',2:'Level 2: a ≠ 1, zwei, eine oder keine Lösung',3:'Level 3: erst auf die allgemeine Form bringen',4:'Level 4: Lösungen als Bruch oder mit Wurzel – exakt mit √ oder auf zwei Nachkommastellen gerundet',5:'Level 5: Koeffizienten als Dezimalzahl oder Bruch – Tipp: erst mit 10 bzw. dem Nenner multiplizieren'}[lev];
+  $('s0').style.fontWeight=(lev===3||lev===5)?'800':'600';
   $('check').disabled=false;
 }
 function setN(n){if(step!==3)return;nSel=n;[].forEach.call($('nb').children,function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===n))});$('nb').classList.remove('ok','no')}
 $('nb').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setN(+b.dataset.n)});
-function lock(ids){ids.forEach(function(i){$(i).disabled=true})}
+function lock(ids){ids.forEach(function(i){$(i).disabled=true});if(ids.indexOf(lastIn)>=0)$('kb').classList.remove('on')}
 function weiter(k){step=k;show(k);var f={2:'iD',4:'iNb',5:'ix1'}[k];if(f)setTimeout(function(){$(f).focus()},50)}
 function fertigMachen(){
   fertig=true;var nR=T.roots.length;showDone(nR===0?3:5);$('check').disabled=true;$('kb').classList.remove('on');
@@ -273,7 +293,7 @@ function fertigMachen(){
   if(!counted){counted=true;stat.n++}
   if(!fehler){stat.r++;stat.s++;stat.b=Math.max(stat.b,stat.s);stars[lev]=Math.min(5,stars[lev]+1)}
   $('msg').className='msg ok';
-  $('msg').textContent=(fehler?'Geschafft – mit Korrektur. ':'Richtig! ')+(stars[lev]>=5&&lev<4?'Level geschafft – weiter mit Level '+(lev+1)+'.':'Weiter mit „Neue Aufgabe“.');
+  $('msg').textContent=(fehler?'Geschafft – mit Korrektur. ':'Richtig! ')+(stars[lev]>=5&&lev<5?'Level geschafft – weiter mit Level '+(lev+1)+'.':'Weiter mit „Neue Aufgabe“.');
   updScore();drawGraph(true);
 }
 function falsch(t){if(!fehler){fehler=true;stat.s=0;if(!counted){counted=true;stat.n++}updScore()}$('msg').className='msg no';$('msg').textContent=t}
@@ -282,12 +302,12 @@ function check(){
   $('msg').textContent='';$('msg').className='msg';
   if(step===1){
     var a=parse($('ia').value),b=parse($('ib').value),c=parse($('ic').value);
-    sgn=(lev===3&&a!==null&&near(a,-T.a))?-1:1;
-    var oA=near(a,sgn*T.a),oB=near(b,sgn*T.b),oC=near(c,sgn*T.c);
+    sgn=1;if(a!==null&&!isNaN(a)&&a!==0&&ex(b,a/T.a*T.b)&&ex(c,a/T.a*T.c))sgn=a/T.a; // Gleichung vorher geteilt oder vervielfacht: ok, weiter mit diesen Zahlen
+    var oA=ex(a,sgn*T.a),oB=ex(b,sgn*T.b),oC=ex(c,sgn*T.c);
     mark($('ia'),oA);mark($('ib'),oB);mark($('ic'),oC);
-    if(oA&&oB&&oC){lock(['ia','ib','ic']);weiter(2)}else falsch(lev===3?'a, b, c prüfen – erst alles auf eine Seite bringen, sodass rechts 0 steht.':'a, b, c prüfen – Vorzeichen mitnehmen!');
+    if(oA&&oB&&oC){lock(['ia','ib','ic']);weiter(2)}else falsch(lev===5?'a, b, c prüfen – Komma und Vorzeichen mitnehmen. Tipp: erst die Gleichung mit 10 (bzw. dem Nenner) multiplizieren, dann sind a, b, c ganze Zahlen – alle drei mit derselben Zahl!':lev===3?'a, b, c prüfen – erst alles auf eine Seite bringen, sodass rechts 0 steht.':'a, b, c prüfen – Vorzeichen mitnehmen!');
   }else if(step===2){
-    var D=parse($('iD').value),oD=near(D,T.D);mark($('iD'),oD);
+    var D=parse($('iD').value),oD=ex(D,sgn*sgn*T.D);mark($('iD'),oD);
     if(oD){lock(['iD']);weiter(3)}else falsch('D prüfen: b² − 4ac, Klammern bei negativen Zahlen setzen.');
   }else if(step===3){
     var n=T.roots.length;if(nSel===null){$('msg').className='msg no';$('msg').textContent='Wähle die Anzahl der Lösungen.';return}
@@ -297,11 +317,11 @@ function check(){
     if(n===0)fertigMachen();else weiter(4);
   }else if(step===4){
     var nb=parse($('iNb').value),nd=parse($('iND').value),dn=parse($('iDen').value);
-    var o1=near(nb,-sgn*T.b),o2=near(nd,T.D),o3=near(dn,2*sgn*T.a);
+    var o1=ex(nb,-sgn*T.b),o2=ex(nd,sgn*sgn*T.D),o3=ex(dn,2*sgn*T.a);
     mark($('iNb'),o1);mark($('iND'),o2);mark($('iDen'),o3);
     if(o1&&o2&&o3){lock(['iNb','iND','iDen']);
       var n2=T.roots.length;$('lx2').style.display=$('ix2').style.display=n2===2?'':'none';$('lx1').innerHTML=n2===1?'<i>x</i> =':'<i>x</i><sub>1</sub> =';
-      $('kb').classList.toggle('on',irr());$('ix1').classList.toggle('wide',irr());$('ix2').classList.toggle('wide',irr());$('xnote').innerHTML=irr()?'Mit der Eingabehilfe exakt, z. B. (3+√5)/2 oder 1−√2, oder auf zwei Nachkommastellen gerundet, z. B. 2,62. Enter = prüfen.':'Brüche als 1/2 oder Dezimalzahl mit Komma. Enter = prüfen.';weiter(5)}
+      $('ix1').classList.toggle('wide',irr());$('ix2').classList.toggle('wide',irr());$('xnote').innerHTML=irr()?'Mit der Eingabehilfe exakt, z. B. (3+√5)/2 oder 1−√2, oder auf zwei Nachkommastellen gerundet, z. B. 2,62. Enter = prüfen.':'Brüche als 1/2 oder Dezimalzahl mit Komma. Enter = prüfen.';weiter(5)}
     else falsch('Einsetzen prüfen: oben −b und D, unten 2a – jeweils als Zahl.');
   }else if(step===5){
     var n3=T.roots.length,ok;
@@ -318,14 +338,19 @@ function renderHelp(){
   var A='<span class="ha"><i>a</i></span>',B='<span class="hb"><i>b</i></span>',C='<span class="hc"><i>c</i></span>';
   $('help').innerHTML='<p style="font-size:21px;margin:4px 0"><span class="m"><i>x</i><sub>1,2</sub> = '+F('−'+B+' ± '+R(B+'<sup>2</sup> − 4'+A+C),'2'+A)+'</span></p>'+
    '<p class="note" style="margin:4px 0">Erst alles auf eine Seite bringen, sodass rechts 0 steht. Vorzeichen mitnehmen: Klammern setzen, z. B. (−3)<sup>2</sup>.</p>'+
+   '<p class="note" style="margin:4px 0">Vereinfachen erlaubt: Haben alle Zahlen einen gemeinsamen Teiler, darfst du die Gleichung vorher teilen (z. B. 2<i>x</i><sup>2</sup> + 4<i>x</i> − 6 = 0 | : 2). Bei Kommazahlen oder Brüchen mit 10 bzw. dem Nenner multiplizieren. Dann mit den neuen <i>a</i>, <i>b</i>, <i>c</i> weiterrechnen.</p>'+
    '<p class="note" style="margin:4px 0"><span class="m"><span class="hd"><i>D</i></span> &gt; 0</span>: zwei, <span class="m"><span class="hd"><i>D</i></span> = 0</span>: eine, <span class="m"><span class="hd"><i>D</i></span> &lt; 0</span>: keine Lösung.</p>';
-  var a=T.a,b=T.b,c=T.c,p=function(v){return v<0?'('+fmt(v)+')':fmt(v)};
+  var a=T.a,b=T.b,c=T.c,fm=function(v){return zf(v,T.mode)},p=function(v){var t=fm(v);return (v<0||t.indexOf('class="fr"')>=0)?'('+t+')':t};
   var L='<p class="m" style="font-size:19px;margin:4px 0">';
   if(lev===3)L+='Allgemeine Form: '+term(a,b,c)+' = 0<br>';
-  L+='<span class="ha"><i>a</i> = '+fmt(a)+'</span>; <span class="hb"><i>b</i> = '+fmt(b)+'</span>; <span class="hc"><i>c</i> = '+fmt(c)+'</span></p>';
-  L+='<p class="m" style="font-size:19px;margin:4px 0"><span class="hd"><i>D</i></span> = '+p(b)+'<sup>2</sup> − 4 · '+p(a)+' · '+p(c)+' = '+fmt(T.D)+'</p>';
+  var V=vereinf(a,b,c);if(V){L+='Vereinfachen (geht auch ohne):<br>'+term(a,b,c,T.mode)+' = 0';
+    if(V.q>1)L+=' &nbsp;| · '+V.q+'<br>⇒ '+term(V.A,V.B,V.C)+' = 0';
+    if(V.g!==1)L+=' &nbsp;| : '+(V.g<0?'('+fmt(V.g)+')':fmt(V.g))+'<br>⇒ '+term(V.a,V.b,V.c)+' = 0';
+    L+='<br><span style="font-family:inherit;font-size:15px">Mit den neuen Zahlen weiterrechnen ist genauso richtig. Ohne Vereinfachen:</span><br>'}
+  L+='<span class="ha"><i>a</i> = '+fm(a)+'</span>; <span class="hb"><i>b</i> = '+fm(b)+'</span>; <span class="hc"><i>c</i> = '+fm(c)+'</span></p>';
+  L+='<p class="m" style="font-size:19px;margin:4px 0"><span class="hd"><i>D</i></span> = '+p(b)+'<sup>2</sup> − 4 · '+p(a)+' · '+p(c)+' = '+fm(T.D)+'</p>';
   if(T.D<0)L+='<p style="margin:4px 0"><span class="m"><i>D</i> &lt; 0</span> ⇒ keine Lösung (Wurzel aus negativer Zahl).</p>';
-  else{var sqOk=Math.abs(Math.sqrt(T.D)-Math.round(Math.sqrt(T.D)))<1e-9,eqs=sqOk?' = ':' ≈ ';L+='<p class="m" style="font-size:19px;margin:4px 0"><i>x</i><sub>1,2</sub> = '+F(fmt(-b)+' ± '+R(fmt(T.D)),'2 · '+p(a))+eqs+F(fmt(-b)+' ± '+fmt(Math.sqrt(T.D)),fmt(2*a))+'</p>';
+  else{var sqOk=isRat(Math.sqrt(T.D)),eqs=sqOk?' = ':' ≈ ';L+='<p class="m" style="font-size:19px;margin:4px 0"><i>x</i><sub>1,2</sub> = '+F(fm(-b)+' ± '+R(fm(T.D)),'2 · '+p(a))+eqs+F(fm(-b)+' ± '+fm(Math.sqrt(T.D)),fm(2*a))+'</p>';
     L+='<p style="margin:4px 0">'+(T.D===0?'<span class="m"><i>D</i> = 0</span> ⇒ eine Lösung: <span class="m"><i>x</i> = '+fmt(T.roots[0])+'</span>':'<span class="m"><i>D</i> &gt; 0</span> ⇒ zwei Lösungen: <span class="m"><i>x</i><sub>1</sub>'+eqs+fmt(T.roots[0])+'; <i>x</i><sub>2</sub>'+eqs+fmt(T.roots[1])+'</span>')+'</p>'}
   $('sol').innerHTML=L;
 }
@@ -355,19 +380,21 @@ function drawGraph(show){
 function setLev(l){lev=l;[].forEach.call(document.querySelectorAll('.seg button'),function(b){b.setAttribute('aria-pressed',String(+b.dataset.l===l))});updScore();newTask()}
 [].forEach.call(document.querySelectorAll('.seg button'),function(b){b.onclick=function(){setLev(+b.dataset.l)}});
 $('check').onclick=check;$('new').onclick=newTask;
-$('reset').onclick=function(){stat={r:0,n:0,s:0,b:0};stars={1:0,2:0,3:0,4:0};setLev(1)};
+$('reset').onclick=function(){stat={r:0,n:0,s:0,b:0};stars={1:0,2:0,3:0,4:0,5:0};setLev(1)};
 $('cH').onchange=function(){$('help').classList.toggle('show',this.checked)};
 $('cL').onchange=function(){$('sol').classList.toggle('show',this.checked);if(this.checked){if(!fertig){if(!fehler){fehler=true;stat.s=0}if(!counted){counted=true;stat.n++}updScore()}drawGraph(true)}else if(!fertig)drawGraph(false)};
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'){e.preventDefault();check()}});
 ['ia','ib','ic','iD','iNb','iND','iDen','ix1','ix2'].forEach(function(i){$(i).addEventListener('input',function(){mark($(i),null)})});
 ['ix1','ix2'].forEach(function(i){$(i).addEventListener('input',function(){updPV(i)})});
-var lastIn='ix1';['ix1','ix2'].forEach(function(i){$(i).addEventListener('focus',function(){lastIn=i})});
+// Eingabehilfe unter dem aktiven Feld: „−“ immer (fehlt auf der iPhone-Zahlentastatur), „/“ bei den Lösungen, √ ( ) + bei Wurzel-Lösungen
+IDS.forEach(function(i){$(i).addEventListener('focus',function(){lastIn=i;var kb=$('kb'),x=(i==='ix1'||i==='ix2');
+  $(i).closest('.row').insertAdjacentElement('afterend',kb);kb.classList.add('on');kb.classList.toggle('x',x);kb.classList.toggle('i',x&&irr())})});
 $('kb').addEventListener('pointerdown',function(e){if(e.target.closest('button'))e.preventDefault()});
 $('kb').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var el=$(lastIn);if(el.disabled||el.style.display==='none')el=$('ix1');if(el.disabled)return;
   var st=el.selectionStart==null?el.value.length:el.selectionStart,en=el.selectionEnd==null?st:el.selectionEnd;
   if(b.dataset.del){if(st===en&&st>0)st--;el.value=el.value.slice(0,st)+el.value.slice(en);en=st}
   else{var t=b.dataset.ins;el.value=el.value.slice(0,st)+t+el.value.slice(en);st=en=st+t.length}
-  mark(el,null);updPV(el.id);el.focus();try{el.setSelectionRange(st,en)}catch(_){}});
+  mark(el,null);if(/^ix/.test(el.id))updPV(el.id);el.focus();try{el.setSelectionRange(st,en)}catch(_){}});
 setLev(1);
 </script>
 <div id="shbox" role="dialog" aria-modal="true" aria-labelledby="shT" hidden><div class="shc"><button type="button" class="shx" aria-label="Schließen">✕</button><h2 id="shT"></h2><p class="shs">Diesen Link oder QR-Code weitergeben.</p><img id="shQ" alt="QR-Code" width="220" height="220"><p class="shl" id="shL"></p><div class="shb"><button type="button" id="shC">Link kopieren</button><button type="button" id="shN" hidden>Teilen …</button></div><p class="shm" id="shM" role="status"></p></div></div>
