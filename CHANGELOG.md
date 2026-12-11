@@ -2,6 +2,14 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-11.18
+**Neu: Mathe 9, II.5 – Selbsttest Lösungsstrategie**
+- Erst die passende Strategie wählen, dann lösen: x ausklammern (c = 0), nach x² auflösen (b = 0), Satz vom Nullprodukt (Produkt = 0 steht da), Mitternachtsformel (geht immer). Je nach Strategie erscheinen die passenden Felder (Klammer, x² = …, a/b/c und D, Anzahl, Lösungen).
+- Jede richtige Strategie zählt; wer einen Umweg nimmt (z. B. Mitternachtsformel bei c = 0), bekommt „Geht – schneller wäre …“ und keinen Stern. Falsche Strategie (z. B. Ausklammern bei c ≠ 0) mit Begründung.
+- Level 1 Sonderfälle · Level 2 gemischt mit allgemeinen Gleichungen · Level 3 erst vereinfachen (gemeinsamer Faktor, Kommazahlen; Vereinfachen überall erlaubt) · ★ Zusatz Satz von Vieta (normierte Gleichungen, ganzzahlige Lösungen; als „nicht im Lehrplan der 9. Klasse“ gekennzeichnet).
+- Hilfe mit Übersicht „Welche Strategie wann?“, Lösung mit schnellstem Weg, Graph mit Nullstellen, Eingabetasten (− / √ …) und Formelanzeige wie im Selbsttest Mitternachtsformel.
+- Geprüft: 160 Aufgaben aus allen Leveln mit zufälliger (gültiger) Strategie automatisch gelöst, falsche Strategien, 6 Geräteprofile inkl. iPhone SE.
+
 ## 2026-12-11.17
 **Mathe 9 – Selbsttest Mitternachtsformel**
 - Neues **Level 5**: Koeffizienten als Kommazahl (z. B. 0,1x² − 0,2x − 1,5 = 0) oder Bruch (gestapelt dargestellt), Lösungen ganz oder einfach.
