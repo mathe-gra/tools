@@ -7,6 +7,7 @@ Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELE
 - Jedes HTML-Tool bekommt beim Bauen ganz oben eine schmale Leiste im Textfluss (überdeckt nichts): „‹ Mathe …“ zurück zur Übersicht – nur wo das Tool selbst keinen Rücklink hat (9 Tools) – und „Teilen“ mit demselben Fenster wie auf den Karten (Kurzlink, QR, Kopieren, System-Teilen). Die Tool-Dateien im Fachprojekt bleiben unverändert.
 - GeoGebra-Seiten: Knopf „Teilen“ oben rechts.
 - Karten: Teilen-Knopf nur noch als Symbol (Tooltip „Teilen“), damit die Etikettenzeile am iPad nicht dreizeilig wird; auf den Jahrgangsseiten sitzt „Teilen“ rechts in der Zeile „Zeigen: Alle · Entdecken · Üben“.
+- GeoGebra-Selbsttests Mathe 9: Zurücksetzen-Pfeil oben rechts im Applet ausgeblendet (verwechselbar mit „Teilen“, löschte ohne Rückfrage den Fortschritt); der Knopf „Neustart“ im Selbsttest bleibt.
 - Prüfung: Warnungen „kein Rückweg“ entfallen.
 
 ## 2026-12-11.7
