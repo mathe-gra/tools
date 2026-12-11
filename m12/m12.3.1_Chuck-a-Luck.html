@@ -165,8 +165,8 @@ const BETS=[
  {id:'under',...sumBet('Niedrig (3–10)','Summe < 11: +1 €. Bei drei gleichen Zahlen verloren.',s=>s<11),small:'Summe < 11'},
  {id:'even',...sumBet('Gerade','Summe gerade: +1 €. Bei drei gleichen Zahlen verloren.',s=>s%2===0),small:'Summe gerade'},
  {id:'odd',...sumBet('Ungerade','Summe ungerade: +1 €. Bei drei gleichen Zahlen verloren.',s=>s%2===1),small:'Summe ungerade'},
- {id:'lo',...sumBet('5 bis 8','Summe 5, 6, 7 oder 8: +1 €. Bei drei gleichen Zahlen verloren.',s=>s>=5&&s<=8),small:'Summe 5–8'},
- {id:'hi',...sumBet('13 bis 16','Summe 13, 14, 15 oder 16: +1 €. Bei drei gleichen Zahlen verloren.',s=>s>=13&&s<=16),small:'Summe 13–16'}];
+ {id:'lo',...sumBet('5 bis 8 · Vergleichswette','Vergleichswette, bewusst ungünstig: Summe 5, 6, 7 oder 8 zahlt nur +1 €, obwohl sie selten ist (51 von 216 Würfen). Bei drei gleichen Zahlen verloren. Erwartungswert −19/36 € ≈ −0,53 € – vergleichen Sie mit „Niedrig (3–10)“.',s=>s>=5&&s<=8),small:'Summe 5–8 · ungünstig'},
+ {id:'hi',...sumBet('13 bis 16 · Vergleichswette','Vergleichswette, bewusst ungünstig: Summe 13, 14, 15 oder 16 zahlt nur +1 €, obwohl sie selten ist (51 von 216 Würfen). Bei drei gleichen Zahlen verloren. Erwartungswert −19/36 € ≈ −0,53 € – vergleichen Sie mit „Hoch (11–18)“.',s=>s>=13&&s<=16),small:'Summe 13–16 · ungünstig'}];
 const ALL=[];for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)for(let c=1;c<=6;c++)ALL.push([a,b,c]);
 function theory(bet,k){const m=new Map();for(const d of ALL){const g=bet.g(d,k);m.set(g,(m.get(g)||0)+1)}return [...m].sort((a,b)=>a[0]-b[0])}
 let bet=BETS[0],num=6,st;
@@ -293,8 +293,8 @@ function draw(ew){const s=$('chart'),W=s.clientWidth,H=s.clientHeight;if(!W)retu
 const FIELDS=[
  ['under',0,'Niedrig 3 bis 10',[[261,18],[190,89],[144,142],[144,146],[207,194],[255,223],[297,243],[340,156],[365,95],[314,64]]],
  ['over',0,'Hoch 11 bis 18',[[873,18],[829,58],[777,91],[815,179],[847,241],[932,196],[997,148],[934,77]]],
- ['lo',0,'Augensumme 5 bis 8',[[322,218],[324,222],[379,242],[452,259],[552,264],[566,252],[566,208],[562,204],[462,200],[399,188],[344,171]]],
- ['hi',0,'Augensumme 13 bis 16',[[822,215],[798,165],[790,165],[710,190],[656,199],[580,205],[577,248],[590,264],[677,257],[758,240],[801,226]]],
+ ['lo',0,'Augensumme 5 bis 8 (Vergleichswette, ungünstig)',[[322,218],[324,222],[379,242],[452,259],[552,264],[566,252],[566,208],[562,204],[462,200],[399,188],[344,171]]],
+ ['hi',0,'Augensumme 13 bis 16 (Vergleichswette, ungünstig)',[[822,215],[798,165],[790,165],[710,190],[656,199],[580,205],[577,248],[590,264],[677,257],[758,240],[801,226]]],
  ['pasch',0,'Drei Gleiche',[[571,262],[493,344],[574,424],[651,342]]],
  ['n',1,'Zahl 1',[[165,185],[77,313],[147,366],[186,388],[261,244],[195,204],[188,194],[183,196]]],
  ['n',2,'Zahl 2',[[273,251],[198,396],[277,435],[334,454],[383,295]]],

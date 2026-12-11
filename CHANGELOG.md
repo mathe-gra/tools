@@ -2,6 +2,15 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-11.41
+**Technik-Team**
+- Logo in der Menüleiste bleibt immer links stehen, auch wenn die Leiste zum aktiven Eintrag (z. B. „Sicherheit“) gescrollt ist.
+- „Übungsraum“ farblich gekennzeichnet (Petrol): Trainer und M32-Kurs in der Menüleiste, Schild „Übungsraum“ über der Überschrift und auf den Startkacheln. Einsatz-Seiten (Fehler finden, Planen, Sicherheit) bleiben pink.
+- Einheitlich „Licht & Ton“ (Planer hieß „Ton & Licht“).
+
+**Mathe 12 – Chuck-a-Luck**
+- Wetten auf Augensumme 5–8 und 13–16 als „Vergleichswette, bewusst ungünstig“ gekennzeichnet: Regeltext nennt 51 von 216 Würfen und den Erwartungswert −19/36 € ≈ −0,53 € und verweist auf die fairere Wette „Niedrig“ bzw. „Hoch“; auch im Vergleich der Wetten und auf dem Spielbrett so benannt (Entscheidung E7).
+
 ## 2026-12-11.40
 **Technik-Team**
 - M32-Kurs: vier neue Lektionen – „Anschlüsse & Stagebox“ (Stagebox-Buchse = Kanal, AES50, OUT 15/16, Matrix), „Ebenen-Tasten“ (echte Ebenen, Fader auf anderer Ebene finden), „Solo & Kopfhörer“ (Vorhören ohne Saal, mehrere Solos, Clear Solo) und „Hall & USB-Aufnahme“ (Send zum Hall-Bus, kein Hall auf Sprache, Aufnahme sauber stoppen, Rechte). Jetzt 12 Lektionen; bisheriger Fortschritt wird übernommen, geschaffte Lektionen bleiben offen.
