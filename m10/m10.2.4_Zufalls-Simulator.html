@@ -25,7 +25,9 @@ fieldset{border:1px solid var(--line);border-radius:10px;padding:10px 12px 12px;
 legend{font-weight:700;padding:0 6px;font-size:.95rem}
 label{font-size:.95rem;color:var(--muted);font-weight:600;display:flex;flex-direction:column;gap:4px}
 .inl{flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap}
-input,select{font:inherit;font-size:1rem;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);min-width:0}
+input,select{font:inherit;font-size:1rem;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);min-width:0;max-width:100%}
+#ev,#dev,#preset{width:100%}
+label[for=ev]{overflow:hidden;padding:2px;margin:-2px}
 input[type=number]{width:5.2em}
 input[type=checkbox],input[type=radio]{width:auto}
 input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
@@ -47,11 +49,20 @@ th{font-size:.85rem;color:var(--muted)}
 canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:#fff}
 button.b:disabled{opacity:.45;cursor:default}
 .stagewrap{position:relative}
-.d3,.c3{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);perspective:1400px;width:min(17%,120px);aspect-ratio:1}
-.cube{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(-20deg) rotateY(25deg)}
-.cube .f{position:absolute;inset:0;background:linear-gradient(145deg,#ffffff,#e9e4d8);border:2px solid #b9b09c;border-radius:16%;box-shadow:inset 0 0 18px rgba(0,0,0,.12)}
-.cube .p{position:absolute;width:19%;height:19%;border-radius:50%;background:#1d2330;transform:translate(-50%,-50%)}
-.cube .f1 .p{background:#c62828}
+.c3{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);perspective:1400px;width:min(17%,120px);aspect-ratio:1}
+/* Würfel W6: wie Chuck-a-Luck (WebGL, abgerundet; sonst CSS-3D), bis zu 6 nebeneinander */
+.d3{position:absolute;left:0;right:0;top:6%;height:60%;display:flex;justify-content:center;align-items:center;gap:var(--gap,22px);perspective:700px;pointer-events:none}
+.d3 .cube-w{--s:96px;width:var(--s);height:var(--s);position:relative;transition:opacity .2s}
+.d3 .cube-w.off{opacity:0}
+.d3 .cube-w::after{content:"";position:absolute;left:10%;right:10%;bottom:-8px;height:12px;border-radius:50%;background:#0005;filter:blur(5px)}
+.d3 .cube-w canvas{width:100%;height:100%;display:block;position:relative;z-index:1;border:0;border-radius:0;background:none}
+.d3 .cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;transform:rotateX(0deg) rotateY(0deg)}
+.d3 .cube .f{position:absolute;inset:0;background:#fbf7ee;border-radius:3px;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px #d9ceb6,inset 0 0 14px #0000001c;backface-visibility:hidden}
+.d3 .cube .f svg{width:82%;height:82%}
+.d3 .cube .in{position:absolute;inset:1px;background:#e9dfc8}.d3 .cube .in.x{transform:rotateX(90deg)}.d3 .cube .in.y{transform:rotateY(90deg)}
+.d3 .cube .f1{transform:translateZ(calc(var(--s)/2))}.d3 .cube .f6{transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
+.d3 .cube .f3{transform:rotateY(90deg) translateZ(calc(var(--s)/2))}.d3 .cube .f4{transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
+.d3 .cube .f2{transform:rotateX(90deg) translateZ(calc(var(--s)/2))}.d3 .cube .f5{transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
 .p.c{left:50%;top:50%}.p.tl{left:25%;top:25%}.p.tr{left:75%;top:25%}.p.bl{left:25%;top:75%}.p.br{left:75%;top:75%}.p.ml{left:25%;top:50%}.p.mr{left:75%;top:50%}
 .c3{width:min(22%,140px)}
 .coin3{position:relative;width:100%;height:100%;transform-style:preserve-3d}
@@ -149,14 +160,7 @@ button.b:disabled{opacity:.45;cursor:default}
       <div id="desc" class="desc"></div>
       <div class="stagewrap">
         <canvas id="stage" width="1600" height="560" role="img" aria-label="Zufallsgerät mit dem Ergebnis des letzten Durchgangs"></canvas>
-        <div id="d3" class="d3 hide" aria-hidden="true"><div class="cube" id="cube">
-          <div class="f f1"><i class="p c"></i></div>
-          <div class="f f2"><i class="p tl"></i><i class="p br"></i></div>
-          <div class="f f3"><i class="p tl"></i><i class="p c"></i><i class="p br"></i></div>
-          <div class="f f4"><i class="p tl"></i><i class="p tr"></i><i class="p bl"></i><i class="p br"></i></div>
-          <div class="f f5"><i class="p tl"></i><i class="p tr"></i><i class="p c"></i><i class="p bl"></i><i class="p br"></i></div>
-          <div class="f f6"><i class="p tl"></i><i class="p tr"></i><i class="p ml"></i><i class="p mr"></i><i class="p bl"></i><i class="p br"></i></div>
-        </div></div>
+        <div id="d3" class="d3 hide" aria-hidden="true"></div>
         <div id="c3" class="c3 hide" aria-hidden="true"><div class="coin3" id="coin3"><div class="cf cw">W</div><div class="cf cz">Z</div></div></div>
       </div>
       <div class="row">
@@ -306,7 +310,27 @@ button.b:disabled{opacity:.45;cursor:default}
     if ([...$('cval').options].some(o => o.value === old)) $('cval').value = old;
     if (D.kind === 'int' && !D.vals){ $('cval').innerHTML = ''; for (const v of [D.a, D.b]){ const o = document.createElement('option'); o.value = o.textContent = String(v); $('cval').appendChild(o); } }
   }
-  document.querySelectorAll('#h-set ~ * input, #h-set ~ * select, fieldset input, fieldset select').forEach(el => { if (el.id !== 'preset') el.addEventListener('change', () => { $('preset').value = ''; if (el.id !== 'ptheo') $('ptheo').value = ''; syncUI(); apply(); }); });
+  // Sinnvolle Standard-Einstellungen beim Wechsel des Geräts (sonst bliebe z. B. „Summe“ bei der Münze stehen)
+  const DEV_DEF = {
+    die:   {k:3, ev:'count', cop:'ge', cn:1, top:true},            // mindestens eine höchste Augenzahl bei 3 Würfen
+    coin:  {k:3, ev:'count', cval:'Z', cop:'ge', cn:2},            // mindestens 2-mal Zahl bei 3 Würfen
+    wheel: {k:1, ev:'count', cop:'ge', cn:1},                      // erster Sektor bei einmal Drehen
+    urn:   {k:2, ev:'count', cop:'eq', cn:2, repl:false},          // zwei gleiche (erste Farbe) ohne Zurücklegen
+    num:   {k:5, ev:'dup', na:1, nb:7}                             // 5 Personen, mindestens zwei am selben Wochentag
+  };
+  function devDefaults(){
+    const d = DEV_DEF[$('dev').value]; if (!d) return;
+    $('untilAll').checked = false; $('k').value = d.k; $('ev').value = d.ev;
+    if (d.repl != null) $('repl').checked = d.repl; if (d.na != null){ $('na').value = d.na; $('nb').value = d.nb; }
+    syncUI();
+    if (d.top){ const o = $('cval').options; if (o.length) $('cval').value = o[o.length - 1].value; } else if (d.cval) $('cval').value = d.cval;
+    if (d.cop) $('cop').value = d.cop; if (d.cn != null) $('cn').value = d.cn;
+  }
+  document.querySelectorAll('#h-set ~ * input, #h-set ~ * select, fieldset input, fieldset select').forEach(el => { if (el.id !== 'preset') el.addEventListener('change', () => { $('preset').value = ''; if (el.id !== 'ptheo') $('ptheo').value = '';
+    if (el.id === 'dev') devDefaults(); else syncUI();
+    if (el.id === 'sides' && $('ev').value === 'count'){ const o = $('cval').options; if (o.length) $('cval').value = o[o.length - 1].value; }
+    if (el.id === 'sides' && $('ev').value === 'sum') $('sn').value = Math.round(+$('sides').value * 1.6) + 1;
+    apply(); }); });
   $('preset').addEventListener('change', () => {
     const p = PRESETS.find(x => x[0] === $('preset').value); if (!p || !p[2]) return; const c = p[2];
     $('dev').value = c.dev; if (c.sides) $('sides').value = c.sides; if (c.sectors) $('sectors').value = c.sectors; if (c.balls) $('balls').value = c.balls;
@@ -386,14 +410,88 @@ button.b:disabled{opacity:.45;cursor:default}
   function ball(x, y, r, col){ const g = sg.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r); g.addColorStop(0, shade(col, 0.75)); g.addColorStop(0.45, col); g.addColorStop(1, shade(col, -0.45));
     sg.beginPath(); sg.arc(x, y, r, 0, 7); sg.fillStyle = g; sg.fill(); sg.lineWidth = 1.2; sg.strokeStyle = 'rgba(0,0,0,.35)'; sg.stroke();
     sg.beginPath(); sg.ellipse(x - r * 0.35, y - r * 0.45, r * 0.28, r * 0.16, -0.6, 0, 7); sg.fillStyle = 'rgba(255,255,255,.75)'; sg.fill(); }
-  const FACE = {1:[0,0], 2:[0,-90], 3:[-90,0], 4:[90,0], 5:[0,90], 6:[0,180]};
-  const cube = $('cube'), coin3 = $('coin3');
-  ['f1','f2','f3','f4','f5','f6'].forEach((c, i) => { const el = cube.querySelector('.' + c); const r = [[0,0],[0,90],[90,0],[-90,0],[0,-90],[0,180]][i]; el.style.transform = `rotateX(${r[0]}deg) rotateY(${r[1]}deg) translateZ(calc(min(24vw,150px) * 0.5))`; });
-  function sizeCube(){ const w = cube.getBoundingClientRect().width || 120; cube.querySelectorAll('.f').forEach((el, i) => { const r = [[0,0],[0,90],[90,0],[-90,0],[0,-90],[0,180]][i]; el.style.transform = `rotateX(${r[0]}deg) rotateY(${r[1]}deg) translateZ(${w / 2}px)`; }); }
-  window.addEventListener('resize', sizeCube);
-  let cubeRot = [-20, 25];
-  function cubeTo(n, spins){ const [x, y] = FACE[n] || [0, 0]; const ex = -20 + x + 360 * spins, ey = 25 + y + 360 * spins; cubeRot = [ex, ey]; cube.style.transform = `rotateX(${ex}deg) rotateY(${ey}deg)`; }
-  function use3D(){ const dev = $('dev').value; const d6 = dev === 'die' && cfg && cfg.D.vals.length === 6; $('d3').classList.toggle('hide', !d6); $('c3').classList.add('hide'); if (d6) sizeCube(); return {d6, coin: false}; }
+  const coin3 = $('coin3');
+  /* ---- Würfel W6: Darstellung und Rollen wie Chuck-a-Luck (WebGL abgerundet, sonst CSS-3D), bis zu 6 gleichzeitig ---- */
+  const FS=`precision highp float;
+uniform vec2 uRes;uniform mat3 uM;
+float sdRB(vec3 p){vec3 q=abs(p)-vec3(0.38);return length(max(q,0.0))+min(max(q.x,max(q.y,q.z)),0.0)-0.12;}
+float pipF(vec2 c,float a,float b){return length(vec2(c.x-a*0.25,c.y-b*0.25));}
+float pips2(vec2 c,int f){float d=9.0;
+ if(f==1){d=pipF(c,0.,0.);}
+ else if(f==2){d=min(pipF(c,-1.,-1.),pipF(c,1.,1.));}
+ else if(f==3){d=min(min(pipF(c,-1.,-1.),pipF(c,0.,0.)),pipF(c,1.,1.));}
+ else if(f==4){d=min(min(pipF(c,-1.,-1.),pipF(c,1.,1.)),min(pipF(c,-1.,1.),pipF(c,1.,-1.)));}
+ else if(f==5){d=min(min(min(pipF(c,-1.,-1.),pipF(c,1.,1.)),min(pipF(c,-1.,1.),pipF(c,1.,-1.))),pipF(c,0.,0.));}
+ else {d=min(min(min(pipF(c,-1.,-1.),pipF(c,-1.,0.)),min(pipF(c,-1.,1.),pipF(c,1.,-1.))),min(pipF(c,1.,0.),pipF(c,1.,1.)));}
+ return d;}
+int face(vec3 p,out vec2 c,out float h){vec3 a=abs(p);
+ if(a.z>=a.x&&a.z>=a.y){c=p.xy;h=a.z;return p.z>0.?1:6;}
+ if(a.x>=a.y){c=p.zy;h=a.x;return p.x>0.?3:4;}
+ c=p.xz;h=a.y;return p.y>0.?2:5;}
+float pipD(vec3 p,out int fid){vec2 c;float h;fid=face(p,c,h);float r=pips2(c,fid);return length(vec2(r,h-0.535))-0.105;}
+float map(vec3 p){int f;return max(sdRB(p),-pipD(p,f));}
+vec3 nrm(vec3 p){vec2 e=vec2(0.0015,0.);return normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));}
+vec3 shade(vec3 pw,vec3 rd){vec3 p=uM*pw,n=nrm(p);int f;float dp=pipD(p,f);
+ vec3 nw=n*uM;vec3 L=normalize(vec3(0.45,0.75,0.6));
+ float dif=max(dot(nw,L),0.),amb=0.46+0.14*nw.y,spe=pow(max(dot(reflect(-L,nw),-rd),0.),24.)*0.35;
+ vec3 base=vec3(0.985,0.965,0.92);
+ float pm=1.0-smoothstep(0.004,0.016,dp);vec3 pc=(f==1)?vec3(0.70,0.15,0.12):vec3(0.11,0.13,0.12);base=mix(base,pc,pm);spe*=1.0-0.6*pm;
+ float fac=clamp(dot(nw,-rd),0.,1.);
+ return min(base*(amb+0.62*dif)*(0.62+0.38*fac)*1.16+spe,vec3(1.));}
+void main(){vec2 uv=(gl_FragCoord.xy*2.0-uRes)/uRes.y;
+ vec3 ro=vec3(0.,0.,3.4),rd=normalize(vec3(uv*0.5,-2.0));
+ float t=2.2,md=9.0,tm=2.2;bool hit=false;float px=1.0/uRes.y;
+ for(int i=0;i<72;i++){vec3 p=uM*(ro+rd*t);float d=map(p);float dd=d/t*3.4;if(dd<md){md=dd;tm=t;}if(d<0.0008){hit=true;break;}t+=d;if(t>4.6)break;}
+ if(!hit){float a=1.0-smoothstep(0.0,px*1.6,md);if(a<=0.0){gl_FragColor=vec4(0.);return;}gl_FragColor=vec4(shade(ro+rd*tm,rd)*a,a);return;}
+ gl_FragColor=vec4(shade(ro+rd*t,rd),1.);}`;
+const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+  const PIPS={1:[[50,50]],2:[[28,28],[72,72]],3:[[26,26],[50,50],[74,74]],4:[[28,28],[72,28],[28,72],[72,72]],5:[[26,26],[74,26],[50,50],[26,74],[74,74]],6:[[28,24],[72,24],[28,50],[72,50],[28,76],[72,76]]};
+  const face=v=>`<svg viewBox="0 0 100 100" aria-label="Augenzahl ${v}">${PIPS[v].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="${v===1?'#b3261e':'#1d2620'}"/>`).join('')}</svg>`;
+  const D2R = Math.PI / 180, RMOT = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function initGL(cv){try{const g=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:true});if(!g)return null;
+ const sh=(t,src)=>{const o=g.createShader(t);g.shaderSource(o,src);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw g.getShaderInfoLog(o);return o};
+ const pr=g.createProgram();g.attachShader(pr,sh(g.VERTEX_SHADER,VS));g.attachShader(pr,sh(g.FRAGMENT_SHADER,FS));g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS))return null;
+ g.useProgram(pr);const bf=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,bf);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);
+ const la=g.getAttribLocation(pr,'a');g.enableVertexAttribArray(la);g.vertexAttribPointer(la,2,g.FLOAT,false,0,0);
+ return {g,uRes:g.getUniformLocation(pr,'uRes'),uM:g.getUniformLocation(pr,'uM')}}catch(e){return null}}
+  function rotM(ax,ay){/* R = Rview · Rx(ax) · Ry(ay); Rückgabe: R^T spaltenweise */
+ const m=(A,B)=>A.map((r,i)=>[0,1,2].map(j=>r[0]*B[0][j]+r[1]*B[1][j]+r[2]*B[2][j]));
+ const Rx=a=>[[1,0,0],[0,Math.cos(a),-Math.sin(a)],[0,Math.sin(a),Math.cos(a)]];
+ const Ry=a=>[[Math.cos(a),0,Math.sin(a)],[0,1,0],[-Math.sin(a),0,Math.cos(a)]];
+ const R=m(m(m(Rx(20*D2R),Ry(-16*D2R)),Rx(ax*D2R)),Ry(ay*D2R));
+ return new Float32Array([R[0][0],R[0][1],R[0][2],R[1][0],R[1][1],R[1][2],R[2][0],R[2][1],R[2][2]])}
+  let GL = null, NDICE = 0; const spin = [], anim = [];
+  function drawGL(i,ax,ay){const o=GL[i],g=o.g,cv=g.canvas;const w=cv.clientWidth*Math.min(3,Math.max(2,(devicePixelRatio||1)*1.5))|0;
+ if(cv.width!==w){cv.width=w;cv.height=w}g.viewport(0,0,w,w);g.uniform2f(o.uRes,w,w);g.uniformMatrix3fv(o.uM,false,rotM(ax,ay));g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.drawArrays(g.TRIANGLES,0,3)}
+  const GL_ORI = {1:[0,0],6:[0,180],3:[0,-90],4:[0,90],2:[90,0],5:[-90,0]}, CSS_ORI = {1:[0,0],6:[0,180],3:[0,-90],4:[0,90],2:[-90,0],5:[90,0]};
+  function diceSize(n){ const w = (st.clientWidth || 600); return Math.max(40, Math.min(104, Math.floor((w * 0.86 - (n - 1) * 18) / n))); }
+  function buildDice(n){
+    const box = $('d3'), s = diceSize(n); box.style.setProperty('--gap', Math.max(10, Math.min(28, Math.round(s * 0.28))) + 'px');
+    if (n === NDICE && box.children.length === n){ [...box.children].forEach(c => c.style.setProperty('--s', s + 'px')); if (GL) GL.forEach((_, i) => drawGL(i, spin[i].x, spin[i].y)); return; }
+    NDICE = n; anim.forEach(a => a && cancelAnimationFrame(a)); spin.length = 0; anim.length = 0; for (let i = 0; i < n; i++){ spin.push({x:0, y:0}); anim.push(null); }
+    GL = null;
+    if (!RMOT){ box.innerHTML = Array.from({length: n}, () => `<div class="cube-w" style="--s:${s}px"><canvas aria-hidden="true"></canvas></div>`).join('');
+      const g = [...box.querySelectorAll('canvas')].map(initGL); if (g.every(Boolean)){ GL = g; GL.forEach((_, i) => drawGL(i, 0, 0)); return; } }
+    box.innerHTML = Array.from({length: n}, () => `<div class="cube-w" style="--s:${s}px"><div class="cube"><div class="in"></div><div class="in x"></div><div class="in y"></div>${[1,2,3,4,5,6].map(v => `<div class="f f${v}">${face(v)}</div>`).join('')}</div></div>`).join('');
+  }
+  function setDie(i, v, ms, turns){
+    const p = spin[i]; if (!p) return;
+    if (!GL){ const c = $('d3').children[i].firstElementChild, [ox, oy] = CSS_ORI[v];
+      const tx = Math.ceil((p.x + turns * 360 - ox) / 360) * 360 + ox, ty = Math.ceil((p.y + turns * 360 - oy) / 360) * 360 + oy; p.x = tx; p.y = ty;
+      c.style.transition = ms ? `transform ${ms}ms cubic-bezier(.15,.65,.25,1)` : 'none'; c.style.transform = `rotateX(${tx}deg) rotateY(${ty}deg)`; return; }
+    const [ox, oy] = GL_ORI[v], fx = p.x, fy = p.y;
+    const tx = Math.ceil((p.x + turns * 360 - ox) / 360) * 360 + ox, ty = Math.ceil((p.y + turns * (360 + 180) - oy) / 360) * 360 + oy; p.x = tx; p.y = ty;
+    if (anim[i]) cancelAnimationFrame(anim[i]);
+    if (!ms){ drawGL(i, tx, ty); return; }
+    const t0 = performance.now(), ez = t => 1 - Math.pow(1 - t, 3.2);
+    const step = now => { const k = Math.min(1, (now - t0) / ms), e = ez(k); drawGL(i, fx + (tx - fx) * e, fy + (ty - fy) * e); if (k < 1) anim[i] = requestAnimationFrame(step); else anim[i] = null; };
+    anim[i] = requestAnimationFrame(step);
+  }
+  function diceCount(){ return cfg ? (cfg.untilAll ? 1 : Math.min(6, cfg.k)) : 1; }
+  function showDiceVals(vals){ [...$('d3').children].forEach((el, i) => { const on = i < vals.length; el.classList.toggle('off', !on); if (on) setDie(i, +vals[i], 0, 0); }); }
+  window.addEventListener('resize', () => { if (!$('d3').classList.contains('hide')) buildDice(diceCount()); });
+  function use3D(){ const dev = $('dev').value; const d6 = dev === 'die' && cfg && cfg.D.vals.length === 6; $('d3').classList.toggle('hide', !d6); $('c3').classList.add('hide'); if (d6) buildDice(diceCount()); return {d6, coin: false}; }
+
 
   // ---------- echte Würfelkörper (W4 Tetraeder, W8 Oktaeder, W10 Trapezoeder, W12 Dodekaeder, W20 Ikosaeder)
   const PHI = (1 + Math.sqrt(5)) / 2;
@@ -597,7 +695,7 @@ button.b:disabled{opacity:.45;cursor:default}
     if (V.result){ sg.textAlign = 'left'; sg.font = 'bold 38px ' + FONT; sg.fillStyle = V.result.c; sg.fillText(V.result.t, 40, 528); }
   }
   function wheelRotFor(v){ const D = cfg.D; let s = 0; for (let i = 0; i < D.vals.length; i++){ if (D.vals[i] === v) return -(s + D.w[i] * 360 * (0.15 + 0.7 * Math.random())); s += D.w[i] * 360; } return 0; }
-  function resetStage(){ const m = use3D(); cube.style.transition = 'none'; coin3.style.transition = 'none'; cube.style.transform = 'rotateX(-20deg) rotateY(25deg)'; coin3.style.transform = 'rotateY(0deg)'; V = {R: null, hl: null, rot: V.rot, dRot: 0, face: '?', coinS: 1, coinH: 0, coinDeg: 0, num: '?', fl: null, moving: null, gone: {}, chips: [], result: null}; drawStage(); }
+  function resetStage(){ const m = use3D(); coin3.style.transition = 'none'; if (m.d6) showDiceVals(Array.from({length: diceCount()}, () => 1)); coin3.style.transform = 'rotateY(0deg)'; V = {R: null, hl: null, rot: V.rot, dRot: 0, face: '?', coinS: 1, coinH: 0, coinDeg: 0, num: '?', fl: null, moving: null, gone: {}, chips: [], result: null}; drawStage(); }
   function showLast(){
     if (!S.log.length){ resetStage(); return; }
     const [r, t] = S.log[S.log.length - 1], dev = $('dev').value, last = r[r.length - 1];
@@ -605,7 +703,7 @@ button.b:disabled{opacity:.45;cursor:default}
     if (dev === 'die'){ V.face = last; V.dRot = 0; V.R = cfg.D.vals.length !== 6 ? restFor(cfg.D.vals.length, last) : null; V.hl = last; } if (dev === 'coin'){ V.face = last; V.coinDeg = last === 'Z' ? 180 : 0; V.coinH = 0; } if (dev === 'num'){ V.num = last; V.fl = null; }
     if (dev === 'wheel') V.rot = ((wheelRotFor(last) % 360) + 360) % 360;
     V.result = resultLine(r, t); drawStage();
-    const m = use3D(); cube.style.transition = 'none'; coin3.style.transition = 'none'; if (m.d6) cubeTo(+last, 0); if (m.coin) coin3.style.transform = `rotateY(${last === 'Z' ? 180 : 0}deg)`;
+    const m = use3D(); coin3.style.transition = 'none'; if (m.d6){ const n = diceCount(), rest = r.length % n || n; showDiceVals(cfg.untilAll ? [last] : r.slice(r.length - rest)); } if (m.coin) coin3.style.transform = `rotateY(${last === 'Z' ? 180 : 0}deg)`;
   }
   function resultLine(r, t){ return cfg.untilAll ? {t: r.length + ' Züge, bis jedes Ergebnis einmal kam', c: '#1d2330'} : (t ? {t: 'Treffer ✓', c: '#2e7d32'} : {t: 'kein Treffer ✗', c: '#b3261e'}); }
   function tween(ms, step){ return new Promise(res => { const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; if (reduce){ step(1); drawStage(); res(); return; } const t0 = performance.now(); (function f(now){ const t = Math.min(1, (now - t0) / ms); step(t); drawStage(); if (t < 1) requestAnimationFrame(f); else res(); })(t0); }); }
@@ -622,10 +720,19 @@ button.b:disabled{opacity:.45;cursor:default}
     busy = true; document.querySelectorAll('#one, button[data-n], #reset').forEach(b => b.disabled = true);
     V.chips = []; V.gone = {}; V.result = null; V.moving = null;
     const f = Math.max(0.15, Math.min(1, 5 / draws.length));
+    if (dev === 'die' && D.vals.length === 6){
+      const n = diceCount(); buildDice(n);
+      for (let k0 = 0; k0 < draws.length; k0 += n){
+        const grp = draws.slice(k0, k0 + n), T = grp.map((_, i) => Math.round((1000 + 180 * i) * Math.max(0.45, f) + 250));
+        [...$('d3').children].forEach((el, i) => el.classList.toggle('off', i >= grp.length));
+        grp.forEach((d, i) => setDie(i, +d.v, T[i], 2 + i % 3));
+        await new Promise(r => setTimeout(r, Math.max(...T) + 60));
+        grp.forEach(d => V.chips.push(d.v)); drawStage(); await new Promise(r => setTimeout(r, 160 * f));
+      }
+    } else
     for (let k = 0; k < draws.length; k++){
       const d = draws[k];
       if (dev === 'wheel'){ const cur = V.rot, tgt = wheelRotFor(d.v); const fin = cur + (((tgt - cur) % 360) + 360) % 360 + 360 * (1 + Math.round(2 * f)); await tween(1700 * f + 300, t => { V.rot = cur + (fin - cur) * ease(t); }); V.rot = ((V.rot % 360) + 360) % 360; }
-      else if (dev === 'die' && D.vals.length === 6){ cube.style.transition = `transform ${Math.round(1100 * f + 250)}ms cubic-bezier(.2,.7,.25,1)`; cubeTo(+d.v, 1 + Math.round(2 * f) + (k % 2)); await new Promise(r => setTimeout(r, 1100 * f + 300)); }
       else if (dev === 'coin'){ const start = ((V.coinDeg || 0) % 360 + 360) % 360, turns = 2 + Math.round(3 * f), end = 360 * turns + (d.v === 'Z' ? 180 : 0), Hh = 95 * Math.max(0.5, f);
         await tween(1150 * f + 320, t => { const tf = Math.min(1, t / 0.82); V.coinDeg = start + (end - start) * (1 - Math.pow(1 - tf, 2));
           V.coinH = t < 0.82 ? 4 * Hh * tf * (1 - tf) : 14 * Math.sin((t - 0.82) / 0.18 * Math.PI); });
