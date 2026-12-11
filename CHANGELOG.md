@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.5
+**Technik-Team: Überschriften repariert**
+- „Licht & Ton“ (Planer, Trainer) und „Midas“ (M32-Kurs) brachen wieder mitten im Kasten um, im Trainer und M32-Kurs war der Kasten pink statt Petrol (Übungsraum). Ursache: Beim Entfernen des Logo-Rings (Build .48) blieb ein Rest einer CSS-Regel stehen und machte die Regel für die Überschriften unwirksam. Behoben auf allen vier Technik-Seiten.
+- Build bricht jetzt ab, wenn in einer Technik-Seite eine CSS-Regel so abgerissen ist.
+
 ## 2026-12-12.4
 **Übersichtsseiten**
 - Fachsymbol oben (z. B. auf Mathe 9) führt zur Startseite zum Abschnitt des Fachs; dieser leuchtet nach dem Sprung kurz in der Fachfarbe auf und wird nicht mehr von der Leiste oben verdeckt.
