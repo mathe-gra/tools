@@ -2,6 +2,14 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-11.49
+**Technik-Team: Tab-Symbol**
+- Tab-Symbol (Favicon) nur noch die drei Regler mit weißem, pinkem und weißem Knopf, ohne K – H – G (bei 16 px klarer). Das Logo in der Menüleiste behält K – H – G (eigene Datei `icons/navlogo.svg`).
+
+## 2026-12-11.48
+**Technik-Team: kleines Logo**
+- Tab-Symbol (Favicon) und Logo in der Menüleiste: die drei Regler mit K – H – G genau wie im großen Logo, ohne Schrift „TECHNIK TEAM“ (bei 32 px nicht lesbar). In der Leiste etwas größer (36 px); der hellpinke Ring auf der Startseite entfällt. App-Symbol auf dem Home-Bildschirm bleibt mit Schrift.
+
 ## 2026-12-11.47
 **Technik-Team: Banner einheitlich**
 - Beide Banner im Pink des Logos (#C4006A): Kästen H und TEAM sowie „LICHT · TON · BÜHNE“ (in Banner 1 vorher weiß, die Pinktöne wichen leicht voneinander ab). Banner 2 in neuer Fassung mit korrektem „MIDAS“ auf dem Pult.
