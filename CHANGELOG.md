@@ -2,6 +2,22 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.8
+**Abitur-Katalog: KI-Frage zum Zusammenstellen**
+- Nach dem Klick auf „KI-Frage“ lässt sich der Text anpassen: Wobei brauchen Sie Hilfe? (Ansatz finden · Rechenweg prüfen · Fehler suchen · Begriff verstehen), Wie viel Hilfe? (nur kleine Tipps · Schritt für Schritt · nur kontrollieren) und freiwillig „So weit bin ich“ (eigener Ansatz oder Zwischenergebnis). Der Text setzt sich aus diesen Bausteinen zusammen und wird mit „⧉ Kopieren“ neu kopiert.
+- Ohne Auswahl wie bisher: Ansatz finden, kleine Tipps. Die Tutor-Regeln bleiben immer drin (keine Lösung verraten, Zahlen nachrechnen, am Ende „Was merke ich mir?“).
+
+## 2026-12-12.7
+**Technik-Trainer: Lichtpult auch mit QLC+**
+- Level 8 „Lichtpult“: oben Umschalter „Pult: ETC Element | QLC+ am Laptop“ (wird gemerkt). QLC+-Simulation nach der KHG-Datei, mit Weg Laptop → USB → DMX-Interface → DMX-Splitter → Lampen (getrennt vom Element).
+- Aufbauen: Netzteil, USB-Interface und Splitter-Strom stecken, Laptop und QLC+ starten, KHG-Datei öffnen, Ausgang beim Universum 1 aktivieren, auf ▶ Betrieb schalten, Cue-Liste SHOW mit „Go“ bis „Auftritt“, Deckenstrahler per Regler auf mindestens 50 %. Dazu Bühne L/M/R, Farbtasten der Moving Washs, Nebel und Blackout.
+- Ausschalten in richtiger Reihenfolge (Cue-Liste stoppen, Regler runter, QLC+ beenden, Laptop aus, Splitter aus) und sieben mögliche Fehler: Ausgang nicht aktiv, Bearbeiten-Modus, USB gezogen, Splitter ohne Strom, Blackout, Farbtaste BLACK, Cue nicht weitergeschaltet – jeweils mit Situation und Tipps.
+
+## 2026-12-12.6
+**Technik-Team: „Fehler finden“ als eigene Ansicht**
+- „Fehler finden“ im Menü öffnet jetzt eine eigene Seite (Überschrift „Fehler finden“, Link „‹ Zum Trainer“): Bereich wählen (Ton, Licht, Bild, Strom, Pausenhalle) und die Fragen groß in der Seitenmitte durchgehen. Trainer-Leiste, Überblick und Lehrkraft-Schalter sind dort ausgeblendet – wie bei „Sicherheit“. Vorher öffnete sich der Trainer mit dem kleinen Nachfragen-Fenster unten rechts.
+- Im Trainer bleibt „? Nachfragen“ unten rechts wie bisher (Fehler finden und Begriff erklären).
+
 ## 2026-12-12.5
 **Technik-Team: Überschriften repariert**
 - „Licht & Ton“ (Planer, Trainer) und „Midas“ (M32-Kurs) brachen wieder mitten im Kasten um, im Trainer und M32-Kurs war der Kasten pink statt Petrol (Übungsraum). Ursache: Beim Entfernen des Logo-Rings (Build .48) blieb ein Rest einer CSS-Regel stehen und machte die Regel für die Überschriften unwirksam. Behoben auf allen vier Technik-Seiten.

@@ -8,6 +8,7 @@
 <title>Mathe-Abitur Bayern</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
+.kibau{display:flex;flex-direction:column;gap:8px;margin:0 0 10px}.kig b{display:block;font-size:13px;margin:0 0 4px}.kig span{display:flex;flex-wrap:wrap;gap:6px}.kc{font:inherit;font-size:13px;min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid rgba(127,127,127,.45);background:transparent;color:inherit;cursor:pointer}.kc[aria-pressed=true]{background:#1f6fd1;border-color:#1f6fd1;color:#fff}.kig input{width:100%;box-sizing:border-box;font:inherit;font-size:14px;min-height:38px;padding:6px 10px;border-radius:8px;border:1px solid rgba(127,127,127,.45);background:rgba(127,127,127,.08);color:inherit}
 .kw textarea{width:100%;box-sizing:border-box;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:12px;border-radius:10px;border:1px solid rgba(127,127,127,.4);background:rgba(127,127,127,.08);color:inherit}.kicpbar{display:flex;justify-content:flex-end;padding:6px;border:1px solid rgba(127,127,127,.4);border-bottom:0;border-radius:10px 10px 0 0;background:rgba(127,127,127,.08)}.kicp textarea{border-radius:0 0 10px 10px;margin:0;display:block}.kicp:has(>textarea[hidden]) .kicpbar{display:none}
 /* Layout: Arbeitsheft – schmale Lesespalte, breite Daten (Heatmap, Katalog) in eigenen Scroll-Containern; Kästchenraster nur im Kopf */
 :root{
@@ -200,7 +201,7 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px solid va
   </div>
 </div>
   <div class="kw" id="merkbox" hidden><p class="note" style="margin:0 0 6px">Mit ☆ vor einer Aufgabe merken. Die Merkliste wird nur in diesem Browser gespeichert.</p><div class="frow"><button type="button" class="btn sm" id="merkcopy">Liste als Text kopieren</button><button type="button" class="btn sm" id="merkclear">Merkliste leeren</button><span class="note" id="merkmsg"></span></div><textarea id="merktxt" readonly hidden rows="6"></textarea></div>
-  <div class="kw" id="kibox" hidden><p class="note" style="margin:0 0 6px"><b>KI-Frage:</b> <span id="kimsg"></span> <button type="button" class="btn sm" id="kiclose">schließen</button></p><p class="note" style="margin:0 0 6px">Nur eine KI nutzen, die Ihre Schule freigegeben hat, und keine persönlichen Daten eingeben. Die KI kann sich verrechnen – Ergebnisse immer selbst prüfen.</p><div class="kicp"><div class="kicpbar"><button type="button" class="btn sm" id="kicopy" aria-label="Text kopieren" title="Text kopieren">⧉ Kopieren</button></div><textarea id="kitxt" readonly hidden rows="10"></textarea></div></div>
+  <div class="kw" id="kibox" hidden><p class="note" style="margin:0 0 6px"><b>KI-Frage:</b> <span id="kimsg"></span> <button type="button" class="btn sm" id="kiclose">schließen</button></p><p class="note" style="margin:0 0 6px">Nur eine KI nutzen, die Ihre Schule freigegeben hat, und keine persönlichen Daten eingeben. Die KI kann sich verrechnen – Ergebnisse immer selbst prüfen.</p><div class="kibau" id="kibau"><div class="kig"><b>Wobei brauchen Sie Hilfe?</b><span role="group" aria-label="Wobei brauchen Sie Hilfe?"><button type="button" class="kc" data-g="ziel" data-v="ansatz" aria-pressed="true">Ansatz finden</button><button type="button" class="kc" data-g="ziel" data-v="pruefen" aria-pressed="false">Rechenweg prüfen</button><button type="button" class="kc" data-g="ziel" data-v="fehler" aria-pressed="false">Fehler suchen</button><button type="button" class="kc" data-g="ziel" data-v="begriff" aria-pressed="false">Begriff verstehen</button></span></div><div class="kig"><b>Wie viel Hilfe?</b><span role="group" aria-label="Wie viel Hilfe?"><button type="button" class="kc" data-g="hilfe" data-v="tipp" aria-pressed="true">nur kleine Tipps</button><button type="button" class="kc" data-g="hilfe" data-v="schritt" aria-pressed="false">Schritt für Schritt</button><button type="button" class="kc" data-g="hilfe" data-v="kontrolle" aria-pressed="false">nur kontrollieren</button></span></div><div class="kig"><label for="kistand"><b>So weit bin ich</b> (freiwillig, z. B. Ansatz oder Zwischenergebnis)</label><input id="kistand" type="text" maxlength="300" autocomplete="off"></div></div><div class="kicp"><div class="kicpbar"><button type="button" class="btn sm" id="kicopy" aria-label="Text kopieren" title="Text kopieren">⧉ Kopieren</button></div><textarea id="kitxt" readonly hidden rows="10"></textarea></div></div>
   <div class="kw" id="linkbox" hidden><p class="note" style="margin:0 0 6px" id="linkmsg"></p><input id="linktxt" readonly></div>
   <div class="kw" id="kwbox" hidden><p class="note" style="margin:0 0 6px">Anklicken setzt das Schlagwort. Mit Umschalt-Klick oder Komma im Suchfeld kombinieren – dann muss beides zutreffen.</p><div id="kwchips"></div></div>
   <div class="kw" id="morebox" hidden>
@@ -534,24 +535,32 @@ $('fd').addEventListener('input',render);
 $('fstand').addEventListener('input',()=>{setStand($('fstand').value);render();});
 $('fstand2').addEventListener('input',()=>{setStand($('fstand2').value);render();});
 $('active').addEventListener('click',e=>{if(e.target.closest('#freset')){reset();return;}const b=e.target.closest('button[data-f]');if(!b)return;const id=b.dataset.f;if(id==='merk'){onlyM=false;render();return;}$(id).value='';if(id==='fstand2')setStand('');render();});
-function kiText(r){const W=isW(r);const p=aPg(r);
+const KIB={ziel:{ansatz:'Ich weiß noch nicht, wie ich anfangen soll. Hilf mir, selbst einen Ansatz zu finden.',pruefen:'Ich habe schon einen Rechenweg. Prüfe ihn Schritt für Schritt und sag mir, wo ein Fehler steckt, ohne ihn gleich zu verbessern.',fehler:'Mein Ergebnis passt nicht zur Musterlösung. Hilf mir, meinen Fehler selbst zu finden.',begriff:'Mir ist ein Begriff oder eine Methode aus der Aufgabe unklar. Erkläre ihn an einem einfacheren Beispiel, nicht an dieser Aufgabe.'},
+ hilfe:{tipp:'Gib mir immer nur einen kleinen Hinweis und warte auf meine Antwort.',schritt:'Geh mit mir Schritt für Schritt vor: Stell mir zu jedem Schritt eine Frage, die ich selbst beantworte.',kontrolle:'Halte dich mit Hinweisen zurück und prüfe nur, was ich dir schicke.'}};
+let KIW={ziel:'ansatz',hilfe:'tipp'},KIR=null;
+function kiText(r){const W=isW(r);const p=aPg(r);const st=($('kistand')&&$('kistand').value.trim())||'';
   return `Ich bereite mich auf das Mathematik-Abitur in Bayern vor und bearbeite diese Aufgabe:
 Abitur ${r.j}, ${W?AREA[area(r.g)]+', Wahlteil':GN[r.g]+', Prüfungsteil '+r.t+(r.t==='A'?' (ohne Hilfsmittel)':' (mit Hilfsmitteln)')}, Aufgabe ${W?'A'+r.nr.slice(1):r.nr}, ${r.be} BE.
 Worum es geht: ${r.kz}. Stichworte: ${r.c.map(x=>C[x]?C[x][0]:x).join(', ')}.
 `+(aUrl(r)?`Die Angabe steht im amtlichen PDF des ISB Bayern: ${aUrl(r)}${p?' (Seite '+p+')':''}
 `:'')+`
+${KIB.ziel[KIW.ziel]}
+`+(st?`So weit bin ich: ${st}
+`:'')+`
 Bitte sei mein Tutor und verrate mir die Lösung nicht.
-1. Frag mich zuerst, was ich schon versucht habe und wo ich hänge.
-2. Gib mir dann immer nur einen kleinen Hinweis und warte auf meine Antwort.
-3. Wenn ich dir einen Rechenweg schicke, prüfe ihn Schritt für Schritt und sag mir, wo ein Fehler steckt, ohne ihn gleich zu verbessern.
-4. Rechne Zahlenwerte selbst nach, bevor du etwas als richtig bestätigst.
-5. Frag mich zum Schluss, was ich mir für ähnliche Aufgaben merken sollte.
+1. ${st?'Knüpf an meinen Stand an.':'Frag mich zuerst, was ich schon versucht habe und wo ich hänge.'}
+2. ${KIB.hilfe[KIW.hilfe]}
+3. Rechne Zahlenwerte selbst nach, bevor du etwas als richtig bestätigst.
+4. Frag mich zum Schluss, was ich mir für ähnliche Aufgaben merken sollte.
 
 Hier ist die Angabe der Aufgabe (als Foto oder abgetippt):
 `;}
+function kiNeu(){if(!KIR)return;$('kitxt').value=kiText(KIR);$('kicopy').textContent='⧉ Kopieren';$('kimsg').textContent='Angepasst – jetzt neu kopieren.'}
+$('kibau').addEventListener('click',e=>{const b=e.target.closest('.kc');if(!b)return;KIW[b.dataset.g]=b.dataset.v;$('kibau').querySelectorAll(`.kc[data-g="${b.dataset.g}"]`).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));kiNeu()});
+$('kistand').addEventListener('input',kiNeu);
 $('kiclose').addEventListener('click',()=>{$('kibox').hidden=true;});
 $('kicopy').addEventListener('click',()=>{const b=$('kicopy'),t=$('kitxt');const ok=()=>{b.textContent='✓ Kopiert';setTimeout(()=>{b.textContent='⧉ Kopieren'},2000)};const no=()=>{t.focus();t.select();b.textContent='Markiert – jetzt kopieren'};try{navigator.clipboard.writeText(t.value).then(ok,no)}catch(e){no()}});
-$('tb').addEventListener('click',e=>{const tb=e.target.closest('button.tsm');if(tb){const k=tb.dataset.m;const r=rows.find(x=>rk(x)===k);const cur=r?tVal(r):0;if(r&&r._tw)TWIN[r._tw].forEach(x=>delete TASK[rk(x)]);const nx=(cur+1)%4;if(nx)TASK[k]=nx;else delete TASK[k];saveT();progTable();render(true);return;}const kb=e.target.closest('button.kib');if(kb){const r=rows.find(x=>rk(x)===kb.dataset.m);if(!r)return;$('kibox').hidden=false;copyOut(kiText(r),$('kitxt'),$('kimsg'),'Text kopiert. In die KI einfügen und die Angabe (Foto oder Text) dazugeben.');kb.textContent='kopiert ✓';setTimeout(()=>{kb.textContent='KI-Frage ⧉'},2500);$('kibox').scrollIntoView({block:'nearest'});return;}const sb=e.target.closest('button.star');if(sb){const k=sb.dataset.m;MERK.has(k)?MERK.delete(k):MERK.add(k);saveM();render(true);return;}const fb=e.target.closest('button[data-ft]');if(fb){$('fft').value=fb.dataset.ft;render();return;}const ch=e.target.closest('button[data-c]');if(ch){$('fc').value=ch.dataset.c;render();return;}const l=e.target.closest('button.lsb');if(l){$('fls').value=l.dataset.k;render();}});
+$('tb').addEventListener('click',e=>{const tb=e.target.closest('button.tsm');if(tb){const k=tb.dataset.m;const r=rows.find(x=>rk(x)===k);const cur=r?tVal(r):0;if(r&&r._tw)TWIN[r._tw].forEach(x=>delete TASK[rk(x)]);const nx=(cur+1)%4;if(nx)TASK[k]=nx;else delete TASK[k];saveT();progTable();render(true);return;}const kb=e.target.closest('button.kib');if(kb){const r=rows.find(x=>rk(x)===kb.dataset.m);if(!r)return;if(KIR!==r){$('kistand').value=''}KIR=r;$('kibox').hidden=false;copyOut(kiText(r),$('kitxt'),$('kimsg'),'Text kopiert. In die KI einfügen und die Angabe (Foto oder Text) dazugeben. Oben können Sie den Text anpassen.');kb.textContent='kopiert ✓';setTimeout(()=>{kb.textContent='KI-Frage ⧉'},2500);$('kibox').scrollIntoView({block:'nearest'});return;}const sb=e.target.closest('button.star');if(sb){const k=sb.dataset.m;MERK.has(k)?MERK.delete(k):MERK.add(k);saveM();render(true);return;}const fb=e.target.closest('button[data-ft]');if(fb){$('fft').value=fb.dataset.ft;render();return;}const ch=e.target.closest('button[data-c]');if(ch){$('fc').value=ch.dataset.c;render();return;}const l=e.target.closest('button.lsb');if(l){$('fls').value=l.dataset.k;render();}});
 document.querySelectorAll('th.sortable').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.s;sortDir=sortKey===k?-sortDir:1;sortKey=k;render();}));
 function lsTable(){const st=$('fstand').value;const ks=[...new Set(SEQ.map(kap))];
  let h='<thead><tr><th>LS-Kapitel</th><th class="num">neu lösbare Teilaufgaben</th><th class="num">BE</th><th class="num">davon Teil A</th><th></th></tr></thead><tbody>';
