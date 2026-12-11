@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-11.35
+**Technik-Team: Banner auf der Startseite**
+- Zwei Banner (Konzert/Theater/Musical mit Pult, KI-generiert von Luca) wechseln sich alle 9 Sekunden mit sanfter Überblendung ab; Start mit zufälligem Banner. Kein Wechsel bei „Bewegung reduzieren“ und wenn die Seite im Hintergrund ist. WebP, je 64–144 KB, Handy lädt die kleinere Fassung; offline in der App verfügbar.
+- Logo und Überschrift stecken jetzt im Banner (Überschrift bleibt für Vorlesehilfen erhalten). Lizenzseite: Banner des Technik-Teams als KI-generiert ergänzt.
+
 ## 2026-12-11.34
 **Alle Tools: Home oben links**
 - In jedem Tool steht oben links ein Knopf mit Haus-Symbol und dem Namen der Übersicht (z. B. „⌂ Mathe 12“), rechts „Teilen“ – überall gleich und ganz am Rand. Die eigenen Rück-Links in Abitur-Katalog, Beweispuzzle und den beiden Selbsttests Mathe 9 entfallen dafür (vorher doppelt bzw. dunkelblau auf dunkel kaum lesbar).
