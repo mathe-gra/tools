@@ -50,6 +50,7 @@ table.b .mv{white-space:nowrap}.mv button{border:1px solid var(--line);backgroun
 .mut{width:34px;height:16px;border-radius:4px;background:#5a2328;font:700 8px Barlow;color:#ffb3b8;display:grid;place-items:center}
 .p48{font:700 9px Barlow;color:#e7a400;height:11px}
 .fd{width:6px;height:46px;background:#0d0c10;border-radius:3px;position:relative}.fd i{position:absolute;left:-8px;width:22px;height:9px;border-radius:2px;background:#bdbcc4;bottom:var(--b)}
+.gfarb{margin-top:12px}.gfarb #gcols{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:6px}.gc{display:flex;align-items:center;gap:6px;font-size:15px}.gc select{max-width:100%}.dot{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #0006}
 .c-WH{background:#f1f0f4;color:#111}.c-RD{background:#ff5a5f;color:#111}.c-GN{background:#8ee07f;color:#111}.c-YE{background:#ffe066;color:#111}.c-BL{background:#6f9bff;color:#111}.c-MG{background:#ff7ad1;color:#111}.c-CY{background:#6fe3ff;color:#111}
 .mg{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.mg span{background:#5a2328;color:#ffb3b8;border-radius:5px;padding:4px 8px;font:700 11px Barlow}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
@@ -80,10 +81,10 @@ ol.abend{margin:6px 0 0;padding-left:22px}ol.abend li{margin:4px 0}
 <meta name="apple-mobile-web-app-title" content="KHG Technik">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>.appnav{position:sticky;top:0;z-index:30;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px max(4vw,10px);background:#17161b;font:600 15px Barlow,system-ui,sans-serif}.appnav::-webkit-scrollbar{display:none}.appnav a{flex:none;color:#f1eff4;text-decoration:none;padding:8px 12px;border-radius:9px;min-height:28px;display:flex;align-items:center}.appnav a[aria-current=page]{background:#c4006a;color:#fff}.appnav a:focus-visible{outline:3px solid #ff4fa3;outline-offset:1px}@media(max-width:430px){.appnav{gap:0;padding:5px 6px;font-size:14.5px}.appnav a{padding:8px 9px}}.refnav{top:46px!important}.simL,.lgrid.has .lL{top:56px!important}@media print{.appnav{display:none}}</style>
-<meta name="build" content="2026-12-11.27">
+<meta name="build" content="2026-12-11.30">
 </head>
 <body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
-<nav class="appnav" aria-label="Bereiche"><a href="index.html">Start</a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html" aria-current="page">Planen</a><a href="trainer.html">Trainer</a><a href="m32.html">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var l=c.offsetLeft-8,r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
+<nav class="appnav" aria-label="Bereiche"><a href="index.html">Start</a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html" aria-current="page">Planen</a><a href="trainer.html">Trainer</a><a href="m32.html">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var l=c.offsetLeft-8,r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
 <header class="band"><div class="wrap">
 <h1>Veranstaltung planen <span>Ton &amp; Licht</span></h1>
 <p class="lead">Ton: Fragen beantworten, im digitalen M32 ansehen, Szene herunterladen – am Abend USB-Stick ins Pult, Szene laden, Gruppen-Regler (DCA) hochziehen. Licht: eure QLC+-Datei hochladen, Ablauf festlegen – am Abend nur noch „Weiter“ drücken.</p>
@@ -103,6 +104,7 @@ ol.abend{margin:6px 0 0;padding-left:22px}ol.abend li{margin:4px 0}
 <p class="note">Buchse an der Stagebox = Kanal am Pult. Leerer Name = Buchse frei. Namen höchstens 12 Zeichen (so viel passt ins Pult-Display). Umlaute werden zu ae, oe, ue.</p>
 <table class="b"><thead><tr><th>Buchse</th><th>Name im Display</th><th>Mikro / Quelle</th><th>Gruppe (DCA)</th><th>Farbe</th><th></th></tr></thead><tbody id="rows"></tbody></table>
 <label class="chk"><input type="checkbox" id="zusp" checked> Musik vom Laptop oder USB-Stick (Zuspieler) – liegt fest auf Kanal 29/30 (Klinke hinten am Pult) und USB</label>
+<div class="gfarb"><b>Farben der Gruppen (DCA)</b> <span class="note">– gelten für die Gruppen-Regler und für alle Kanäle mit „Farbe: wie Gruppe“</span><div id="gcols"></div></div>
 </section>
 
 <section class="card"><h2><b>3</b>So sieht es am Pult aus</h2>
@@ -2330,19 +2332,25 @@ function szene(){const ch=plan(),u=used(ch),L=BASIS.split(/\r?\n/);
 function datei(name,text,typ){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:typ}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 const fname=ext=>'KHG_'+(ascii($('ev').value||'Veranstaltung').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'')||'Veranstaltung')+'_'+new Date().toISOString().slice(0,10)+ext;
 $('dlScn').onclick=()=>datei(fname('.scn'),szene(),'text/plain');
-$('dlJson').onclick=()=>datei(fname('.json'),JSON.stringify({ev:$('ev').value,zusp:$('zusp').checked,rows:R},null,1),'application/json');
-$('ldJson').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);$('ev').value=d.ev||'';$('zusp').checked=d.zusp!==false;R=Array.from({length:16},(_,i)=>{const r=(d.rows||[])[i]||{};return{name:String(r.name||''),typ:TYP[r.typ]?r.typ:'dyn',g:Math.max(0,Math.min(6,+r.g||0)),col:FARBEN.some(f=>f[0]===r.col)?r.col:''}});drawRows();draw()}catch(x){alert('Die Datei ist keine gespeicherte Planung.')}});e.target.value=''};
+$('dlJson').onclick=()=>datei(fname('.json'),JSON.stringify({ev:$('ev').value,zusp:$('zusp').checked,gc:GRP.slice(1).map(g=>g.c),rows:R},null,1),'application/json');
+$('ldJson').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);$('ev').value=d.ev||'';$('zusp').checked=d.zusp!==false;setGcols(d.gc);R=Array.from({length:16},(_,i)=>{const r=(d.rows||[])[i]||{};return{name:String(r.name||''),typ:TYP[r.typ]?r.typ:'dyn',g:Math.max(0,Math.min(6,+r.g||0)),col:FARBEN.some(f=>f[0]===r.col)?r.col:''}});drawRows();draw()}catch(x){alert('Die Datei ist keine gespeicherte Planung.')}});e.target.value=''};
 $('print').onclick=()=>{const ch=plan();$('druck').innerHTML=`<h1>${esc($('ev').value||'Veranstaltung')} – Kanalliste Ton</h1><p>Stand ${new Date().toLocaleDateString('de-DE')} · Szene-Datei: ${esc(fname('.scn'))}</p>
  <table><tr><th>Buchse / Kanal</th><th>Name im Display</th><th>Mikro / Quelle</th><th>48V</th><th>Gruppe (DCA)</th></tr>${ch.filter(c=>c.on&&!c.fixed).map(c=>`<tr><td>${c.nr}</td><td>${esc(c.name)}</td><td>${esc(TYP[c.typ].n)}</td><td>${c.p48?'ja':''}</td><td>${c.g?'DCA '+c.g+': '+GRP[c.g].n:''}</td></tr>`).join('')}
  ${$('zusp').checked?'<tr><td>29/30</td><td>Laptop L/R</td><td>Zuspieler (Klinke hinten am Pult)</td><td></td><td>DCA 6: Zuspieler</td></tr>':''}</table>
  <h2 style="font-size:14pt;margin:5mm 0 1mm">Am Abend</h2><ol><li>USB-Stick ins M32 → Scenes → Szene laden.</li><li>Mikros laut Liste an die Stagebox.</li><li>DCAs langsam hochziehen. Mute Group 1 = alle Rollen stumm${ch.some(c=>c.g===5)?', Mute Group 2 = Instrumente stumm':''}.</li></ol>`;window.print()};
-const COL2G={WH:1,RD:2,MG:3,YE:4,GN:5,CY:6};
+const GDEF=GRP.map(g=>g&&g.c);
+function drawGcols(){$('gcols').innerHTML=GRP.slice(1).map((g,k)=>`<label class="gc"><span class="dot c-${g.c}"></span>DCA ${k+1} ${esc(g.n)}<select data-gc="${k+1}" aria-label="Farbe DCA ${k+1} ${esc(g.n)}">${FARBEN.filter(f=>f[0]).map(([c,n])=>`<option value="${c}"${c===g.c?' selected':''}>${n}</option>`).join('')}</select></label>`).join('')}
+$('gcols').addEventListener('change',e=>{const k=+e.target.dataset.gc;if(!k)return;GRP[k].c=e.target.value;drawGcols();drawRows();draw()});
+function setGcols(a){GRP.forEach((g,i)=>{if(g)g.c=(a&&FARBEN.some(f=>f[0]&&f[0]===a[i-1]))?a[i-1]:GDEF[i]});drawGcols()}
+drawGcols();
 $('ldScn').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{
  if(!/^#\d+\.\d+#/.test(t.trim())||!/\/ch\/01\/config/.test(t)){alert('Das ist keine M32-Szene (.scn).');return}
  BASIS=t.replace(/^\s+/,'');R=Array.from({length:16},leer);
+ setGcols(GRP.slice(1).map((g,k)=>{const m=t.match(new RegExp('^/dca/'+(k+1)+'/config "[^"]*" \\d+ ([A-Z]+)','m'));const c=m&&m[1].replace(/i$/,'');return c&&c!=='WH'||k===0?c:null}));
  for(let i=0;i<16;i++){const nn=String(i+1).padStart(2,'0'),m=t.match(new RegExp('^/ch/'+nn+'/config "([^"]*)" \\d+ ([A-Z]+)','m'));
   const ph=t.match(new RegExp('^/headamp/0'+(32+i)+' \\S+ (ON|OFF)','m'));
-  if(m&&m[1]){const p48=ph&&ph[1]==='ON',c=m[2].replace(/i$/,'');R[i]={name:m[1],typ:p48?'cond':'dyn',g:COL2G[c]||0,col:FARBEN.some(f=>f[0]===c)?c:''}}}
+  if(m&&m[1]){const p48=ph&&ph[1]==='ON',c=m[2].replace(/i$/,'');const gb=t.match(new RegExp('^/ch/'+nn+'/grp %([01]{8})','m'));let g=0;if(gb&&/1/.test(gb[1].slice(2))){const b=gb[1];for(let k=1;k<=6;k++)if(b[8-k]==='1'){g=k;break}}else g=GRP.findIndex((x,j)=>j&&x.c===c);if(g<0)g=0;
+   R[i]={name:m[1],typ:p48?'cond':'dyn',g,col:(g&&GRP[g].c===c)?'':(FARBEN.some(f=>f[0]===c)?c:'')}}}
  const nm=(t.match(/^#[^"]*"([^"]*)"/)||[])[1]||f.name;$('basisInfo').textContent='Grundlage: '+nm+' (hochgeladen)';
  [...$('arts').children].forEach(b=>b.setAttribute('aria-pressed','false'));drawRows();draw()});e.target.value=''};
 

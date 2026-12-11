@@ -79,7 +79,7 @@ label.check { display: inline-flex; gap: 8px; align-items: center; font-weight: 
 <div class="wrap">
   <header>
     <h1>Das Kronkorken-Spiel</h1>
-    <p class="lead">Der Kronkorken fällt an jedem Holzstab zufällig nach links (L) oder rechts (R). Der Wirt sagt: <span class="quote">„Vier Behälter – ich verschenke nur jedes vierte Getränk.“</span> Stimmt das?</p>
+    <p class="lead">Der Kronkorken fällt an jedem Holzstab zufällig nach links (L) oder rechts (R). Der Wirt sagt: <span class="quote" id="wirt">„Vier Behälter – ich verschenke nur jedes vierte Getränk.“</span> Stimmt das?</p>
   </header>
 
   <section class="controls" aria-label="Steuerung">
@@ -236,7 +236,9 @@ label.check { display: inline-flex; gap: 8px; align-items: center; font-weight: 
 
   $('b1').onclick = () => run(1); $('b10').onclick = () => run(10); $('b100').onclick = () => run(100); $('b1000').onclick = () => run(1000); $('b10000').onclick = () => run(10000);
   $('reset').onclick = () => { p = 0.5; $('p').value = 50; $('pOut').textContent = '50 %'; reset(true); };
-  $('rows').onchange = e => { rows = +e.target.value; reset(false); };
+  const ZW=['','eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn'];
+  function wirt(){ const n=rows+1, w=ZW[n]||String(n); $('wirt').textContent='„'+w.charAt(0).toUpperCase()+w.slice(1)+' Behälter – ich verschenke nur jedes '+(n===3?'dritte':n===4?'vierte':n===5?'fünfte':n===6?'sechste':n===7?'siebte':n===8?'achte':n+'.')+' Getränk.“'; }
+  $('rows').onchange = e => { rows = +e.target.value; wirt(); reset(false); };
   $('p').oninput = e => { p = e.target.value / 100; $('pOut').textContent = e.target.value + ' %'; render(); };
   $('tip').onchange = render; $('theory').onchange = render; $('showPaths').onchange = () => { render(); if ($('showPaths').checked) $('paths').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
   reset(false);

@@ -2,6 +2,27 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-11.30
+**Technik-Team: Sicherheit als eigene Ansicht**
+- „Sicherheit“ im Menü zeigt jetzt nur die Sicherheitsregeln (Überschrift „Sicherheit“, Link „‹ Zum Trainer“). Vorher lief darunter der Trainer mit „1 · Stecker erkennen“ weiter, als wäre etwas offen.
+
+## 2026-12-11.29
+**Technik-Team**
+- Veranstaltung planen: Farben der Gruppen (DCA 1–6) einstellbar. Gelten für die Gruppen-Regler in der Szene und für alle Kanäle mit „Farbe: wie Gruppe“; werden in der Planung (.json) gespeichert. Beim Hochladen einer Szene werden Gruppen-Zuordnung (aus der DCA-Belegung) und DCA-Farben übernommen.
+- M32-Kurs, Pult-Simulation näher am echten M32: Kanalzug von oben nach unten Sel · Pegel · Display · Mute · Fader; Hinweis auf die echten Ebenen-Tasten (Inputs 1–16 · 17–32 · Aux In/USB · Bus Master, 16 Fader). Fehlersuche mit zwei neuen Fällen: „Main zeigt Pegel, Saal still“ (Saal-Boxen hängen am KHG an der Matrix „Buehne L/R“) und „Kanäle 1–16 ohne Pegel“ (Stagebox/AES50).
+
+**Mathe 10 – Korrekturen aus dem Prüfbericht**
+- Kronkorken-Spiel: Der Wirt nennt jetzt die passende Zahl an Behältern zur gewählten Reihenzahl (2 Reihen: drei Behälter … 5 Reihen: sechs).
+- Würfelduell: „Nicht-transitive Würfel“, Kapitel II.2.
+- Formel-Trainer: Level 3 akzeptiert jetzt auch absolute Bezüge wie =$A$2*$B$2; Einleitung nennt die richtigen Bonus-Level (drei Münzen statt π); „Arbeitsblatt mit der Tabellenkalkulation (Numbers oder Excel)“. Die Handy-Korrektur steckt jetzt in der Datei selbst (Build-Korrektur entfernt).
+- Ziegenproblem: „Deine Spiele“ statt „Eure Spiele“ (HTML und GeoGebra).
+- π mit Zufall: Die Achse wächst mit (über 100 000 Punkte läuft die Kurve nicht mehr hinaus); Vergleichssatz Monte-Carlo gegen Streifenmethode unter dem Diagramm.
+
+## 2026-12-11.28
+**Technik-Team: Level-Anzeige wie besprochen (Pult-Optik)**
+- Technik-Trainer: Die 12 Level sind jetzt eckige Leuchttasten mit Themensymbol (XLR-Buchse, Kabel mit zwei Steckern, Signal, Mikro, Scheinwerfer, DMX, Patch, Lampe, Lautsprecher, Funkmikro, Bühne, Lupe), Nummer klein oben rechts. Geschafft = Taste leuchtet pink, aktuelles Level = eingedrückt mit pinkem Rahmen, gesperrt = blass.
+- M32-Kurs: Lektionen als schlichte Kanalzüge auf dunkler Pultleiste – oben SEL (leuchtet bei der aktuellen Lektion), Display mit Nummer und Kurzname, unten Fader. Der Fader steigt mit jeder gelösten Aufgabe; ganz oben mit pinker Kappe = Lektion geschafft. Handy: zwei Reihen à vier, kürzere Fader.
+
 ## 2026-12-11.27
 **Technik-Team: Startseite**
 - Logo (Mischpult-Regler K – H – G, „TECHNIK TEAM“) oben neben der Überschrift; „Technik-Team“ bricht auf schmalen Handys nicht mehr am Bindestrich um.
