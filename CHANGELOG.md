@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-11.31
+**Technik-Trainer**
+- Level-Tasten enger zusammen (Handy: kleinere Tasten, weniger Abstand – auf dem iPhone 13 fünf statt vier sichtbar); lange Namen wie „Signal/Strom“ brechen am Schrägstrich um.
+- „Nachfragen“ schließen nach „Fehler finden“: Das Menü zeigt danach wieder „Trainer“ als aktiv.
+
 ## 2026-12-11.30
 **Technik-Team: Sicherheit als eigene Ansicht**
 - „Sicherheit“ im Menü zeigt jetzt nur die Sicherheitsregeln (Überschrift „Sicherheit“, Link „‹ Zum Trainer“). Vorher lief darunter der Trainer mit „1 · Stecker erkennen“ weiter, als wäre etwas offen.
