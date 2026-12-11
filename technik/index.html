@@ -21,12 +21,15 @@ h1{font:700 clamp(34px,7vw,54px)/1 'Barlow Condensed',sans-serif;margin:6px 0 4p
 .sos{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:0 0 16px}@media(max-width:560px){.sos{grid-template-columns:1fr}}.sos a{display:flex;gap:12px;align-items:center;text-decoration:none;color:#fff;border-radius:14px;padding:14px 16px;min-height:56px}.sos i{font-style:normal;font-size:26px}.sos span{display:flex;flex-direction:column;font-size:15px;opacity:.95}.sos b{font:700 22px Barlow,system-ui,sans-serif}.sosF{background:#c4006a}.sosS{background:var(--case);border:1px solid var(--line);color:inherit!important}.sos a:focus-visible{outline:3px solid #ff4fa3;outline-offset:2px}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 html{overflow-anchor:none}
-.banner{position:relative;aspect-ratio:1600/686;overflow:hidden;margin:0 0 6px;border-radius:16px 16px 0 0;--fd:4%;-webkit-mask-image:linear-gradient(#000 calc(100% - var(--fd)),transparent);mask-image:linear-gradient(#000 calc(100% - var(--fd)),transparent)}
-.banner.js{aspect-ratio:auto;height:var(--bh)}
+
+
+.banner{position:relative;width:100%;height:var(--bh,min(42.9vw,72vh));overflow:hidden;--fd:30%;-webkit-mask-image:linear-gradient(#000 calc(100% - var(--fd)),transparent);mask-image:linear-gradient(#000 calc(100% - var(--fd)),transparent)}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;opacity:0;transition:opacity 1.2s ease}
+body.hero main{padding-top:14px;min-height:calc(100vh - 40px)}
 .banner .bi{position:absolute;inset:0;transform:translateY(var(--sy,0px));opacity:var(--so,1);will-change:transform,opacity}
-.banner img{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;transition:opacity 1.2s ease}
+
 .banner img.on{opacity:1}
-@media(max-width:560px){.banner{border-radius:12px 12px 0 0;margin-left:calc(-1*max(4vw,14px)+6px);margin-right:calc(-1*max(4vw,14px)+6px)}}
+@media(max-width:560px){}
 @media(prefers-reduced-motion:reduce){.banner img{transition:none}}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
 .tile{display:block;text-decoration:none;color:inherit;background:var(--case);border:1px solid var(--line);border-radius:14px;padding:18px;min-height:130px}
@@ -35,15 +38,16 @@ html{overflow-anchor:none}
 .box{background:var(--case);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:18px}.box h2{font:700 22px 'Barlow Condensed',sans-serif;margin:0 0 6px}
 .box ol{margin:6px 0;padding-left:22px}#off{font-weight:600}#off.ok{color:var(--ok)}
 footer{color:var(--mute);font-size:13px;margin-top:26px}footer a{color:inherit}
-</style><meta name="build" content="2026-12-11.37">
-</head><body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
-<nav class="appnav" aria-label="Bereiche"><a href="index.html" aria-current="page">Start</a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html">Trainer</a><a href="m32.html">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var l=c.offsetLeft-8,r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
-<main>
+</style><meta name="build" content="2026-12-11.38">
+</head><body class="hero"><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
 <h1 class="vh">Technik-Team KHG</h1>
 <div class="banner" id="banner" role="img" aria-label="Technik-Team KHG – Licht, Ton, Bühne: Konzerte, Theater, Musical, Schulveranstaltungen"><div class="bi">
 <img class="on" src="banner/banner1_1000.webp" srcset="banner/banner1_1000.webp 1000w, banner/banner1_1600.webp 1600w" sizes="(max-width:1400px) 100vw, 1400px" alt="" width="1600" height="686">
 <img src="banner/banner2_1000.webp" srcset="banner/banner2_1000.webp 1000w, banner/banner2_1600.webp 1600w" sizes="(max-width:1400px) 100vw, 1400px" alt="" width="1600" height="686">
 </div></div>
+<nav class="appnav" aria-label="Bereiche"><a href="index.html" aria-current="page">Start</a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html">Trainer</a><a href="m32.html">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var l=c.offsetLeft-8,r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
+<main>
+
 <p class="lead">Licht, Ton und Bild in Mehrzweckhalle und Pausenhalle – üben, nachschlagen, Fehler finden.</p>
 <div class="sos"><a class="sosF" href="trainer.html#fehler"><i>🔧</i><span>Es geht was nicht?<b>Fehler finden →</b></span></a><a class="sosS" href="trainer.html#regeln"><i>⚠️</i><span>Vor dem Aufbau<b>Sicherheitsregeln</b></span></a></div>
 <div class="tiles">
@@ -67,9 +71,8 @@ function zeig(k){im.forEach(function(x,j){x.classList.toggle('on',j===k)})}zeig(
 if(matchMedia('(prefers-reduced-motion: reduce)').matches||im.length<2)return;
 setInterval(function(){if(document.hidden)return;i=(i+1)%im.length;zeig(i)},9000)})();
 (function(){var b=document.getElementById('banner');if(!b)return;var ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches,t=false;
-b.classList.add('js');
-function f(){t=false;var w=b.clientWidth,voll=w*686/1600,kompakt=w*(innerWidth<=560?549:466)/1600,d=voll-kompakt,y=Math.max(0,Math.min(scrollY,d)),k=d?y/d:0;
- b.style.setProperty('--bh',(voll-y).toFixed(1)+'px');b.style.setProperty('--fd',(4+10*k).toFixed(1)+'%');
- var r=Math.max(0,scrollY-d),h=voll-y;if(!ruhig){b.style.setProperty('--sy',(r*0.45)+'px');b.style.setProperty('--so',Math.max(0.15,1-0.85*r/h).toFixed(3))}}
+function f(){t=false; var w=b.clientWidth,voll=Math.min(w*686/1600,innerHeight*0.72),kompakt=voll*0.68,d=voll-kompakt,y=Math.max(0,Math.min(scrollY,d)),k=d?y/d:0,h=voll-y;
+ b.style.setProperty('--bh',h.toFixed(1)+'px');b.style.setProperty('--fd',(30-16*k).toFixed(1)+'%');
+ var r=Math.max(0,scrollY-d);if(!ruhig){b.style.setProperty('--sy',(r*0.45)+'px');b.style.setProperty('--so',Math.max(0.1,1-0.9*r/h).toFixed(3))}}
 addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(f)}},{passive:true});addEventListener('resize',f);f()})();</script>
 </body></html>

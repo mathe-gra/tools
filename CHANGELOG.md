@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-11.38
+**Technik-Team: Banner ganz oben**
+- Banner steht auf der Startseite ganz oben über die volle Breite (ohne Rand), läuft unten weich ins Dunkel aus (Flightcase/Symbolzeile treten zurück). Darunter die Menüleiste: Sie scrollt mit nach oben und bleibt dann oben fest stehen. Beim Scrollen wird der Banner niedriger und blendet aus. Auf großen Bildschirmen höchstens 72 % der Fensterhöhe.
+
 ## 2026-12-11.37
 **Technik-Team: Banner**
 - Vor dem Scrollen ganzer Banner in voller Höhe (mit Symbolen Partys … Schulveranstaltungen). Beim Herunterscrollen wird er niedriger bis zum Schriftzug „Licht · Ton · Bühne“, läuft unten weich aus und gleitet dann aus dem Bild.
