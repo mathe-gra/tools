@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-11.15
+**Technik-Team: neues Logo**
+- App-Symbol (Home-Bildschirm iPhone/iPad/Android): Mischpult mit drei Reglern, auf den Knöpfen K – H – G (H pink), darunter „TECHNIK“ im pinken Balken, schwarzer Grund. Android-Variante mit Schutzrand.
+- Tab-Symbol (Favicon) passend dazu: drei Regler mit pinkem Mittelknopf und pinker Balken – ersetzt „KHG / TT“.
+- Vorlagen als SVG in `technik/icons/` (logo.svg, favicon.svg); alle Größen erzeugt `werkzeuge/technik_icons.py`. Schon installierte Home-Bildschirm-Symbole ändern sich erst nach erneutem „Zum Home-Bildschirm“.
+
 ## 2026-12-11.14
 **Mathe 10 – Formel-Trainer**
 - Altes iPhone SE (320 px): lief 20 px über den Rand (lange Formel `=ZÄHLENWENN(…)` auf einer Kachel, großer Titel). Formeln brechen jetzt um, Titel auf sehr schmalen Geräten kleiner. Jetzt ohne seitliches Scrollen von 320 bis 430 px Breite.
