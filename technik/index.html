@@ -11,13 +11,14 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="KHG Technik">
 <link rel="stylesheet" href="../fonts/fonts.css">
-<style>.appnav{position:sticky;top:0;z-index:30;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px max(4vw,10px);background:#17161b;font:600 15px Barlow,system-ui,sans-serif}.appnav::-webkit-scrollbar{display:none}.appnav a{flex:none;color:#f1eff4;text-decoration:none;padding:8px 12px;border-radius:9px;min-height:28px;display:flex;align-items:center}.appnav a[aria-current=page]{background:#c4006a;color:#fff}.appnav a:focus-visible{outline:3px solid #ff4fa3;outline-offset:1px}.refnav{top:46px!important}.simL,.lgrid.has .lL{top:56px!important}@media print{.appnav{display:none}}</style>
+<style>.appnav{position:sticky;top:0;z-index:30;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px max(4vw,10px);background:#17161b;font:600 15px Barlow,system-ui,sans-serif}.appnav::-webkit-scrollbar{display:none}.appnav a{flex:none;color:#f1eff4;text-decoration:none;padding:8px 12px;border-radius:9px;min-height:28px;display:flex;align-items:center}.appnav a[aria-current=page]{background:#c4006a;color:#fff}.appnav a:focus-visible{outline:3px solid #ff4fa3;outline-offset:1px}@media(max-width:430px){.appnav{gap:0;padding:5px 6px;font-size:14.5px}.appnav a{padding:8px 9px}}.refnav{top:46px!important}.simL,.lgrid.has .lL{top:56px!important}@media print{.appnav{display:none}}</style>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f2f0ec,#131217);--case:light-dark(#fff,#1e1d24);--ink:light-dark(#17161b,#f1eff4);--mute:light-dark(#5e5b66,#a9a5b3);--line:light-dark(#d8d4cd,#36343e);--tape:light-dark(#c4006a,#ff4fa3);--ok:light-dark(#0a7a3d,#45d989)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif}
 main{max-width:980px;margin:0 auto;padding:22px max(4vw,14px) 40px}
-h1{font:700 clamp(34px,7vw,54px)/1 'Barlow Condensed',sans-serif;margin:6px 0 4px}h1 span{background:var(--tape);color:#fff;padding:0 .18em}
+h1{font:700 clamp(34px,7vw,54px)/1 'Barlow Condensed',sans-serif;margin:6px 0 4px}h1 span{background:var(--tape);color:#fff;padding:0 .18em}.kopf{display:flex;align-items:center;gap:16px;margin-top:6px}.kopf img{width:clamp(72px,18vw,104px);height:auto;border-radius:22%;flex:none;box-shadow:0 2px 10px rgba(0,0,0,.25)}.kopf h1{margin:0;font-size:clamp(30px,8vw,54px)}
 .lead{color:var(--mute);margin:8px 0 18px}
+.sos{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:0 0 16px}@media(max-width:560px){.sos{grid-template-columns:1fr}}.sos a{display:flex;gap:12px;align-items:center;text-decoration:none;color:#fff;border-radius:14px;padding:14px 16px;min-height:56px}.sos i{font-style:normal;font-size:26px}.sos span{display:flex;flex-direction:column;font-size:15px;opacity:.95}.sos b{font:700 22px Barlow,system-ui,sans-serif}.sosF{background:#c4006a}.sosS{background:var(--case);border:1px solid var(--line);color:inherit!important}.sos a:focus-visible{outline:3px solid #ff4fa3;outline-offset:2px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
 .tile{display:block;text-decoration:none;color:inherit;background:var(--case);border:1px solid var(--line);border-radius:14px;padding:18px;min-height:130px}
 .tile:hover,.tile:focus-visible{border-color:var(--tape);outline:none}.tile b{display:block;font:700 24px 'Barlow Condensed',sans-serif;margin-bottom:4px}
@@ -25,17 +26,17 @@ h1{font:700 clamp(34px,7vw,54px)/1 'Barlow Condensed',sans-serif;margin:6px 0 4p
 .box{background:var(--case);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:18px}.box h2{font:700 22px 'Barlow Condensed',sans-serif;margin:0 0 6px}
 .box ol{margin:6px 0;padding-left:22px}#off{font-weight:600}#off.ok{color:var(--ok)}
 footer{color:var(--mute);font-size:13px;margin-top:26px}footer a{color:inherit}
-</style><meta name="build" content="2026-12-11.21">
+</style><meta name="build" content="2026-12-11.27">
 </head><body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
-<nav class="appnav" aria-label="Bereiche"><a href="index.html" aria-current="page">Start</a><a href="trainer.html">Trainer</a><a href="m32.html">M32-Kurs</a><a href="trainer.html#fehler">Fehler finden</a><a href="trainer.html#regeln">Sicherheit</a></nav>
+<nav class="appnav" aria-label="Bereiche"><a href="index.html" aria-current="page">Start</a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html">Trainer</a><a href="m32.html">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var l=c.offsetLeft-8,r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
 <main>
-<h1>Technik-Team <span>KHG</span></h1>
+<div class="kopf"><img src="icons/logo.svg" alt="" width="96" height="96"><h1>Technik&#8209;Team <span>KHG</span></h1></div>
 <p class="lead">Licht, Ton und Bild in Mehrzweckhalle und Pausenhalle – üben, nachschlagen, Fehler finden.</p>
+<div class="sos"><a class="sosF" href="trainer.html#fehler"><i>🔧</i><span>Es geht was nicht?<b>Fehler finden →</b></span></a><a class="sosS" href="trainer.html#regeln"><i>⚠️</i><span>Vor dem Aufbau<b>Sicherheitsregeln</b></span></a></div>
 <div class="tiles">
 <a class="tile" href="trainer.html"><i>💡</i><b>Technik-Trainer</b><p>Stecker, Kabel, Signalwege, DMX, Bühnenlicht und Ton selbst schalten. 12 Schritte zum Bronze-Niveau.</p></a>
 <a class="tile" href="m32.html"><i>🎚️</i><b>M32-Grundkurs</b><p>Das Mischpult Midas M32: Einpegeln, Mischen, Monitore, Szenen, Fehlersuche.</p></a>
-<a class="tile" href="trainer.html#fehler"><i>🔧</i><b>Fehler finden</b><p>Kein Ton? Licht bleibt dunkel? Schritt für Schritt zur Lösung.</p></a>
-<a class="tile" href="trainer.html#regeln"><i>⚠️</i><b>Sicherheitsregeln</b><p>Leitern, Truss, Strom, Fluchtwege, Nebel – was immer gilt.</p></a>
+<a class="tile" href="planer.html"><i>📋</i><b>Veranstaltung planen</b><p>Fragebogen ausfüllen, im digitalen M32 ansehen, Szene fürs Pult und Kanalliste herunterladen.</p></a>
 </div>
 <div class="box"><h2>Als App aufs Gerät</h2>
 <ol><li><b>iPad/iPhone:</b> in Safari öffnen → Teilen-Symbol → „Zum Home-Bildschirm“.</li><li><b>Android/Chrome:</b> Menü ⋮ → „App installieren“ bzw. „Zum Startbildschirm“.</li></ol>
