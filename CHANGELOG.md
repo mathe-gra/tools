@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-11.9
+**Mathe 10 – Formel-Trainer**
+- Handy: Die Level-Leiste (0–10, ★1–★3) bricht jetzt um statt 250 px über den Rand zu laufen; die Seite wird nicht mehr verkleinert dargestellt. Korrektur setzt der Build als CSS ein (`CSS_PATCH`), die Quelldatei im Fachprojekt bleibt unverändert – dort bei Gelegenheit `#prog{flex-wrap:wrap}` übernehmen. Geprüft: iPhone 13, iPhone SE (375 px), Android, iPad, Laptop ohne seitliches Scrollen.
+
 ## 2026-12-11.8
 **Tools: Rückweg und Teilen**
 - Jedes HTML-Tool bekommt beim Bauen ganz oben eine schmale Leiste im Textfluss (überdeckt nichts): „‹ Mathe …“ zurück zur Übersicht – nur wo das Tool selbst keinen Rücklink hat (9 Tools) – und „Teilen“ mit demselben Fenster wie auf den Karten (Kurzlink, QR, Kopieren, System-Teilen). Die Tool-Dateien im Fachprojekt bleiben unverändert.
