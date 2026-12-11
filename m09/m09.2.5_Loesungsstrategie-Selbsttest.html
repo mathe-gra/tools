@@ -78,6 +78,8 @@ noscript div{margin:12px;padding:14px 16px;border:2px solid #c82323;border-radiu
 .sb.no button[aria-pressed="true"]{border-color:var(--no);background:var(--no)}
 .sb button small{display:block;font-weight:500;font-size:13px;opacity:.85}
 .msg.info{color:#8a5a00}
+.eq2{font-size:21px;margin:0 0 4px;line-height:1.9}.eq2:empty{display:none}
+.vf{margin:4px 0 6px}.vf .btn{min-height:40px;padding:6px 12px}.vf select{font:inherit;font-size:16px;min-height:40px;border:2px solid #cfd4db;border-radius:10px;background:#fff;padding:0 6px}
 .pb{display:none}.pb.on{display:block}.pb.done .step{color:var(--ok)}
 table.stt{border-collapse:collapse;width:100%;table-layout:fixed;overflow-wrap:break-word;margin:6px 0;font-size:15px}table.stt .m,.sol p.m{white-space:normal}table.stt td:first-child{width:32%}table.stt td{padding:4px 6px;border-bottom:1px solid #e3e6ea;vertical-align:top}
 </style>
@@ -104,6 +106,10 @@ table.stt{border-collapse:collapse;width:100%;table-layout:fixed;overflow-wrap:b
   <div class="box">
     <p class="lev" id="levinfo"></p>
     <div class="eq">Löse <span class="m" id="eq"></span></div>
+    <div class="m eq2" id="eq2"></div>
+    <div class="row vf" id="vf"><span class="note"><b>Vereinfachen</b> (freiwillig): Gleichung</span>
+      <select id="vOp" aria-label="Rechenart"><option value=":">:</option><option value="·">·</option></select>
+      <input class="in sm" id="iV" inputmode="decimal" autocomplete="off" aria-label="Zahl"><button class="btn sec" type="button" id="vBtn">anwenden</button></div>
 
     <div class="pb" id="p_strat">
       <p class="step">① Welche Strategie passt am besten?</p>
@@ -325,10 +331,10 @@ function why(s){var t=T.typ;
   if(s==='vieta')return 'Vieta lohnt sich nur bei ganzzahligen Lösungen (normierte Gleichung x² + px + q = 0).';
   return ''}
 function clearMarks(){document.querySelectorAll('input.in').forEach(function(e){mark(e,null)});['sb','nb'].forEach(function(i){$(i).classList.remove('ok','no','wa')});$('msg').textContent='';$('msg').className='msg'}
-function showPB(){ALLE.forEach(function(n){var e=$('p_'+n),idx=n==='strat'?0:pfad.indexOf(n)+1;var on=n==='strat'||(strat&&idx>0&&idx<=si);e.classList.toggle('on',!!on);e.classList.toggle('done',!!on&&(idx<si||fertig))})}
+function showPB(){ALLE.forEach(function(n){var e=$('p_'+n),idx=n==='strat'?0:pfad.indexOf(n)+1;var on=n==='strat'||(strat&&idx>0&&idx<=si&&!(n==='x'&&T.roots.length===0));e.classList.toggle('on',!!on);e.classList.toggle('done',!!on&&(idx<si||fertig))})}
 function newTask(){
   T=gen();counted=false;strat=null;pfad=[];si=0;kf=1;nSel=null;fehler=false;fertig=false;notBest=false;
-  $('eq').innerHTML=T.html;
+  $('eq').innerHTML=T.html;T.vf=1;$('eq2').innerHTML='';$('vf').style.display='';
   document.querySelectorAll('input.in').forEach(function(e){e.value='';e.disabled=false});
   [].forEach.call($('sb').children,function(b){b.setAttribute('aria-pressed','false');b.disabled=false});
   [].forEach.call($('nb').children,function(b){b.setAttribute('aria-pressed','false');b.disabled=false});
@@ -340,6 +346,15 @@ function newTask(){
   $('levinfo').textContent={1:'Level 1: Sonderfälle – c = 0, b = 0 oder Produkt = 0',2:'Level 2: Sonderfälle und allgemeine Gleichungen gemischt',3:'Level 3: erst vereinfachen lohnt sich (gemeinsamer Faktor, Kommazahlen)',4:'★ Zusatz: normierte Gleichungen – Satz von Vieta (nicht im Lehrplan der 9. Klasse)'}[lev];
   $('check').disabled=false;
 }
+function eqHtml(f){ // Gleichung nach Vereinfachen mit Gesamtfaktor f
+  var a=T.a*f,b=T.b*f,c=T.c*f,ganz=[a,b,c].every(function(v){return Math.abs(v-Math.round(v))<1e-9});
+  if(T.typ==='prod'){var k=T.k*f;return (Math.abs(k-1)<1e-12?'':(Math.abs(k+1)<1e-12?'−':zf(k,ganz?null:(T.mode||'bruch'))))+fac(T.f[0][0],T.f[0][1])+fac(T.f[1][0],T.f[1][1])+' = 0'}
+  return term(a,b,c,ganz?null:(T.mode||'bruch'))+' = 0'}
+function vereinfachen(){if(fertig)return;var v=parse($('iV').value),op=$('vOp').value;
+  if(v===null||isNaN(v)||v===0){mark($('iV'),false);$('msg').className='msg no';$('msg').textContent='Durch eine Zahl ≠ 0 teilen bzw. mit ihr multiplizieren.';return}
+  T.vf*=op===':'?1/v:v;$('eq2').innerHTML+=(($('eq2').innerHTML?'<br>':'')+'| '+op+' '+(v<0?'('+fmt(v)+')':zf(v,'bruch'))+' &nbsp;⇒ '+eqHtml(T.vf));
+  $('iV').value='';mark($('iV'),null);$('msg').textContent='';$('msg').className='msg'}
+$('vBtn').onclick=vereinfachen;
 function wahl(s){if(si!==0||fertig)return;strat=s;[].forEach.call($('sb').children,function(b){b.setAttribute('aria-pressed',String(b.dataset.s===s))});$('sb').classList.remove('ok','no','wa')}
 $('sb').addEventListener('click',function(e){var b=e.target.closest('button');if(b)wahl(b.dataset.s)});
 function setN(n){if(pfad[si-1]!=='n'||fertig)return;nSel=n;[].forEach.call($('nb').children,function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===n))});$('nb').classList.remove('ok','no')}
@@ -350,7 +365,7 @@ function weiter(){si++;if(si>pfad.length){fertigMachen();return}
   if(pfad[si-1]==='x'){var n=T.roots.length;$('lx2').style.display=$('ix2').parentNode.style.display=n===2?'':'none';$('lx1').innerHTML=n===1?'<i>x</i> =':'<i>x</i><sub>1</sub> ='}
   showPB();var f=FOK[pfad[si-1]];if(f)setTimeout(function(){$(f).focus()},50)}
 function fertigMachen(){
-  fertig=true;showPB();$('check').disabled=true;$('kb').classList.remove('on');
+  fertig=true;showPB();$('check').disabled=true;$('kb').classList.remove('on');$('vf').style.display='none';
   if(!counted){counted=true;stat.n++}
   if(!fehler){stat.r++;if(!notBest){stat.s++;stat.b=Math.max(stat.b,stat.s);stars[lev]=Math.min(5,stars[lev]+1)}else stat.s=0}
   var n=T.roots.length,ir=T.roots.some(function(r){return !isRat(r)}),eq=ir?' ≈ ':' = ';
@@ -395,7 +410,7 @@ function renderHelp(){
    '<tr><td><b>Produkt = 0</b></td><td><b>Satz vom Nullprodukt</b>: jeden Faktor = 0 setzen: <span class="m">(<i>x</i> − 2)(<i>x</i> + 5) = 0 ⇒ <i>x</i> = 2 oder <i>x</i> = −5</span></td></tr>'+
    '<tr><td><b>Sonst</b></td><td><b>Mitternachtsformel</b> – geht immer</td></tr>'+
    (lev===4?'<tr><td><b>★ Normiert, ganze Lösungen</b></td><td><b>Satz von Vieta</b>: bei <span class="m"><i>x</i><sup>2</sup> + <i>px</i> + <i>q</i> = 0</span> gilt <span class="m"><i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> = −<i>p</i></span> und <span class="m"><i>x</i><sub>1</sub> · <i>x</i><sub>2</sub> = <i>q</i></span>. Beispiel: <span class="m"><i>x</i><sup>2</sup> − 5<i>x</i> + 6 = 0</span>: Summe 5, Produkt 6 ⇒ 2 und 3</td></tr>':'')+'</table>'+
-   '<p class="note" style="margin:4px 0">Erst vereinfachen: Haben alle Zahlen einen gemeinsamen Teiler, durch ihn teilen; bei Kommazahlen mit 10 multiplizieren. Die Lösungen ändern sich dadurch nicht.</p>';
+   '<p class="note" style="margin:4px 0">Erst vereinfachen (Feld „Vereinfachen“ oben): Haben alle Zahlen einen gemeinsamen Teiler, durch ihn teilen, z. B. 2<i>x</i><sup>2</sup> − 50 = 0 | : 2 ⇒ <i>x</i><sup>2</sup> − 25 = 0; bei Kommazahlen mit 10 multiplizieren. Die Lösungen ändern sich dadurch nicht.</p>';
   $('help').innerHTML=h;
   var t=T,a=t.a,b=t.b,c=t.c,L='',V=vereinf(a,b,c),z=function(v){return zf(v,t.mode)};
   L+='<p style="margin:4px 0">Schnellster Weg: <b>'+t.best.map(function(s){return NAME[s]}).join(' oder ')+'</b></p><p class="m" style="font-size:19px;margin:4px 0">';
@@ -412,9 +427,9 @@ $('check').onclick=check;$('new').onclick=newTask;
 $('reset').onclick=function(){stat={r:0,n:0,s:0,b:0};stars={1:0,2:0,3:0,4:0};setLev(1)};
 $('cH').onchange=function(){$('help').classList.toggle('show',this.checked)};
 $('cL').onchange=function(){$('sol').classList.toggle('show',this.checked);if(this.checked){if(!fertig){if(!fehler){fehler=true;stat.s=0}if(!counted){counted=true;stat.n++}updScore()}drawGraph(true)}else if(!fertig)drawGraph(false)};
-document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'){e.preventDefault();check()}});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'){e.preventDefault();if(e.target.id==='iV')vereinfachen();else check()}});
 document.querySelectorAll('input.in').forEach(function(el){el.addEventListener('input',function(){mark(el,null);if(/^ix/.test(el.id))updPV(el.id)});
-  el.addEventListener('focus',function(){lastIn=el.id;var kb=$('kb'),x=/^ix/.test(el.id);el.closest('.row').insertAdjacentElement('afterend',kb);kb.classList.add('on');kb.classList.toggle('x',x||el.id==='iQ');kb.classList.toggle('i',x)})});
+  el.addEventListener('focus',function(){lastIn=el.id;var kb=$('kb'),x=/^ix/.test(el.id);el.closest('.row').insertAdjacentElement('afterend',kb);kb.classList.add('on');kb.classList.toggle('x',x||el.id==='iQ'||el.id==='iV');kb.classList.toggle('i',x)})});
 $('kb').addEventListener('pointerdown',function(e){if(e.target.closest('button'))e.preventDefault()});
 $('kb').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var el=$(lastIn);if(!el||el.disabled)return;
   var st=el.selectionStart==null?el.value.length:el.selectionStart,en=el.selectionEnd==null?st:el.selectionEnd;
