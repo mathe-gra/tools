@@ -30,7 +30,7 @@ input[type=number]{width:70px;font-size:16px;padding:4px}
   <div class="grey" style="margin-top:6px">Rot: im Viertelkreis (x² + y² &lt; 1) · Blau: außerhalb</div>
  </div>
  <div>
-  <div class="card"><h2>Schätzwert 4 · P / N in Abhängigkeit von N</h2><canvas id="ch" width="900" height="380"></canvas></div>
+  <div class="card"><h2>Schätzwert 4 · P / N in Abhängigkeit von N</h2><canvas id="ch" width="900" height="380"></canvas><p class="grey" style="margin:8px 0 0;font-size:15px;line-height:1.45"><b>Vergleich:</b> Der Monte-Carlo-Schätzwert schwankt zufällig und wird nur langsam genauer – für eine Stelle mehr braucht man etwa 100-mal so viele Punkte. Die Streifenmethode (unten) kommt ohne Zufall aus und schließt π sicher ein, z. B. mit n = 200 Streifen: 3,1312 &lt; π &lt; 3,1512.</p></div>
   <div class="card" style="margin-top:14px"><h2>Streifenmethode: Viertelkreis mit Streifen ausfüllen</h2>
    <div class="row"><canvas id="st" width="520" height="520"></canvas>
     <div><div>Anzahl n der Streifen: <input id="n" type="number" min="1" max="200" value="3" oninput="stripes()"> <button onclick="step(-1)">−</button> <button onclick="step(1)">+</button></div>
@@ -58,9 +58,9 @@ function rain(n){ if(busy)return; busy=true; let k=0; const t0=performance.now()
 function reset(){ if(busy)return; N=0;P=0;H=[]; frame(); stats(); }
 const ch=document.getElementById('ch'), c=ch.getContext('2d');
 function chart(){ const w=900,h=380,x0=70,x1=850,y0=320,y1=30; c.clearRect(0,0,w,h); c.font='18px Arial'; c.fillStyle='#5a6270';
- const X=n=>x0+(x1-x0)*Math.log10(n)/5, Y=v=>y0-(y0-y1)*(Math.min(4,Math.max(2,v))-2)/2;
+ const D=Math.max(5,Math.ceil(Math.log10(Math.max(1,N)))), X=n=>x0+(x1-x0)*Math.log10(n)/D, Y=v=>y0-(y0-y1)*(Math.min(4,Math.max(2,v))-2)/2;
  c.strokeStyle='#e6e3dc'; c.lineWidth=1; [2,2.5,3,3.5,4].forEach(v=>{c.beginPath();c.moveTo(x0,Y(v));c.lineTo(x1,Y(v));c.stroke();c.textAlign='right';c.fillText(String(v).replace('.',','),x0-10,Y(v)+6);});
- ['1','10','100','1 000','10 000','100 000'].forEach((t,i)=>{const x=x0+(x1-x0)*i/5;c.beginPath();c.moveTo(x,y0);c.lineTo(x,y1);c.stroke();c.textAlign='center';c.fillText(t,x,y0+26);});
+ Array.from({length:D+1},(_,i)=>th(10**i)).forEach((t,i)=>{const x=x0+(x1-x0)*i/D;c.beginPath();c.moveTo(x,y0);c.lineTo(x,y1);c.stroke();c.textAlign='center';c.fillText(t,x,y0+26);});
  c.textAlign='right'; c.fillText('Anzahl N der Punkte',x1,y0+52);
  c.strokeStyle='#1e2330'; c.lineWidth=2.5; c.beginPath(); c.moveTo(x0,y0); c.lineTo(x1+20,y0); c.moveTo(x0,y0); c.lineTo(x0,y1-15); c.stroke();
  c.strokeStyle='#7030a0'; c.setLineDash([10,7]); c.beginPath(); c.moveTo(x0,Y(Math.PI)); c.lineTo(x1,Y(Math.PI)); c.stroke(); c.setLineDash([]); c.fillStyle='#7030a0'; c.font='bold 24px Arial'; c.textAlign='left'; c.fillText('π',x0+10,Y(Math.PI)-10);
