@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-11.7
+**Neu: Teilen-Knopf**
+- Auf jeder Karte (neben den Etiketten) und oben auf jeder Jahrgangsseite und der Startseite: Knopf „Teilen“ mit Symbol. Öffnet ein Fenster mit großem QR-Code (z. B. für den Beamer), dem Kurzlink, „Link kopieren“ und – wo das Gerät es anbietet (iPad/iPhone) – dem Teilen-Menü des Systems. Geteilt wird der feste Kurzlink, auf der Startseite `mathe-gra.github.io/tools`. Keine Verbindung zu fremden Diensten.
+- Build: Kurzlink-Codes werden jetzt vor den Seiten vergeben (für die Knöpfe), QR für die Startseite `k/qr-start.svg`.
+
 ## 2026-12-11.6
 **Neu: Kurzlinks und QR-Codes**
 - Jedes Tool, jede Jahrgangsseite und der Technik-Bereich haben einen festen Kurzlink `mathe-gra.github.io/tools/k/<code>/` (z. B. `k/9sm/` → Selbsttest Mitternachtsformel) und einen QR-Code als SVG.
