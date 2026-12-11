@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-11.5
+**Neu: Mathe 9, II.5**
+- Selbsttest Mitternachtsformel (HTML): drei Level (a = 1; a ≠ 1 mit zwei, einer oder keiner Lösung; erst auf allgemeine Form bringen), Schritte a, b, c → Diskriminante → Anzahl → Einsetzen → Lösungen, Hilfe, Lösungsweg, Sterne/Serie, Graph mit Nullstellen. Geprüft: 240 Aufgaben automatisch durchgerechnet (Diskriminante und Nullstellen stimmen, Level 3 auch mit vertauschten Seiten), 5 Geräteprofile.
+
 ## 2026-12-11.4
 **Mathe 9**
 - Beweispuzzle Mitternachtsformel: neue Fassung aus dem Fachprojekt übernommen – Wurzelzeichen als Grafik (sauber auf allen Geräten), Klammern und Formelsatz überarbeitet, Kartenbuchstaben A–G wie auf AB E (erscheinen nach dem Lösen), Merke mit Reihenfolge G – D – B – C – E – A – F, a, b, c farbig markiert. Auf iPhone, iPad hoch/quer, Android und Laptop geprüft.
