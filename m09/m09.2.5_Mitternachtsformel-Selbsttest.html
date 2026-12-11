@@ -41,6 +41,11 @@ input.in.wa.no,input.in.wb.no,input.in.wc.no,input.in.wd.no{background:var(--nob
 .nb.ok button[aria-pressed="true"]{border-color:var(--ok);background:var(--ok)}
 .nb.no button[aria-pressed="true"]{border-color:var(--no);background:var(--no)}
 .st{display:none}.st.on{display:block}.st.done .step{color:var(--ok)}input.in.sm{width:72px;font-size:18px;min-height:40px;padding:4px 6px}.mf{font-size:22px;margin:12px 0}.mf .fr>span{padding:.15em .3em}
+input.in.wide{width:150px}
+.fw{display:inline-flex;flex-direction:column;align-items:center;gap:4px}.fw:has(.pv:empty){gap:0}
+.pv{font-size:21px;color:var(--ink);min-height:0}.pv:empty{display:none}.pv .ph{display:inline-block;min-width:.7em;border:1.5px dashed #9aa3ad;border-radius:3px;height:.95em;vertical-align:middle}
+.kb{display:none;flex-wrap:wrap;gap:6px;margin:4px 0 2px}.kb.on{display:flex}.kb button{min-width:46px;min-height:44px;border:2px solid #cfd4db;border-radius:10px;background:#fff;font:inherit;font-size:20px;font-weight:700;color:var(--ink);cursor:pointer;touch-action:manipulation}.kb button:active{background:#eef1f5}
+.res{display:none;font-size:20px;margin:12px 0 2px;color:var(--ok)}.res.on{display:block}
 .msg{min-height:26px;margin:10px 0 4px;font-weight:600}
 .msg.ok{color:var(--ok)}.msg.no{color:var(--no)}
 .score{display:flex;flex-wrap:wrap;gap:16px;background:#eef1f5;border-radius:10px;padding:8px 12px;font-weight:700}
@@ -112,11 +117,15 @@ noscript div{margin:12px;padding:14px 16px;border:2px solid #c82323;border-radiu
     <div class="st" id="st5">
       <p class="step">⑤ Lösungen</p>
       <div class="row">
-        <span class="m lab" id="lx1"><i>x</i><sub>1</sub> =</span><input class="in" id="ix1" inputmode="decimal" autocomplete="off">
-        <span class="m lab" id="lx2"><i>x</i><sub>2</sub> =</span><input class="in" id="ix2" inputmode="decimal" autocomplete="off">
+        <span class="m lab" id="lx1"><i>x</i><sub>1</sub> =</span><span class="fw"><input class="in" id="ix1" inputmode="decimal" autocomplete="off" aria-describedby="pv1"><span class="pv m" id="pv1" aria-live="polite"></span></span>
+        <span class="m lab" id="lx2"><i>x</i><sub>2</sub> =</span><span class="fw"><input class="in" id="ix2" inputmode="decimal" autocomplete="off" aria-describedby="pv2"><span class="pv m" id="pv2" aria-live="polite"></span></span>
       </div>
+      <div class="kb" id="kb" role="group" aria-label="Eingabehilfe">
+        <button type="button" data-ins="√" aria-label="Wurzelzeichen">√</button><button type="button" data-ins="(">(</button><button type="button" data-ins=")">)</button><button type="button" data-ins="/" aria-label="Bruchstrich">/</button><button type="button" data-ins="+">+</button><button type="button" data-ins="−" aria-label="minus">−</button><button type="button" data-del="1" aria-label="Zeichen löschen">⌫</button>
+      </div>
+      <p class="note" id="xnote">Brüche als 1/2 oder Dezimalzahl mit Komma. Enter = prüfen.</p>
     </div>
-    <p class="note">Brüche als 1/2 oder Dezimalzahl mit Komma (bei Wurzeln auf zwei Nachkommastellen gerundet). Enter = prüfen.</p>
+    <p class="res m" id="res"></p>
 
     <div class="bar" style="margin-top:6px">
       <button class="btn" type="button" id="check">Überprüfen</button>
@@ -194,18 +203,51 @@ function gen(){
   }else t.html=term(a,b,c)+' = 0';
   return t;
 }
-function parse(s){
-  s=(s||'').trim().replace(/−/g,'-').replace(/\s+/g,'').replace(',','.');
+function parse(s){ // Zahl, Bruch oder Term mit √, Klammern und + − · / (z. B. (3+√5)/2, 1−√2, 2√3)
+  s=(s||'').trim().replace(/[−–]/g,'-').replace(/[·×]/g,'*').replace(/:/g,'/').replace(/\s+/g,'').replace(/,/g,'.').replace(/sqrt|wurzel/gi,'√');
   if(s==='')return null;
-  var m=s.match(/^([+-]?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);if(m){var d=parseFloat(m[2]);return d?parseFloat(m[1])/d:NaN}
-  if(!/^[+-]?\d+(\.\d+)?$/.test(s))return NaN;
-  return parseFloat(s);
+  var i=0;
+  function num(){var m=s.slice(i).match(/^\d+(\.\d+)?|^\.\d+/);if(!m)return null;i+=m[0].length;return parseFloat(m[0])}
+  function fac(){var c=s[i];
+    if(c==='+'){i++;return fac()} if(c==='-'){i++;return -fac()}
+    if(c==='√'){i++;var v=fac();return v<0?NaN:Math.sqrt(v)}
+    if(c==='('){i++;var v2=expr();if(s[i]!==')')throw 0;i++;return v2}
+    var n=num();if(n===null)throw 0;return n}
+  function term(){var v=fac();for(;;){var c=s[i];
+    if(c==='*'){i++;v*=fac()}else if(c==='/'){i++;var d=fac();if(d===0)throw 0;v/=d}
+    else if(c==='√'||c==='('){v*=fac()}else return v}}
+  function expr(){var v=term();for(;;){var c=s[i];if(c==='+'){i++;v+=term()}else if(c==='-'){i++;v-=term()}else return v}}
+  try{var v=expr();if(i!==s.length||!isFinite(v))return NaN;return v}catch(e){return NaN}
 }
+function texPV(src){ // Eingabe als Formel anzeigen: a/b als Bruch, √ über Zahl oder Klammer; unvollständig = Platzhalter
+  var s=(src||'').replace(/[−–]/g,'-').replace(/[·×*]/g,'·').replace(/:/g,'/').replace(/\s+/g,'').replace(/sqrt|wurzel/gi,'√'),i=0;
+  var H='<span class="ph"></span>';
+  function strip(n){return n.t==='par'?n.a:n}
+  function out(n){switch(n.t){case 'num':return n.v.replace('.',',');case 'hole':return H;case 'neg':return '−'+out(n.a);
+    case 'par':return '('+out(n.a)+(n.open?'':')');case 'sqrt':return R(out(strip(n.a)));case 'fr':return F(out(strip(n.a)),out(strip(n.b)));
+    case 'bin':return out(n.a)+' '+(n.op==='-'?'−':n.op)+' '+out(n.b);case 'mul':return out(n.a)+(n.dot?' · ':'')+out(n.b)}}
+  function fac(){var c=s[i];
+    if(i>=s.length)return {t:'hole'};
+    if(c==='-'){i++;return {t:'neg',a:fac()}} if(c==='+'){i++;return fac()}
+    if(c==='√'){i++;return {t:'sqrt',a:fac()}}
+    if(c==='('){i++;var e=expr(),open=s[i]!==')';if(!open)i++;return {t:'par',a:e,open:open}}
+    var m=s.slice(i).match(/^[\d.,]+/);if(m){i+=m[0].length;return {t:'num',v:m[0]}}
+    i++;return {t:'hole'}}
+  function term(){var v=fac();for(;;){var c=s[i];
+    if(c==='/'){i++;v={t:'fr',a:v,b:fac()}}else if(c==='·'){i++;v={t:'mul',a:v,b:fac(),dot:true}}
+    else if(c==='√'||c==='('){v={t:'mul',a:v,b:fac()}}else return v}}
+  function expr(){var v=term();for(;;){var c=s[i];if(c==='+'||c==='-'){i++;v={t:'bin',op:c,a:v,b:term()}}else return v}}
+  var v=expr(),n=0;while(i<s.length&&n++<20){var r=expr();v={t:'mul',a:v,b:r}}
+  return out(v);
+}
+function updPV(id){var v=$(id).value,pv=$('pv'+id.slice(-1));pv.innerHTML=/[√\/(]|sqrt|wurzel/i.test(v)?texPV(v):''}
 var near=function(x,y){return x!==null&&!isNaN(x)&&Math.abs(x-y)<0.011};
 function mark(el,ok){el.classList.remove('ok','no');if(ok!==null)el.classList.add(ok?'ok':'no')}
 function clearMarks(){['ia','ib','ic','iD','iNb','iND','iDen','ix1','ix2'].forEach(function(i){mark($(i),null)});$('nb').classList.remove('ok','no');$('msg').textContent='';$('msg').className='msg'}
 var step=1,sgn=1,fehler=false,fertig=false;
 var IDS=['ia','ib','ic','iD','iNb','iND','iDen','ix1','ix2'];
+function showDone(k){for(var n=1;n<=5;n++){var e=$('st'+n);e.classList.toggle('on',n<=k);e.classList.toggle('done',n<=k)}}
+function irr(){return T.D>0&&Math.abs(Math.sqrt(T.D)-Math.round(Math.sqrt(T.D)))>1e-9}
 function show(k){for(var n=1;n<=5;n++){var e=$('st'+n);e.classList.toggle('on',n<=k);e.classList.toggle('done',n<k)}}
 function newTask(){
   T=gen();counted=false;nSel=null;step=1;sgn=1;fehler=false;fertig=false;
@@ -213,8 +255,9 @@ function newTask(){
   IDS.forEach(function(i){$(i).value='';$(i).disabled=false});
   [].forEach.call($('nb').children,function(b){b.setAttribute('aria-pressed','false');b.disabled=false});
   show(1);clearMarks();drawGraph(false);
+  $('lx1').innerHTML='<i>x</i><sub>1</sub> =';$('lx2').style.display=$('ix2').style.display='';$('kb').classList.remove('on');$('ix1').classList.remove('wide');$('ix2').classList.remove('wide');$('res').classList.remove('on');$('pv1').innerHTML=$('pv2').innerHTML='';$('res').innerHTML='';
   $('cL').checked=false;$('sol').classList.remove('show');renderHelp();
-  $('levinfo').textContent={1:'Level 1: a = 1, zwei ganzzahlige Lösungen',2:'Level 2: a ≠ 1, zwei, eine oder keine Lösung',3:'Level 3: erst auf die allgemeine Form bringen',4:'Level 4: Lösungen als Bruch oder mit Wurzel – auf zwei Nachkommastellen runden'}[lev];
+  $('levinfo').textContent={1:'Level 1: a = 1, zwei ganzzahlige Lösungen',2:'Level 2: a ≠ 1, zwei, eine oder keine Lösung',3:'Level 3: erst auf die allgemeine Form bringen',4:'Level 4: Lösungen als Bruch oder mit Wurzel – exakt mit √ oder auf zwei Nachkommastellen gerundet'}[lev];
   $('s0').style.fontWeight=lev===3?'800':'600';
   $('check').disabled=false;
 }
@@ -223,7 +266,10 @@ $('nb').addEventListener('click',function(e){var b=e.target.closest('button');if
 function lock(ids){ids.forEach(function(i){$(i).disabled=true})}
 function weiter(k){step=k;show(k);var f={2:'iD',4:'iNb',5:'ix1'}[k];if(f)setTimeout(function(){$(f).focus()},50)}
 function fertigMachen(){
-  fertig=true;show(6);$('check').disabled=true;
+  fertig=true;var nR=T.roots.length;showDone(nR===0?3:5);$('check').disabled=true;$('kb').classList.remove('on');
+  var ap=irr()?' ≈ ':' = ';
+  $('res').innerHTML=nR===0?'<i>D</i> &lt; 0 ⇒ keine Lösung: <i>L</i> = { }':nR===1?'<i>D</i> = 0 ⇒ eine Lösung: <i>L</i> = {'+fmt(T.roots[0])+'}':irr()?'<i>x</i><sub>1</sub> ≈ '+fmt(T.roots[0])+'; <i>x</i><sub>2</sub> ≈ '+fmt(T.roots[1]):'<i>L</i> = {'+fmt(T.roots[0])+'; '+fmt(T.roots[1])+'}';
+  $('res').classList.add('on');
   if(!counted){counted=true;stat.n++}
   if(!fehler){stat.r++;stat.s++;stat.b=Math.max(stat.b,stat.s);stars[lev]=Math.min(5,stars[lev]+1)}
   $('msg').className='msg ok';
@@ -254,7 +300,8 @@ function check(){
     var o1=near(nb,-sgn*T.b),o2=near(nd,T.D),o3=near(dn,2*sgn*T.a);
     mark($('iNb'),o1);mark($('iND'),o2);mark($('iDen'),o3);
     if(o1&&o2&&o3){lock(['iNb','iND','iDen']);
-      var n2=T.roots.length;$('lx2').style.display=$('ix2').style.display=n2===2?'':'none';$('lx1').innerHTML=n2===1?'<i>x</i> =':'<i>x</i><sub>1</sub> =';weiter(5)}
+      var n2=T.roots.length;$('lx2').style.display=$('ix2').style.display=n2===2?'':'none';$('lx1').innerHTML=n2===1?'<i>x</i> =':'<i>x</i><sub>1</sub> =';
+      $('kb').classList.toggle('on',irr());$('ix1').classList.toggle('wide',irr());$('ix2').classList.toggle('wide',irr());$('xnote').innerHTML=irr()?'Mit der Eingabehilfe exakt, z. B. (3+√5)/2 oder 1−√2, oder auf zwei Nachkommastellen gerundet, z. B. 2,62. Enter = prüfen.':'Brüche als 1/2 oder Dezimalzahl mit Komma. Enter = prüfen.';weiter(5)}
     else falsch('Einsetzen prüfen: oben −b und D, unten 2a – jeweils als Zahl.');
   }else if(step===5){
     var n3=T.roots.length,ok;
@@ -313,6 +360,14 @@ $('cH').onchange=function(){$('help').classList.toggle('show',this.checked)};
 $('cL').onchange=function(){$('sol').classList.toggle('show',this.checked);if(this.checked){if(!fertig){if(!fehler){fehler=true;stat.s=0}if(!counted){counted=true;stat.n++}updScore()}drawGraph(true)}else if(!fertig)drawGraph(false)};
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'){e.preventDefault();check()}});
 ['ia','ib','ic','iD','iNb','iND','iDen','ix1','ix2'].forEach(function(i){$(i).addEventListener('input',function(){mark($(i),null)})});
+['ix1','ix2'].forEach(function(i){$(i).addEventListener('input',function(){updPV(i)})});
+var lastIn='ix1';['ix1','ix2'].forEach(function(i){$(i).addEventListener('focus',function(){lastIn=i})});
+$('kb').addEventListener('pointerdown',function(e){if(e.target.closest('button'))e.preventDefault()});
+$('kb').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var el=$(lastIn);if(el.disabled||el.style.display==='none')el=$('ix1');if(el.disabled)return;
+  var st=el.selectionStart==null?el.value.length:el.selectionStart,en=el.selectionEnd==null?st:el.selectionEnd;
+  if(b.dataset.del){if(st===en&&st>0)st--;el.value=el.value.slice(0,st)+el.value.slice(en);en=st}
+  else{var t=b.dataset.ins;el.value=el.value.slice(0,st)+t+el.value.slice(en);st=en=st+t.length}
+  mark(el,null);updPV(el.id);el.focus();try{el.setSelectionRange(st,en)}catch(_){}});
 setLev(1);
 </script>
 <div id="shbox" role="dialog" aria-modal="true" aria-labelledby="shT" hidden><div class="shc"><button type="button" class="shx" aria-label="Schließen">✕</button><h2 id="shT"></h2><p class="shs">Diesen Link oder QR-Code weitergeben.</p><img id="shQ" alt="QR-Code" width="220" height="220"><p class="shl" id="shL"></p><div class="shb"><button type="button" id="shC">Link kopieren</button><button type="button" id="shN" hidden>Teilen …</button></div><p class="shm" id="shM" role="status"></p></div></div>
