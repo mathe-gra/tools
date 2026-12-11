@@ -2,6 +2,17 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-11.10
+**Mathe 10 – Zufalls-Simulator**
+- Gerätewechsel: Statt die alten Einstellungen mitzunehmen (bisher z. B. „Summe ≥ 10“ bei Münze, Glücksrad oder Urne → Fehlermeldung), setzt jedes Gerät eine passende Startaufgabe: Würfel 3-mal, mindestens einmal die höchste Augenzahl · Münze 3-mal, mindestens 2-mal Zahl · Glücksrad 1-mal, erster Sektor · Urne 2-mal ohne Zurücklegen, genau 2-mal die erste Farbe · Zufallszahlen 1–7, 5-mal, mindestens zwei gleich (Wochentage). Beim Wechsel der Seitenzahl passt sich die Augenzahl an (W20 → „20“). Beispiele aus „Beispiel laden“ bleiben unverändert.
+- Würfel W6 wie im Chuck-a-Luck: abgerundete 3D-Würfel mit Schatten (WebGL, sonst CSS-3D), bis zu 6 nebeneinander, die gleichzeitig rollen; bei mehr als 6 Würfen läuft der Durchgang in Sechsergruppen. Größe passt sich der Bildschirmbreite an.
+- Handy: Auswahlfeld „Treffer, wenn …“ lief 18 px über den Rand – behoben.
+- Geprüft: alle 5 Geräte ohne Fehlermeldung, alle 10 Beispiele, W6 mit 1–10 Würfen und „bis jedes Ergebnis einmal vorkommt“, reduzierte Bewegung (CSS-Würfel), iPhone 13, iPad quer, Laptop (WebKit/Chromium). Datei bitte ins Fachprojekt zurückspielen.
+
+## 2026-12-11.9
+**Mathe 10 – Formel-Trainer**
+- Handy: Die Level-Leiste (0–10, ★1–★3) bricht jetzt um statt 250 px über den Rand zu laufen; die Seite wird nicht mehr verkleinert dargestellt. Korrektur setzt der Build als CSS ein (`CSS_PATCH`), die Quelldatei im Fachprojekt bleibt unverändert – dort bei Gelegenheit `#prog{flex-wrap:wrap}` übernehmen. Geprüft: iPhone 13, iPhone SE (375 px), Android, iPad, Laptop ohne seitliches Scrollen.
+
 ## 2026-12-11.8
 **Tools: Rückweg und Teilen**
 - Jedes HTML-Tool bekommt beim Bauen ganz oben eine schmale Leiste im Textfluss (überdeckt nichts): „‹ Mathe …“ zurück zur Übersicht – nur wo das Tool selbst keinen Rücklink hat (9 Tools) – und „Teilen“ mit demselben Fenster wie auf den Karten (Kurzlink, QR, Kopieren, System-Teilen). Die Tool-Dateien im Fachprojekt bleiben unverändert.
