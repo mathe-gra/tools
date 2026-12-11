@@ -2,6 +2,26 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.3
+**Technik-Trainer**
+- Leuchttasten am iPad und Laptop enger zusammen (Abstand 16 statt 22 px) – wirkt wie ein Tastenfeld am Pult; die Ringe der aktuellen Taste berühren die Nachbarn nicht. Handy unverändert.
+
+## 2026-12-12.2
+**Technik-Trainer: klarere Symbole und Namen**
+- Neue Symbole: Lichtweg = Pult, Leitung, Scheinwerfer · DMX = drei Geräte in einer Kette · Patch = Kanäle links, Adressen rechts, über Kreuz zugeordnet (vorher Stativ, Kasten bzw. zwei Punkte – nichtssagend).
+- Level 8 und 9 heißen „Lichtpult“ und „Tonpult“ statt „Licht-Sim“ / „Ton-Sim“ (auch im Überblick und im M32-Kurs).
+
+## 2026-12-12.1
+**Technik-Trainer: Leuchttasten**
+- Mehr Licht-Charakter: Die aktuelle Taste glimmt pink und pulsiert langsam (nicht bei „Bewegung reduzieren“), ihr Symbol leuchtet. Geschafft = voll pink wie bisher, gesperrt = dunkel ohne Licht.
+- Der Leuchtschein der ersten Taste wurde links hart abgeschnitten (sah aus wie ein Schnitt) – die Leiste hat jetzt seitlich Luft.
+
+## 2026-12-11.50
+**Technik-Team: Veranstaltung planen – Pult-Ansicht**
+- Kanal antippen springt zu seiner Zeile in Schritt 2 (Zeile leuchtet kurz auf, Namensfeld ist bereit). Die Fader bleiben bewusst nur Anzeige.
+- Handy: Kanäle und Gruppen-Regler (DCA) je als eine Reihe zum seitlichen Wischen wie am echten Pult – statt vier Kanäle pro Zeile über mehrere Bildschirme.
+- Solange nichts eingetragen ist, steht in der Ansicht „Noch leer: In Schritt 1 eine Vorlage wählen oder in Schritt 2 Namen eintragen“.
+
 ## 2026-12-11.49
 **Technik-Team: Tab-Symbol**
 - Tab-Symbol (Favicon) nur noch die drei Regler mit weißem, pinkem und weißem Knopf, ohne K – H – G (bei 16 px klarer). Das Logo in der Menüleiste behält K – H – G (eigene Datei `icons/navlogo.svg`).
