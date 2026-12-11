@@ -1,5 +1,5 @@
-// Offline-Speicher Technik-Team – wird von build_site.py erzeugt (Build 2026-12-11.7)
-const CACHE='khg-technik-2026-12-11.7-ba7bb5f4';
+// Offline-Speicher Technik-Team – wird von build_site.py erzeugt (Build 2026-12-11.8)
+const CACHE='khg-technik-2026-12-11.8-39828157';
 const FILES=["./", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "index.html", "m32.html", "manifest.webmanifest", "mzh.jpg", "trainer.html", "../fonts/fonts.css", "../fonts/barlow-condensed-latin-600-normal.woff2", "../fonts/barlow-condensed-latin-700-normal.woff2", "../fonts/barlow-condensed-latin-ext-600-normal.woff2", "../fonts/barlow-condensed-latin-ext-700-normal.woff2", "../fonts/barlow-latin-400-normal.woff2", "../fonts/barlow-latin-600-normal.woff2", "../fonts/barlow-latin-700-normal.woff2", "../fonts/barlow-latin-ext-400-normal.woff2", "../fonts/barlow-latin-ext-600-normal.woff2", "../fonts/barlow-latin-ext-700-normal.woff2"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('khg-technik-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
