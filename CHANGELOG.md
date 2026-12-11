@@ -2,6 +2,18 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-11.44
+**Alle Übersichtsseiten: Kopf schrumpft beim Scrollen zur Leiste**
+- Das Banner schiebt sich beim Scrollen nach oben, bis ein schmaler Streifen (52 px) stehen bleibt; darin das Fachsymbol (Mathe blau, Sport grün, Informatik lila) und der Seitentitel, rechts das Teilen-Symbol. Tipp aufs Symbol führt zur Startseite, direkt zum Abschnitt des Fachs.
+- Startseite: im Streifen das Gesamtlogo mit „mathe-gra“; Tipp darauf führt nach oben. Banner am Handy deutlich niedriger.
+- Der große „Teilen“-Knopf unter dem Banner entfällt (Teilen jetzt als Symbol im Kopf).
+
+**Alle Tools**
+- Links oben das Fachsymbol statt des Haus-Symbols (führt wie bisher zur Übersicht des Jahrgangs).
+
+**Link-Vorschau beim Teilen (WhatsApp, iMessage, Teams …)**
+- Alle Seiten und Kurzlinks zeigen jetzt Bild, Titel und Kurzbeschreibung: Mathe-Seiten das Mathe-Symbol, Startseite das Gesamtlogo, Technik-Seiten das Technik-Logo. Vorher hatte nur die Startseite zufällig ein Bild.
+
 ## 2026-12-11.43
 **Alle Tools**
 - Tipp „Gerät quer halten“ erscheint am Handy im Hochformat bei jedem Laden für 5 Sekunden (vorher nur einmal pro Sitzung).
