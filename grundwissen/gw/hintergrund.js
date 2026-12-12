@@ -30,8 +30,8 @@
     },
     7: {
       '1': { a: '214360' },
-      '1.1': { a: '214338', ke: 'Terme aus Texten, Zahlen und Bildern aufstellen und interpretieren; die Struktur eines Terms benennen.' },
-      '1.2': { a: '214349', ke: 'Terme vereinfachen und Äquivalenz begründen; ausmultiplizieren, ausklammern; binomische Formeln begründen und anwenden.' },
+      '1.1': { a: '214338', ke: 'Terme aus Texten, Zahlen und Bildern aufstellen und interpretieren; die Struktur eines Terms benennen; Werte von Termen berechnen, auch mit Potenzen mit ganzzahligen Exponenten.' },
+      '1.2': { a: '214349', ke: 'Terme vereinfachen und Äquivalenz begründen; Produkte von Potenzen (gleiche Basis oder gleicher Exponent) und Potenzen von Potenzen mit natürlichen Exponenten zu einer Potenz zusammenfassen; ausmultiplizieren, ausklammern; binomische Formeln begründen und anwenden.' },
       '2': { a: '214351' },
       '3': { a: '214348', ke: 'Lineare Gleichungen aufstellen und mit Äquivalenzumformungen lösen, Lösungsmenge angeben, Probe; auch komplexere Prozentaufgaben.' },
       '4': { a: '214355' }, '5': { a: '214346' }
@@ -39,7 +39,8 @@
     8: {
       '1': { a: '215560' },
       '2': { a: '215539', ke: 'Lineare Funktionen y = mx + t deuten (Steigung, y-Achsenabschnitt), Geradengleichungen aufstellen, Nullstellen und Schnittpunkte bestimmen, Sachzusammenhänge beschreiben.' },
-      '3': { a: '215563' }, '4': { a: '215546' }, '5': { a: '215555' }, '6': { a: '215550' }, '7': { a: '215551' }
+      '3': { a: '215563' },
+      '4': { a: '215546', ke: 'Bruchterme erweitern, kürzen und mit ihnen rechnen, Bruchgleichungen lösen, Formeln umstellen; Rechengesetze für Potenzen mit ganzzahligen Exponenten plausibel machen und in einfachen Fällen anwenden.' }, '5': { a: '215555' }, '6': { a: '215550' }, '7': { a: '215551' }
     }
   };
   var S = 'https://de.serlo.org/mathe/';
@@ -61,6 +62,9 @@
     laenge: ['Längeneinheiten mit der Einheitentabelle', S + '35632/umrechnen-von-metern-zentimetern-kilometern-einheitentabelle'], laengeA: ['Aufgaben zum Umrechnen von Längeneinheiten', S + '24382/aufgaben-zum-umrechnen-von-laengeneinheiten'],
     masse: ['Masseeinheiten', S + '1683/masseeinheiten-gewichtseinheiten'], zeit: ['Zeiteinheiten', S + '77998/zeiteinheiten'], geld: ['Rechnen mit Größen: Euro und Cent', S + '18582/ueberblick-zu-rechnen-mit-groessen'],
     einh: ['Rechnen mit Einheiten', S + '71315/rechnen-mit-einheiten'], drei: ['Dreisatz', S + '1769/dreisatz'], dreiA: ['Aufgaben zum Dreisatz', S + '66809/aufgaben-zum-dreisatz'],
+    pot: ['Potenzen', S + '1663/potenzen'], potA: ['Aufgaben zu einfachen Potenzen', S + '23662/aufgaben-zu-einfachen-potenzen'],
+    potG: ['Potenzgesetze', S + '1867/potenzgesetze'], potGA: ['Aufgaben zu den Potenzgesetzen', S + '23665/aufgaben-zu-den-potenzgesetzen'],
+    negE: ['Negative Exponenten (Kurs)', S + '162011/negative-exponenten'], negEA: ['Aufgaben zu Potenzen mit ganzzahligen Exponenten', S + '23767/aufgaben-zu-potenzen-mit-ganzzahligen-exponenten'],
     null: ['Nullstellen berechnen', S + '1531/nullstellen-berechnen'], nullA: ['Aufgaben zu Nullstellen und Achsenschnittpunkten', S + '26396/aufgaben-zu-linearen-funktionen-nullstellen-achsenschnittpunkten-ua']
   };
   GW.serloAlle = K;
@@ -75,6 +79,7 @@
     tz: [K.aufst, K.aufstA], tf: [K.ausm, K.binom],
     gf: [K.aequ, K.linglA], gu: [K.aequ], ge: [K.verm, K.aequ],
     fz: [K.linf, K.linfA], fe: [K.linf, K.steig], fu: [K.gerg, K.gergA],
-    e1: [K.laenge, K.masse, K.zeit, K.laengeA], e2: [K.drei, K.dreiA], ef: [K.einh, K.laenge, K.zeit], ee: [K.laenge, K.zeit, K.drei]
+    e1: [K.laenge, K.masse, K.zeit, K.laengeA], e2: [K.drei, K.dreiA], ef: [K.einh, K.laenge, K.zeit], ee: [K.laenge, K.zeit, K.drei],
+    q1: [K.pot, K.negE, K.negEA], qu: [K.negE, K.negEA], q2: [K.potG, K.potGA], qf: [K.potG, K.potGA], qe: [K.potG, K.pot], q3: [K.negE, K.negEA, K.potGA]
   };
 })(typeof window !== 'undefined' ? window : globalThis);
