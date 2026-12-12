@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.14
+**Technik anfragen**
+- Ansprechpartner/in ist Pflichtfeld (gekennzeichnet): Ohne Namen bzw. Kürzel wird nicht kopiert – das Feld wird rot markiert und angesprungen.
+
 ## 2026-12-12.13
 **Technik-Team: Reiter „Anfragen“**
 - Menü auf allen Technik-Seiten hat am Ende den Reiter „Anfragen“ in Bernstein (Farbe für Lehrkräfte); auf der Anfrage-Seite ist er markiert.
