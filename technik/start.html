@@ -62,7 +62,7 @@ h1{font-size:clamp(32px,6vw,52px)}h1 span{background:var(--tape);color:#fff;padd
 .btn[disabled]{opacity:.35;cursor:default}
 @media(max-width:430px){.knoepfe .btn{flex:1;justify-content:center}}
 .fertig{text-align:center;margin:16px 0 4px}
-.note{color:var(--mute);font-size:14px;margin:12px 0 0}
+.resume{min-height:0}.resume .rk{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.note{color:var(--mute);font-size:14px;margin:12px 0 0}
 .note button{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font-size:inherit}
 @media(prefers-reduced-motion:no-preference){.karte.ein{animation:ein .25s ease}}
 @keyframes ein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -77,7 +77,7 @@ footer{color:var(--mute);font-size:13px;margin-top:22px}footer a{color:inherit}
 .pbar #mbar{display:grid;gap:2px}.pbar #mbar i{display:block;width:90px;height:6px;background:#0c0b10;border-radius:2px;position:relative;overflow:hidden}
 .pbar #mbar i::after{content:"";position:absolute;top:0;bottom:0;left:0;width:var(--h,0%);background:linear-gradient(90deg,#3ddc6f 0,#3ddc6f 70%,#ffd23d 85%,#ff3030 100%);background-size:90px 100%}
 .pbar .saalp{font-size:14px}.pbar .saal{font-weight:700}.pbar .fwert{font-size:12px;color:#b9b6c3}
-.pbar .zoom{margin-left:auto;border:1px solid #55535e;background:#2a2931;color:#fff;border-radius:9px;padding:4px 10px;font:600 14px Barlow,system-ui,sans-serif;min-height:36px}
+.pbar .tonk{min-width:40px;min-height:36px;border-radius:9px;border:1px solid #55535e;background:#2a2931;color:#fff;font-size:17px;padding:0 8px}.pbar .tonk[aria-pressed=false]{opacity:.6}.pbar .zoom{margin-left:auto;border:1px solid #55535e;background:#2a2931;color:#fff;border-radius:9px;padding:4px 10px;font:600 14px Barlow,system-ui,sans-serif;min-height:36px}
 @media(max-width:640px){#pbox{aspect-ratio:auto;height:min(60vh,420px);max-height:none}@media(max-height:620px){#pbox{height:max(250px,50vh)}.tourbox.oben .sn{display:none}.tourbox.oben .btn.g{float:right;margin:0 0 0 8px}}.pbar{gap:4px 8px;padding:5px 6px}.pbar .fwert{display:none}.pbar #mbar i{width:60px}.pbar .zoom{font-size:13px;padding:3px 8px}}
 .tourbox.oben{padding:8px 12px}@media(max-width:640px){.fbox{aspect-ratio:4/3;max-height:46vh}.tourbox.oben p{font-size:15px;margin:2px 0}.tourbox.oben .btn.g{min-height:34px;padding:4px 10px;font-size:14px}}.tourbox.oben h3{font-size:20px}.tourbox.oben .btn{min-height:40px;padding:6px 14px;margin-top:4px}
 .pbox [data-p]{cursor:pointer}.pbox [data-p]:focus{outline:none}.pbox [data-p]:focus-visible>.hit{stroke:#ff4fa3;stroke-width:3}
@@ -126,7 +126,7 @@ button.kab.los span{border:2px dashed #ff4fa3;color:#ff8ac4;padding:6px 6px;line
 .regler label i{grid-column:1/3;font-style:normal;color:#a9a5b3;font-size:13px}.regler label i.warn{color:#ffc46b}
 .dmxstat{margin:10px 0 0;font-weight:600;padding:8px 10px;border-radius:9px;background:var(--case)}.dmxstat.warn{border-left:4px solid #e8a33d}.dmxstat.ok{border-left:4px solid var(--ok)}
 
-</style><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Willkommen im Technik-Team"><meta property="og:description" content="Neu im Technik-Team? In wenigen Minuten: wer wir sind, Orte, das Pult, Ablauf, Regeln und dein Lernweg"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-12.49">
+</style><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Willkommen im Technik-Team"><meta property="og:description" content="Neu im Technik-Team? In wenigen Minuten: wer wir sind, Orte, das Pult, Ablauf, Regeln und dein Lernweg"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-12.51">
 </head>
 <body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
 <nav class="appnav" aria-label="Bereiche"><a href="index.html" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb">Trainer</a><a href="m32.html" class="ueb">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a><a href="anfrage.html" class="lkr">Anfragen</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
@@ -248,9 +248,33 @@ function PULT(){
  g+=`<rect class="ring" id="ring" x="0" y="0" width="0" height="0"/>`;
  const ov=(x,y,t)=>`<g class="ov"><rect x="${x-6}" y="${y-26}" width="${t.length*13+12}" height="36" rx="8" fill="#c4006a"/>${T(x,y,t,'class="ovt"')}</g>`;
  g+=ov(232,224,'Kanal-Bereich')+ov(700,214,'Bildschirm')+ov(44,398,'Kanalzüge 1–8')+ov(560,370,'Gruppen (DCA)')+ov(1070,380,'MAIN');
- box.innerHTML=`<div class="pbar"><button type="button" class="sing" id="sing" aria-pressed="false">🎤 Sänger singt</button><span class="hudm" aria-hidden="true"><b>MAIN</b><span id="mbar"><i></i><i></i></span></span><span class="saalp"><span class="saal" id="saal" aria-live="polite">Saal: still</span> <span class="fwert" id="fwert"></span></span><button type="button" class="zoom" id="zoom">⤢ Ganzes Pult</button></div><div class="psvg"><svg id="pultsvg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Midas M32, nachgezeichnet"><style>.lb{font:700 15px Barlow,system-ui,sans-serif;fill:#b9b6c3;letter-spacing:1px}.sm{font:600 13px Barlow,system-ui,sans-serif;fill:#b9b6c3}.bt{font:700 26px Barlow,system-ui,sans-serif;fill:#fff}.scr{font:700 34px Barlow,system-ui,sans-serif;fill:#cfeaff}.ovt{font:700 22px Barlow,system-ui,sans-serif;fill:#fff}.sk{font:600 11px Barlow,system-ui,sans-serif;fill:#8d8a97}.sk.null{fill:#fff;font-weight:700}</style>${g}</svg></div>`;
+ box.innerHTML=`<div class="pbar"><button type="button" class="sing" id="sing" aria-pressed="false">🎤 Sänger singt</button><button type="button" class="tonk" id="tonk" aria-pressed="true" title="Ton an/aus">🔊</button><span class="hudm" aria-hidden="true"><b>MAIN</b><span id="mbar"><i></i><i></i></span></span><span class="saalp"><span class="saal" id="saal" aria-live="polite">Saal: still</span> <span class="fwert" id="fwert"></span></span><button type="button" class="zoom" id="zoom">⤢ Ganzes Pult</button></div><div class="psvg"><svg id="pultsvg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Midas M32, nachgezeichnet"><style>.lb{font:700 15px Barlow,system-ui,sans-serif;fill:#b9b6c3;letter-spacing:1px}.sm{font:600 13px Barlow,system-ui,sans-serif;fill:#b9b6c3}.bt{font:700 26px Barlow,system-ui,sans-serif;fill:#fff}.scr{font:700 34px Barlow,system-ui,sans-serif;fill:#cfeaff}.ovt{font:700 22px Barlow,system-ui,sans-serif;fill:#fff}.sk{font:600 11px Barlow,system-ui,sans-serif;fill:#8d8a97}.sk.null{fill:#fff;font-weight:700}</style>${g}</svg></div>`;
  const svg=box.querySelector('svg'),$=id=>svg.getElementById?svg.getElementById(id):document.getElementById(id);
  const S={sing:0,sel:0,mute:0,mw:0,g:30,p:.75,f:0,fmin:0,pm:.75,m:0,mmin:0,clipw:0,clipT:-1e9,j:0};
+ /* Ton: selbst erzeugte Melodie (Mozart, „Eine kleine Nachtmusik“, gemeinfrei) – läuft durch GAIN (Verzerrung ab CLIP), MUTE, Fader und MAIN */
+ let AU=null,tonAn=true;try{tonAn=localStorage.getItem('khgTechnikTon')!=='0'}catch(e){}
+ const tk=document.getElementById('tonk'),tkz=()=>{tk.setAttribute('aria-pressed',tonAn);tk.textContent=tonAn?'🔊':'🔇';tk.setAttribute('aria-label',tonAn?'Ton ausschalten':'Ton einschalten')};tkz();
+ const da=x=>Math.pow(10,x/20);
+ function auInit(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  try{const C=window.AudioContext||window.webkitAudioContext,c=new C(),sr=c.sampleRate;
+   const N={D4:293.66,Fs4:369.99,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33},e=.19;
+   const T=[['G4',2],[0,1],['D4',1],['G4',2],[0,1],['D4',1],['G4',1],['D4',1],['G4',1],['B4',1],['D5',2],[0,2],['C5',2],[0,1],['A4',1],['C5',2],[0,1],['A4',1],['C5',1],['A4',1],['Fs4',1],['A4',1],['D4',2],[0,2]];
+   const len=T.reduce((a,x)=>a+x[1],0)*e,b=c.createBuffer(1,Math.ceil(sr*len),sr),d=b.getChannelData(0);let t=0;
+   T.forEach(([n,l])=>{const du=l*e;if(n){const f=N[n],a0=Math.floor(t*sr),m=Math.floor(du*.92*sr);let ph=0;for(let i=0;i<m;i++){const tt=i/sr,env=Math.min(1,tt/.02)*Math.min(1,(du*.92-tt)/.05),vib=1+.005*Math.sin(2*Math.PI*5.4*tt);ph+=f*vib/sr;const x=2*(ph-Math.floor(ph))-1;d[a0+i]+=.33*env*(.6*x+.4*Math.sin(2*Math.PI*ph))}}t+=du});
+   const src=c.createBufferSource();src.buffer=b;src.loop=true;
+   const nb=c.createBuffer(1,sr,sr),nd=nb.getChannelData(0);for(let i=0;i<sr;i++)nd[i]=Math.random()<.02?(Math.random()<.5?-1:1)*.7:0;const crk=c.createBufferSource();crk.buffer=nb;crk.loop=true;
+   const g=()=>c.createGain(),melG=g(),pre=g(),shp=c.createWaveShaper(),post=g(),crkG=g(),fad=g(),main=g(),mast=g();
+   const cv=new Float32Array(2049);for(let i=0;i<2049;i++){const x=i/1024-1,ax=Math.abs(x);cv[i]=Math.sign(x)*(ax<.45?ax:Math.min(.6,.45+(ax-.45)*.3))}shp.curve=cv;
+   [melG,crkG,mast].forEach(x=>x.gain.value=0);
+   src.connect(melG);melG.connect(pre);pre.connect(shp);shp.connect(post);post.connect(fad);crk.connect(crkG);crkG.connect(fad);fad.connect(main);main.connect(mast);mast.connect(c.destination);
+   src.start();crk.start();AU={c,melG,pre,post,crkG,fad,main,mast}}catch(e){AU=null}}
+ function auUpdate(){if(!AU)return;const c=AU.c,T=c.currentTime,set=(p,v)=>p.setTargetAtTime(v,T,.04),an=tonAn&&S.sing&&document.contains(svg);
+  set(AU.mast.gain,an?.55:0);set(AU.melG.gain,S.sing?1:0);
+  const pr=.5*da(S.g-30);set(AU.pre.gain,pr);set(AU.post.gain,pr>2?.75:1);set(AU.crkG.gain,S.sing&&S.g>=48?.9:0);
+  set(AU.fad.gain,S.mute||S.f===-Infinity?0:Math.min(3,da(S.f)));set(AU.main.gain,S.m===-Infinity?0:Math.min(3,da(S.m)))}
+ function auStart(){if(!tonAn)return;if(!AU)auInit();if(AU&&AU.c.state==='suspended')AU.c.resume();auUpdate()}
+ tk.addEventListener('click',()=>{tonAn=!tonAn;try{localStorage.setItem('khgTechnikTon',tonAn?'1':'0')}catch(e){}tkz();if(tonAn&&S.sing)auStart();auUpdate()});
+ document.addEventListener('visibilitychange',()=>{if(AU){if(document.hidden)AU.c.suspend();else if(tonAn&&S.sing&&document.contains(svg))AU.c.resume()}});
  const FP=[[0,-Infinity],[.06,-60],[.25,-30],[.5,-10],[.75,0],[1,10]];
  const db=p=>{if(p<=0.005)return -Infinity;for(let i=1;i<FP.length;i++)if(p<=FP[i][0]){const[a,x]=FP[i-1],[b,y]=FP[i];return x===-Infinity?-60-(1-(p-a)/(b-a))*40:x+(y-x)*(p-a)/(b-a)}return 10};
  let schritt=Math.min(st.tour|0,TOUR.length),zoomAus=false,vb=CAM.ov.slice(),anim=0;
@@ -290,7 +314,7 @@ function PULT(){
   [['f1',S.p,S.f],['fm',S.pm,S.m]].forEach(([k,p,d])=>{const e=svg.querySelector(`[data-p=${k}]`);e.setAttribute('aria-valuenow',Math.round(p*100));e.setAttribute('aria-valuetext',d===-Infinity?'aus':Math.round(d)+' dB')})}
  function setz(k,p){p=Math.max(0,Math.min(1,p));if(k==='f1'){S.p=p;S.f=db(p);S.fmin=Math.min(S.fmin,S.f)}else{S.pm=p;S.m=db(p);S.mmin=Math.min(S.mmin,S.m)}zeich();pruef()}
  function tipp(p){if(p==='sel')S.sel=!S.sel;else if(p==='mute'){S.mute=!S.mute;if(S.mute)S.mw=1}else if(p==='gp')S.g=Math.min(60,S.g+6);else if(p==='gm')S.g=Math.max(0,S.g-6);else return;zeich();pruef()}
- document.getElementById('sing').onclick=()=>{S.sing=!S.sing;zeich();ring();pruef()};
+ document.getElementById('sing').onclick=()=>{S.sing=!S.sing;if(S.sing)auStart();zeich();ring();pruef()};
  svg.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)tipp(b.dataset.p)});
  svg.addEventListener('keydown',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=b.dataset.p;
   if(p==='f1'||p==='fm'){const d={ArrowUp:.05,ArrowRight:.05,ArrowDown:-.05,ArrowLeft:-.05}[e.key];if(d!=null){e.preventDefault();e.stopPropagation();setz(p,(p==='f1'?S.p:S.pm)+d)}return}
@@ -301,8 +325,8 @@ function PULT(){
  ['pointerup','pointercancel'].forEach(n=>svg.addEventListener(n,()=>{zieh=null}));
  svg.addEventListener('touchstart',e=>{if(e.target.closest&&e.target.closest('.fz'))e.preventDefault()},{passive:false});
  svg.addEventListener('touchmove',e=>{if(zieh)e.preventDefault()},{passive:false});
- const iv=setInterval(()=>{if(!document.body.contains(svg)){clearInterval(iv);return}S.j=ruhig?0:(Math.random()*6-4);zeich()},ruhig?400:110);
- zeich();zeigTour(false);window.__P=S;window.__PT={get schritt(){return schritt},weiter}}
+ const iv=setInterval(()=>{if(!document.body.contains(svg)){clearInterval(iv);if(AU){try{AU.c.close()}catch(e){}AU=null}return}S.j=ruhig?0:(Math.random()*6-4);zeich();auUpdate()},ruhig?400:110);
+ zeich();zeigTour(false);window.__P=S;window.__AU=()=>AU;window.__PT={get schritt(){return schritt},weiter}}
 const FLUEGE={
  ton:{W:1600,H:440,st:[
   {x:120,t:'Mikrofon',s:'Schall → Signal',info:'Das Mikro macht aus Schall ein elektrisches Signal. Kabelmikros hängen an einem XLR-Kabel, Funkmikros funken zu einem Empfänger im Rack.'},
@@ -452,7 +476,14 @@ dots.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)geh(
 kar.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;const i=+b.closest('[data-f]').dataset.f,j=+b.dataset.o;st.a[i]=j;save();zeig(i,j);pruef()});
 document.getElementById('reset').addEventListener('click',()=>{st={k:0,ok:[],a:[],fertig:0,tour:0};try{localStorage.removeItem(SK)}catch(e){}k=0;render(true)});
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select')||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight'&&k<K.length-1)geh(k+1);else if(e.key==='ArrowLeft'&&k>0)geh(k-1)});
-render(false);
+function zurueck(){const kn=document.querySelector('.knoepfe'),c=K[k];kar.hidden=true;kn.hidden=true;dots.hidden=true;
+ const d=document.createElement('section');d.className='karte resume';d.id='resume';
+ d.innerHTML=`<p class="nr">Willkommen zurück</p><h2><i aria-hidden="true">${c.i}</i>Weitermachen?</h2><p>Du warst bei <b>Karte ${k+1} von ${N}: ${esc(c.t)}</b>.</p><div class="rk"><button type="button" class="btn" data-r="weiter">Weiter bei Karte ${k+1} ›</button><button type="button" class="btn g" data-r="neu">Von vorn beginnen</button></div>`;
+ kar.parentNode.insertBefore(d,dots);
+ d.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;if(b.dataset.r==='neu'){st={k:0,ok:[],a:[],fertig:0,tour:0};try{localStorage.removeItem(SK)}catch(x){}k=0}
+  d.remove();kar.hidden=false;kn.hidden=false;dots.hidden=false;render(true)});
+ d.querySelector('[data-r=weiter]').focus({preventScroll:true})}
+if(!hm&&!st.fertig&&k>0)zurueck();else{if(!hm&&st.fertig)k=0;render(false)}
 window.__W={K,F,get k(){return k},geh,get st(){return st}};
 })();
 </script>
