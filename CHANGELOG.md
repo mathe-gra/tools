@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.35
+**Technik-Team: M32-Kurs – Hörbeispiele (O-10)**
+- In sieben Aufgaben gibt es „🎧 Anhören“: Man hört den Fehler und hört, wie er mit dem richtigen Regler verschwindet. Einpegeln: zu wenig Gain (Rauschen), Rot (Verzerrung), Chor ohne 48V (still) und Knacken, wenn 48V bei offenem Kanal geschaltet wird; roter Kanal über METERS. Klang & Probleme: dumpf ↔ klar (EQ High), Rumpeln (Low Cut), Dröhnen bei Nahbesprechung (EQ Low/Low Cut), mal laut, mal leise (Kompressor).
+- Quelle: eine selbst erzeugte einstimmige Melodie („Ode an die Freude“, Beethoven, gemeinfrei) und selbst erzeugte Geräusche – keine Aufnahmen. Der Ton läuft durch Gain, Low Cut, EQ, Kompressor, Mute, Fader, DCA und Main der Aufgabe: Was man dreht, hört man sofort.
+- Nicht verspielt: standardmäßig aus, nur in diesen Aufgaben, Hinweis „Am besten mit Kopfhörer – Handy-Lautsprecher spielen kaum Bass“. In anderen Aufgaben und in „Pult erkunden“ bleibt es still. Am iPhone ab iOS 16.4 auch bei Stummschalter.
+- Geprüft: Klang gemessen (EQ High hebt die Höhen, Low Cut nimmt das Rumpeln, Kompressor hebt die leisen Stellen, Mute und fehlendes 48V = still, Verzerrung genau ab Rot), alle Lektionsaufgaben weiter lösbar, iPhone, iPhone SE, iPad hoch/quer, Android, Laptop ohne Fehler.
+
 ## 2026-12-12.34
 **Technik-Team: M32-Kurs – „Pult erkunden“, jede Taste erklärt (O-9)**
 - Neue Ansicht „Pult erkunden“ (Link oben im M32-Kurs, direkt: `m32.html#erkunden`, Kurzlink `k/tkpult/`): das ganze Pult ohne Aufgabe. Mit „ⓘ Tasten erklären“ öffnet jede angetippte Taste, jeder Regler und jede Anzeige eine Karte: Name wie am Pult, was sie macht, So gehst du vor, Achtung (typischer Fehler) und „Üben in Lektion …“. Ebenen- und Seiten-Tasten schalten dabei trotzdem um, damit man überall hinkommt. Ohne Erklären: Pult frei ausprobieren, nichts wird bewertet.
