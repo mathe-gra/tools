@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Willkommen im Technik-Team</title>
+<meta name="description" content="Neu im Technik-Team? In 5 Minuten: wer wir sind, wo was steht, wie eine Veranstaltung abläuft und worauf es ankommt.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#17161b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>.appnav{position:sticky;top:0;z-index:30;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px max(4vw,10px);background:#17161b;font:600 15px Barlow,system-ui,sans-serif}.appnav::-webkit-scrollbar{display:none}.appnav a{flex:none;color:#f1eff4;text-decoration:none;padding:8px 12px;border-radius:9px;min-height:28px;display:flex;align-items:center}.appnav a[aria-current=page]{background:#c4006a;color:#fff}.appnav a:focus-visible{outline:3px solid #ff4fa3;outline-offset:1px}@media(max-width:430px){.appnav{gap:0;padding:5px 6px;font-size:14.5px}.appnav a{padding:8px 9px}}@media print{.appnav{display:none}}</style><style>h1 span{white-space:nowrap;display:inline-block}.appnav a.navlogo{padding:3px 8px 3px 2px!important}.appnav a.navlogo img{display:block;width:36px;height:36px;border-radius:8px}.appnav a.navlogo[aria-current]{background:none!important}.appnav a.ueb{color:#46d3e3}.appnav a.lkr{color:#e8a33d}.appnav a.lkr[aria-current]{background:#a35f00;color:#fff}.appnav a.ueb[aria-current]{background:#0e8a9a;color:#fff}.appnav a.navlogo{position:sticky;left:0;z-index:2;background:#17161b!important;box-shadow:-14px 0 0 #17161b,10px 0 10px -6px #17161b}[hidden]{display:none!important}</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f0ec,#131217);--case:light-dark(#fff,#1e1d24);--ink:light-dark(#17161b,#f1eff4);--mute:light-dark(#5e5b66,#a9a5b3);--line:light-dark(#d8d4cd,#36343e);--tape:light-dark(#c4006a,#ff4fa3);--ok:light-dark(#0a7a3d,#45d989);--bad:light-dark(#c0262d,#ff6b70);--well:light-dark(#ebe8e2,#16151b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--tape)}
+:focus-visible{outline:3px solid var(--tape);outline-offset:2px}
+.band{padding:clamp(16px,3vw,30px) max(4vw,14px) 40px}.wrap{max-width:820px;margin:0 auto}
+.kicker{display:inline-block;font:700 13px/1 Barlow,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:#c4006a;padding:5px 9px;border-radius:6px;margin:0 0 8px}
+h1{font-size:clamp(32px,6vw,52px)}h1 span{background:var(--tape);color:#fff;padding:0 .15em;margin-left:.1em}
+.lead{color:var(--mute);margin:6px 0 14px;max-width:62ch}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;padding:0;list-style:none}
+.dots button{min-width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--case);font-weight:700;font-size:16px;padding:0 8px}
+.dots button.ok{border-color:var(--tape);color:var(--tape)}
+.dots button[aria-current=step]{background:var(--tape);border-color:var(--tape);color:#fff}@media(max-width:400px){.dots{gap:4px}.dots button{min-width:36px;height:42px;padding:0 4px}}
+.karte{background:var(--case);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,28px);min-height:min(440px,70vh)}
+.karte:focus{outline:none}
+.karte .nr{font:700 14px Barlow,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:0 0 4px}
+.karte h2{font-size:clamp(28px,5vw,38px);display:flex;gap:12px;align-items:center;margin:0 0 12px}
+.karte h2 i{font-style:normal;font-size:1.1em}
+.karte ul{margin:6px 0 10px;padding-left:1.2em}.karte li{margin:4px 0}
+.karte h3{font-size:22px;margin:14px 0 4px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:620px){.zwei{grid-template-columns:1fr}}
+.feld{background:var(--well);border-radius:12px;padding:10px 14px}.feld h3{margin-top:2px}
+.feld.nein h3{color:var(--mute)}
+.weg{list-style:none;padding:0!important;margin:8px 0 0;counter-reset:w}
+.weg li{counter-increment:w;position:relative;padding:8px 0 8px 30px;margin:0 0 0 16px;border-left:3px solid var(--line)}
+.weg li::before{content:counter(w);position:absolute;left:-17px;top:8px;width:30px;height:30px;border-radius:50%;background:var(--tape);color:#fff;font:700 16px/30px Barlow,system-ui,sans-serif;text-align:center}
+.weg li:last-child{border-left-color:transparent}
+.weg b{display:block}
+.wichtig{border-left:4px solid var(--tape);padding:6px 0 6px 12px;margin:10px 0;font-weight:600}
+.lern{display:grid;gap:10px;margin-top:8px}
+.lern a{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;background:var(--well);border:2px solid transparent;border-radius:12px;padding:10px 14px;min-height:56px}
+.lern a:hover,.lern a:focus-visible{border-color:var(--tape)}
+.lern a>i{font-style:normal;font-size:26px;flex:none}
+.lern a span{display:flex;flex-direction:column}.lern a small{color:var(--mute);font-size:15px}
+.lern a b{font-size:18px}
+.ub{display:inline-block;font:700 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:#0e8a9a;padding:3px 6px;border-radius:4px;margin-left:6px;vertical-align:2px}
+.frage{background:var(--well);border-radius:12px;padding:12px 14px;margin:12px 0}
+.frage p.q{margin:0 0 8px;font-weight:700}
+.frage .opts{display:grid;gap:8px}
+.frage .opts button{text-align:left;border:2px solid var(--line);background:var(--case);border-radius:10px;padding:10px 12px;min-height:48px;line-height:1.3}
+.frage .opts button.rich{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--case))}
+.frage .opts button.falsch{border-color:var(--bad)}
+.frage .fb{margin:8px 0 0;font-size:16px}.frage .fb.ok{color:var(--ok);font-weight:600}
+.knoepfe{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap;position:sticky;bottom:0;z-index:5;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 14px)}
+.btn{border:2px solid var(--tape);background:var(--tape);color:#fff;border-radius:12px;padding:10px 20px;font-weight:700;min-height:48px;font-size:17px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.g{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn[disabled]{opacity:.35;cursor:default}
+@media(max-width:430px){.knoepfe .btn{flex:1;justify-content:center}}
+.fertig{text-align:center;margin:16px 0 4px}
+.note{color:var(--mute);font-size:14px;margin:12px 0 0}
+.note button{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font-size:inherit}
+@media(prefers-reduced-motion:no-preference){.karte.ein{animation:ein .25s ease}}
+@keyframes ein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+footer{color:var(--mute);font-size:13px;margin-top:22px}footer a{color:inherit}
+.pgrid{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;margin-top:8px}@media(max-width:640px){.pgrid{grid-template-columns:1fr}}
+.pult{display:flex;gap:12px;align-items:flex-start;background:#1b1a21;color:#e9e7ee;border-radius:14px;padding:12px;width:fit-content;max-width:100%}
+.strip{width:104px;display:flex;flex-direction:column;align-items:center;gap:8px;background:#2a2931;border-radius:10px;padding:10px 6px}
+.pult .lb{font:700 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.08em;color:#b9b6c3}
+.gz{display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:8px;padding:2px 4px}
+.knob{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6a6873,#2b2a31);border:2px solid #111;position:relative;transform:rotate(var(--r,0deg))}
+.knob i{position:absolute;left:50%;top:3px;width:3px;height:12px;margin-left:-1.5px;background:#fff;border-radius:2px}
+.gb{display:flex;gap:4px}.gb button{width:40px;height:34px;border-radius:7px;border:1px solid #55535e;background:#3a3942;color:#fff;font-weight:700;font-size:20px;line-height:1;padding:0}
+.pk{width:76px;min-height:40px;border-radius:7px;border:2px solid #55535e;background:#3a3942;color:#d9d6e0;font:700 14px Barlow,system-ui,sans-serif;letter-spacing:.06em}
+.pk.sel[aria-pressed=true]{background:#7fd3ff;border-color:#bfeaff;color:#0b2433;box-shadow:0 0 12px #7fd3ff}
+.pk.mute[aria-pressed=true]{background:#ff3d5a;border-color:#ff9aaa;color:#fff;box-shadow:0 0 12px #ff3d5a}
+.leds{display:flex;flex-direction:column;gap:3px;border-radius:6px;padding:3px}
+.leds span{display:flex;align-items:center;gap:5px;font:600 10px/1 Barlow,system-ui,sans-serif;color:#8d8a97;width:58px}
+.leds span::before{content:"";width:18px;height:7px;border-radius:2px;background:#3b3a43;flex:none}
+.leds span.on::before{background:#3ddc6f;box-shadow:0 0 6px #3ddc6f}
+.leds span.on.y::before{background:#ffd23d;box-shadow:0 0 6px #ffd23d}
+.leds span.on.c::before{background:#ff3030;box-shadow:0 0 8px #ff3030}
+.disp{width:88px;background:#0d1f2b;border:2px solid #4b4955;border-radius:6px;padding:3px 6px;text-align:center;color:#cfeaff;font:600 13px/1.2 Barlow,system-ui,sans-serif}.disp b{display:block;font-size:11px;color:#7fb4d6}
+.fader{position:relative;width:76px;height:170px;touch-action:none;cursor:grab;border-radius:6px}
+.fader .schlitz{position:absolute;left:44px;top:8px;bottom:8px;width:4px;background:#0c0b10;border-radius:2px}
+.fader .skala{position:absolute;left:2px;top:8px;bottom:8px;display:flex;flex-direction:column;justify-content:space-between;font:600 10px/1 Barlow,system-ui,sans-serif;color:#8d8a97}
+.fader .skala span{transform:translateY(-50%)}.fader .skala span:first-child{transform:none}.fader .skala span:last-child{transform:translateY(-100%)}
+.kappe{position:absolute;left:30px;width:32px;height:22px;margin-top:-11px;border-radius:4px;background:linear-gradient(#d8d6de,#8e8b97 45%,#2b2a31 50%,#8e8b97 55%,#d8d6de);border:1px solid #111;box-shadow:0 2px 4px rgba(0,0,0,.6)}
+.seite{display:flex;flex-direction:column;gap:10px;align-items:center;width:96px}
+.sing{width:96px;min-height:56px;border-radius:10px;border:2px solid #55535e;background:#3a3942;color:#fff;font:700 14px/1.2 Barlow,system-ui,sans-serif;padding:4px}
+.sing[aria-pressed=true]{border-color:#3ddc6f;background:#1f4a2c}
+.mainm{display:flex;gap:4px;align-items:flex-end;flex-wrap:wrap;justify-content:center;width:60px}.mainm .lb{width:100%;text-align:center;margin-bottom:2px}
+.mb{width:14px;height:150px;background:#0c0b10;border-radius:3px;position:relative;overflow:hidden}
+.mb i{position:absolute;left:0;right:0;bottom:0;height:var(--h,0%);background:linear-gradient(to top,#3ddc6f 0,#3ddc6f 70%,#ffd23d 85%,#ff3030 100%);background-size:100% 150px;background-position:bottom}
+.saal{margin:0;font:700 14px/1.25 Barlow,system-ui,sans-serif;text-align:center;color:#e9e7ee}
+.pult [data-hl].hl{outline:3px solid #ff4fa3;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.pult [data-hl].hl{animation:puls 1.4s ease-in-out infinite}}
+@keyframes puls{50%{outline-color:transparent}}
+.tour{list-style:none;padding:0!important;margin:0}
+.tour li{border-radius:10px;padding:8px 10px;margin:0 0 6px;background:var(--well);color:var(--mute)}
+.tour li b{color:var(--ink)}
+.tour li.jetzt{background:var(--case);border:2px solid var(--tape);color:var(--ink)}
+.tour li.ok>b::before{content:"✓ ";color:var(--ok)}
+.tour li p{margin:4px 0 0;font-size:16px}.tour li .tu{font-weight:600;color:var(--tape)}
+.tour li.fertig{background:color-mix(in srgb,var(--ok) 14%,var(--case));color:var(--ink)}
+
+</style><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Willkommen im Technik-Team"><meta property="og:description" content="Neu im Technik-Team? In wenigen Minuten: wer wir sind, Orte, das Pult, Ablauf, Regeln und dein Lernweg"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-12.39">
+</head>
+<body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
+<nav class="appnav" aria-label="Bereiche"><a href="index.html" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb">Trainer</a><a href="m32.html" class="ueb">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a><a href="anfrage.html" class="lkr">Anfragen</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
+<main class="band"><div class="wrap">
+<p class="kicker">Neu im Team</p>
+<h1>Willkommen im <span>Technik-Team</span></h1>
+<p class="lead">Etwa 5–6 Minuten: wer wir sind, wo was steht, wie das Pult funktioniert, wie eine Veranstaltung abläuft und worauf es ankommt. Kein Test – einfach durchklicken.</p>
+<ol class="dots" id="dots" aria-label="Karten"></ol>
+<section class="karte" id="karte" tabindex="-1" aria-live="polite"></section>
+<div class="knoepfe"><button type="button" class="btn g" id="zur">‹ Zurück</button><button type="button" class="btn" id="vor">Weiter ›</button></div>
+<p class="note">Dein Stand bleibt nur auf diesem Gerät gespeichert, ohne Namen. <button type="button" id="reset">Von vorn beginnen</button></p>
+<footer>Technik-Team Kurt-Huber-Gymnasium · Stand 12.12.2026 · <a href="../datenschutz.html">Datenschutz</a> · <a href="../lizenz.html">Lizenz</a></footer>
+</div></main>
+<script>
+(function(){
+const K=[
+{i:'👋',t:'Wer wir sind',h:`<p>Wir sind Schülerinnen und Schüler, die bei Schulveranstaltungen <b>Licht und Ton</b> machen: Konzerte, Theater und Musical, Reden, Partys.</p>
+<div class="zwei"><div class="feld"><h3>Das machen wir</h3><ul><li>Equipment und Personal für Licht und Ton stellen</li><li>Lehrkräfte beraten, wenn sie unsicher sind, was sie brauchen</li><li>Tonabnahme bei Band, Chor oder Instrumenten</li></ul></div>
+<div class="feld nein"><h3>Das machen wir nicht</h3><ul><li>Bühne und Podeste – das macht das Aufbau-Team</li><li>Bestuhlung – das läuft über den Hausmeister</li><li>Instrumente stellen – die bringen die Mitwirkenden mit</li><li>Nebel nur als Ausnahme nach Absprache</li></ul></div></div>
+`},
+{i:'📍',t:'Orte und Equipment',h:`<h3>Mehrzweckhalle (MZH)</h3><ul>
+<li><b>Rack und Stagebox</b> stehen im Lager rechts neben der Bühne. Dort stecken die Mikrofone ein, eine feste Netzwerkleitung führt in die Regie.</li>
+<li><b>Tonpult: Midas M32</b> („Midas“) – oben in der Regie oder auf dem Podest hinten in der Halle. Lässt sich auch per iPad steuern.</li>
+<li><b>Licht:</b> das Lichtpult <b>ETC Element</b> – oder bei Partys, Konzerten und Theater <b>QLC+ am Laptop</b> über ein DMX-Interface und einen Splitter.</li>
+<li><b>Hallen-Tableau</b> (Strom, Saallicht): rechts vor der Bühne an der Wand.</li></ul>
+<h3>Pausenhalle</h3><ul><li>Fest eingebaute Anlage mit eigenem Pult, z. B. für Reden. Für kleine Veranstaltungen (auch im Innenhof) gibt es das <b>TINY-Case</b> mit Mackie-Pult und zwei JBL-Boxen.</li></ul>
+<p class="wichtig">🔑 Die Schlüssel für Rack und Technikraum gibt es im Sekretariat.</p>`},
+{i:'🎚️',t:'Das Pult kurz erklärt',init:()=>PULT(),h:`<p>So sieht ein Kanal am Midas aus – ein <b>Kanalzug</b>. Am echten Pult stehen 16 davon nebeneinander. Probier es hier aus:</p>
+<div class="pgrid"><div class="pult" role="group" aria-label="Kanalzug zum Ausprobieren">
+<div class="strip" id="strip">
+<div class="gz" data-hl="gain"><span class="lb">GAIN</span><div class="knob" id="knob"><i></i></div><div class="gb"><button type="button" data-p="gm" aria-label="Gain leiser">−</button><button type="button" data-p="gp" aria-label="Gain lauter">+</button></div></div>
+<button type="button" class="pk sel" data-p="sel" data-hl="sel" aria-pressed="false">SEL</button>
+<div class="leds" id="leds" data-hl="leds" aria-label="Pegel-LEDs"><span data-d="-3">CLIP</span><span data-d="-6">−6</span><span data-d="-12">−12</span><span data-d="-18">−18</span><span data-d="-30">−30</span><span data-d="-60">−60</span></div>
+<div class="disp"><b>Ch01</b><span>Gesang</span></div>
+<button type="button" class="pk mute" data-p="mute" data-hl="mute" aria-pressed="false">MUTE</button>
+<div class="fader" id="fader" data-hl="fader" role="slider" tabindex="0" aria-label="Fader Kanal 1" aria-valuemin="0" aria-valuemax="100"><div class="skala"><span>10</span><span>0</span><span>10</span><span>30</span><span>∞</span></div><div class="schlitz"></div><div class="kappe" id="kappe"></div></div>
+</div>
+<div class="seite"><button type="button" class="sing" id="sing" data-p="sing" data-hl="sing" aria-pressed="false">🎤 Sänger singt</button>
+<div class="mainm"><span class="lb">MAIN</span><div class="mb"><i id="mL"></i></div><div class="mb"><i id="mR"></i></div></div>
+<p class="saal" id="saal" aria-live="polite">Saal: still</p></div>
+</div>
+<ol class="tour" id="tour"></ol></div>
+<p class="note">Alle anderen Tasten und Anzeigen: <a href="m32.html#erkunden">Pult erkunden →</a> – dort tippst du jede Taste an und liest, was sie macht.</p>`},
+{i:'🗓️',t:'Ablauf einer Veranstaltung',h:`<ol class="weg">
+<li><b>Anfrage</b>Eine Lehrkraft fragt an. Wie viel Vorlauf wir brauchen, hängt von der Größe ab und wird pro Veranstaltung abgesprochen.</li>
+<li><b>Planen</b>Welche Mikros, welche Kanäle, welches Licht? Mit „Planen“ entstehen Kanalliste, Szene fürs Midas und der Lichtablauf.</li>
+<li><b>Aufbau</b>Kabel, Mikros, Boxen, Licht. Nur, wenn die Veranstaltungsleitung (die verantwortliche Lehrkraft) da ist.</li>
+<li><b>Soundcheck</b>Jedes Mikro einpegeln, Monitore einstellen, Licht testen – bevor das Publikum kommt.</li>
+<li><b>Show</b>Konzentriert am Pult und auf Stichworte achten. Handy weg.</li>
+<li><b>Abbau</b>Kabel richtig aufrollen, alles an seinen Platz, Fehler und Schäden melden.</li></ol>`},
+{i:'🤝',t:'Verhalten im Team',h:`<ul>
+<li><b>Jeder darf ans Pult.</b> Du lernst von den Älteren und bist am Anfang nicht allein.</li>
+<li><b>Sorgsam mit dem Equipment</b> – es ist teuer. Kein Essen und Trinken direkt am Pult.</li>
+<li><b>Nichts verstellen</b> – nur nach Absprache oder wenn du dich auskennst. Das gilt vor allem für Routing, Setup und Grundeinstellungen.</li>
+<li><b>Ordentlich abbauen:</b> Kabel richtig aufrollen, alles zurück an seinen Platz.</li>
+<li><b>Fehler oder Schäden sofort melden.</b> Passieren kann das jedem – verschweigen ist das Problem.</li>
+<li><b>Handy weg</b> während der Show.</li>
+<li><b>Du kannst doch nicht?</b> Rechtzeitig bei der Team-Leitung absagen.</li></ul>
+<p class="wichtig">Was wir von dir erwarten: zuverlässig sein – da sein, wenn es drauf ankommt – und teamfähig sein.</p>`},
+{i:'⚠️',t:'Sicherheit – das Wichtigste',h:`<ul>
+<li>Mitarbeiten darf nur, wer die <b>Sicherheitseinweisung</b> erhalten und unterschrieben hat (mindestens einmal pro Schuljahr).</li>
+<li>Auf- und Abbau, Proben und Veranstaltung nur, wenn die <b>Veranstaltungsleitung</b> da ist.</li>
+<li><b>Strom</b> (Verteiler, Sicherungen) und <b>Arbeiten in der Höhe</b> (Leiter, Traverse) nur mit Lehrkraft.</li>
+<li><b>Fluchtwege frei</b> halten, Kabel über Wege nur mit Kabelbrücke.</li>
+<li><b>48 V nur bei gemutetem Kanal</b> schalten – sonst knallt es im Saal.</li></ul>
+<p class="wichtig">Im Notfall: <b>Stopp sagen, nichts anfassen, Lehrkraft holen.</b></p>
+<p><a href="trainer.html#regeln">Alle Sicherheitsregeln lesen →</a></p>`},
+{i:'🧭',t:'Dein Lernweg',h:`<p>So kommst du Schritt für Schritt ans echte Pult:</p><div class="lern">
+<a href="trainer.html"><i>💡</i><span><b>1 · Technik-Trainer<em class="ub">Übungsraum</em></b><small>Stecker, Kabel, Signalwege, Licht und Ton – 12 Schritte zum Bronze-Niveau</small></span></a>
+<a href="m32.html"><i>🎚️</i><span><b>2 · M32-Kurs<em class="ub">Übungsraum</em></b><small>Das Midas in kurzen Lektionen: einpegeln, mischen, Monitore, Szenen</small></span></a>
+<a href="m32.html#erkunden"><i>ⓘ</i><span><b>3 · Pult erkunden</b><small>Jede Taste antippen und nachlesen, was sie macht</small></span></a>
+<a href="trainer.html#fehler"><i>🔧</i><span><b>4 · Fehler finden</b><small>Wenn bei einer Veranstaltung etwas nicht geht – Schritt für Schritt zur Lösung</small></span></a></div>
+<p class="note">Zum Ausdrucken: <a href="spickzettel.html">M32-Spickzettel</a>.</p>`},
+{i:'✅',t:'Kurz nachgedacht',fr:1,h:`<p>Drei Fragen zum Schluss – keine Prüfung, nur zum Nachdenken. Tipp die Antwort an, die du für richtig hältst.</p><div id="fragen"></div><div id="fertig" class="fertig" hidden><p><b>Super – du weißt, worauf es ankommt.</b></p><a class="btn" href="trainer.html">Los geht’s: zum Technik-Trainer ›</a></div>`}
+];
+
+const TOUR=[
+ {t:'Signal kommt an',hl:'sing',tu:'Tippe auf „🎤 Sänger singt“.',ok:S=>S.sing,info:'Die <b>Pegel-LEDs</b> leuchten: Am Eingang kommt Signal an. Sie messen <b>vor</b> dem Fader – sie zeigen also auch dann etwas, wenn der Kanal leise oder stumm ist.'},
+ {t:'Lauter und leiser: der Fader',hl:'fader',tu:'Schieb den Fader ganz nach unten und wieder hoch auf etwa 0.',ok:S=>S.fmin<=-40&&S.fdb>=-6,info:'Der <b>Fader</b> regelt, wie laut der Kanal im Saal ist. 0 ist die Normalstellung. <b>MAIN</b> zeigt, was im Saal ankommt – die Kanal-LEDs bleiben dabei gleich.'},
+ {t:'Stumm schalten: MUTE',hl:'mute',tu:'Drück MUTE – und danach noch einmal.',ok:S=>S.mw&&!S.mute,info:'<b>MUTE leuchtet = Kanal stumm</b>, egal wo der Fader steht. Die LEDs zappeln trotzdem weiter: Signal kommt an, ist aber stumm geschaltet. Das ist der häufigste Grund für „Mikro geht nicht“.'},
+ {t:'Kanal auswählen: SEL',hl:'sel',tu:'Drück SEL.',ok:S=>S.sel,info:'<b>SEL</b> wählt den Kanal aus, den du oben im Kanal-Bereich einstellst (Gain, 48 V, EQ). Am Ton ändert SEL nichts – vor dem Drehen also immer schauen, welche SEL leuchtet.'},
+ {t:'Einpegeln: GAIN',hl:'gain',tu:'Dreh GAIN mit + hoch, bis CLIP rot leuchtet. Dann mit − zurück, bis die LEDs meist grün sind.',ok:S=>S.clipw&&S.g<=42,info:'<b>GAIN</b> passt das Mikro ans Pult an. Rot (CLIP) heißt: verzerrt – dann GAIN runter, nicht den Fader. Einmal einstellen, danach nur noch mit dem Fader mischen.'}];
+function PULT(){
+ const root=document.getElementById('strip');if(!root)return;
+ const ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const S={sing:0,sel:0,mute:0,mw:0,g:30,pos:.75,fdb:0,fmin:0,clipw:0,clipT:-1e9,j:0};
+ const FP=[[0,-Infinity],[.06,-60],[.25,-30],[.5,-10],[.75,0],[1,10]];
+ function db(p){if(p<=0.005)return -Infinity;for(let i=1;i<FP.length;i++){if(p<=FP[i][0]){const[a,x]=FP[i-1],[b,y]=FP[i];if(x===-Infinity)return -60-(1-(p-a)/(b-a))*40;return x+(y-x)*(p-a)/(b-a)}}return 10}
+ const fad=document.getElementById('fader'),kap=document.getElementById('kappe'),leds=[...document.querySelectorAll('#leds span')],mL=document.getElementById('mL'),mR=document.getElementById('mR'),saal=document.getElementById('saal'),knob=document.getElementById('knob'),tour=document.getElementById('tour'),pult=root.closest('.pult');
+ let schritt=Math.min(st.tour|0,TOUR.length);
+ function zeigTour(){tour.innerHTML=TOUR.map((x,i)=>`<li class="${i<schritt?'ok':i===schritt?'jetzt':''}"><b>${i+1}. ${x.t}</b>${i<schritt?`<p>${x.info}</p>`:i===schritt?`<p class="tu">Probier’s: ${x.tu}</p>`:''}</li>`).join('')+(schritt>=TOUR.length?'<li class="fertig"><b>Geschafft!</b><p>Das war ein Kanalzug. Weiter geht’s mit „Weiter“ – oder schau dir in „Pult erkunden“ jede andere Taste an.</p></li>':'');
+  pult.querySelectorAll('[data-hl]').forEach(e=>e.classList.toggle('hl',schritt<TOUR.length&&e.dataset.hl===TOUR[schritt].hl))}
+ function pruef(){let w=0;while(schritt<TOUR.length&&TOUR[schritt].ok(S)){schritt++;w=1}if(w){st.tour=schritt;save();zeigTour()}}
+ function zeich(){const H=fad.clientHeight-16;kap.style.top=(8+(1-S.pos)*H)+'px';S.fdb=db(S.pos);fad.setAttribute('aria-valuenow',Math.round(S.pos*100));fad.setAttribute('aria-valuetext',S.fdb===-Infinity?'aus (∞)':(S.fdb>0?'+':'')+S.fdb.toFixed(0)+' dB');
+  knob.style.setProperty('--r',(-135+S.g/60*270)+'deg');
+  const ein=S.sing?-54+S.g+S.j:-Infinity,now=performance.now();
+  if(ein>=-3){S.clipT=now;S.clipw=1}
+  leds.forEach(l=>{const d=+l.dataset.d,c=d===-3;const on=c?now-S.clipT<900:ein>=d;l.classList.toggle('on',on);l.classList.toggle('y',d===-6||d===-12);l.classList.toggle('c',c)});
+  const m=S.mute?-Infinity:ein+S.fdb,h=m===-Infinity?0:Math.max(0,Math.min(100,(m+60)/60*100));
+  mL.style.setProperty('--h',h+'%');mR.style.setProperty('--h',Math.max(0,h-(S.sing&&!ruhig?Math.random()*3:0))+'%');
+  const t=!S.sing?'Saal: still – niemand singt':S.mute?'Saal: still – Kanal stumm':m===-Infinity||m<-50?'Saal: still – Fader unten':m<-34?'Saal: leise':m>-3?'Saal: viel zu laut, verzerrt':m>-12?'Saal: laut':'Saal: gut zu hören';
+  if(saal.textContent!==t)saal.textContent=t;
+  pult.querySelector('[data-p=sing]').setAttribute('aria-pressed',!!S.sing);pult.querySelector('[data-p=sel]').setAttribute('aria-pressed',!!S.sel);pult.querySelector('[data-p=mute]').setAttribute('aria-pressed',!!S.mute)}
+ function setPos(p){S.pos=Math.max(0,Math.min(1,p));S.fdb=db(S.pos);S.fmin=Math.min(S.fmin,S.fdb);zeich();pruef()}
+ pult.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=b.dataset.p;
+  if(p==='sing')S.sing=!S.sing;else if(p==='sel')S.sel=!S.sel;else if(p==='mute'){S.mute=!S.mute;if(S.mute)S.mw=1}else if(p==='gp')S.g=Math.min(60,S.g+6);else if(p==='gm')S.g=Math.max(0,S.g-6);
+  zeich();pruef()});
+ let zieh=false;function vonY(e){const r=fad.getBoundingClientRect();setPos(1-(e.clientY-r.top-8)/(r.height-16))}
+ fad.addEventListener('pointerdown',e=>{zieh=true;try{fad.setPointerCapture(e.pointerId)}catch(x){}vonY(e);e.preventDefault()});
+ fad.addEventListener('pointermove',e=>{if(zieh)vonY(e)});
+ ['pointerup','pointercancel'].forEach(n=>fad.addEventListener(n,()=>{zieh=false}));
+ fad.addEventListener('keydown',e=>{const d={ArrowUp:.04,ArrowRight:.04,ArrowDown:-.04,ArrowLeft:-.04,PageUp:.15,PageDown:-.15,Home:1,End:-1}[e.key];if(d==null)return;e.preventDefault();e.stopPropagation();setPos(e.key==='Home'?1:e.key==='End'?0:S.pos+d)});
+ const iv=setInterval(()=>{if(!document.body.contains(root)){clearInterval(iv);return}S.j=ruhig?0:(Math.random()*6-4);zeich()},ruhig?400:110);
+ zeigTour();zeich();window.__P=S}
+const F=[
+{q:'Bei der Probe kommt ein Kanal nicht an. Du überlegst, im Midas das Routing zu ändern. Was tust du?',o:[
+ ['Erst fragen: Routing nur nach Absprache oder wenn du dich sicher auskennst.',1,'Genau. Eine falsche Änderung kann den ganzen Saal stumm schalten. Meist ist es etwas Einfaches – „Fehler finden“ hilft.'],
+ ['Einfach ausprobieren – mit UNDO lässt sich alles zurücknehmen.',0,'Darauf lieber nicht verlassen. Routing nur nach Absprache oder wenn du dich auskennst.'],
+ ['Routing darf man nie anfassen.',0,'Nie ist zu streng: Nach Absprache oder wenn du dich auskennst, ist es in Ordnung.']]},
+{q:'Beim Abbau merkst du: Ein Mikrokabel hat einen Wackler. Was tust du?',o:[
+ ['Gleich melden und das Kabel kennzeichnen.',1,'Richtig – dann fliegt es nicht beim nächsten Konzert auf.'],
+ ['Ordentlich aufrollen und zurück in die Kiste.',0,'Dann hat das nächste Konzert das Problem. Schäden sofort melden.'],
+ ['Selbst aufschrauben und reparieren.',0,'Lieber nicht allein – erst melden, dann wird entschieden, was passiert.']]},
+{q:'Du bist für das Konzert eingeteilt, kannst aber doch nicht. Was tust du?',o:[
+ ['Rechtzeitig bei der Team-Leitung absagen.',1,'Richtig – dann kann jemand anderes einspringen.'],
+ ['Nichts sagen, die anderen schaffen das schon.',0,'Dann fehlt am Abend jemand, mit dem alle gerechnet haben. Zuverlässig sein heißt: rechtzeitig absagen.'],
+ ['Der Lehrkraft Bescheid geben, die das Konzert macht.',0,'Abgesagt wird bei der Team-Leitung – sie plant, wer einspringt.']]}
+];
+const N=K.length-1,SK='khgTechnikWillkommen';
+let st={k:0,ok:[],a:[],fertig:0,tour:0};
+try{const s=JSON.parse(localStorage.getItem(SK)||'null');if(s&&typeof s.k==='number')st=Object.assign(st,s)}catch(e){}
+function save(){try{localStorage.setItem(SK,JSON.stringify(st))}catch(e){}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const kar=document.getElementById('karte'),dots=document.getElementById('dots'),vor=document.getElementById('vor'),zur=document.getElementById('zur');
+let k=Math.max(0,Math.min(K.length-1,st.k|0));
+const hm=/^#k([1-8])$/.exec(location.hash);if(hm)k=+hm[1]-1;
+function fragen(){const box=document.getElementById('fragen');if(!box)return;
+ box.innerHTML=F.map((f,i)=>`<div class="frage" data-f="${i}"><p class="q">${i+1}. ${esc(f.q)}</p><div class="opts">${f.o.map((o,j)=>`<button type="button" data-o="${j}">${esc(o[0])}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`).join('');
+ F.forEach((f,i)=>{if(st.a[i]!=null)zeig(i,st.a[i])});pruef()}
+function zeig(i,j){const d=document.querySelector(`.frage[data-f="${i}"]`);if(!d)return;const o=F[i].o[j],bs=d.querySelectorAll('.opts button');
+ bs.forEach((b,x)=>{b.classList.remove('rich','falsch');if(x===j)b.classList.add(o[1]?'rich':'falsch');b.setAttribute('aria-pressed',x===j)});
+ const fb=d.querySelector('.fb');fb.textContent=(o[1]?'✓ ':'✗ ')+o[2]+(o[1]?'':' Probier eine andere Antwort.');fb.className='fb'+(o[1]?' ok':'')}
+function pruef(){const alle=F.every((f,i)=>st.a[i]!=null&&f.o[st.a[i]][1]);const fe=document.getElementById('fertig');if(fe)fe.hidden=!alle;if(alle&&!st.fertig){st.fertig=1;save()}}
+function render(fokus){const c=K[k];
+ dots.innerHTML=K.map((x,i)=>`<li><button type="button" data-k="${i}" class="${st.ok.includes(i)?'ok':''}" ${i===k?'aria-current="step"':''} aria-label="Karte ${i+1}: ${esc(x.t)}" title="${esc(x.t)}">${i<N?i+1:'?'}</button></li>`).join('');
+ kar.innerHTML=`<p class="nr">${k<N?`Karte ${k+1} von ${N}`:'Zum Schluss'}</p><h2><i aria-hidden="true">${c.i}</i>${esc(c.t)}</h2>${c.h}`;
+ kar.classList.remove('ein');void kar.offsetWidth;kar.classList.add('ein');
+ zur.disabled=k===0;vor.hidden=k===K.length-1;vor.textContent=k===N-1?'Zu den Fragen ›':'Weiter ›';
+ if(c.fr)fragen();if(c.init)c.init();
+ st.k=k;save();if(history.replaceState)history.replaceState(null,'','#k'+(k+1));
+ if(fokus){kar.focus({preventScroll:true});const top=document.querySelector('.dots').getBoundingClientRect().top+scrollY-60;if(scrollY>top)scrollTo({top:top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
+function geh(n){if(!st.ok.includes(k)&&n>k)st.ok.push(k);k=Math.max(0,Math.min(K.length-1,n));render(true)}
+vor.addEventListener('click',()=>geh(k+1));zur.addEventListener('click',()=>geh(k-1));
+dots.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)geh(+b.dataset.k)});
+kar.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;const i=+b.closest('[data-f]').dataset.f,j=+b.dataset.o;st.a[i]=j;save();zeig(i,j);pruef()});
+document.getElementById('reset').addEventListener('click',()=>{st={k:0,ok:[],a:[],fertig:0,tour:0};try{localStorage.removeItem(SK)}catch(e){}k=0;render(true)});
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select')||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight'&&k<K.length-1)geh(k+1);else if(e.key==='ArrowLeft'&&k>0)geh(k-1)});
+render(false);
+window.__W={K,F,get k(){return k},geh,get st(){return st}};
+})();
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</body></html>
