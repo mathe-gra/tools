@@ -2,6 +2,31 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.49
+**Technik-Team: Willkommen – Lampen und Regler zusammen, Moving Head, Schichten (Rückmeldung Luca vom iPhone)**
+- Lampen anschließen: Die Lampenkette bleibt beim Scrollen oben stehen und ist kompakt (Moving Head – Scheinwerfer – Ende in einer Reihe), Regler am Handy zweispaltig – Lampen und alle sechs Regler sind gleichzeitig zu sehen (Laptop 1366×650, iPhone).
+- Moving Head neu gezeichnet: Drehung (Pan) dreht den Bügel um die senkrechte Achse (Markierung an der Aufhängung, Bügel wird schmaler), Neigung (Tilt) kippt den Kopf im Bügel; der Lichtfleck wandert auf dem Bühnenboden. Tipp: Zeigt die Lampe senkrecht nach unten, ändert Drehen nichts am Lichtfleck.
+- Ablauf einer Veranstaltung: neuer Schritt „Einteilen“ (eintragen, Aufgabe übernehmen – je mehr Schultern, desto weniger Arbeit für jeden); Verhalten im Team: „Verantwortung übernehmen“.
+- Geprüft: Lampen und Regler gleichzeitig sichtbar, Moving Head in vier Stellungen, alle Adress-Fälle, Pult-Tour, Fader-Ziehen per Touch, ganzer Einstieg; alle Geräteprofile ohne Fehler.
+
+## 2026-12-12.48
+**Technik-Team: Willkommen – Fader am Handy ziehen, einfachere Skala (Rückmeldung Luca)**
+- iPhone/iPad: Beim Ziehen am Fader scrollte die Seite mit, nur Tippen ging. Jetzt bleibt die Seite beim Ziehen am Fader (Kanal 1 und MAIN) stehen; überall sonst scrollt sie wie gewohnt.
+- Fader-Skala vereinfacht: +10 · 0 · −10 · −30 · aus (statt 10 · 0 · 10 · 30 · ∞).
+- Technik-Seiten laden nach einer Lieferung sofort die neue Fassung (Service Worker fragt Seiten ohne Zwischenspeicher an; vorher konnte Safari bis zu 10 Minuten die alte Seite zeigen).
+- Geprüft: Ziehen per Touch (Fader bewegt sich, Seite scrollt nicht), Wischen auf Text scrollt weiter; Pult-Tour, Flüge, Lampen anschließen, ganzer Einstieg; alle Geräteprofile ohne Fehler.
+## 2026-12-12.47
+**Grundwissen-Trainer: Themen-Ausbau 1 – Größen (Jgst. 5)**
+- Neu in Jgst. 5, LB 4.1 „Größen: Geld, Länge, Masse, Zeit“ (bisher grau), vier Aufgabentypen (nr 35–38):
+  - **Einheiten umrechnen** (AFB I): km–m–dm–cm–mm, t–kg–g–mg, € – ct, d–h–min–s; Kommaschreibweise, gemischte Angaben („3 m 7 cm“), bei Zeiten auch „135 min = … h … min“. Gezielte Tipps bei Komma an falscher Stelle, falscher Richtung, „3 m 7 cm = 3,7 m“, „3,4 km = 3004 m“, „1 h = 100 min“.
+  - **Schlussrechnung (Dreisatz)** (AFB I): Preise, Gewichte, Strecken, Zeiten; Tipps bei additivem Denken („2 Hefte mehr → 2 € mehr“), Wert für 1 stehen gelassen, verkehrt herum.
+  - **Fehler finden: mit Größen rechnen** (AFB II): fertige Rechnung (z. B. 3,4 km + 650 m) mit genau einem Fehler – falsche Umrechnungszahl, Kommaschreibweise, verschiedene Einheiten verrechnet, Rechenfehler.
+  - **Entscheiden und begründen: Größen** (AFB II): Größen vergleichen (3,05 kg ↔ 3500 g), Kommaschreibweise, 2,5 h = 2 h 30 min, Dreisatz richtig/falsch und Situationen, in denen kein Dreisatz passt (Eier kochen, Wäsche trocknen, Körpergröße).
+- Je Typ: Operator, AFB, Kompetenzen, typische Fehler, Heft-Verweis (Grundwissen 5/6, Kl. 5, Kap. V Größen, S. 12), serlo-Links (8 neue, geprüft), LehrplanPLUS-Anker Jgst. 5 ergänzt (alle Lernbereiche), Kompetenzerwartung LB 4.1 sinngemäß.
+- Themenbaum Jgst. 5: LB 4 aufgeteilt in 4.1 (Geld, Länge, Masse, Zeit) und 4.2 (Flächeninhalt, noch grau).
+- Klassen-Codes: alte Codes liefern unverändert dieselben Aufgaben (geprüft); mit allen 38 Typen weiterhin 13 Zeichen.
+- Geprüft: je Typ 1000 Zufallsaufgaben unabhängig in Python nachgerechnet (eigene Einheitentafel; bei „Fehler finden“ jeder Schritt einzeln), 16 neue Fallen und 4 Schreibweisen, Oberflächentest 55/55 (Test robuster: Beamer-Schriftgröße an einer Textaufgabe gemessen), Gerätetest inkl. iPhone SE ohne Fehler, Beamer 1280 px.
+
 ## 2026-12-12.46
 **Technik-Team: Willkommen – alles auf einen Blick, Signal am Pult (Rückmeldung Luca)**
 - Pult-Tour passt bei 100 % Zoom auf einen Bildschirm (Laptop ab 1366×650, iPad, iPhone, iPhone SE): Fader gestaucht, ganzes Pult niedriger, Anweisung oben, Zeichnung höchstens gut die halbe Bildschirmhöhe. Nach „Los“ und „Nächster Schritt“ rückt die Seite selbst so, dass Anweisung und Pult zu sehen sind.

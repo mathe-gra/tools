@@ -104,8 +104,7 @@ footer{color:var(--mute);font-size:13px;margin-top:22px}footer a{color:inherit}
 .pbox .stl{font:700 26px Barlow,system-ui,sans-serif;fill:#e9e7ee}.pbox .sts{font:600 19px Barlow,system-ui,sans-serif;fill:#a9a5b3}.pbox .st.on .stl{fill:#ff8ac4}
 .dmxh{margin:18px 0 4px}.dmxk{margin:0 0 6px}
 .dmxauf{list-style:none;padding:0!important;margin:6px 0 10px;display:grid;gap:4px}.dmxauf li{font-weight:600;color:var(--mute)}.dmxauf li.ok{color:var(--ok)}.dmxauf li.ok::before{content:"✓ "}.dmxauf li.jetzt{color:var(--tape)}.dmxauf li.jetzt::before{content:"→ "}
-.kette{display:flex;align-items:stretch;background:#141318;border-radius:14px;padding:12px;gap:0;color:#e9e7ee}
-@media(max-width:640px){.kette{flex-direction:column}}
+.kette{display:flex;align-items:stretch;background:#141318;border-radius:14px;padding:10px;gap:0;color:#e9e7ee;position:sticky;top:56px;z-index:4;box-shadow:0 6px 12px rgba(0,0,0,.3)}
 .gerat{flex:1 1 0;background:#24232b;border:2px solid #3a3942;border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-width:0}
 .gerat b{font:700 17px Barlow,system-ui,sans-serif}.gerat small{color:#a9a5b3;font-size:13px;line-height:1.25}
 .gerat svg{width:100%;max-width:130px;height:96px;display:block}
@@ -117,18 +116,17 @@ footer{color:var(--mute);font-size:13px;margin-top:22px}footer a{color:inherit}
 .kab.an::before{background:#ff4fa3}.kab.los::before{background:none;border-top:3px dashed #6a6873}
 .kab span{position:relative;background:#141318;padding:2px 4px;border-radius:6px}
 button.kab.los span{border:2px dashed #ff4fa3;color:#ff8ac4;padding:6px 6px;line-height:1.1}
-@media(max-width:640px){.kab{flex-basis:50px}.kab::before{left:50%;right:auto;top:0;bottom:0;width:6px;height:auto;margin:0 0 0 -3px}.kab.los::before{border-top:0;border-left:3px dashed #6a6873}}
 .term{flex:0 0 96px}.term.leer{border-style:dashed;cursor:pointer}.term .stk{font:700 15px Barlow,system-ui,sans-serif;background:#c4006a;color:#fff;border-radius:8px;padding:8px 6px}
 .term.leer .stk{background:none;border:2px dashed #ff4fa3;color:#ff8ac4}
-@media(max-width:640px){.term{flex-basis:auto}}
-.qlc{background:#1b1a21;color:#e9e7ee;border-radius:12px;padding:10px 12px;margin-top:10px}.qlch{margin:0 0 6px;font-weight:700}.qlch span{font-weight:400;color:#a9a5b3;font-size:14px}
+.kette{position:sticky;top:52px;z-index:4;padding:8px 6px;box-shadow:0 6px 12px rgba(0,0,0,.35)}.kette>.gerat:first-child,.kette>.kab:nth-child(2){display:none}.gerat{padding:6px 4px;gap:3px;border-radius:10px}.gerat b{font-size:14px}.gerat svg{height:58px}.gerat small{display:none}.disp7{grid-template-columns:34px 34px;gap:4px}.disp7 output{font-size:16px;min-width:0;padding:4px 2px;letter-spacing:1px}.disp7 button{width:34px;height:34px;font-size:18px}.lst{font-size:11px;min-height:0}.kab{flex:0 0 40px}button.kab.los span{font-size:10px;padding:4px 2px}.kab span{font-size:10px}.term{flex:0 0 62px}.term .stk{font-size:12px;padding:5px 4px}.regler{gap:4px 12px}.regler label i{font-size:12px}@media(min-width:641px){.gerat svg{height:84px}.disp7 output{font-size:18px}.kette{top:56px}}@media(max-width:640px){.kette{top:52px}.regler{grid-template-columns:1fr 1fr!important;gap:2px 10px}.regler label{font-size:13px}.regler input{min-height:28px}.regler label i{font-size:11px;line-height:1.2}.qlc{padding:8px 10px}.qtip{font-size:12px;margin-bottom:4px}.qlch span{font-size:12px}.gerat svg{height:52px}.dmxstat{font-size:14px}}
+.qtip{margin:0 0 8px;font-size:13px;color:#b9b6c3}.mhtip{color:#ff8ac4!important}.qlc{background:#1b1a21;color:#e9e7ee;border-radius:12px;padding:10px 12px;margin-top:10px}.qlch{margin:0 0 6px;font-weight:700}.qlch span{font-weight:400;color:#a9a5b3;font-size:14px}
 .regler{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px 14px}
 .regler label{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:center;font-size:14px}
 .regler label b{font:700 15px ui-monospace,Menlo,Consolas,monospace;color:#ff8ac4}.regler input{width:100%;min-height:30px;accent-color:#ff4fa3}
 .regler label i{grid-column:1/3;font-style:normal;color:#a9a5b3;font-size:13px}.regler label i.warn{color:#ffc46b}
 .dmxstat{margin:10px 0 0;font-weight:600;padding:8px 10px;border-radius:9px;background:var(--case)}.dmxstat.warn{border-left:4px solid #e8a33d}.dmxstat.ok{border-left:4px solid var(--ok)}
 
-</style><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Willkommen im Technik-Team"><meta property="og:description" content="Neu im Technik-Team? In wenigen Minuten: wer wir sind, Orte, das Pult, Ablauf, Regeln und dein Lernweg"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-12.46">
+</style><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Willkommen im Technik-Team"><meta property="og:description" content="Neu im Technik-Team? In wenigen Minuten: wer wir sind, Orte, das Pult, Ablauf, Regeln und dein Lernweg"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-12.49">
 </head>
 <body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
 <nav class="appnav" aria-label="Bereiche"><a href="index.html" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb">Trainer</a><a href="m32.html" class="ueb">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a><a href="anfrage.html" class="lkr">Anfragen</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
@@ -168,10 +166,11 @@ const K=[
 <p class="dmxk">Vereinfacht: Der <b>Moving Head</b> hat hier 4 Kanäle (Helligkeit, Farbe, Drehung, Neigung), der <b>Scheinwerfer</b> 2 (Helligkeit, Farbe). Echte Moving Heads haben bis zu 18.</p>
 <ol class="dmxauf" id="d_auf"></ol>
 <div class="kette" id="d_kette"></div>
-<div class="qlc"><p class="qlch">QLC+ <span>– jeder Regler schickt Post an eine Adresse</span></p><div class="regler" id="d_regler"></div></div>
+<div class="qlc"><p class="qlch">QLC+ <span>– jeder Regler schickt Post an eine Adresse</span></p><p class="qtip">Tipp: Erst neigen, dann drehen. Zeigt der Moving Head senkrecht nach unten, ändert Drehen nichts am Lichtfleck – wie beim echten Gerät.</p><div class="regler" id="d_regler"></div></div>
 <p class="dmxstat" id="d_stat" aria-live="polite"></p></div>`},
 {i:'🗓️',t:'Ablauf einer Veranstaltung',h:`<ol class="weg">
 <li><b>Anfrage</b>Eine Lehrkraft fragt an. Wie viel Vorlauf wir brauchen, hängt von der Größe ab und wird pro Veranstaltung abgesprochen.</li>
+<li><b>Einteilen</b>Wer ist dabei – Ton, Licht, Auf- und Abbau? Trag dich ein und übernimm eine Aufgabe. Je mehr Schultern, desto weniger Arbeit für jeden.</li>
 <li><b>Planen</b>Welche Mikros, welche Kanäle, welches Licht? Mit „Planen“ entstehen Kanalliste, Szene fürs Midas und der Lichtablauf.</li>
 <li><b>Aufbau</b>Kabel, Mikros, Boxen, Licht. Nur, wenn die Veranstaltungsleitung (die verantwortliche Lehrkraft) da ist.</li>
 <li><b>Soundcheck</b>Jedes Mikro einpegeln, Monitore einstellen, Licht testen – bevor das Publikum kommt.</li>
@@ -179,6 +178,7 @@ const K=[
 <li><b>Abbau</b>Kabel richtig aufrollen, alles an seinen Platz, Fehler und Schäden melden.</li></ol>`},
 {i:'🤝',t:'Verhalten im Team',h:`<ul>
 <li><b>Jeder darf ans Pult.</b> Du lernst von den Älteren und bist am Anfang nicht allein.</li>
+<li><b>Verantwortung übernehmen:</b> Trag dich für Veranstaltungen ein und übernimm deinen Teil – nicht immer nur die gleichen. Je mehr mitmachen, desto leichter wird es für alle.</li>
 <li><b>Sorgsam mit dem Equipment</b> – es ist teuer. Kein Essen und Trinken direkt am Pult.</li>
 <li><b>Nichts verstellen</b> – nur nach Absprache oder wenn du dich auskennst. Das gilt vor allem für Routing, Setup und Grundeinstellungen.</li>
 <li><b>Ordentlich abbauen:</b> Kabel richtig aufrollen, alles zurück an seinen Platz.</li>
@@ -229,7 +229,7 @@ function PULT(){
  g+=R(604,28,320,206,'#0d1f2b','stroke="#4b4955" stroke-width="3"')+T(620,54,'HOME','class="lb" style="fill:#7fb4d6"')+T(764,140,'–','id="scr" class="scr" text-anchor="middle"');
  ['HOME','METERS','MUTE GRP','UTILITY'].forEach((n,i)=>{g+=R(936,32+i*50,86,38,'#3a3942')+T(979,56+i*50,n,'class="sm" text-anchor="middle"')});
  g+=R(1036,28,144,206,'#1b1a21')+T(1108,48,'MAIN L R','class="lb" text-anchor="middle"')+R(1084,58,20,166,'#0c0b10')+R(1112,58,20,166,'#0c0b10')+`<rect id="mbl" x="1084" y="224" width="20" height="0" fill="#3ddc6f"/><rect id="mbr" x="1112" y="224" width="20" height="0" fill="#3ddc6f"/>`;
- const SK=[[1,'10'],[.75,'0'],[.5,'10'],[.25,'30'],[0,'∞']],skala=x=>SK.map(([p,t])=>{const y=FY0+(1-p)*(FY1-FY0);return `<line x1="${x+11}" y1="${y}" x2="${x+15}" y2="${y}" stroke="${t==='0'?'#e9e7ee':'#8d8a97'}" stroke-width="${t==='0'?2.5:1.5}"/><text x="${x+10}" y="${y+4}" class="sk${t==='0'?' null':''}" text-anchor="end">${t}</text>`}).join('');
+ const SK=[[1,'+10'],[.75,'0'],[.5,'−10'],[.25,'−30'],[0,'aus']],skala=x=>SK.map(([p,t])=>{const y=FY0+(1-p)*(FY1-FY0);return `<line x1="${x+11}" y1="${y}" x2="${x+15}" y2="${y}" stroke="${t==='0'?'#e9e7ee':'#8d8a97'}" stroke-width="${t==='0'?2.5:1.5}"/><text x="${x+10}" y="${y+4}" class="sk${t==='0'?' null':''}" text-anchor="end">${t}</text>`}).join('');
  const strip=(x,i,inp)=>{let s=R(x,270,56,362,inp?'#302f38':'#2b2a32');
   s+=`<g ${inp&&i===0?'data-p="sel" role="button" tabindex="0" aria-label="SEL Kanal 1"':''}>${R(x+6,280,44,30,'#aeb8cb',(inp&&i===0?'id="sel1" ':'')+'class="hit"')}${T(x+28,300,'SEL','class="sm" style="fill:#1b2230" text-anchor="middle"')}</g>`;
   if(inp)for(let j=0;j<6;j++)s+=R(x+16,316+j*10,24,6,'#3b3a43',i===0?`id="l${j}"`:'');
@@ -299,6 +299,8 @@ function PULT(){
  svg.addEventListener('pointerdown',e=>{const b=e.target.closest('.fz');if(!b)return;zieh=b.dataset.p;try{svg.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault();setz(zieh,1-(yv(e)-FY0)/(FY1-FY0))});
  svg.addEventListener('pointermove',e=>{if(zieh)setz(zieh,1-(yv(e)-FY0)/(FY1-FY0))});
  ['pointerup','pointercancel'].forEach(n=>svg.addEventListener(n,()=>{zieh=null}));
+ svg.addEventListener('touchstart',e=>{if(e.target.closest&&e.target.closest('.fz'))e.preventDefault()},{passive:false});
+ svg.addEventListener('touchmove',e=>{if(zieh)e.preventDefault()},{passive:false});
  const iv=setInterval(()=>{if(!document.body.contains(svg)){clearInterval(iv);return}S.j=ruhig?0:(Math.random()*6-4);zeich()},ruhig?400:110);
  zeich();zeigTour(false);window.__P=S;window.__PT={get schritt(){return schritt},weiter}}
 const FLUEGE={
@@ -360,7 +362,7 @@ function DMX(){const kt=document.getElementById('d_kette');if(!kt||kt.dataset.ok
  const V=[80,30,50,50,80,50],S={kabel:false,term:false,tick:0};
  kt.innerHTML=`<div class="gerat"><b>Laptop + Interface</b><svg viewBox="0 0 120 90"><rect x="18" y="10" width="84" height="54" rx="5" fill="#3a3942" stroke="#55535e" stroke-width="3"/><rect x="26" y="18" width="68" height="38" fill="#0d1f2b"/><rect x="32" y="30" width="8" height="20" fill="#7fb4d6"/><rect x="46" y="26" width="8" height="24" fill="#7fb4d6"/><rect x="60" y="34" width="8" height="16" fill="#7fb4d6"/><rect x="74" y="28" width="8" height="22" fill="#7fb4d6"/><path d="M8 66h104l-8 10H16z" fill="#4a4852"/></svg><small>QLC+ schickt die Post</small></div>
 <div class="kab an"><span>DMX</span></div>
-${G.map((g,i)=>`<div class="gerat" id="g${i}"><b>${g.n}</b><svg viewBox="0 0 120 96" id="gs${i}"></svg><div class="disp7"><button type="button" data-g="${i}" data-d="-1" aria-label="${g.n}: Adresse kleiner">−</button><output id="ga${i}" aria-live="polite"></output><button type="button" data-g="${i}" data-d="1" aria-label="${g.n}: Adresse größer">+</button></div><small>${g.k.length} Kanäle: ${g.k.join(', ')}</small><span class="lst" id="gl${i}"></span></div>`+(i===0?`<button type="button" class="kab los" id="d_kab"><span>Kabel<br>stecken</span></button>`:'')).join('')}
+${G.map((g,i)=>`<div class="gerat" id="g${i}"><b>${g.n}</b><svg viewBox="${i===0?'0 0 160 120':'0 0 120 96'}" id="gs${i}"></svg><div class="disp7"><button type="button" data-g="${i}" data-d="-1" aria-label="${g.n}: Adresse kleiner">−</button><output id="ga${i}" aria-live="polite"></output><button type="button" data-g="${i}" data-d="1" aria-label="${g.n}: Adresse größer">+</button></div><small>${g.k.length} Kanäle: ${g.k.join(', ')}</small>${i===0?'<small class="mhtip">Drehung: Bügel dreht sich · Neigung: Kopf kippt</small>':''}<span class="lst" id="gl${i}"></span></div>`+(i===0?`<button type="button" class="kab los" id="d_kab"><span>Kabel<br>stecken</span></button>`:'')).join('')}
 <div class="kab" id="d_kab2"></div>
 <div class="gerat term leer" id="d_term" role="button" tabindex="0" aria-label="Terminator aufstecken"><b>Ende</b><span class="stk" id="d_tst">Terminator<br>aufstecken</span><small id="d_tsm">am Ausgang der letzten Lampe</small></div>`;
  const rg=document.getElementById('d_regler');rg.innerHTML=V.map((v,i)=>`<label><b>${String(i+1).padStart(3,'0')}</b><input type="range" min="0" max="100" value="${v}" data-r="${i}" aria-label="Regler Adresse ${i+1}"><i id="ri${i}"></i></label>`).join('');
@@ -371,8 +373,11 @@ ${G.map((g,i)=>`<div class="gerat" id="g${i}"><b>${g.n}</b><svg viewBox="0 0 120
  function wert(adr){return adr>=1&&adr<=6?V[adr-1]:0}
  function zeichne(i,fl){const g=G[i],sv=document.getElementById('gs'+i),an=empf(i);let dim=an?wert(g.a):0,c=farbe(an?wert(g.a+1):0)[1];if(fl&&an)dim=Math.random()*100;
   const op=(dim/100*.85).toFixed(2);
-  if(i===0){const pan=(wert(g.a+2)-50)*1.6*(an?1:0),tl=an?wert(g.a+3):50,len=28+tl*.5;
-   sv.innerHTML=`<rect x="30" y="2" width="60" height="10" fill="#6a6873"/><g transform="rotate(${pan.toFixed(1)} 60 34)"><path d="M54 40L${60-10-len*.35} ${40+len}H${60+10+len*.35}L66 40z" fill="${c}" opacity="${op}"/><path d="M40 12v24h40v-24" fill="none" stroke="#55535e" stroke-width="5"/><rect x="48" y="22" width="24" height="22" rx="6" fill="#3a3942" stroke="#55535e" stroke-width="2"/><circle cx="60" cy="40" r="5" fill="${dim>2?c:'#1b1a21'}"/></g>`}
+  if(i===0){const ph=(an?wert(g.a+2)-50:0)*1.8*Math.PI/180,th=(an?wert(g.a+3):40)*0.6*Math.PI/180,sp=Math.sin(ph),cp=Math.cos(ph),st=Math.sin(th),ct=Math.cos(th),tn=Math.tan(th)*.55;
+   const X=tn*sp,Z=tn*cp,fx=80+X*45*(1+.25*Z),fy=98+Z*18,rx=11*(1+.2*Z),ry=4*(1+.2*Z),hw=22*Math.abs(cp)+4,lx=80+12*st*sp,ly=40+12*ct,lr=4+3*st*Math.max(0,cp);
+   sv.innerHTML=`<path d="M30 78H130L155 118H5z" fill="#2a2931"/><rect x="50" y="2" width="60" height="7" fill="#6a6873"/><ellipse cx="80" cy="14" rx="16" ry="5" fill="#4a4852"/><circle cx="${(80+14*sp).toFixed(1)}" cy="${(14+4*cp).toFixed(1)}" r="2.2" fill="#ff4fa3"/>`+
+   `<path d="M${(lx-lr).toFixed(1)} ${ly.toFixed(1)}L${(fx-rx).toFixed(1)} ${fy.toFixed(1)}L${(fx+rx).toFixed(1)} ${fy.toFixed(1)}L${(lx+lr).toFixed(1)} ${ly.toFixed(1)}z" fill="${c}" opacity="${op}"/><ellipse cx="${fx.toFixed(1)}" cy="${fy.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="${c}" opacity="${dim>2?Math.min(.95,+op+.25):0}"/>`+
+   `<path d="M${(80-hw).toFixed(1)} 46V17H${(80+hw).toFixed(1)}V46" fill="none" stroke="#6a6873" stroke-width="4" stroke-linejoin="round"/><rect x="${(80-hw+5).toFixed(1)}" y="28" width="${(2*hw-10).toFixed(1)}" height="${(22-6*st).toFixed(1)}" rx="6" fill="#3a3942" stroke="#55535e" stroke-width="2"/><circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="${lr.toFixed(1)}" fill="${dim>2?c:'#1b1a21'}" stroke="#111" stroke-width="1"/>`}
   else sv.innerHTML=`<rect x="40" y="2" width="40" height="8" fill="#6a6873"/><path d="M50 36L22 94H98L70 36z" fill="${c}" opacity="${op}"/><rect x="44" y="8" width="32" height="30" rx="6" fill="#3a3942" stroke="#55535e" stroke-width="2"/><circle cx="60" cy="34" r="7" fill="${dim>2?c:'#1b1a21'}"/>`}
  function status(){const out=[];
   G.forEach((g,i)=>{const[a,e]=bel(i),l=document.getElementById('gl'+i);let t,c;const j=1-i,[b,f]=bel(j);

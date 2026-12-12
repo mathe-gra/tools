@@ -12,6 +12,12 @@
     return LP + jg + '/mathematik' + (e && e.a ? '#' + e.a : '');
   };
   GW.lp = {
+    5: {
+      '1': { a: '213078' }, '1.1': { a: '213080' }, '1.2': { a: '213086' }, '2': { a: '213085' },
+      '3': { a: '213084' }, '3.1': { a: '213095' }, '3.2': { a: '213101' }, '4': { a: '213109' },
+      '4.1': { a: '213115', ke: 'Geld, Längen, Massen und Zeitspannen in andere Einheiten umrechnen, bei Geld, Länge und Masse auch in Kommaschreibweise; mit Größen rechnen und Ergebnisse durch Schätzen prüfen; Sachaufgaben mit Schlussrechnung (Dreisatz) strukturiert lösen; Maßstab.' },
+      '4.2': { a: '213120' }
+    },
     6: {
       '1': { a: '196953' },
       '1.1': { a: '196956', ke: 'Anteile darstellen und bestimmen, Brüche erweitern und kürzen, Brüche vergleichen und ordnen.' },
@@ -52,6 +58,9 @@
     aequ: ['Äquivalenzumformungen', S + '1847/aequivalenzumformungen'], linglA: ['Aufgaben zu linearen Gleichungen', S + '26258/aufgaben-zu-linearen-gleichungen'],
     linf: ['Lineare Funktion', S + '2005/lineare-funktion'], linfA: ['Aufgaben: Geraden im Koordinatensystem', S + '31911/aufgaben-zu-linearen-funktionen-als-geraden-im-koordinatensystem'],
     steig: ['Geradensteigung', S + '1785/geradensteigung'], gerg: ['Geradengleichung', S + '1747/geradengleichung'], gergA: ['Aufgaben zum Aufstellen der Geradengleichung', S + '172264/aufgaben-zum-aufstellen-der-geradengleichung'],
+    laenge: ['Längeneinheiten mit der Einheitentabelle', S + '35632/umrechnen-von-metern-zentimetern-kilometern-einheitentabelle'], laengeA: ['Aufgaben zum Umrechnen von Längeneinheiten', S + '24382/aufgaben-zum-umrechnen-von-laengeneinheiten'],
+    masse: ['Masseeinheiten', S + '1683/masseeinheiten-gewichtseinheiten'], zeit: ['Zeiteinheiten', S + '77998/zeiteinheiten'], geld: ['Rechnen mit Größen: Euro und Cent', S + '18582/ueberblick-zu-rechnen-mit-groessen'],
+    einh: ['Rechnen mit Einheiten', S + '71315/rechnen-mit-einheiten'], drei: ['Dreisatz', S + '1769/dreisatz'], dreiA: ['Aufgaben zum Dreisatz', S + '66809/aufgaben-zum-dreisatz'],
     null: ['Nullstellen berechnen', S + '1531/nullstellen-berechnen'], nullA: ['Aufgaben zu Nullstellen und Achsenschnittpunkten', S + '26396/aufgaben-zu-linearen-funktionen-nullstellen-achsenschnittpunkten-ua']
   };
   GW.serloAlle = K;
@@ -65,6 +74,7 @@
     pe: [K.pp, K.proz], pz: [K.proz, K.prozA], pu: [K.proz, K.prozA],
     tz: [K.aufst, K.aufstA], tf: [K.ausm, K.binom],
     gf: [K.aequ, K.linglA], gu: [K.aequ], ge: [K.verm, K.aequ],
-    fz: [K.linf, K.linfA], fe: [K.linf, K.steig], fu: [K.gerg, K.gergA]
+    fz: [K.linf, K.linfA], fe: [K.linf, K.steig], fu: [K.gerg, K.gergA],
+    e1: [K.laenge, K.masse, K.zeit, K.laengeA], e2: [K.drei, K.dreiA], ef: [K.einh, K.laenge, K.zeit], ee: [K.laenge, K.zeit, K.drei]
   };
 })(typeof window !== 'undefined' ? window : globalThis);
