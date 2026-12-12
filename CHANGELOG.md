@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.55
+**Technik-Trainer: Lichtpult – welche Stecker stecken bleiben (Rückmeldung Luca)**
+- Level „Licht stecken & schalten“: Der Hinweis unter dem Stromverteiler sagt jetzt klar „Bildschirm und Element bleiben immer stecken – beim Ausschalten nur ‚Bühne innen‘ ziehen“. Vorher stand dort „Zum Ziehen auf eine Buchse tippen“, das klang, als müsste man alles ziehen.
+- Beim Ausschalten und in der Reihenfolge-Frage „Bühnenlicht ausschalten“ steht dazu: Bildschirm und Element bleiben stecken, gezogen wird nur „Bühne innen“. Die Prüfung selbst ist unverändert (Fader runter, Element herunterfahren, Schlüsselschalter auf 0, „Bühne innen“ ziehen).
+- Geprüft: Ausschalt-Prüfung verlangt nur Schlüsselschalter und „Bühne innen“; Trainer auf allen Geräteprofilen ohne Fehler.
+
 ## 2026-12-12.54
 **Grundwissen-Trainer: Themen-Ausbau 2 – Potenzen (Jgst. 7 und 8)**
 - Sechs neue Aufgabentypen (nr 39–44), zugeordnet nach LehrplanPLUS:
