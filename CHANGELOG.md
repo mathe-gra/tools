@@ -2,6 +2,9 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.25
+- Technik anfragen: Beschriftung „Tonabnahme (Band, Chor …)“ gekürzt, damit sie auch auf schmalen Handys in eine Zeile passt; Details im i.
+
 ## 2026-12-12.24
 **Technik anfragen**
 - Das „i“ bei der Tonabnahme sitzt jetzt klein im Kasten direkt hinter dem Sternchen; Antippen zeigt den Hinweis, ohne das Kästchen anzukreuzen.
