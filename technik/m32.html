@@ -24,6 +24,20 @@ button{font:inherit;color:inherit;cursor:pointer}
 h1 span{white-space:nowrap;display:inline-block;background:#0e8a9a!important;color:#fff!important}
 .appnav a.ueb{color:#46d3e3}.appnav a.lkr{color:#e8a33d}.appnav a.lkr[aria-current]{background:#a35f00;color:#fff}.appnav a.ueb[aria-current]{background:#0e8a9a;color:#fff}.kicker{display:inline-block;font:700 13px/1 Barlow,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:#0e8a9a;padding:5px 9px;border-radius:6px;margin:0 0 8px}
 .appnav a.navlogo{position:sticky;left:0;z-index:2;background:#17161b!important;box-shadow:-14px 0 0 #17161b,10px 0 10px -6px #17161b}
+.led{display:flex;gap:2px;margin:6px 0}.led b{flex:1;height:8px;border-radius:2px;background:#2b2a31;transition:background .05s}
+.led b.g.on{background:#3ee07a}.led b.y.on{background:#f5d142}.led b.r.on{background:#ff3b3b;box-shadow:0 0 6px #ff3b3b}
+.led.v{flex-direction:column-reverse;width:14px;height:150px;margin:0}.led.v b{height:auto}
+.mbr{display:flex;gap:5px;justify-content:center;margin:8px 0 2px}.mlr{display:flex;gap:5px;justify-content:center;font-size:11px;color:#b8b4c2}.mlr span{width:14px;text-align:center}
+.clip{display:inline-block;font:700 11px/1 Barlow,sans-serif;letter-spacing:.06em;padding:3px 6px;border-radius:4px;background:#3a2226;color:#8c5a5f;margin:4px auto}
+.clip.on{background:#ff3b3b;color:#fff;box-shadow:0 0 8px #ff3b3b}.mn .clip{display:block;width:max-content}
+.dtop{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.dnr{font:700 14px Barlow,sans-serif;color:#7fb6d6}
+.fbw{margin-left:auto;font:800 15px Barlow,sans-serif;letter-spacing:.08em;color:#fff;background:#d01f2f;padding:3px 8px;border-radius:5px;animation:fbb .5s steps(2) infinite}@keyframes fbb{50%{background:#5a1016}}
+.drow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:6px 0;font-size:15px}.drow b{color:#fff}
+.pill{font:700 12px Barlow,sans-serif;padding:2px 7px;border-radius:10px;border:1px solid #3d6a85;color:#6f9ab3}.pill.on{background:#f5a623;border-color:#f5a623;color:#1a1300}
+.deq{width:100%;max-width:300px;height:auto;display:block;margin:2px 0 4px}.deq path{fill:none;stroke:#5fd0ff;stroke-width:2.5}.deq .z{stroke:#2e4b5e;stroke-dasharray:3 3}.deq text{font:600 9px Barlow,sans-serif;fill:#6f9ab3}
+.dm{display:flex;align-items:center;gap:8px}.dm .led{flex:1}.dm .led b{height:12px}.dm .clip{margin:0}
+.dsc{display:flex;justify-content:space-between;font-size:11px;color:#6f9ab3;margin:-2px 52px 4px 0}
+.k.ton{margin-top:10px;font-size:14px}
 </style>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#17161b">
@@ -36,7 +50,7 @@ h1 span{white-space:nowrap;display:inline-block;background:#0e8a9a!important;col
 <meta name="apple-mobile-web-app-title" content="KHG Technik">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>.appnav{position:sticky;top:0;z-index:30;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px max(4vw,10px);background:#17161b;font:600 15px Barlow,system-ui,sans-serif}.appnav::-webkit-scrollbar{display:none}.appnav a{flex:none;color:#f1eff4;text-decoration:none;padding:8px 12px;border-radius:9px;min-height:28px;display:flex;align-items:center}.appnav a[aria-current=page]{background:#c4006a;color:#fff}.appnav a:focus-visible{outline:3px solid #ff4fa3;outline-offset:1px}@media(max-width:430px){.appnav{gap:0;padding:5px 6px;font-size:14.5px}.appnav a{padding:8px 9px}}.refnav{top:46px!important}.simL,.lgrid.has .lL{top:56px!important}@media print{.appnav{display:none}}</style>
-<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="M32-Grundkurs"><meta property="og:description" content="Übungsraum: Grundkurs am Mischpult Midas M32 in kurzen Lektionen"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-12.27">
+<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="M32-Grundkurs"><meta property="og:description" content="Übungsraum: Grundkurs am Mischpult Midas M32 in kurzen Lektionen"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-12.30">
 </head>
 <body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
 <nav class="appnav" aria-label="Bereiche"><a href="index.html" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb">Trainer</a><a href="m32.html" class="ueb" aria-current="page">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a><a href="anfrage.html" class="lkr">Anfragen</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
@@ -133,6 +147,43 @@ details.learn summary{cursor:pointer;font-weight:600}
 
 .who{font-size:13px;color:#b8b4c2;min-height:1.4em}
 .sofbar{margin-top:8px;padding:6px 10px;border-radius:8px;background:#5b1d3c;color:#fff;font-weight:600;font-size:14px}
+
+/* Angleichung an das echte M32 */
+.st{align-items:stretch}
+.st .k.selb{background:#aeb8cb;color:#1b2230;border-color:#7d889e;font-weight:700}.st .k.selb.lit{background:#5fc4ff;border-color:#bfe9ff;box-shadow:0 0 10px #5fc4ff}
+.st .k.solo{background:#5e4420;color:#ffcf8f;border-color:#8a6227}.st .k.solo.on{background:#ffa53a;color:#1a1000;border-color:#ffd59c;box-shadow:0 0 10px #ffa53a}
+.st .k.red{background:#5a2f37;color:#ffc4cc;border-color:#7d3f49}.st .k.red.on{background:#ff5a72;color:#fff;border-color:#ffc0ca;box-shadow:0 0 10px #ff5a72}
+.smt{display:flex;justify-content:center;gap:6px;height:86px;padding:2px 0}.smt .led.v{width:10px;height:100%}.smt .led.v b{border-radius:1px}
+.mlab{display:flex;flex-direction:column;justify-content:space-between;font:700 10px/1 Barlow,sans-serif;color:#9d99a8;padding:1px 0}
+.mlab.h{flex-direction:row;font-size:9.5px;margin-top:2px}.pm{display:grid;grid-template-columns:7em 1fr;gap:8px;align-items:center;margin:2px 0 6px}.pmw .led{margin:0}.pmw .led b{height:9px}
+.st .lcd{font-size:15px;line-height:1.15;padding:6px 3px;min-height:44px;border:2px solid #0a0a0d;box-shadow:inset 0 0 8px rgba(255,255,255,.08)}
+.fz{position:relative;height:170px;display:flex;justify-content:center}
+.fz .fsc{position:absolute;inset:0 0 0 auto;width:100%;pointer-events:none}.fz .fsc span{position:absolute;right:2px;font:600 10px/1 Barlow,sans-serif;color:#8d8996;transform:translateY(50%)}
+.fz .fsc span:before{content:"";position:absolute;right:16px;top:50%;width:10px;height:1px;background:#4b4955}
+input.vf{writing-mode:vertical-lr;direction:rtl;width:40px!important;height:100%!important;margin:0;accent-color:#d9d9e0}
+.rt .fz,.mn .fz{height:180px;margin:6px 0}
+.k.lyr{font-size:13px;letter-spacing:.02em;background:#a9b3c6;color:#1b2230;border-color:#7d889e}.k.lyr.on{background:#ff9a52;color:#1a0d00;border-color:#ffd0ad;box-shadow:0 0 10px #ff9a52}
+.k.lyr.deko{opacity:.45;display:inline-flex;align-items:center;justify-content:center;cursor:default}
+.sbody{display:flex;gap:10px}.smain{flex:1;min-width:0}.smm{display:flex;flex-direction:column;align-items:center;gap:3px;padding-left:8px;border-left:1px solid #24435a}
+.smmh{font:700 10px Barlow,sans-serif;color:#7fb6d6;letter-spacing:.06em}.smmb{display:flex;gap:4px;height:150px}.smmb .led.v{width:11px;height:100%}
+.smm .mlr{display:flex;gap:4px;font-size:10px;color:#7fb6d6}.smm .mlr span{width:11px;text-align:center}.smm .clip{margin:2px 0 0}
+.dnr{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:42px;padding:2px 6px;border-radius:5px;background:#1a5f8c;color:#d8f0ff;font-size:11px;line-height:1}.dnr b{font-size:20px}
+.stk{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}.stk span{font:700 9.5px/1 Barlow,sans-serif;letter-spacing:.04em;text-align:center;padding:6px 2px;border:1px solid #4b4955;border-radius:5px;color:#9d99a8;background:#1c1b21}
+@container (max-width:640px){.strips{display:flex!important;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px}.strips .st{flex:0 0 100px;scroll-snap-align:start}}
+
+/* kompakt: alles auf einen Blick */
+@container (min-width:860px){.m32{grid-template-columns:minmax(0,1fr) 240px 112px;grid-template-areas:"cs disp fn" "layL rt mn" "ins rt mn" "outs outs outs"}.layL{flex-direction:row!important;flex-wrap:wrap;align-items:center}.strips{grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:6px}}
+.st{padding:5px;gap:4px}.st .k{min-height:34px;font-size:12px;letter-spacing:.03em;padding:2px}
+.smt{height:58px}.smt .led.v{width:8px}.mlab{font-size:9px}
+.st .lcd{font-size:13px;min-height:38px;padding:4px 2px}
+.fz{height:112px}.rt .fz,.mn .fz{height:130px;margin:4px 0}.fz .fsc span{font-size:9px}
+.st .v{font-size:12px}
+.smmb{height:118px}.scr{padding:10px}
+.layL .lbl{margin-right:4px}.layL .lbl+.lbl{flex-basis:100%}
+@container (min-width:600px){.strips{grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:6px}}
+@container (min-width:641px) and (max-width:859px){.m32{grid-template-areas:"cs disp fn" "layL layL layL" "ins ins ins" "rt rt mn" "outs outs outs"}.layL{flex-direction:row}}
+@container (min-width:860px) and (max-width:999px){.m32{grid-template-columns:minmax(0,1fr) 240px 112px;grid-template-areas:"cs disp fn" "layL layL layL" "ins ins ins" "rt rt mn" "outs outs outs"}}
+.disp{display:flex;flex-direction:column}.disp .scr{height:auto;flex:1}.disp .k.ton{align-self:flex-start}
 </style>
 
 <style>
@@ -181,11 +232,23 @@ const pct=d=>Math.max(0,Math.min(100,(d+60)/60*100));
 const db=f=>f===0?'−∞':(f-UNITY)/2.5>0?'+'+((f-UNITY)/2.5).toFixed(0)+' dB':((f-UNITY)/2.5).toFixed(0)+' dB';
 const good=s=>i=>{const l=lvl(s,i);return l>=-24&&l<=-3};
 
+/* ---------- Pegel-LEDs, Display ---------- */
+const METER={get:()=>null},TON={on:false,ctx:null,osc:null,gain:null};
+const LT={6:[-60,-30,-18,-12,-6,0],p:[-60,-30,-18,-12,-9,-6,-3,0],8:[-48,-36,-24,-18,-12,-6,-3,0],12:[-54,-48,-42,-36,-30,-24,-18,-12,-9,-6,-3,0]};
+const LAB={6:['−60','−30','−18','−12','−6','CLIP'],p:['SIG','−30','−18','−12','−9','−6','−3','CLIP']};
+const mlab=n=>`<div class="mlab" aria-hidden="true">${[...LAB[n]].reverse().map(t=>`<span>${t}</span>`).join('')}</div>`;
+const fz=(inp)=>`<div class="fz"><div class="fsc" aria-hidden="true">${[[100,'10'],[87.5,'5'],[75,'0'],[62.5,'5'],[50,'10'],[25,'20'],[0,'∞']].map(([v,t])=>`<span style="bottom:calc(${v}% * .82 + 9%)">${t}</span>`).join('')}</div>${inp}</div>`;
+const led=(k,n,v)=>`<div class="led${v?' v':''}" data-led="${k}" data-n="${n}" aria-hidden="true">${LT[n].map((d,j)=>`<b class="${d>=0?'r':d>=-9?'y':'g'}"></b>`).join('')}</div>`;
+const eqsvg=e=>{const y=v=>30-v*1.8,pts=[[0,y(e.l*.9)],[25,y(e.l)],[60,y(e.m*.6)],[100,y(e.m)],[140,y(e.m*.6)],[175,y(e.h)],[200,y(e.h*.9)]];
+ return`<svg viewBox="0 0 200 60" class="deq" role="img" aria-label="EQ: Low ${e.l}, Mid ${e.m}, High ${e.h} dB"><line x1="0" y1="30" x2="200" y2="30" class="z"/><path d="M${pts.map(p=>p.join(',')).join(' L')}"/><text x="4" y="56">LOW</text><text x="88" y="56">MID</text><text x="170" y="56">HIGH</text></svg>`};
+const pegelText=L=>`${L<-90?'kein Signal':L>=0?'ROT – übersteuert!':L>-3?'gelb – sehr laut':L<-24?'zu leise':'Pegel gut'} (${L<-90?'—':L+' dB'})`;
+const postDb=(s,i)=>{const fd=f=>f<=0?-99:(f-UNITY)/2.5;return lvl(s,i)+fd(s.ch[i].f)+(i<=4?fd(s.dca1):0)+fd(s.main)};
+
 /* ---------- Pult-Ansicht ---------- */
 function con(s,t){const sel=s.sel,c=s.ch[sel],L=lvl(s,sel),off=s.layer==='A'?0:8,showSend=s.sof&&s.bus1;
- const strip=i=>{const k=s.ch[i],v=showSend?k.send:k.f;return`<div class="st${showSend?' sof':''}"><button class="k${s.sel===i?' sel':''}" data-a="sel" data-v="${i}">Sel</button><div class="mtr"><i style="width:${pct(lvl(s,i))}%"></i></div><button class="k solo${k.solo?' on':''}" data-a="solo" data-v="${i}">Solo</button><div class="lcd c${CH[i][1]}">${i}<br>${esc(CH[i][0])}</div>
-  <button class="k red${k.mute?' on':''}" data-a="mute" data-v="${i}">Mute</button>
-  <input type="range" min="0" max="100" step="5" value="${v}" data-r="f" data-v="${i}" aria-label="${showSend?'Send Bus 1':'Fader'} Kanal ${i}"><div class="v" id="v${i}">${showSend?'Send '+db(v):db(v)}</div></div>`};
+ const strip=i=>{const k=s.ch[i],v=showSend?k.send:k.f;return`<div class="st${showSend?' sof':''}"><button class="k selb${s.sel===i?' lit':''}" data-a="sel" data-v="${i}" aria-pressed="${s.sel===i}">SEL</button><div class="smt">${led('c'+i,6,1)}${mlab(6)}</div><button class="k solo${k.solo?' on':''}" data-a="solo" data-v="${i}" aria-pressed="${k.solo}">SOLO</button><div class="lcd c${CH[i][1]}">Ch${String(i).padStart(2,'0')}<br>${esc(CH[i][0])}</div>
+  <button class="k red${k.mute?' on':''}" data-a="mute" data-v="${i}" aria-pressed="${k.mute}">MUTE</button>
+  ${fz(`<input type="range" class="vf" min="0" max="100" step="5" value="${v}" data-r="f" data-v="${i}" aria-label="${showSend?'Send Bus 1':'Fader'} Kanal ${i}">`)}<div class="v" id="v${i}">${showSend?'Send '+db(v):db(v)}</div></div>`};
  const saal=[],mon=[],clip=[];for(let i=1;i<=16;i++){if(inSaal(s,i))saal.push(CH[i][0]);if(inMon(s,i))mon.push(CH[i][0]);if(lvl(s,i)>=0)clip.push(CH[i][0])}
  const eq=(k,lab)=>`<div class="gr"><label for="eq${k}">${lab}</label><input id="eq${k}" type="range" min="-12" max="12" step="1" value="${c.eq[k]}" data-r="eq${k}"><output id="eq${k}o">${c.eq[k]>0?'+':''}${c.eq[k]} dB</output></div>`;
  const klang=t&&t.sound?t.sound(s):'';
@@ -193,19 +256,25 @@ function con(s,t){const sel=s.sel,c=s.ch[sel],L=lvl(s,sel),off=s.layer==='A'?0:8
  <div class="cs pane"><h4>Channel Strip · Kanal ${sel}</h4>
   <div class="sec">Config / Preamp</div>
   <div class="gr"><label for="gain">Gain</label><input id="gain" type="range" min="0" max="60" step="1" value="${c.gain}" data-r="gain"><output id="go">${c.gain} dB</output></div>
+  <div class="pm"><span class="lbl">Eingang</span><div class="pmw">${led('g','p')}<div class="mlab h" aria-hidden="true">${LAB.p.map(t=>`<span>${t}</span>`).join('')}</div></div></div>
   <div class="row" style="margin-top:4px"><button class="k${c.p48?' on':''}" data-a="p48">48V</button><button class="k${c.lc?' on':''}" data-a="lc">Low Cut</button><button class="k${c.comp?' on':''}" data-a="comp">Dyn (Komp.)</button></div>
   <div class="sec">Equalizer</div>${eq('l','Low (Bass)')}${eq('m','Mid')}${eq('h','High (Höhen)')}</div>
- <div class="disp"><div class="scr"><div class="sh">${esc(CH[sel][0])}</div><div class="mtr big"><i id="selm" style="width:${pct(L)}%"></i></div>
-  <div id="sell">${L<-90?'kein Signal':L>=0?'ROT – übersteuert!':L>-3?'gelb – sehr laut':L<-24?'zu leise':'Pegel gut'} (${L<-90?'—':L+' dB'})</div>
-  ${klang?`<div class="klang" id="klang">Klang: ${esc(klang)}</div>`:''}<div class="sm">Szene: Musical HP · M32</div></div></div>
+ <div class="disp"><div class="scr"><div class="sbody"><div class="smain"><div class="dtop"><span class="dnr">Ch<b>${sel}</b></span><span class="sh">${esc(CH[sel][0])}</span><span class="fbw" id="fbw" hidden>FEEDBACK</span></div>
+  <div class="drow"><span>Gain <b id="dgain">${c.gain} dB</b></span><span class="pill${c.p48?' on':''}">48V</span><span class="pill${c.lc?' on':''}">LC</span><span class="pill${c.comp?' on':''}">DYN</span></div>
+  <div id="deqw">${eqsvg(c.eq)}</div>
+  <div class="dm">${led('sel',12)}<span class="clip" data-clip="sel">CLIP</span></div><div class="dsc" aria-hidden="true"><span>−54</span><span>−30</span><span>−18</span><span>−9</span><span>0</span></div>
+  <div id="sell">${pegelText(L)}</div>
+  ${klang?`<div class="klang" id="klang">Klang: ${esc(klang)}</div>`:''}<div class="sm">Szene: Musical HP · M32</div></div>
+  <div class="smm"><div class="smmh" aria-hidden="true">MAIN</div><div class="smmb">${led('L',12,1)}${led('R',12,1)}</div><div class="mlr" aria-hidden="true"><span>L</span><span>R</span></div><span class="clip" data-clip="main">CLIP</span></div></div></div>
+  <button type="button" class="k ton" data-ton aria-pressed="${TON.on}">${TON.on?'🔊 Pfeifton an':'🔇 Pfeifton aus'}</button></div>
  <div class="fn pane"><h4>Funktionen</h4><div class="row" style="margin-top:0"><button class="k red${s.mg1?' on':''}" data-a="mg1">Mute Grp 1</button></div><div class="lbl">Mute Group 1 = Headsets 1–4</div>
   <div class="row"><button class="k${s.sof?' on flash':''}" data-a="sof">Sends on Fader</button></div><div class="row"><button class="k${s.ch.some(c=>c&&c.solo)?' on flash':''}" data-a="clrsolo">Clear Solo</button></div></div>
- <div class="layL pane"><div class="lbl">Input-Ebene</div><button class="k${s.layer==='A'?' on':''}" data-a="layer" data-v="A">Inputs 1–8</button><button class="k${s.layer==='B'?' on':''}" data-a="layer" data-v="B">Inputs 9–16</button><div class="lbl" style="margin-top:6px;line-height:1.25">Echtes M32: 16 Fader je Ebene – Tasten <b>Inputs 1–16 · 17–32 · Aux In/USB · Bus Master</b></div></div>
+ <div class="layL pane"><div class="lbl">Ebenen</div><button class="k lyr${s.layer==='A'?' on':''}" data-a="layer" data-v="A" aria-pressed="${s.layer==='A'}">INPUTS 1–8</button><button class="k lyr${s.layer==='B'?' on':''}" data-a="layer" data-v="B" aria-pressed="${s.layer==='B'}">INPUTS 9–16</button><div class="lbl" style="margin-top:6px;line-height:1.25">Echtes M32: 16 Fader je Ebene – Tasten <b>Inputs 1–16 · 17–32 · Aux In/USB · Bus Master</b></div></div>
  <div class="ins">${showSend?'<div class="sofbar">SENDS ON FADER aktiv: Die Kanalfader regeln gerade Monitor 1, nicht den Saal!</div>':''}<div class="strips">${Array.from({length:8},(_,k)=>strip(k+1+off)).join('')}</div></div>
  <div class="rt pane"><div class="lbl">Ebene rechts</div><div class="lay"><button class="k${s.right==='dca'?' on':''}" data-a="right" data-v="dca">Group DCA</button><button class="k${s.right==='bus'?' on':''}" data-a="right" data-v="bus">Bus 1–8</button></div>
-  ${s.right==='dca'?`<div class="lcd" style="margin-top:8px">DCA 1<br>Headsets</div><input id="dca" type="range" min="0" max="100" step="5" value="${s.dca1}" data-r="dca" aria-label="DCA 1"><div class="v" id="dcao">${db(s.dca1)}</div>`:
-  `<div class="lcd" style="margin-top:8px">Bus 1<br>Monitor 1</div><button class="k${s.bus1?' sel':''}" data-a="bus1" style="margin:6px 0">Sel</button><input id="busm" type="range" min="0" max="100" step="5" value="${s.busm}" data-r="busm" aria-label="Bus 1 Master"><div class="v" id="busmo">${db(s.busm)}</div>`}</div>
- <div class="mn pane"><div class="lcd">Main<br>LR</div><input id="main" type="range" min="0" max="100" step="5" value="${s.main}" data-r="main" aria-label="Main LR"><div class="v" id="maino">${db(s.main)}</div></div>
+  ${s.right==='dca'?`<div class="lcd" style="margin-top:8px">DCA 1<br>Headsets</div>${fz(`<input class="vf" id="dca" type="range" min="0" max="100" step="5" value="${s.dca1}" data-r="dca" aria-label="DCA 1">`)}<div class="v" id="dcao">${db(s.dca1)}</div>`:
+  `<div class="lcd" style="margin-top:8px">Bus 1<br>Monitor 1</div><button class="k${s.bus1?' sel':''}" data-a="bus1" style="margin:6px 0">Sel</button>${fz(`<input class="vf" id="busm" type="range" min="0" max="100" step="5" value="${s.busm}" data-r="busm" aria-label="Bus 1 Master">`)}<div class="v" id="busmo">${db(s.busm)}</div>`}</div>
+ <div class="mn pane"><div class="lcd">Main<br>LR</div>${fz(`<input class="vf" id="main" type="range" min="0" max="100" step="5" value="${s.main}" data-r="main" aria-label="Main LR">`)}<div class="v" id="maino">${db(s.main)}</div></div>
  <div class="outs"><div class="pane"><h4>Saal (Main)</h4><div class="mtr big"><i style="width:${saal.length?75:0}%"></i></div><div class="who">${saal.length?'hörbar: '+saal.map(esc).join(', '):'still'}</div></div>
   <div class="pane"><h4>Kopfhörer (Solo)</h4>${(()=>{const so=[];for(let i=1;i<=16;i++)if(s.ch[i].solo&&lvl(s,i)>-60)so.push(CH[i][0]);const any=s.ch.some(c=>c&&c.solo);return `<div class="mtr big"><i style="width:${any?(so.length?70:0):(saal.length?60:0)}%"></i></div><div class="who">${any?(so.length?'nur: '+so.map(esc).join(', '):'still (Solo-Kanal ohne Signal)'):(saal.length?'Saal-Mix (kein Solo aktiv)':'still')}</div>`})()}</div>
   <div class="pane"><h4>Monitor 1 (Bühne)</h4><div class="mtr big"><i style="width:${mon.length?65:0}%"></i></div><div class="who">${mon.length?'hörbar: '+mon.map(esc).join(', '):'still'}</div></div>
@@ -271,7 +340,7 @@ const L=[
  {kind:'con',story:'Probe für das Schulmusical. Der Musiklehrer steht hinten im Saal und ruft: „Ich versteh kein Wort vom Text!“',q:'Die Sängerin (Kanal 6) klingt dumpf, wie durch ein Kissen. Mach sie klarer.',init:s=>{s.sel=1},sound:s=>{const e=s.ch[6].eq;return e.h>9?'scharf und zischelig – zu viel Höhen':e.h>=3?(e.l>3?'wieder dumpf – zu viel Bass':'klar und verständlich'):e.h<0?'noch dumpfer':'dumpf'},goal:s=>{const e=s.ch[6].eq;return s.sel===6&&e.h>=3&&e.h<=9&&e.l<=3},hints:s=>{const e=s.ch[6].eq;return[[s.sel===6,'Select','Kanal 6 auswählen.'],[e.h>=3,'EQ High','Höhen (High) um etwa +3 bis +6 dB anheben.'],[e.h<=9,'EQ High','Zu viel Höhen – zurück auf +3 bis +6 dB.'],[e.l<=3,'EQ Low','Mehr Bass macht es noch dumpfer – Low zurück auf 0.']]},info:'Dumpf = es fehlen Höhen. Ein paar dB reichen.'},
  {kind:'con',story:'Abiturfeier. Jeder Redner legt seine Zettel aufs Pult – und jedes Mal donnert es aus den Boxen.',q:'Am Rednerpult (Kanal 5) rumpelt es laut, wenn jemand ans Pult stößt.',init:s=>{s.ch[5].lc=false;s.sel=1},sound:s=>s.ch[5].lc?'sauber, kein Rumpeln':s.ch[5].eq.l<0?'etwas weniger Rumpeln, aber noch da':'rumpelt bei jedem Stoß',goal:s=>s.ch[5].lc,hints:s=>[[s.sel===5,'Select','Kanal 5 auswählen.'],[s.ch[5].lc,'Low Cut','Low Cut einschalten – er filtert tiefes Rumpeln weg.']],info:'Low Cut ist das Werkzeug gegen Trittschall und Rumpeln – bei Sprache fast immer an.'},
  {kind:'con',story:'Die Sängerin der Schulband hält das Mikro direkt an die Lippen, wie sie es von Konzerten kennt. Jetzt brummt jedes Wort.',q:'Die Sängerin (Kanal 6) singt ganz nah ins Mikro, jetzt dröhnt der Bass.',init:s=>{s.ch[6].lc=false;s.ch[6].eq.l=4;s.sel=1},sound:s=>{const c=s.ch[6];return c.eq.l>2?'dröhnt':c.lc||c.eq.l<=-2?'warm, aber klar':'etwas basslastig'},goal:s=>{const c=s.ch[6];return c.eq.l<=0&&(c.lc||c.eq.l<=-2)},hints:s=>{const c=s.ch[6];return[[s.sel===6,'Select','Kanal 6 auswählen.'],[c.eq.l<=0,'EQ Low','Low ist angehoben – zurück auf 0 oder etwas darunter.'],[c.lc||c.eq.l<=-2,'Low Cut','Low Cut an (oder Low leicht absenken).']]},info:'Nah ans Mikro = mehr Bass (Nahbesprechungseffekt). Low Cut bzw. Low absenken hilft.'},
- {kind:'con',story:'Soundcheck. Die Sängerin sagt: „Ich bin zu leise!“ Ein Mitschüler dreht den Gain weit auf. Als sie einen Schritt zurücktritt, pfeift es schrill durch die Halle.',q:'Beim Gesang (Kanal 6) pfeift es im Saal, sobald die Sängerin einen Schritt zurück macht. Jemand hat den Gain viel zu hoch gedreht.',init:s=>{s.ch[6].gain+=9;s.sel=1},sound:s=>{const l=lvl(s,6),m=s.ch[6].eq.m;return l>-10?(m>0?'pfeift noch stärker!':'pfeift (Rückkopplung)'):l<-24?'jetzt viel zu leise':'kein Pfeifen mehr'},goal:s=>{const l=lvl(s,6);return l<=-10&&l>=-24&&s.ch[6].eq.m<=0},hints:s=>{const l=lvl(s,6);return[[s.sel===6,'Select','Kanal 6 auswählen.'],[s.ch[6].eq.m<=0,'EQ Mid','Mitten-Anhebung zurücknehmen – Anheben verstärkt das Pfeifen.'],[l<=-10,'Gain','Gain runter, bis das Pfeifen weg ist.'],[l>=-24,'Gain','Jetzt zu leise – Gain wieder etwas hoch.']]},info:'Erst Gain/Lautstärke runter und das Mikro richtig ausrichten. Den EQ nur gezielt absenken.'},
+ {kind:'con',story:'Soundcheck. Die Sängerin sagt: „Ich bin zu leise!“ Ein Mitschüler dreht den Gain weit auf. Als sie einen Schritt zurücktritt, pfeift es schrill durch die Halle.',q:'Beim Gesang (Kanal 6) pfeift es im Saal, sobald die Sängerin einen Schritt zurück macht. Jemand hat den Gain viel zu hoch gedreht.',init:s=>{s.ch[6].gain+=9;s.sel=1},fb:s=>lvl(s,6)>-10&&!s.ch[6].mute&&s.ch[6].f>0&&s.main>0?6:0,sound:s=>{const l=lvl(s,6),m=s.ch[6].eq.m;return l>-10?(m>0?'pfeift noch stärker!':'pfeift (Rückkopplung)'):l<-24?'jetzt viel zu leise':'kein Pfeifen mehr'},goal:s=>{const l=lvl(s,6);return l<=-10&&l>=-24&&s.ch[6].eq.m<=0},hints:s=>{const l=lvl(s,6);return[[s.sel===6,'Select','Kanal 6 auswählen.'],[s.ch[6].eq.m<=0,'EQ Mid','Mitten-Anhebung zurücknehmen – Anheben verstärkt das Pfeifen.'],[l<=-10,'Gain','Gain runter, bis das Pfeifen weg ist.'],[l>=-24,'Gain','Jetzt zu leise – Gain wieder etwas hoch.']]},info:'Erst Gain/Lautstärke runter und das Mikro richtig ausrichten. Den EQ nur gezielt absenken.'},
  {kind:'con',story:'Der Gastredner wird bei spannenden Stellen laut und murmelt dann wieder. Hinten im Saal verstehen die Leute nur die Hälfte.',q:'Ein Redner (Kanal 5) ist mal sehr laut, mal kaum zu hören. Gleiche das aus.',init:s=>{s.sel=1},sound:s=>s.ch[5].comp?'gleichmäßiger':'mal laut, mal leise',goal:s=>s.ch[5].comp,hints:s=>[[s.sel===5,'Select','Kanal 5 auswählen.'],[s.ch[5].comp,'Dynamik','„Dyn (Komp.)“ einschalten – der Kompressor macht laute Stellen leiser.']],info:'Kompressor = automatische Hand am Fader.'},
  mc('Ein Mikro klingt schlecht. Womit fängst du an?','Mikro und Position prüfen, dann Gain, dann EQ',[['Sofort am EQ drehen','Der EQ kann ein falsch ausgerichtetes Mikro nicht retten.'],['Main lauter','Dann klingt es nur lauter schlecht.']],'Quelle zuerst – EQ zuletzt.'),
  mc('EQ: Was ist meist besser?','Störendes absenken statt alles anheben',[['Alles anheben, was gefällt','Viel Anheben macht lauter, rauscht und pfeift schneller.'],['EQ nie benutzen','Gezielt eingesetzt hilft er sehr.']],'Kleine Schritte: 2–4 dB reichen meist.')]},
@@ -341,7 +410,8 @@ function run(){drawStrip();const my=++RUN,les=L[cur],li=cur;
    c.p48=!c.p48;return}
   if(a==='lc'){c.lc=!c.lc}
   if(a==='comp'){c.comp=!c.comp}}
- function liveUpdate(){const kl=document.getElementById('klang'),tt=tasks[ti];if(kl&&tt.sound)kl.textContent='Klang: '+tt.sound(st);const sel=st.sel,Lv=lvl(st,sel),m=document.getElementById('selm');if(m)m.style.width=pct(Lv)+'%';const l=document.getElementById('sell');if(l)l.textContent=`${Lv<-90?'kein Signal':Lv>=0?'ROT – übersteuert!':Lv>-3?'gelb – sehr laut':Lv<-24?'zu leise':'Pegel gut'} (${Lv<-90?'—':Lv+' dB'})`}
+ METER.get=()=>my===RUN&&st?{s:st,t:tasks[ti],solved}:null;
+ function liveUpdate(){const kl=document.getElementById('klang'),tt=tasks[ti];if(kl&&tt.sound)kl.textContent='Klang: '+tt.sound(st);const sel=st.sel,Lv=lvl(st,sel),c=st.ch[sel];const l=document.getElementById('sell');if(l)l.textContent=pegelText(Lv);const g=document.getElementById('dgain');if(g)g.textContent=c.gain+' dB';const q=document.getElementById('deqw');if(q)q.innerHTML=eqsvg(c.eq)}
  function onClick(e){if(my!==RUN)return;const b=e.target.closest('button');if(!b||!stage.contains(b)||b.disabled)return;const a=b.dataset.a,t=tasks[ti];
   if(a==='nextl'){cur=li+1;run();return}if(a==='again'){run();return}
   if(a==='next'){ti++;if(ti>=tasks.length){if(!P.done.includes(li)){P.done.push(li);save()}drawStrip();draw();return}start();return}
@@ -357,6 +427,29 @@ function run(){drawStrip();const my=++RUN,les=L[cur],li=cur;
   if(tasks[ti].goal(st))win()}
  function onChange(e){if(my!==RUN||!st||solved)return;if(e.target.dataset&&e.target.dataset.r){const keep=e.target.id;draw();const n=keep&&document.getElementById(keep);if(n)n.focus({preventScroll:true})}}
  stage.onclick=onClick;stage.oninput=onInput;stage.onchange=onChange;start()}
+
+/* ---------- Pegel-Anzeige live (LEDs bewegen sich, Clip hält kurz, Rückkopplung schaukelt sich hoch) ---------- */
+(function(){const RM=matchMedia('(prefers-reduced-motion: reduce)'),jit={},fbA={},hold={};let last=0;
+ function setLed(el,v){const th=LT[el.dataset.n];el.querySelectorAll('b').forEach((b,j)=>b.classList.toggle('on',v>=th[j]))}
+ function clip(k,v,now){if(v>=0)hold[k]=now+1600;const on=(hold[k]||0)>now;document.querySelectorAll(`[data-clip="${k}"]`).forEach(e=>e.classList.toggle('on',on))}
+ function ton(on){if(!TON.ctx)return;const t=TON.ctx.currentTime;TON.gain.gain.setTargetAtTime(on?0.035:0,t,on?0.25:0.05)}
+ function tick(now){requestAnimationFrame(tick);if(document.hidden||now-last<50)return;last=now;
+  const m=METER.get();if(!m||!document.querySelector('[data-led]')){ton(false);return}
+  const s=m.s,t=m.t,ruhig=RM.matches,fc=(!m.solved&&t&&t.fb)?t.fb(s):0;
+  const dyn=i=>{if(ruhig)return-3;const j=jit[i]=Math.max(-12,Math.min(0,(jit[i]??-4)+(Math.random()-.5)*3.2));return j};
+  const val=i=>{const b=lvl(s,i);if(b<-90)return-99;if(i===fc){fbA[i]=Math.min(4,(fbA[i]??b)+(ruhig?9:1.2));return fbA[i]-(ruhig?0:Math.random()*1.5)}fbA[i]=undefined;return b+dyn(i)};
+  const V={};for(let i=1;i<=16;i++)V[i]=val(i);
+  for(let i=1;i<=16;i++){const e=document.querySelector(`[data-led="c${i}"]`);if(e)setLed(e,V[i])}
+  const se=document.querySelector('[data-led="sel"]');if(se){setLed(se,V[s.sel]);clip('sel',V[s.sel],now)}const gm=document.querySelector('[data-led="g"]');if(gm)setLed(gm,V[s.sel]);
+  let mx=-99;for(let i=1;i<=16;i++)if(inSaal(s,i)){const p=(i===fc?V[i]+6:V[i]-lvl(s,i)+postDb(s,i));if(p>mx)mx=p}
+  const mL=document.querySelector('[data-led="L"]'),mR=document.querySelector('[data-led="R"]');if(mL){setLed(mL,mx);setLed(mR,mx-(ruhig?0:Math.random()*2))}clip('main',mx,now);
+  const w=document.getElementById('fbw');if(w)w.hidden=!fc;ton(!!fc&&TON.on)}
+ requestAnimationFrame(tick);
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-ton]');if(!b)return;TON.on=!TON.on;
+  if(TON.on&&!TON.ctx){try{const C=window.AudioContext||window.webkitAudioContext,c=new C(),o=c.createOscillator(),g=c.createGain(),l=c.createOscillator(),lg=c.createGain();o.type='sine';o.frequency.value=2550;l.frequency.value=5;lg.gain.value=18;l.connect(lg);lg.connect(o.frequency);g.gain.value=0;o.connect(g);g.connect(c.destination);o.start();l.start();Object.assign(TON,{ctx:c,osc:o,gain:g})}catch(_){TON.on=false}}
+  if(TON.ctx&&TON.ctx.state==='suspended')TON.ctx.resume();
+  document.querySelectorAll('[data-ton]').forEach(x=>{x.setAttribute('aria-pressed',TON.on);x.textContent=TON.on?'🔊 Pfeifton an':'🔇 Pfeifton aus'})});
+})();
 
 /* ---------- Footer ---------- */
 const teach=document.getElementById('teach'),dlg=document.getElementById('dlg');teach.checked=P.teacher;

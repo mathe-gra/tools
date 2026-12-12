@@ -1,0 +1,2 @@
+/* erzeugt von build_site.py aus der Kapitelzuordnung der Seite (KAT/LP) – Jgst. → Lernbereich → [Kapitel, Titel] */
+(function (G) { var GW = G.GW = G.GW || {}; GW.kapitel = {"9": {"2": [["II", "Quadratische Funktionen und Gleichungen"]]}, "12": {"1": [["II", "Natürliche Exponentialfunktion"]], "2": [["III", "Zufallsgrößen und Binomialverteilung"]]}, "10": {"2": [["II", "Zusammengesetzte Zufallsexperimente und stochastische Simulationen"]]}}; })(typeof window !== "undefined" ? window : globalThis);
