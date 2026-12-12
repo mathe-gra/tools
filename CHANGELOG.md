@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.43
+**Technik-Team: Willkommen im Team – Lampen anschließen (schlicht)**
+- Karte 5 „Der Weg des Lichts“: Statt der Bühne mit zwei Moving Heads jetzt ein schlichtes Schaubild „Jetzt du: Lampen anschließen“. Kette Laptop + Interface → Moving Head (4 Kanäle: Helligkeit, Farbe, Drehung, Neigung) → Scheinwerfer (2 Kanäle: Helligkeit, Farbe) → Ende. Als vereinfacht gekennzeichnet (echte Moving Heads bis 18 Kanäle).
+- Selbst machen, wie beim Aufbau: Kabel zwischen den Lampen stecken, Terminator ans Ende stecken, Adresse am roten LED-Display mit − / + einstellen (Start: beide auf d001). Darunter ein Mini-QLC+ mit sechs Reglern, je Regler eine Adresse; darunter steht live, welche Lampe die Post bekommt („Moving Head: Helligkeit + Scheinwerfer: Helligkeit“ = doppelt).
+- Rückmeldung je Lampe: kein Signal (Kabel fehlt), gleiche Adresse, Überschneidung („Moving Head belegt 1–4“), richtig („Belegt 5–6“); ohne Terminator flackern die Lampen. Vier Häkchen-Schritte führen durch.
+- Geprüft: alle Fälle am iPhone SE (WebKit) und Laptop durchgespielt, Flüge, Pult-Tour und ganzer Einstieg erneut; iPhone, iPhone SE, iPad hoch/quer, Android, Laptop ohne Fehler und ohne seitliches Verschieben.
+
 ## 2026-12-12.42
 **Technik-Team: Willkommen im Team – Signalweg Ton und Licht**
 - Neue Karte 4 „Der Weg des Tons“: Flug entlang des Signalwegs Mikrofon → Stagebox → Netzwerkkabel (AES50) → Midas M32 → Frequenzweiche → Endstufen → Boxen. Das Signal fließt als pinke Linie mit, an jeder Station eine kurze Erklärung (z. B. Buchse 1 = Kanal 1, Endstufen zuletzt an und zuerst aus); am Ende „Kein Ton? Folge dem Signal von vorn“.
