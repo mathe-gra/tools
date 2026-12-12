@@ -2,6 +2,28 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.40
+**Technik-Team: Willkommen im Team – Pult-Tour mit Kamerafahrt**
+- Karte 3 „Das Pult kurz erklärt“ neu: das ganze Midas M32 nachgezeichnet (Kanal-Bereich mit GAIN/EQ/Dynamics, Bildschirm, Meter, 8 Kanalzüge, 8 DCA-Gruppen, MAIN). Zuerst Überblick mit beschrifteten Bereichen, dann fliegt die Ansicht nacheinander in die Bereiche und zoomt hinein; dort probiert man es selbst aus: 1 Signal kommt an (LEDs) · 2 Fader runter und hoch · 3 MUTE · 4 SEL – danach fliegt die Ansicht zum Kanal-Bereich, der jetzt „Ch01 · Gesang“ zeigt · 5 GAIN bis CLIP und zurück · 6 MAIN-Fader: ganzer Saal still. Am Ende wieder das ganze Pult.
+- Unter dem Pult: „🎤 Sänger singt“, MAIN-Anzeige und was der Saal gerade hört. Der gemeinte Regler ist pink umrandet; „Überspringen“ und „⤢ Ganzes Pult“ jederzeit. Bei „Bewegung reduzieren“ springt die Ansicht ohne Flug.
+- Eigenständig, unabhängig von „Pult erkunden“ (dorthin führt ein Link für alle weiteren Tasten). Ersetzt den einzelnen Kanalzug aus Build .39.
+- Geprüft: alle sechs Schritte am iPhone (WebKit) und Laptop durchgespielt (Fader per Ziehen, Tasten per Tippen), ganzer Einstieg erneut durchgeklickt; iPhone, iPhone SE, iPad hoch/quer, Android, Laptop ohne Fehler und ohne seitliches Verschieben.
+
+## 2026-12-12.39
+**Technik-Team: Willkommen im Team – das Pult zum Ausprobieren**
+- Neue Karte 3 „Das Pult kurz erklärt“: ein Kanalzug wie am Midas (GAIN, SEL, Pegel-LEDs, Display, MUTE, Fader) plus MAIN-Anzeige und „🎤 Sänger singt“. In fünf kurzen Schritten probiert man aus, was die Tasten tun: Signal kommt an → LEDs leuchten · Fader runter und hoch → im Saal leiser/lauter, MAIN zeigt es, die Kanal-LEDs bleiben gleich · MUTE → Saal still, LEDs zappeln trotzdem (häufigster Grund für „Mikro geht nicht“) · SEL wählt nur aus · GAIN bis CLIP und zurück auf grün. Der gerade gemeinte Regler blinkt; nach jedem Schritt erscheint die kurze Erklärung. Darunter der Link zu „Pult erkunden“ für alle anderen Tasten.
+- Kein Zwang: „Weiter“ geht jederzeit. Jetzt 7 Karten, etwa 5–6 Minuten; Kachel-Text angepasst.
+- Geprüft: alle fünf Schritte am iPhone, iPhone SE und Laptop durchgespielt (Fader per Ziehen, Tasten per Tippen), ganzer Einstieg erneut durchgeklickt; iPhone, iPhone SE, iPad hoch/quer, Android, Laptop ohne Fehler und ohne seitliches Verschieben.
+
+## 2026-12-12.38
+**Technik-Team: „Willkommen im Team“ – geführter Einstieg (O-11)**
+- Neue Seite `technik/start.html` (Kurzlink `k/tkneu/`): 6 kurze Karten mit Weiter-Knopf, etwa 5 Minuten, kein Test. 1 Wer wir sind (was wir machen und was nicht) · 2 Orte und Equipment (Rack und Stagebox, Midas, Element/QLC+, Hallen-Tableau, Pausenhalle, Schlüssel im Sekretariat) · 3 Ablauf einer Veranstaltung (Anfrage → Planen → Aufbau → Soundcheck → Show → Abbau) · 4 Verhalten im Team (Team-Regeln) · 5 Sicherheit kurz mit Link zu allen Regeln · 6 Dein Lernweg (Trainer → M32-Kurs → Pult erkunden → Fehler finden).
+- Zum Schluss drei Fragen zum Nachdenken mit sofortiger Rückmeldung (falsche Antwort: Erklärung, neu wählen), danach „Los geht’s: zum Technik-Trainer“.
+- Startseite: Kachel „Willkommen im Team“ an erster Stelle, beim ersten Besuch hervorgehoben mit „Neu im Team? Hier starten“. Wer den Einstieg geschafft hat, sieht sie unauffällig am Ende.
+- Stand (Karte, Antworten) nur lokal im Browser, ohne Namen, mit „Von vorn beginnen“. Am Handy bleiben Zurück/Weiter unten stehen; Pfeiltasten am Laptop.
+- „Pult erkunden“ und Spickzettel: Kennzeichnung „nur mit Lehrkraft“ heißt jetzt „Nur nach Absprache / wenn du dich auskennst“ (Team-Regel „nichts verstellen“). Warnungen bleiben (z. B. Routing kann den Saal stumm schalten). Kursende im M32-Kurs: „ab ans echte Pult, am Anfang zusammen mit den Älteren im Team“.
+- Geprüft: alle Karten und Fragen durchgeklickt, Stand nach Neuladen erhalten, Kachel vor/nach dem Abschluss; iPhone, iPhone SE, iPad hoch/quer, Android, Laptop ohne Fehler und ohne seitliches Verschieben.
+
 ## 2026-12-12.37
 **Technik-Team: M32-Kurs – Übersteuerung deutlich hörbar**
 - Kanal auf Rot: kräftiges Knistern über dem verzerrten Klang (gemessen: sauber 0 Knackser, Rot rund 1400 pro Sekunde und 6 dB lauter).
