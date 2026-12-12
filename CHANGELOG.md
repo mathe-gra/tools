@@ -2,6 +2,19 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.46
+**Technik-Team: Willkommen – alles auf einen Blick, Signal am Pult (Rückmeldung Luca)**
+- Pult-Tour passt bei 100 % Zoom auf einen Bildschirm (Laptop ab 1366×650, iPad, iPhone, iPhone SE): Fader gestaucht, ganzes Pult niedriger, Anweisung oben, Zeichnung höchstens gut die halbe Bildschirmhöhe. Nach „Los“ und „Nächster Schritt“ rückt die Seite selbst so, dass Anweisung und Pult zu sehen sind.
+- Signal am Pult statt in einer Zeile darunter: Oben am Pult eine Leiste wie die Meterbridge mit „🎤 Sänger singt“, MAIN-Anzeige L/R, „Saal: …“ samt Fader-Werten und „Ganzes Pult“. Beim Fader und bei MUTE bleiben am Laptop die Pegel-LEDs des Kanals im Bild; am Handy zoomt der Fader-Schritt näher heran, damit er sich gut ziehen lässt.
+- Flüge Ton und Licht: Erklärung und Weiter-Knopf ebenfalls über dem Bild.
+- Geprüft: bei 1366×650, iPad quer, iPhone und iPhone SE liegen Anweisung und Pult zwischen Menü und Zurück/Weiter; Pult-Tour, Flüge, Lampen anschließen und ganzer Einstieg erneut durchgespielt; alle Geräteprofile ohne Fehler.
+
+## 2026-12-12.45
+**Technik-Team: Willkommen – Fader mit Skala (Rückmeldung Luca)**
+- Pult-Tour: Alle Fader haben jetzt eine Skala wie am M32 (10 · 0 · 10 · 30 · ∞, die 0 hervorgehoben). Vorher hieß die Aufgabe „hoch auf etwa 0“, ohne dass man die 0 sehen konnte.
+- Unter dem Pult steht der aktuelle Wert: „Fader Kanal 1: −12 dB · MAIN: 0 dB“. Fader-Kappen schmaler, damit sie die Skala nicht verdecken.
+- Geprüft: Pult-Tour, Lampen anschließen und ganzer Einstieg erneut durchgespielt; Knöpfe frei bei Laptop 1366×700, iPad quer, iPhone, iPhone SE; alle Geräteprofile ohne Fehler.
+
 ## 2026-12-12.44
 **Technik-Team: Willkommen – Pult-Tour besser sichtbar (Rückmeldung Luca)**
 - „Los: hineinfliegen“ und die Anweisungen der Pult-Tour stehen jetzt über dem Pult statt darunter; vorher lag der Knopf am Laptop unter der Leiste Zurück/Weiter.
