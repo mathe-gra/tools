@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.9
+**Technik-Team: Banner 1 neu**
+- Neue Fassung von Banner 1: Auf dem Flightcase steht jetzt „Konzerte · Theater & Musical · Schulveranstaltungen“ (statt „Equipment-Verleih“). Wieder im Logo-Pink (H, TEAM, „LICHT · TON · BÜHNE“) wie Banner 2.
+
 ## 2026-12-12.8
 **Abitur-Katalog: KI-Frage zum Zusammenstellen**
 - Nach dem Klick auf „KI-Frage“ lässt sich der Text anpassen: Wobei brauchen Sie Hilfe? (Ansatz finden · Rechenweg prüfen · Fehler suchen · Begriff verstehen), Wie viel Hilfe? (nur kleine Tipps · Schritt für Schritt · nur kontrollieren) und freiwillig „So weit bin ich“ (eigener Ansatz oder Zwischenergebnis). Der Text setzt sich aus diesen Bausteinen zusammen und wird mit „⧉ Kopieren“ neu kopiert.
