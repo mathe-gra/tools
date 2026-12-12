@@ -50,7 +50,7 @@ h1 span{white-space:nowrap;display:inline-block;background:#0e8a9a!important;col
 <meta name="apple-mobile-web-app-title" content="KHG Technik">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>.appnav{position:sticky;top:0;z-index:30;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px max(4vw,10px);background:#17161b;font:600 15px Barlow,system-ui,sans-serif}.appnav::-webkit-scrollbar{display:none}.appnav a{flex:none;color:#f1eff4;text-decoration:none;padding:8px 12px;border-radius:9px;min-height:28px;display:flex;align-items:center}.appnav a[aria-current=page]{background:#c4006a;color:#fff}.appnav a:focus-visible{outline:3px solid #ff4fa3;outline-offset:1px}@media(max-width:430px){.appnav{gap:0;padding:5px 6px;font-size:14.5px}.appnav a{padding:8px 9px}}.refnav{top:46px!important}.simL,.lgrid.has .lL{top:56px!important}@media print{.appnav{display:none}}</style>
-<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="M32-Grundkurs"><meta property="og:description" content="Übungsraum: Grundkurs am Mischpult Midas M32 in kurzen Lektionen"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-12.35">
+<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="M32-Grundkurs"><meta property="og:description" content="Übungsraum: Grundkurs am Mischpult Midas M32 in kurzen Lektionen"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-12.36">
 </head>
 <body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
 <nav class="appnav" aria-label="Bereiche"><a href="index.html" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb">Trainer</a><a href="m32.html" class="ueb" aria-current="page">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a><a href="anfrage.html" class="lkr">Anfragen</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
@@ -480,11 +480,11 @@ function run(){if(location.hash==='#erkunden')history.replaceState(null,'',locat
   <div class="fb ${fbc}" id="fb">${fb}</div>
   <div class="row">${solved?`<button class="btn" data-a="next" id="nextBtn">${ti<tasks.length-1?'Nächste Aufgabe':'Lektion abschließen'}</button>`:t.kind==='con'?`<button class="btn ghost" data-a="hint">Tipp (${Math.min(hint+1,3)}/3)</button><button class="btn ghost" data-a="restart">Aufgabe neu starten</button>`:''}</div>
   ${t.kind==='con'?`<details class="learn" style="margin-top:14px"${(ti===0||les.faults)&&matchMedia('(min-width:1500px)').matches?' open':''}><summary>Das Wichtigste zur Lektion (antippen)</summary>${les.learn}</details>`:''}
-  </div>${t.kind==='con'?`<div id="con" class="lR" ${solved?'inert style="opacity:.6"':''}>${con(st,t)}</div>`:''}</div>`;
-  if(solved){const n=document.getElementById('nextBtn');n&&n.focus({preventScroll:true})}}
- function win(){solved=true;fb=`<strong>Richtig!</strong> ${esc(tasks[ti].info||'')}`;fbc='ok';draw()}
+  </div>${t.kind==='con'?`<div id="con" class="lR">${con(st,t)}</div>`:''}</div>`;
+}
+ function win(){solved=true;fb=`<strong>Richtig!</strong> ${esc(tasks[ti].info||'')}`;fbc='ok';draw();const n=document.getElementById('nextBtn');n&&n.focus({preventScroll:true})}
  function check(){const t=tasks[ti];if(t.kind==='con'&&!solved&&t.goal(st))win()}
- function act(a,v){const o={fb:'',fbc:'',tries:0};ACT(st,a,v,o);fb=o.fb;fbc=o.fbc;tries+=o.tries}
+ function act(a,v){const o={fb:'',fbc:'',tries:0};ACT(st,a,v,o);if(solved&&!o.fb)return;fb=o.fb;fbc=o.fbc;if(!solved)tries+=o.tries}
  METER.get=()=>my===RUN&&st?{s:st,t:tasks[ti],solved}:null;
  function liveUpdate(){const kl=document.getElementById('klang'),tt=tasks[ti];if(kl&&tt.sound)kl.textContent='Klang: '+tt.sound(st);const sel=st.sel,Lv=lvl(st,sel),c=st.ch[sel];const l=document.getElementById('sell');if(l)l.textContent=pegelText(Lv);const g=document.getElementById('dgain');if(g)g.textContent=c.gain+' dB';const q=document.getElementById('deqw');if(q)q.innerHTML=eqsvg(c.eq)}
  function onClick(e){if(my!==RUN)return;const b=e.target.closest('button');if(!b||!stage.contains(b)||b.disabled)return;const a=b.dataset.a,t=tasks[ti];
@@ -493,10 +493,10 @@ function run(){if(location.hash==='#erkunden')history.replaceState(null,'',locat
   if(a==='restart'){start();return}
   if(a==='hint'){const h=t.hints(st).filter(x=>!x[0]);hint=Math.min(hint+1,3);fb=hint===1?'Folge dem Signal: Eingang (Gain, 48V) → Kanal (Mute, Fader) → Gruppen (DCA, Mute Group) → Main.':h.length?(hint===2?`Schau hier: <strong>${esc(h[0][1])}</strong>.`:esc(h[0][2])):'Eigentlich müsste alles stimmen.';fbc='info';draw();return}
   if(b.dataset.o!=null){const o=t.opts[+b.dataset.o];if(o.ok){o.st='good';win()}else{o.st='wrong';tries++;fb=esc(o.why);fbc='bad';draw()}return}
-  if(t.kind==='con'&&!solved&&a){act(a,b.dataset.v);draw();check()}}
- function onInput(e){if(my!==RUN)return;const r=e.target;if(!r.dataset||!r.dataset.r||!st||solved)return;INP(st,r,liveUpdate);
+  if(t.kind==='con'&&a){act(a,b.dataset.v);draw();check()}}
+ function onInput(e){if(my!==RUN)return;const r=e.target;if(!r.dataset||!r.dataset.r||!st)return;INP(st,r,liveUpdate);if(solved)return;
   if(tasks[ti].goal(st))win()}
- function onChange(e){if(my!==RUN||!st||solved)return;if(e.target.dataset&&e.target.dataset.r){const keep=e.target.id;draw();const n=keep&&document.getElementById(keep);if(n)n.focus({preventScroll:true})}}
+ function onChange(e){if(my!==RUN||!st)return;if(e.target.dataset&&e.target.dataset.r){const keep=e.target.id;draw();const n=keep&&document.getElementById(keep);if(n)n.focus({preventScroll:true})}}
  stage.onclick=onClick;stage.oninput=onInput;stage.onchange=onChange;start()}
 
 /* ---------- Pult erkunden (O-9): jede Taste erklärt, ohne Aufgabe ---------- */
@@ -541,50 +541,60 @@ function erkunden(){const my=++RUN;drawStrip();const el=document.getElementById(
 /* ---------- Hörbeispiele (O-10): selbst erzeugte gemeinfreie Melodie („Ode an die Freude“, Beethoven) und Geräusche;
    das Signal läuft durch Gain → Low Cut → EQ → Kompressor → Mute/Fader/DCA/Main – was man dreht, hört man ---------- */
 const HO=(function(){let A=null,lastKnack=0,lastT=null,lastS=null;
+ const da=x=>Math.pow(10,x/20);
  function buf(c,sec,fn){const sr=c.sampleRate,b=c.createBuffer(1,Math.ceil(sr*sec),sr),d=b.getChannelData(0);fn(d,sr);return b}
  function melodie(c,dyn){const F={C:261.63,D:293.66,E:329.63,F:349.23,G:392.0},q=.42;
   const T=('E E F G G F E D C C D E E. D D: E E F G G F E D C C D E D. C C:').split(' ');let t=0;const ev=[];
   T.forEach(n=>{const d=n.endsWith(':')?q*2:n.endsWith('.')?q*1.5:q;ev.push([F[n[0]],t,d]);t+=d});
-  return buf(c,t+.4,(d,sr)=>{ev.forEach(([f,t0,du],k)=>{const a0=Math.floor(t0*sr),n=Math.floor(du*sr),ph=k%8<4,lv=dyn?(Math.floor(k/4)%2?0.1:1):1;let p=0;
+  return buf(c,t+.4,(d,sr)=>{ev.forEach(([f,t0,du],k)=>{const a0=Math.floor(t0*sr),n=Math.floor(du*sr),lv=dyn?(Math.floor(k/4)%2?0.08:1):1;let p=0;
    for(let i=0;i<n;i++){const tt=i/sr,env=Math.min(1,tt/.03)*Math.min(1,(du-tt)/.08)*(0.85+0.15*Math.exp(-tt*4)),vib=1+0.006*Math.sin(2*Math.PI*5.2*tt);
-    p+=f*vib/sr;const x=2*(p-Math.floor(p))-1;d[a0+i]+=0.35*lv*env*(0.7*x+0.3*Math.sin(2*Math.PI*p))}})})}
- function init(){const C=window.AudioContext||window.webkitAudioContext;const c=new C();
-  const mk=(b,loop=true)=>{const s=c.createBufferSource();s.buffer=b;s.loop=loop;return s};
+    p+=f*vib/sr;const x=2*(p-Math.floor(p))-1;d[a0+i]+=0.35*lv*env*(0.75*x+0.25*Math.sin(2*Math.PI*p))}})})}
+ /* Graph: Melodie → (dumpf: Tiefpass) → (Dröhnen: Bass-Anhebung) + Poltern → Gain/Verzerrung → Low Cut (2×) → EQ → Kompressor → Fader/Main */
+ function init(c){
+  const mk=b=>{const s=c.createBufferSource();s.buffer=b;s.loop=true;return s};
   const mel=mk(melodie(c,false)),melD=mk(melodie(c,true));
   const noise=mk(buf(c,2,d=>{for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}));
-  const rumb=mk(buf(c,2.4,(d,sr)=>{for(const t0 of[.3,1.5]){const a=Math.floor(t0*sr);for(let i=0;i<sr*.35;i++){const t=i/sr;d[a+i]+=0.9*Math.exp(-t*9)*Math.sin(2*Math.PI*(55-25*t)*t)}}}));
+  const rumb=mk(buf(c,2.4,(d,sr)=>{for(const t0 of[.3,1.5]){const a=Math.floor(t0*sr);for(let i=0;i<sr*.3;i++){const t=i/sr,e=Math.exp(-t*14);d[a+i]+=e*(0.8*Math.sin(2*Math.PI*90*t)+0.6*Math.sin(2*Math.PI*150*t)+0.3*Math.sin(2*Math.PI*230*t))+(i<sr*.004?(Math.random()*2-1)*0.5:0)}}}));
   const g=()=>c.createGain(),bq=(ty,f,gn=0,Q=.7)=>{const x=c.createBiquadFilter();x.type=ty;x.frequency.value=f;x.gain.value=gn;x.Q.value=Q;return x};
-  const melG=g(),melDG=g(),dull=bq('lowpass',12000),boom=bq('lowshelf',200),mix=g(),pre=g(),shp=c.createWaveShaper(),post1=g(),noiseG=g(),rumbG=g();
-  const curve=new Float32Array(1025);for(let i=0;i<1025;i++){const x=i/512-1;curve[i]=Math.max(-.6,Math.min(.6,x))}shp.curve=curve;
-  const lc=bq('highpass',10),eL=bq('lowshelf',250),eM=bq('peaking',1000,0,.9),eH=bq('highshelf',3500),cmp=c.createDynamicsCompressor(),mk2=g(),fad=g(),master=g();
+  const crk=mk(buf(c,1.7,d=>{for(let i=0;i<d.length;i++)d[i]=Math.random()<.008?(Math.random()*2-1):0})),crkG=g();
+  const melG=g(),melDG=g(),dull=bq('lowpass',16000),boomP=bq('peaking',220,0,1.2),mix=g(),pre=g(),shp=c.createWaveShaper(),post1=g(),noiseG=g(),rumbG=g();
+  const curve=new Float32Array(2049);for(let i=0;i<2049;i++){const x=i/1024-1;const ax=Math.abs(x),y=ax<=.4?ax:Math.max(.1,.4-(ax-.4)*1.6);curve[i]=Math.sign(x)*(ax<=.4?ax:y)+(ax>.4?.08*Math.sin(40*x):0)}shp.curve=curve;
+  const lc1=bq('highpass',10),lc2=bq('highpass',10),eL=bq('lowshelf',300),eM=bq('peaking',1000,0,.8),eH=bq('highshelf',2500),cmp=c.createDynamicsCompressor(),mk2=g(),fad=g(),master=g();
   master.gain.value=0;
-  mel.connect(melG);melD.connect(melDG);melG.connect(dull);melDG.connect(dull);dull.connect(boom);boom.connect(mix);rumb.connect(rumbG);rumbG.connect(mix);
-  mix.connect(pre);pre.connect(shp);shp.connect(post1);post1.connect(lc);noise.connect(noiseG);noiseG.connect(lc);
-  lc.connect(eL);eL.connect(eM);eM.connect(eH);eH.connect(cmp);cmp.connect(mk2);mk2.connect(fad);fad.connect(master);master.connect(c.destination);const an=c.createAnalyser();an.fftSize=4096;master.connect(an);
-  [mel,melD,noise,rumb].forEach(x=>x.start());
+  mel.connect(melG);melD.connect(melDG);melG.connect(dull);melDG.connect(dull);dull.connect(boomP);boomP.connect(mix);rumb.connect(rumbG);rumbG.connect(mix);
+  mix.connect(pre);pre.connect(shp);shp.connect(post1);post1.connect(lc1);noise.connect(noiseG);noiseG.connect(lc1);crk.connect(crkG);crkG.connect(lc1);
+  lc1.connect(lc2);lc2.connect(eL);eL.connect(eM);eM.connect(eH);eH.connect(cmp);cmp.connect(mk2);mk2.connect(fad);fad.connect(master);master.connect(c.destination);
+  [mel,melD,noise,rumb,crk].forEach(x=>x.start());
   const knackB=buf(c,.12,(d,sr)=>{for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/sr*60)*0.9});
-  return {an,c,melG,melDG,dull,boom,pre,post1,noiseG,rumbG,lc,eL,eM,eH,cmp,mk2,fad,master,knackB}}
- function set(p,v){p.setTargetAtTime(v,A.c.currentTime,.03)}
- function update(m){if(!A)return;const t=m&&m.t,h=t&&t.hoer;
-  if(!HOER.on||!h){set(A.master.gain,0);return}
-  const s=m.s,i=h.ch,c=s.ch[i],L=lvl(s,i);if(t!==lastT||s!==lastS){lastT=t;lastS=s;lastKnack=s.knack}
-  const da=x=>Math.pow(10,x/20);
-  set(A.master.gain,.32);
+  return {crkG,c,melG,melDG,dull,boomP,pre,post1,noiseG,rumbG,lc1,lc2,eL,eM,eH,cmp,mk2,fad,master,knackB}}
+ /* Werte: bewusst deutlich (Lernzweck), damit man den Unterschied auch über Handy-Lautsprecher hört */
+ function apply(A,s,h,sofort){const c=s.ch[h.ch],L=lvl(s,h.ch),T=A.c.currentTime,set=(p,v)=>sofort?p.setValueAtTime(v,0):p.setTargetAtTime(v,T,.03);
+  set(A.master.gain,.7);
   set(A.melG.gain,h.src==='dyn'?0:1);set(A.melDG.gain,h.src==='dyn'?1:0);
-  set(A.dull.frequency,h.src==='dull'?1300:12000);set(A.boom.gain,h.src==='boom'?13:0);set(A.rumbG.gain,h.src==='rumble'?1.1:0);
-  const an=L>-90;const a=!an?0:L>=0?3*da(L):1;   /* Melodie-Spitze 0,35; Begrenzung bei 0,6: ab Rot (0 dB) verzerrt es hörbar, darüber stärker */
-  set(A.pre.gain,a);set(A.post1.gain,an?1:0);
-  set(A.noiseG.gain,an?Math.min(.35,.006*da(Math.max(0,-18-L))):0);  /* zu wenig Gain, im Saal nachgezogen: Rauschen kommt mit */
-  set(A.lc.frequency,c.lc?110:10);set(A.eL.gain,c.eq.l);set(A.eM.gain,c.eq.m);set(A.eH.gain,c.eq.h);
-  const on=!!c.comp;A.cmp.threshold.setTargetAtTime(on?-30:0,A.c.currentTime,.05);A.cmp.ratio.setTargetAtTime(on?10:1,A.c.currentTime,.05);A.cmp.attack.value=.003;A.cmp.release.value=.2;set(A.mk2.gain,on?da(10):1);
-  const pd=postDb(s,i)-lvl(s,i);set(A.fad.gain,inSaal(s,i)?Math.min(2,da(Math.max(-60,pd))):0);
-  if(s.knack>lastKnack){lastKnack=s.knack;const k=A.c.createBufferSource(),kg=A.c.createGain();k.buffer=A.knackB;kg.gain.value=1.2;k.connect(kg);kg.connect(A.master);k.start()}}
+  const hv=c.eq.h;set(A.dull.frequency,h.src==='dull'?Math.min(16000,650*Math.pow(2,Math.max(0,hv)/2)):16000);   /* dumpf: Höhen fehlen, EQ High öffnet */
+  set(A.boomP.gain,h.src==='boom'?Math.max(0,12+2*c.eq.l-(c.lc?12:0)):0);                                        /* Nahbesprechung: Dröhnen um 220 Hz */
+  set(A.rumbG.gain,h.src==='rumble'?(c.lc?0.1:1.4):0);                                                              /* Poltern: Low Cut nimmt es weg */
+  const an=L>-90;
+  set(A.pre.gain,!an?0:L>=0?6*da(L):L<-24?da(Math.max(-30,L+18)):1);                                                 /* ab Rot: kratzige Verzerrung; zu wenig Gain: leise */
+  set(A.post1.gain,!an?0:L>=0?.7:1);set(A.crkG.gain,an&&L>=0?Math.min(.9,.45*da(L)):0);   /* Übersteuerung knistert */
+  set(A.noiseG.gain,an?Math.min(.25,.0015*da(Math.max(0,-18-L)*2)):0);                                                /* zu wenig Gain: Rauschen kommt mit */
+  set(A.lc1.frequency,c.lc?160:10);set(A.lc2.frequency,c.lc?160:10);
+  set(A.eL.gain,1.5*c.eq.l);set(A.eM.gain,1.5*c.eq.m);set(A.eH.gain,1.5*c.eq.h);
+  const on=!!c.comp;set(A.cmp.threshold,on?-36:0);set(A.cmp.ratio,on?12:1);set(A.cmp.knee,on?4:0);A.cmp.attack.value=.003;A.cmp.release.value=.15;set(A.mk2.gain,on?da(14):1);
+  const pd=postDb(s,h.ch)-L;set(A.fad.gain,inSaal(s,h.ch)?Math.min(2,da(Math.max(-60,pd))):0)}
+ function update(m){if(!A)return;const t=m&&m.t,h=t&&t.hoer;
+  if(!HOER.on||!h){A.master.gain.setTargetAtTime(0,A.c.currentTime,.03);return}
+  const s=m.s;if(t!==lastT||s!==lastS){lastT=t;lastS=s;lastKnack=s.knack}
+  apply(A,s,h,false);
+  if(s.knack>lastKnack){lastKnack=s.knack;const k=A.c.createBufferSource(),kg=A.c.createGain();k.buffer=A.knackB;kg.gain.value=1.6;k.connect(kg);kg.connect(A.master);k.start()}}
  function toggle(){HOER.on=!HOER.on;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){}
-  if(HOER.on&&!A){try{A=init()}catch(_){HOER.on=false}}
-  if(A){if(HOER.on&&A.c.state==='suspended')A.c.resume();if(!HOER.on)set(A.master.gain,0)}
+  if(HOER.on&&!A){try{const C=window.AudioContext||window.webkitAudioContext;A=init(new C())}catch(_){HOER.on=false}}
+  if(A){if(HOER.on&&A.c.state==='suspended')A.c.resume();if(!HOER.on)A.master.gain.setTargetAtTime(0,A.c.currentTime,.03)}
   document.querySelectorAll('[data-hoer]').forEach(x=>{x.setAttribute('aria-pressed',HOER.on);x.textContent=HOER.on?'🎧 Hören an':'🎧 Anhören'})}
  document.addEventListener('click',e=>{if(e.target.closest('[data-hoer]'))toggle()});
- return {update,get A(){return A}}})();window.__HO=HO;
+ /* nur für Tests: offline rendern */
+ async function render(s,h,sec){const O=window.OfflineAudioContext||window.webkitOfflineAudioContext,oc=new O(1,Math.round(44100*sec),44100),B=init(oc);apply(B,s,h,true);const r=await oc.startRendering();return Array.from(r.getChannelData(0))}
+ return {update,render,get A(){return A}}})();window.__HO=HO;
 
 /* ---------- Pegel-Anzeige live (LEDs bewegen sich, Clip hält kurz, Rückkopplung schaukelt sich hoch) ---------- */
 (function(){const RM=matchMedia('(prefers-reduced-motion: reduce)'),jit={},fbA={},hold={};let last=0;
