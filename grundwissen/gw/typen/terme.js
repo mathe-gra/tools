@@ -68,7 +68,7 @@
       sig: 't1|' + aufg, daten: p
     };
   }
-  GW.typ({ id: 't1', nr: 10, titel: 'Ausmultiplizieren', jg: 7, lb: '1.2', thema: 'Terme', make: t1,
+  GW.typ({ id: 't1', op: 'ausmultiplizieren', afb: 'I', k: ['K5'], fehler: ['Faktor nur mit dem ersten Summanden multipliziert', 'Minus vor der Klammer: Vorzeichen nur beim ersten Summanden geändert', 'Bei (a + b)(c + d) Produkte vergessen'], nr: 10, titel: 'Ausmultiplizieren', jg: 7, lb: '1.2', thema: 'Terme', make: t1,
     gen: function (r) {
       var f = r.pick(['A', 'A', 'B', 'C', 'C', 'D']), p = { form: f, vars: ['x'] };
       if (f === 'A') { p.k = r.intNZ(-9, 9); if (Math.abs(p.k) === 1) p.k *= 4; p.a = r.int(1, 6) * r.sign(); p.b = r.intNZ(-9, 9); p.s = lin([[p.k, '']]) + '(' + lin([[p.a, 'x'], [p.b, '']]) + ')'; }
@@ -109,7 +109,7 @@
       muster: { a: faktText }, sig: 't2|' + faktText, daten: p
     };
   }
-  GW.typ({ id: 't2', nr: 11, titel: 'Ausklammern', jg: 7, lb: '1.2', thema: 'Terme', make: t2,
+  GW.typ({ id: 't2', op: 'ausklammern', afb: 'I', k: ['K5'], fehler: ['Nicht der größte gemeinsame Faktor ausgeklammert', 'Variable nicht mit ausgeklammert'], nr: 11, titel: 'Ausklammern', jg: 7, lb: '1.2', thema: 'Terme', make: t2,
     gen: function (r) {
       var v = r.pick([1, 1, 2, 2, 3]), p;
       for (;;) {
@@ -157,7 +157,7 @@
     if (zwei) { var b = r.int(1, 4); v = (b === 1 ? '' : b) + 'b'; } else v = String(r.int(1, a === 1 ? 10 : 6));
     return { art: art, vars: vars, u: u, v: v };
   }
-  GW.typ({ id: 't3', nr: 12, titel: 'Binomische Formeln anwenden', jg: 7, lb: '1.2', thema: 'Terme', make: t3, gen: function (r) { return t3(binomGen(r)); } });
+  GW.typ({ id: 't3', op: 'anwenden', afb: 'I', k: ['K5'], fehler: ['Mittleres Glied 2ab fehlt', 'Zahl vor der Variablen nicht quadriert', 'Bei der 3. binomischen Formel + b² statt − b²'], nr: 12, titel: 'Binomische Formeln anwenden', jg: 7, lb: '1.2', thema: 'Terme', make: t3, gen: function (r) { return t3(binomGen(r)); } });
 
   /* t4 – Binomische Formeln: rückwärts (faktorisieren) */
   function t4(p) {
@@ -190,5 +190,80 @@
       muster: { a: ziel }, sig: 't4|' + ziel, daten: p
     };
   }
-  GW.typ({ id: 't4', nr: 13, titel: 'Binomische Formeln rückwärts', jg: 7, lb: '1.2', thema: 'Terme', make: t4, gen: function (r) { return t4(binomGen(r)); } });
+  /* ===== Ausbau 2: AFB II ===== */
+  var ARTEN_T = [
+    { w: 'jeder', h: 'Faktor nicht mit jedem Summanden multipliziert' },
+    { w: 'vorzeichen', h: 'Vorzeichenfehler' },
+    { w: 'mittel', h: 'Mittleres Glied 2ab vergessen' },
+    { w: 'quadrat', h: 'Zahl vor der Variablen nicht quadriert' },
+    { w: 'zusammen', h: 'Ungleichartige Glieder zusammengefasst' }
+  ];
+  function zk(n) { return n < 0 ? '(' + n + ')' : String(n); }
+  function sum(ts) { var s = ''; ts.forEach(function (t, i) { s += (i && !/^-/.test(t) ? '+' : '') + t; }); return s; }
+  /* tf – Fehler finden beim Umformen von Termen. Schritte als Parser-Text (für die Prüfung), Anzeige daraus. */
+  function tf(p) {
+    var aufg, ok = [], bad = [], k;
+    if (p.v === 'dist') { // k(ax + b) + cx
+      aufg = zk(p.k) + '(' + lin([[p.a, 'x'], [p.b, '']]) + ')' + (p.c < 0 ? '' : '+') + p.c + 'x';
+      var xa = (p.a === 1 ? '' : p.a) + 'x', cx = lin([[p.c, 'x']]), kax = lin([[p.k * p.a, 'x']]);
+      ok = [sum([zk(p.k) + '*' + xa, zk(p.k) + '*' + zk(p.b), cx]), sum([kax, String(p.k * p.b), cx]), lin([[p.k * p.a + p.c, 'x'], [p.k * p.b, '']])];
+      if (p.err === 'jeder') { bad = [sum([zk(p.k) + '*' + xa, String(p.b), cx]), sum([kax, String(p.b), cx]), lin([[p.k * p.a + p.c, 'x'], [p.b, '']])]; k = 1; }
+      else if (p.err === 'vorzeichen') { bad = [ok[0], sum([kax, String(-p.k * p.b), cx]), lin([[p.k * p.a + p.c, 'x'], [-p.k * p.b, '']])]; k = 2; }
+      else { bad = [ok[0], ok[1], lin([[p.k * p.a + p.c + p.k * p.b, 'x']])]; k = 3; }
+    } else { // (ax ± b)² + c
+      var s = p.minus ? -1 : 1, A = p.a, B = p.b;
+      aufg = '(' + lin([[A, 'x'], [s * B, '']]) + ')^2' + (p.c < 0 ? '' : '+') + p.c;
+      var ax = (A === 1 ? '' : A) + 'x';
+      ok = [sum(['(' + ax + ')^2', (s < 0 ? '-' : '') + '2*' + ax + '*' + B, B + '^2', String(p.c)]), sum([lin([[A * A, 'x^2']]), s * 2 * A * B + 'x', String(B * B), String(p.c)]), lin([[A * A, 'x^2'], [s * 2 * A * B, 'x'], [B * B + p.c, '']])];
+      if (p.err === 'mittel') { bad = [sum(['(' + ax + ')^2', B + '^2', String(p.c)]), sum([lin([[A * A, 'x^2']]), String(B * B), String(p.c)]), lin([[A * A, 'x^2'], [B * B + p.c, '']])]; k = 1; }
+      else if (p.err === 'vorzeichen') { bad = [sum(['(' + ax + ')^2', (s < 0 ? '-' : '') + '2*' + ax + '*' + B, '-' + B + '^2', String(p.c)]), sum([lin([[A * A, 'x^2']]), s * 2 * A * B + 'x', String(-B * B), String(p.c)]), lin([[A * A, 'x^2'], [s * 2 * A * B, 'x'], [-B * B + p.c, '']])]; k = 1; }
+      else if (p.err === 'quadrat') { bad = [ok[0], sum([lin([[A, 'x^2']]), s * 2 * A * B + 'x', String(B * B), String(p.c)]), lin([[A, 'x^2'], [s * 2 * A * B, 'x'], [B * B + p.c, '']])]; k = 2; }
+      else { bad = [ok[0], ok[1], lin([[A * A, 'x^2'], [s * 2 * A * B + B * B + p.c, 'x']])]; k = 3; }
+    }
+    var zeile = function (t, i) { return (i ? '= ' : H(aufg, ['x']) + ' = ') + H(t, ['x']); };
+    return GW.fehlerAufgabe({ term: H(aufg, ['x']), schritte: bad.map(zeile), k: k, art: p.err, arten: ARTEN_T, richtig: ok.map(zeile),
+      sig: 'tf|' + JSON.stringify(p), daten: { p: p, aufg: aufg, ok: ok, bad: bad, k: k } });
+  }
+  GW.typ({ id: 'tf', op: 'Fehler finden und benennen', afb: 'II', k: ['K1', 'K6'], fehler: ['Fehler im ersten falschen Schritt nicht von Folgefehlern unterschieden', 'Vorzeichenfehler und „nicht jeden Summanden multipliziert“ verwechselt'],
+    nr: 27, titel: 'Fehler finden: Terme umformen', jg: 7, lb: '1.2', thema: 'Terme', make: tf,
+    gen: function (r) {
+      for (;;) {
+        if (r.chance(0.5)) {
+          var p = { v: 'dist', k: r.intNZ(-6, 6), a: r.int(1, 5), b: r.intNZ(-8, 8), c: r.intNZ(-7, 7) };
+          if (Math.abs(p.k) === 1 || p.k * p.a + p.c === 0) continue;
+          var mg = ['jeder', 'zusammen']; if (p.k < 0 || p.b < 0) mg.push('vorzeichen', 'vorzeichen');
+          p.err = r.pick(mg);
+          if (p.err === 'zusammen' && p.k * p.a + p.c + p.k * p.b === 0) continue;
+          return tf(p);
+        }
+        var q = { v: 'binom', a: r.pick([1, 2, 3]), b: r.int(1, 6), minus: r.chance(0.5), c: r.intNZ(-9, 9) };
+        if (q.b * q.b + q.c === 0 || (q.minus ? -2 : 2) * q.a * q.b + q.b * q.b + q.c === 0) continue;
+        var mg2 = ['mittel', 'vorzeichen', 'zusammen']; if (q.a > 1) mg2.push('quadrat', 'quadrat');
+        q.err = r.pick(mg2);
+        return tf(q);
+      }
+    } });
+
+  /* tz – Zuordnen: Text ↔ Term (M7 LB 1.1) */
+  var FACH = { 2: 'Doppelte', 3: 'Dreifache', 4: 'Vierfache', 5: 'Fünffache' };
+  function tz(p) {
+    var a = p.a, b = p.b, plus = p.op === '+', links, terme;
+    if (plus) {
+      links = ['das ' + FACH[a] + ' einer Zahl <i>x</i>, vermehrt um ' + b, 'das ' + FACH[a] + ' der um ' + b + ' vermehrten Zahl <i>x</i>', 'das ' + FACH[b] + ' einer Zahl <i>x</i>, vermehrt um ' + a];
+      terme = [a + 'x+' + b, a + '(x+' + b + ')', b + 'x+' + a, '(' + a + '+' + b + ')x'];
+    } else {
+      links = ['das ' + FACH[a] + ' einer Zahl <i>x</i>, vermindert um ' + b, 'das ' + FACH[a] + ' der um ' + b + ' verminderten Zahl <i>x</i>', b + ', vermindert um das ' + FACH[a] + ' einer Zahl <i>x</i>'];
+      terme = [a + 'x-' + b, a + '(x-' + b + ')', b + '-' + a + 'x', a + '-' + b + 'x'];
+    }
+    var rechts = terme.map(function (t, i) { return { h: H(t, ['x']), zu: i < 3 ? i : -1 }; });
+    return GW.zuordAufgabe(GW.rng(p.mix), { frage: 'Jeder Beschreibung den passenden Term zuordnen (ein Term bleibt übrig):', links: links, rechts: rechts,
+      tipp: 'Auf die Reihenfolge achten: Was wird zuerst gerechnet? „der um … verminderten/vermehrten Zahl“ heißt: erst die Klammer.',
+      weg: links.map(function (l, i) { return '(' + (i + 1) + ') ' + l + ' → ' + H(terme[i], ['x']); }),
+      sig: 'tz|' + JSON.stringify([a, b, p.op]), daten: { p: p, terme: terme } });
+  }
+  GW.typ({ id: 'tz', op: 'zuordnen', afb: 'II', k: ['K3', 'K6'], fehler: ['„das Doppelte der um 3 verminderten Zahl“ ohne Klammer geschrieben', 'Reihenfolge bei „b vermindert um …“ vertauscht'],
+    nr: 28, titel: 'Zuordnen: Text und Term', jg: 7, lb: '1.1', thema: 'Terme', make: tz,
+    gen: function (r) { var op = r.chance(0.5) ? '+' : '-', a, b; do { a = r.int(2, 5); b = r.int(2, op === '+' ? 5 : 9); } while (a === b); return tz({ a: a, b: b, op: op, mix: r.int(0, 1e9) }); } });
+
+  GW.typ({ id: 't4',op: 'faktorisieren', afb: 'II', k: ['K5'], fehler: ['Falsche binomische Formel erkannt (Vorzeichen des mittleren Glieds)', 'Differenz zweier Quadrate als Quadrat geschrieben'], nr: 13, titel: 'Binomische Formeln rückwärts', jg: 7, lb: '1.2', thema: 'Terme', make: t4, gen: function (r) { return t4(binomGen(r)); } });
 })(typeof window !== 'undefined' ? window : globalThis);

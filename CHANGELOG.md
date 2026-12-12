@@ -2,6 +2,47 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.42
+**Technik-Team: Willkommen im Team – Signalweg Ton und Licht**
+- Neue Karte 4 „Der Weg des Tons“: Flug entlang des Signalwegs Mikrofon → Stagebox → Netzwerkkabel (AES50) → Midas M32 → Frequenzweiche → Endstufen → Boxen. Das Signal fließt als pinke Linie mit, an jeder Station eine kurze Erklärung (z. B. Buchse 1 = Kanal 1, Endstufen zuletzt an und zuerst aus); am Ende „Kein Ton? Folge dem Signal von vorn“.
+- Neue Karte 5 „Der Weg des Lichts“: Laptop mit QLC+ → USB-DMX-Interface → DMX-Splitter → Moving Head L (Adresse 150) → Moving Head R (Adresse 170) → Terminator. Danach „Jetzt du: Lampen einstellen“: zwei Moving Heads auf der Bühne; Helligkeit, Farbe und Bewegung (Pan/Tilt) schicken Post an Adresse 150. R auf 170 → nur L reagiert; R auf 150 → beide machen dasselbe („Post in zwei Briefkästen“); R auf 160 → Adressen überschneiden sich, R macht Unsinn; Terminator abziehen → Lampen flackern.
+- Vierte Schlussfrage zu doppelten DMX-Adressen. Jetzt 9 Karten, etwa 8 Minuten.
+- Geprüft: beide Flüge und alle Einstellungen am iPhone (WebKit) und Laptop durchgespielt, Pult-Tour und ganzer Einstieg erneut; iPhone SE ohne seitliches Verschieben; iPhone, iPad hoch/quer, Android, Laptop ohne Fehler.
+
+## 2026-12-12.41
+**Grundwissen-Trainer – Ausbau 2 (O-6)**
+- **Zwei Ansichten:** „Schüler“ (Standard): Klassen-Code eingeben oder „Selbst üben“ mit Jahrgangsstufe und „bis einschließlich Kapitel“; Themen einzeln aufklappbar. „Lehrkraft“: ganzer Themenbaum mit Filter nach Anforderungsbereich (AFB I/II/III) und Kompetenz (K1–K6), Beamer, Tickets und je Aufgabentyp ein ⓘ-Hintergrund: Lehrplanbezug mit Link auf LehrplanPLUS (Lernbereich), Kompetenzerwartung sinngemäß, Operator, AFB, Kompetenzen, typische Fehler, Grundwissen-Heft, serlo-Links und eine Beispielaufgabe.
+- **Aufgabenzahl frei:** 5, 10 oder 1–30. Runden **gestaffelt** AFB I → II → III (abschaltbar in der Lehrkraft-Ansicht). Neuer Klassen-Code (Version 2) mit Anzahl und Staffelung; alte Codes funktionieren weiter und ergeben dieselben Aufgaben.
+- **14 neue Aufgabentypen für AFB II/III** (zusammen 34): Fehler finden (Bruchrechnung, Terme, Gleichungen – Schritt und Fehlerart wählen), Entscheiden und begründen (Brüche, Prozent, Gleichungen/Prozent, lineare Funktionen – wahr/falsch und die tragende Begründung), Zuordnen (Situation ↔ Rechnung, Text ↔ Term, Gleichung ↔ Graph, jeweils eine Karte zu viel), Umkehraufgaben (Brüche zu einer Summe, Grundwert und Prozentsatz zu einem Prozentwert, Gleichung zu einer Lösungsmenge, Gerade durch einen Punkt mit Eigenschaft – jede passende Antwort zählt). Jeder Typ hat Operator, AFB und Kompetenzen.
+- **Auswertung:** Ergebnis je Anforderungsbereich, Schlussfolgerung, „Noch Lücken“ mit dem Hinweis, woran es lag, Verweis ins Lambacher Schweizer Grundwissen-Heft (Kapitel, Seite) und auf serlo.org; „Soll das noch vertieft werden?“ startet eine gezielte Runde.
+- **Abgeben (Ticket) nach Klassen-Code-Runden:** ohne Namen, nur Code und je Aufgabe richtig/falsch. Als QR-Code zum Scannen an der Tür (Kamera-App öffnet den Trainer, das Ticket landet auf dem Lehrergerät) oder als Datei (Teilen/AirDrop, „Datei sichern“ für IServ). Lehrkraft: „Tickets“ – Dateien oder IServ-ZIP einlesen, Text einfügen; Übersicht je Aufgabe und AFB, „Nochmal aufgreifen“, als Text kopierbar. Tickets bleiben nur auf dem Lehrergerät, 12 Stunden.
+- **Schmierblatt** unter jeder Aufgabe: mit Stift oder Finger rechnen (Stift, Radierer, Leeren); wird weder ausgewertet noch gespeichert, bei der nächsten Aufgabe leer.
+- Beamer: Antwortmöglichkeiten (Fehlerarten, Begründungen) werden mit angezeigt; Aufgaben mit Schritten/Karten kompakt auf einem Bildschirm; „Tickets“ direkt aus dem Beamer.
+- Datenschutz-Seite ergänzt (Ansicht, Schmierblatt, Tickets, serlo-Links).
+- Geprüft: 34 000 Zufallsaufgaben unabhängig nachgerechnet (dabei einen mehrdeutigen Zuordnungsfall gefunden und behoben), 71 Fallen, 33 Schreibweisen; alter Code = gleiche Aufgaben wie vorher; QR-Codes mit zwei Lesern geprüft; 31 serlo-Links erreichbar; 55 Bedienprüfungen (Ansichten, Formate, Auswertung, Ticket per Scan/Datei/ZIP, Schmierblatt); iPhone, iPhone SE, iPad hoch/quer, Android, Laptop, zusätzlich Safari-Engine ohne Fehler und ohne seitliches Verschieben.
+
+## 2026-12-12.40
+**Technik-Team: Willkommen im Team – Pult-Tour mit Kamerafahrt**
+- Karte 3 „Das Pult kurz erklärt“ neu: das ganze Midas M32 nachgezeichnet (Kanal-Bereich mit GAIN/EQ/Dynamics, Bildschirm, Meter, 8 Kanalzüge, 8 DCA-Gruppen, MAIN). Zuerst Überblick mit beschrifteten Bereichen, dann fliegt die Ansicht nacheinander in die Bereiche und zoomt hinein; dort probiert man es selbst aus: 1 Signal kommt an (LEDs) · 2 Fader runter und hoch · 3 MUTE · 4 SEL – danach fliegt die Ansicht zum Kanal-Bereich, der jetzt „Ch01 · Gesang“ zeigt · 5 GAIN bis CLIP und zurück · 6 MAIN-Fader: ganzer Saal still. Am Ende wieder das ganze Pult.
+- Unter dem Pult: „🎤 Sänger singt“, MAIN-Anzeige und was der Saal gerade hört. Der gemeinte Regler ist pink umrandet; „Überspringen“ und „⤢ Ganzes Pult“ jederzeit. Bei „Bewegung reduzieren“ springt die Ansicht ohne Flug.
+- Eigenständig, unabhängig von „Pult erkunden“ (dorthin führt ein Link für alle weiteren Tasten). Ersetzt den einzelnen Kanalzug aus Build .39.
+- Geprüft: alle sechs Schritte am iPhone (WebKit) und Laptop durchgespielt (Fader per Ziehen, Tasten per Tippen), ganzer Einstieg erneut durchgeklickt; iPhone, iPhone SE, iPad hoch/quer, Android, Laptop ohne Fehler und ohne seitliches Verschieben.
+
+## 2026-12-12.39
+**Technik-Team: Willkommen im Team – das Pult zum Ausprobieren**
+- Neue Karte 3 „Das Pult kurz erklärt“: ein Kanalzug wie am Midas (GAIN, SEL, Pegel-LEDs, Display, MUTE, Fader) plus MAIN-Anzeige und „🎤 Sänger singt“. In fünf kurzen Schritten probiert man aus, was die Tasten tun: Signal kommt an → LEDs leuchten · Fader runter und hoch → im Saal leiser/lauter, MAIN zeigt es, die Kanal-LEDs bleiben gleich · MUTE → Saal still, LEDs zappeln trotzdem (häufigster Grund für „Mikro geht nicht“) · SEL wählt nur aus · GAIN bis CLIP und zurück auf grün. Der gerade gemeinte Regler blinkt; nach jedem Schritt erscheint die kurze Erklärung. Darunter der Link zu „Pult erkunden“ für alle anderen Tasten.
+- Kein Zwang: „Weiter“ geht jederzeit. Jetzt 7 Karten, etwa 5–6 Minuten; Kachel-Text angepasst.
+- Geprüft: alle fünf Schritte am iPhone, iPhone SE und Laptop durchgespielt (Fader per Ziehen, Tasten per Tippen), ganzer Einstieg erneut durchgeklickt; iPhone, iPhone SE, iPad hoch/quer, Android, Laptop ohne Fehler und ohne seitliches Verschieben.
+
+## 2026-12-12.38
+**Technik-Team: „Willkommen im Team“ – geführter Einstieg (O-11)**
+- Neue Seite `technik/start.html` (Kurzlink `k/tkneu/`): 6 kurze Karten mit Weiter-Knopf, etwa 5 Minuten, kein Test. 1 Wer wir sind (was wir machen und was nicht) · 2 Orte und Equipment (Rack und Stagebox, Midas, Element/QLC+, Hallen-Tableau, Pausenhalle, Schlüssel im Sekretariat) · 3 Ablauf einer Veranstaltung (Anfrage → Planen → Aufbau → Soundcheck → Show → Abbau) · 4 Verhalten im Team (Team-Regeln) · 5 Sicherheit kurz mit Link zu allen Regeln · 6 Dein Lernweg (Trainer → M32-Kurs → Pult erkunden → Fehler finden).
+- Zum Schluss drei Fragen zum Nachdenken mit sofortiger Rückmeldung (falsche Antwort: Erklärung, neu wählen), danach „Los geht’s: zum Technik-Trainer“.
+- Startseite: Kachel „Willkommen im Team“ an erster Stelle, beim ersten Besuch hervorgehoben mit „Neu im Team? Hier starten“. Wer den Einstieg geschafft hat, sieht sie unauffällig am Ende.
+- Stand (Karte, Antworten) nur lokal im Browser, ohne Namen, mit „Von vorn beginnen“. Am Handy bleiben Zurück/Weiter unten stehen; Pfeiltasten am Laptop.
+- „Pult erkunden“ und Spickzettel: Kennzeichnung „nur mit Lehrkraft“ heißt jetzt „Nur nach Absprache / wenn du dich auskennst“ (Team-Regel „nichts verstellen“). Warnungen bleiben (z. B. Routing kann den Saal stumm schalten). Kursende im M32-Kurs: „ab ans echte Pult, am Anfang zusammen mit den Älteren im Team“.
+- Geprüft: alle Karten und Fragen durchgeklickt, Stand nach Neuladen erhalten, Kachel vor/nach dem Abschluss; iPhone, iPhone SE, iPad hoch/quer, Android, Laptop ohne Fehler und ohne seitliches Verschieben.
+
 ## 2026-12-12.37
 **Technik-Team: M32-Kurs – Übersteuerung deutlich hörbar**
 - Kanal auf Rot: kräftiges Knistern über dem verzerrten Klang (gemessen: sauber 0 Knackser, Rot rund 1400 pro Sekunde und 6 dB lauter).
