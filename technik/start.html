@@ -126,7 +126,7 @@ button.kab.los span{border:2px dashed #ff4fa3;color:#ff8ac4;padding:6px 6px;line
 .regler label i{grid-column:1/3;font-style:normal;color:#a9a5b3;font-size:13px}.regler label i.warn{color:#ffc46b}
 .dmxstat{margin:10px 0 0;font-weight:600;padding:8px 10px;border-radius:9px;background:var(--case)}.dmxstat.warn{border-left:4px solid #e8a33d}.dmxstat.ok{border-left:4px solid var(--ok)}
 
-</style><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Willkommen im Technik-Team"><meta property="og:description" content="Neu im Technik-Team? In wenigen Minuten: wer wir sind, Orte, das Pult, Ablauf, Regeln und dein Lernweg"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-12.54">
+</style><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Willkommen im Technik-Team"><meta property="og:description" content="Neu im Technik-Team? In wenigen Minuten: wer wir sind, Orte, das Pult, Ablauf, Regeln und dein Lernweg"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-13.3">
 </head>
 <body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
 <nav class="appnav" aria-label="Bereiche"><a href="index.html" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb">Trainer</a><a href="m32.html" class="ueb">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a><a href="anfrage.html" class="lkr">Anfragen</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
@@ -138,7 +138,7 @@ button.kab.los span{border:2px dashed #ff4fa3;color:#ff8ac4;padding:6px 6px;line
 <section class="karte" id="karte" tabindex="-1" aria-live="polite"></section>
 <div class="knoepfe"><button type="button" class="btn g" id="zur">‹ Zurück</button><button type="button" class="btn" id="vor">Weiter ›</button></div>
 <p class="note">Dein Stand bleibt nur auf diesem Gerät gespeichert, ohne Namen. <button type="button" id="reset">Von vorn beginnen</button></p>
-<footer>Technik-Team Kurt-Huber-Gymnasium · Stand 12.12.2026 · <a href="../datenschutz.html">Datenschutz</a> · <a href="../lizenz.html">Lizenz</a></footer>
+<footer>Technik-Team Kurt-Huber-Gymnasium · Stand 13.12.2026 · <a href="../datenschutz.html">Datenschutz</a> · <a href="../lizenz.html">Lizenz</a></footer>
 </div></main>
 <script>
 (function(){
@@ -337,15 +337,16 @@ function PULT(){
  const iv=setInterval(()=>{if(!document.body.contains(svg)){clearInterval(iv);if(AU){try{AU.c.close()}catch(e){}AU=null}return}S.j=ruhig?0:(Math.random()*6-4);zeich();auUpdate()},ruhig?400:110);
  zeich();zeigTour(false);window.__P=S;window.__AU=()=>AU;window.__PT={get schritt(){return schritt},weiter}}
 const FLUEGE={
- ton:{W:1600,H:440,st:[
+ ton:{W:1780,H:440,st:[
   {x:120,t:'Mikrofon',s:'Schall → Signal',info:'Das Mikro macht aus Schall ein elektrisches Signal. Kabelmikros hängen an einem XLR-Kabel, Funkmikros funken zu einem Empfänger im Rack.'},
-  {x:350,t:'Stagebox',s:'im Lager neben der Bühne',info:'Hier stecken alle Mikros ein. Jede Buchse ist ein Kanal am Pult: Buchse 1 → Kanal 1. Darum ist die Belegung so wichtig.'},
-  {x:580,t:'Netzwerkkabel',s:'AES50',info:'Ein einziges Kabel bringt alle Kanäle digital von der Stagebox zum Pult in der Regie.'},
-  {x:810,t:'Midas M32',s:'pegeln, mischen',info:'Am Pult wird eingepegelt und gemischt – das kennst du schon aus der Pult-Tour.'},
-  {x:1040,t:'Frequenzweiche',s:'teilt hoch/tief',info:'Die Weiche teilt das Signal: tiefe Töne gehen zum Bass, hohe zu den Tops.'},
-  {x:1270,t:'Endstufen',s:'verstärken',info:'Die Endstufen verstärken das Signal, damit es die Boxen antreiben kann. Sie werden <b>zuletzt eingeschaltet und zuerst ausgeschaltet</b> – sonst knallt es.'},
-  {x:1490,t:'Boxen',s:'Tops + Bass',info:'Die Boxen machen aus dem Signal wieder Schall – jetzt ist es im Saal zu hören.'}],
-  ende:'Kein Ton? Folge dem Signal von vorn: Mikro an? Steckt es in der richtigen Buchse? Kommt am Pult etwas an? Mute, Fader, MAIN? Endstufen an? Genau so führt dich „Fehler finden“ durch.'},
+  {x:340,t:'Stagebox',s:'im Lager neben der Bühne',info:'Hier stecken alle Mikros ein. Jede Buchse ist ein Kanal am Pult: Buchse 1 → Kanal 1. Darum ist die Belegung so wichtig.'},
+  {x:560,t:'AES50 hin',s:'Netzwerkkabel',info:'Ein einziges Kabel bringt alle Kanäle digital von der Stagebox zum Pult in der Regie.'},
+  {x:780,t:'Midas M32',s:'pegeln, mischen',info:'Am Pult wird eingepegelt und gemischt – das kennst du schon aus der Pult-Tour. Der fertige Mix für den Saal liegt auf der Matrix „Buehne L/R“.'},
+  {x:1000,t:'AES50 zurück',s:'gleiches Kabel',info:'Dasselbe Kabel läuft in <b>beide Richtungen</b>: Der fertige Mix geht zurück zur Stagebox.'},
+  {x:1220,t:'Stagebox-Ausgang',s:'Mix kommt heraus',info:'An den Ausgängen der Stagebox kommt der Mix wieder heraus – von hier geht ein Kabel zum AMP-Rack. Je nach Aufbau geht das auch direkt hinten am Pult; die Stagebox spart lange Kabel, wenn das Rack bei der Bühne steht.'},
+  {x:1440,t:'AMP-Rack',s:'Weiche + Endstufen',info:'Die Weiche teilt das Signal (tief zum Bass, hoch zu den Tops), die Endstufen verstärken es. Endstufen werden <b>zuletzt eingeschaltet und zuerst ausgeschaltet</b> – sonst knallt es. <b>Aktive Boxen</b> haben den Verstärker schon eingebaut: Sie bekommen das Signal direkt, ohne AMP-Rack – und werden genauso zuletzt ein- und zuerst ausgeschaltet.'},
+  {x:1660,t:'Boxen',s:'Tops + Bass',info:'Die Boxen machen aus dem Signal wieder Schall – jetzt ist es im Saal zu hören.'}],
+  ende:'Kein Ton? Folge dem Signal von vorn: Mikro an? Steckt es in der richtigen Buchse? Kommt am Pult etwas an? Mute, Fader, MAIN, Matrix? Kabel von der Stagebox zum AMP-Rack? Endstufen an? Genau so führt dich „Fehler finden“ durch.'},
  licht:{W:1600,H:440,st:[
   {x:120,t:'Laptop mit QLC+',s:'Lichtsoftware',info:'In QLC+ sind alle Lampen und der Ablauf des Abends gespeichert. QLC+ schickt Befehle wie „Adresse 150: Helligkeit 100 %“.'},
   {x:380,t:'DMX-Interface',s:'USB → DMX',info:'Das Interface hängt per USB am Laptop und übersetzt in <b>DMX</b> – die Sprache der Lampen.'},
@@ -369,6 +370,7 @@ function flugBild(k){const F=FLUEGE[k],Y=230,T=(x,y,t,c)=>`<text x="${x}" y="${y
    x=>`<rect x="${x-70}" y="${Y-40}" width="140" height="70" rx="6" fill="${dk}" stroke="${hl}" stroke-width="3"/>${[0,1,2,3].map(i=>`<circle cx="${x-45+i*30}" cy="${Y+4}" r="10" fill="#1b1a21"/>`).join('')}<circle cx="${x+54}" cy="${Y-26}" r="6" fill="#3ddc6f"/>`,
    x=>mh(x,Y,'L'),x=>mh(x,Y,'R'),
    x=>`<rect x="${x-24}" y="${Y-20}" width="48" height="40" rx="8" fill="#c4006a" stroke="#ff8ac4" stroke-width="3"/><text x="${x}" y="${Y+8}" class="sts" style="fill:#fff" text-anchor="middle">120 Ω</text>`]};
+ {const o=ic.ton;ic.ton=[0,1,2,3,2,1,5,6].map(j=>o[j])}
  function mh(x,y,n){return`<rect x="${x-60}" y="${y-110}" width="120" height="16" fill="#6a6873"/><rect x="${x-40}" y="${y-94}" width="80" height="34" rx="6" fill="${dk}" stroke="${hl}" stroke-width="3"/><path d="M${x-34} ${y-60}v40h68v-40" fill="none" stroke="${hl}" stroke-width="8"/><rect x="${x-24}" y="${y-36}" width="48" height="56" rx="12" fill="${dk}" stroke="${hl}" stroke-width="3"/><path d="M${x-18} ${y+20}L${x-60} ${y+140}H${x+60}L${x+18} ${y+20}z" fill="#ffd23d" opacity=".22" class="welle2"/><path d="M${x-18} ${y+20}L${x-60} ${y+140}H${x+60}L${x+18} ${y+20}z" fill="#fff4c2" class="strahl"/>`}
  F.st.forEach((s,i)=>{g+=`<g class="st" id="st_${k}_${i}">${ic[k][i](s.x)}${T(s.x,Y+(k==='licht'&&(i===3||i===4)?172:120),s.t,'stl')}${T(s.x,Y+(k==='licht'&&(i===3||i===4)?199:147),s.s,'sts')}</g>`});
  return `<svg id="fsvg_${k}" viewBox="0 0 ${F.W} ${F.H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Signalweg ${k==='ton'?'Ton':'Licht'}">${g}</svg>`}
