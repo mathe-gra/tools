@@ -12,7 +12,7 @@ Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELE
   - **Umkehraufgabe: indirekt proportional mit Bedingung** (LB 3, AFB III): y = a/x angeben, z. B. mit y-Wert zwischen 6 und 8 bei x = 3 oder „bei x = 2 ist y größer als x, bei x = 4 kleiner“ – jede passende Zahl zählt.
 - Wertetabellen mit Lücken A/B, auf dem iPhone SE ohne seitliches Verschieben, am Beamer groß.
 - Lehrkraft-Ansicht: Lehrplanbezug Jgst. 8 LB 2 ergänzt und LB 3 neu (sinngemäß), Grundwissen-Heft 7/8 Kap. II/III, serlo-Links zu direkter/indirekter Proportionalität, Dreisatz bei indirekter Proportionalität und Aufgaben (geprüft).
-- Beamer: Der Klassen-Code steht wieder in einer Zeile (mit allen Typen bis zu 16 Zeichen; Schrift von 9 auf 6 % der Breite, bei 1280 px rund 77 px). Bisherige Codes bleiben gültig.
+- Beamer: Der Klassen-Code steht jetzt in einer Zeile (vorher ab 14 Zeichen zweizeilig; mit allen Typen jetzt bis zu 16 Zeichen; Schrift von 9 auf 6 % der Breite, bei 1280 px rund 77 px). Bisherige Codes bleiben gültig.
 - Geprüft: 49 000 Aufgaben unabhängig nachgerechnet (neue Typen aus der angezeigten Tabelle bzw. dem Text zurückgelesen; Gegenprobe mit absichtlich eingebauten Fehlern – alle erkannt), 136 Fallen, 49 Schreibweisen, alte Klassen-Codes unverändert, Oberflächentest 55/55, serlo-Links 54/54, iPhone SE bis Laptop ohne Fehler und ohne seitliches Verschieben (neue Aufgaben auf iPhone SE, iPad und Beamer angesehen).
 
 ## 2026-12-13.2
