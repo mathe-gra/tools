@@ -1,0 +1,36 @@
+/* Grundwissen-Trainer – Verweise auf das Lambacher Schweizer Grundwissen Bayern (Ernst Klett Verlag),
+   Hefte 5/6, 7/8, 9/10, 11/12. Nur Kapitelnummer, Titel und Seite (aus den Inhaltsverzeichnissen,
+   Fotos von Luca 12.12.2026) – kein Inhalt aus dem Heft. Jedes Kapitel: „Rückblick und Teste dich!“
+   (ab 11 „Rückblick und Test“) auf zwei Seiten. Für Jgst. 13 gibt es kein Heft.
+   Wird mit „Ausbau 2“ in der Auswertung angezeigt („Zum Wiederholen: Grundwissen 5/6, Kl. 6, Kap. II, S. 38“).
+   Code: MIT · mathe-gra (GRA) */
+(function (G) {
+  var GW = G.GW = G.GW || {};
+  GW.heft = {
+    titel: 'Lambacher Schweizer Grundwissen Bayern',
+    kapitel: {
+      5: { heft: '5/6', kap: [['I', 'Natürliche und ganze Zahlen', 4], ['II', 'Addition und Subtraktion ganzer Zahlen', 6], ['III', 'Geometrische Figuren und Lagebeziehungen', 8], ['IV', 'Multiplikation und Division ganzer Zahlen', 10], ['V', 'Größen', 12], ['VI', 'Flächen', 14]], test: 18 },
+      6: { heft: '5/6', kap: [['I', 'Brüche und Dezimalbrüche', 36], ['II', 'Addition und Subtraktion von Brüchen', 38], ['III', 'Multiplikation und Division von Brüchen', 40], ['IV', 'Flächeninhalt', 42], ['V', 'Volumen', 44], ['VI', 'Rechnen mit rationalen Zahlen', 46], ['VII', 'Prozentrechnung, Daten und Diagramme', 48]], test: 52 },
+      7: { heft: '7/8', kap: [['I', 'Terme', 4], ['II', 'Termumformungen', 6], ['III', 'Symmetrie', 8], ['IV', 'Winkelbetrachtungen', 10], ['V', 'Gleichungen und Prozentrechnung', 12], ['VI', 'Kenngrößen von Daten', 14], ['VII', 'Kongruenz und Dreiecke', 16]], test: 22 },
+      8: { heft: '7/8', kap: [['I', 'Funktionen', 46], ['II', 'Lineare Funktionen', 48], ['III', 'Elementare gebrochen-rationale Funktionen', 50], ['IV', 'Bruchterme und Bruchgleichungen', 52], ['V', 'Laplace-Experimente', 54], ['VI', 'Lineare Gleichungssysteme', 56], ['VII', 'Kreis, Prisma und Zylinder', 58]], test: 64 },
+      9: { heft: '9/10', kap: [['I', 'Reelle Zahlen', 4], ['II', 'Quadratische Funktionen und Gleichungen', 6], ['III', 'Quadratische Funktionen in Anwendungen', 8], ['IV', 'Wahrscheinlichkeit verknüpfter Ereignisse', 10], ['V', 'Ähnlichkeit und Strahlensatz', 12], ['VI', 'Potenzfunktionen mit natürlichen Exponenten und n-te Wurzel', 14], ['VII', 'Satz des Pythagoras', 16], ['VIII', 'Trigonometrie', 18]], test: 24 },
+      10: { heft: '9/10', kap: [['I', 'Exponentielles Wachstum und Logarithmus', 44], ['II', 'Zusammengesetzte Zufallsexperimente und stochastische Simulationen', 46], ['III', 'Sinus- und Kosinusfunktion', 48], ['IV', 'Ganzrationale Funktionen', 50], ['V', 'Raumgeometrie', 52]], test: 58 },
+      11: { heft: '11/12', kap: [['I', 'Spezielle Eigenschaften von Funktionen', 4], ['II', 'Gebrochen-rationale Funktionen', 6], ['III', 'Bedingte Wahrscheinlichkeit', 8], ['IV', 'Lokales und globales Differenzieren', 10], ['V', 'Anwendungen der Differentialrechnung', 12]], test: 18 },
+      12: { heft: '11/12', kap: [['I', 'Funktionenscharen, Stammfunktionen und weitere Ableitungsregeln', 36], ['II', 'Natürliche Exponentialfunktion', 38], ['III', 'Zufallsgrößen und Binomialverteilung', 40], ['IV', 'Beurteilende Statistik', 42], ['V', 'Quotientenregel und Funktionsuntersuchungen', 44], ['VI', 'Wurzelfunktion', 46], ['VII', 'Natürliche Logarithmusfunktion', 48], ['VIII', 'Grundlagen der Koordinatengeometrie im Raum', 50]], test: 58 }
+    },
+    /* Aufgabentyp → [Jgst., Kapitel] (Kern) */
+    typ: {
+      b1: [6, 'I'], b2: [6, 'II'], b3: [6, 'III'], b4: [6, 'VI'],
+      p1: [6, 'VII'], p2: [6, 'VII'], p3: [6, 'VII'], p4: [6, 'VII'], p5: [7, 'V'],
+      t1: [7, 'II'], t2: [7, 'II'], t3: [7, 'II'], t4: [7, 'II'],
+      g1: [7, 'V'], g2: [7, 'V'],
+      f1: [8, 'II'], f2: [8, 'II'], f3: [8, 'II'], f4: [8, 'II'], f5: [8, 'II']
+    }
+  };
+  /* Text für die Auswertung, z. B. „Grundwissen 5/6, Klasse 6, Kap. II Addition und Subtraktion von Brüchen, S. 38“ */
+  GW.heftVerweis = function (typId) {
+    var t = GW.heft.typ[typId]; if (!t) return '';
+    var j = GW.heft.kapitel[t[0]], k = j && j.kap.filter(function (x) { return x[0] === t[1]; })[0];
+    return k ? 'Grundwissen ' + j.heft + ', Klasse ' + t[0] + ', Kap. ' + k[0] + ' ' + k[1] + ', S. ' + k[2] : '';
+  };
+})(typeof window !== 'undefined' ? window : globalThis);

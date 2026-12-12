@@ -2,6 +2,15 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.34
+**Technik-Team: M32-Kurs – „Pult erkunden“, jede Taste erklärt (O-9)**
+- Neue Ansicht „Pult erkunden“ (Link oben im M32-Kurs, direkt: `m32.html#erkunden`, Kurzlink `k/tkpult/`): das ganze Pult ohne Aufgabe. Mit „ⓘ Tasten erklären“ öffnet jede angetippte Taste, jeder Regler und jede Anzeige eine Karte: Name wie am Pult, was sie macht, So gehst du vor, Achtung (typischer Fehler) und „Üben in Lektion …“. Ebenen- und Seiten-Tasten schalten dabei trotzdem um, damit man überall hinkommt. Ohne Erklären: Pult frei ausprobieren, nichts wird bewertet.
+- Auch Tasten, die der Kurs nicht nachbaut, sind erklärt und als „nur mit Lehrkraft“ markiert: ROUTING, SETUP, LIBRARY, EFFECTS, UNDO, TALKBACK, PHONES LEVEL.
+- Texte mit dem M32-Handbuch abgeglichen (Bezeichnungen wie am Pult, z. B. EQ mit vier Bändern, BUS MAST, HOME-Reiter).
+- Neu: Spickzettel A4 quer zum Ausdrucken (`spickzettel.html`, Kurzlink `k/tksz/`), Schwarz-Weiß, eine Seite: alle Tasten nach Bereichen, „Kein Ton? Dem Signal folgen“, die 5 häufigsten Fehler und QR-Code zu „Pult erkunden“. Dazu „QR-Etikett fürs Pult“: 8 Etiketten auf A4 zum Ausschneiden und Aufkleben.
+- Pfeifton: Der Knopf erscheint nur noch in der Aufgabe, in der es pfeift (vorher überall, obwohl dort nie Ton kam). Beim Einschalten kurzer Testton; am iPhone spielt der Ton ab iOS 16.4 auch bei Stummschalter.
+- Geprüft: alle Bedienelemente haben eine Erklärung, Erklären verändert das Pult nicht, freies Ausprobieren und Sprung in die Lektion funktionieren, alle Lektionsaufgaben weiter lösbar; Spickzettel und Etiketten je genau eine Seite; Kurzlink führt direkt zu „Pult erkunden“; iPhone, iPhone SE, iPad hoch/quer, Android, Laptop ohne Fehler.
+
 ## 2026-12-12.33
 **Technik-Team: Veranstaltung planen – Liste und Pult zusammen sehen (O-8)**
 - Laptop (ab 1180 px): Schritt 2 (Buchsen) und Schritt 3 (Pult) stehen nebeneinander. Das Pult bleibt beim Scrollen durch die Liste stehen, man sieht jede Änderung sofort. Die Liste ist dafür eine Zeile je Buchse mit kleineren Feldern.

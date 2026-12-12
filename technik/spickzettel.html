@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M32-Spickzettel</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Midas M32: Was macht welche Taste? Spickzettel zum Ausdrucken (A4 quer) mit QR-Code zu „Pult erkunden“.">
+<meta name="theme-color" content="#17161b">
+<link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>.appnav{position:sticky;top:0;z-index:30;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px max(4vw,10px);background:#17161b;font:600 15px Barlow,system-ui,sans-serif}.appnav::-webkit-scrollbar{display:none}.appnav a{flex:none;color:#f1eff4;text-decoration:none;padding:8px 12px;border-radius:9px;min-height:28px;display:flex;align-items:center}.appnav a[aria-current=page]{background:#c4006a;color:#fff}.appnav a:focus-visible{outline:3px solid #ff4fa3;outline-offset:1px}@media(max-width:430px){.appnav{gap:0;padding:5px 6px;font-size:14.5px}.appnav a{padding:8px 9px}}.refnav{top:46px!important}.simL,.lgrid.has .lL{top:56px!important}@media print{.appnav{display:none}}</style>
+<style>
+body{margin:0;background:#e9e7e3;color:#111;font:15px/1.4 Barlow,system-ui,sans-serif}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px max(4vw,14px)}
+.tools button,.tools a.b{font:600 15px Barlow,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid #111;background:#111;color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.tools .g{background:#fff;color:#111}.tools p{margin:0;color:#444;font-size:14px}
+.blatt{background:#fff;width:min(297mm,100%);margin:0 auto 24px;padding:7mm 8mm;box-sizing:border-box;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+.kopf{display:flex;justify-content:space-between;font-size:8.5pt;color:#666;border-bottom:.3mm solid #999;padding-bottom:1mm}
+h1{font:700 17pt/1.1 "Barlow Condensed",Barlow,sans-serif;margin:2mm 0 1.5mm}h1 b{background:#111;color:#fff;padding:0 1.5mm;margin-right:1.5mm}
+.grid{display:grid;grid-template-columns:1fr 62mm;gap:4mm}
+.sp{columns:3;column-gap:4mm;font-size:8.4pt;line-height:1.22}
+.sp h2{font:700 9.5pt "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:0 0 .8mm;padding:.4mm 1.5mm;background:#ddd;break-after:avoid}
+.sec{break-inside:avoid;margin-bottom:2mm}.sec.x h2{background:#fff;border:.35mm dashed #333}
+.e{margin:0 0 1mm;break-inside:avoid}.e b{font-weight:700}.e i{font-style:normal;font-weight:700;border-bottom:.3mm solid #111}
+.seite{font-size:8.4pt;line-height:1.25;display:flex;flex-direction:column;gap:3mm}
+.box{border:.4mm solid #111;border-radius:2mm;padding:2mm 2.5mm}.box h3{font:700 10pt "Barlow Condensed",sans-serif;margin:0 0 1mm}.box ol,.box ul{margin:0;padding-left:4mm}.box li{margin:.4mm 0}
+.qr{text-align:center}.qr img{width:40mm;height:40mm;display:block;margin:0 auto 1mm}.qr code{font:600 8.5pt Barlow,sans-serif}
+.fl{display:flex;flex-wrap:wrap;gap:.6mm 1mm;align-items:center}.fl span{border:.3mm solid #111;border-radius:1mm;padding:0 1mm}
+.etik{display:none}
+@media screen and (max-width:900px){.blatt{padding:14px}.grid{grid-template-columns:1fr}.sp{columns:1;font-size:15px}.seite{font-size:15px}}
+@page{size:A4 landscape;margin:7mm}
+@media print{body{background:#fff}.appnav,.tools,noscript{display:none!important}.blatt{box-shadow:none;margin:0;width:auto;padding:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+body.etikett .blatt{display:none}body.etikett .etik{display:grid}
+.etik{grid-template-columns:repeat(auto-fill,64mm);gap:6mm;justify-content:center;padding:6mm}
+.lab{width:64mm;height:40mm;box-sizing:border-box;border:.3mm dashed #888;border-radius:2mm;padding:2.5mm;display:flex;gap:2.5mm;align-items:center;background:#fff}
+.lab img{width:33mm;height:33mm}.lab div{font:700 11pt/1.15 "Barlow Condensed",sans-serif}.lab small{display:block;font:500 7.5pt/1.25 Barlow,sans-serif;margin-top:1mm}.lab code{display:block;font:600 6.5pt Barlow,sans-serif;margin-top:1.2mm;word-break:break-all}
+
+</style>
+<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="M32-Spickzettel"><meta property="og:description" content="Midas M32: Was macht welche Taste? Spickzettel A4 quer mit QR-Code"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-12.34">
+</head>
+<body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
+<nav class="appnav" aria-label="Bereiche"><a href="index.html" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb">Trainer</a><a href="m32.html" class="ueb">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a><a href="anfrage.html" class="lkr">Anfragen</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
+<div class="tools"><button type="button" id="dr">🖨 Spickzettel drucken (A4 quer)</button><button type="button" class="g" id="et">QR-Etikett fürs Pult</button><a class="b g" href="m32.html#erkunden">ⓘ Pult erkunden</a><p id="hin">Schwarz-weiß, eine Seite. Am Computer „Als PDF sichern“ geht auch.</p></div>
+<main class="blatt" id="blatt">
+<div class="kopf"><span>Technik-Team KHG | Midas M32</span><span>Stand 12.12.2026</span></div>
+<h1><b>SZ</b>Midas M32 – was macht welche Taste?</h1>
+<div class="grid"><div class="sp" id="sp"></div>
+<aside class="seite">
+<div class="box qr"><img src="../k/tkpult/qr.svg" alt="QR-Code: Pult erkunden"><b>Pult erkunden</b> – Taste antippen, Erklärung lesen<br><code>mathe-gra.github.io/tools/k/tkpult</code></div>
+<div class="box"><h3>Kein Ton? Dem Signal folgen</h3><div class="fl"><span>Pegel am Kanal?</span>→<span>MUTE / Mute Group?</span>→<span>Fader / DCA?</span>→<span>SENDS ON FADER aus?</span>→<span>MAIN?</span>→<span>Endstufen?</span></div><p style="margin:1mm 0 0">Immer nur eine Sache ändern, dann prüfen.</p></div>
+<div class="box"><h3>Die 5 häufigsten Fehler</h3><ol id="fehler"><li>SENDS ON FADER nicht wieder ausgeschaltet.</li><li>48 V ohne Mute geschaltet – es knallt.</li><li>Mute Group nach dem Umbau noch an.</li><li>Szene geladen, ohne vorher zu speichern.</li><li>USB-Stick vor STOP gezogen – Datei kaputt.</li></ol></div>
+</aside></div>
+</main>
+<section class="etik" id="etik" aria-label="Etiketten"></section>
+<script src="m32_erk.js"></script>
+<script>
+(function(){const E=window.M32ERK||{},esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const ORD=['Kanalzug','Kanal-Bereich','Ebenen','Rechts','Monitor','Bildschirm','Recorder','Show Control','Nur mit Lehrkraft'];
+ const G={};Object.values(E).forEach(e=>{if(e.b)(G[e.b]=G[e.b]||[]).push(e)});
+ document.getElementById('sp').innerHTML=ORD.filter(b=>G[b]).map(b=>`<div class="sec${b==='Nur mit Lehrkraft'?' x':''}"><h2>${esc(b)}</h2>${G[b].map(e=>`<p class="e"><b>${esc(e.t)}</b> – ${esc(e.w)}${e.k?` <i>${esc(e.k)}</i>`:''}</p>`).join('')}</div>`).join('');
+ const lab=`<div class="lab"><img src="../k/tkpult/qr.svg" alt="QR-Code"><div>Was macht diese Taste?<small>Scannen, Taste antippen, Erklärung lesen.</small><code>mathe-gra.github.io/<br>tools/k/tkpult</code></div></div>`;
+ document.getElementById('etik').innerHTML=lab.repeat(8);
+ const set=e=>{document.body.classList.toggle('etikett',e);document.getElementById('et').textContent=e?'Zurück zum Spickzettel':'QR-Etikett fürs Pult';document.getElementById('dr').textContent=e?'🖨 Etiketten drucken (A4)':'🖨 Spickzettel drucken (A4 quer)'};
+ if(location.hash==='#etikett')set(true);
+ document.getElementById('et').onclick=()=>{const e=!document.body.classList.contains('etikett');history.replaceState(null,'',e?'#etikett':location.pathname);set(e)};
+ document.getElementById('dr').onclick=()=>{let st=document.getElementById('pg');if(!st){st=document.createElement('style');st.id='pg';document.head.appendChild(st)}st.textContent=document.body.classList.contains('etikett')?'@page{size:A4 portrait;margin:8mm}':'@page{size:A4 landscape;margin:7mm}';print()};
+})();
+</script>
+</body>
+</html>
