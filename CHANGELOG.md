@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.22
+**Technik anfragen**
+- Bei „Größe der Veranstaltung“ lässt sich per Haken „Teilnehmerzahl schätzen“ ein Feld „ca. … Personen“ zuschalten; in der Anfrage steht dann z. B. „(Mehrzweckhalle, Größe: mittel, ca. 150 Personen)“.
+
 ## 2026-12-12.21
 **Technik anfragen: Zeiten werden geprüft, Externe**
 - Kein Datum in der Vergangenheit (auch nicht bei „anderer Tag“); das Datumsfeld bietet frühere Tage gar nicht erst an.
