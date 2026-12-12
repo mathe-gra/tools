@@ -2,6 +2,14 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.33
+**Technik-Team: Veranstaltung planen – Liste und Pult zusammen sehen (O-8)**
+- Laptop (ab 1180 px): Schritt 2 (Buchsen) und Schritt 3 (Pult) stehen nebeneinander. Das Pult bleibt beim Scrollen durch die Liste stehen, man sieht jede Änderung sofort. Die Liste ist dafür eine Zeile je Buchse mit kleineren Feldern.
+- iPad und Handy: Die Liste läuft in einem eigenen Scrollbereich (iPad etwa 10 Zeilen, Handy etwa 5), das Pult folgt direkt darunter. Am Handy zwei Zeilen je Buchse statt drei: Name und Knöpfe oben, Mikro, Gruppe und Farbe unten. Vorher war die Liste am Handy über 3000 px lang.
+- Pult-Vorschau im Look des M32-Kurses: SEL-Taste, Display „Ch01“ mit Namen in der Gruppenfarbe (48V steht im Display), MUTE-Taste, Fader mit Kappe auf 0 dB. Gruppen-Regler (DCA) genauso.
+- Schriftgröße in den Feldern bleibt 16 px, damit das iPhone beim Antippen nicht hineinzoomt.
+- Geprüft: Kanal antippen springt zur Zeile (auch im Scrollbereich), Namen erscheinen sofort im Pult, Szene (.scn) unverändert richtig; iPhone, iPhone SE, iPad hoch/quer, Android, Laptop ohne Fehler und ohne seitliches Verschieben.
+
 ## 2026-12-12.32
 **Technik-Team: M32-Kurs – Tasten oben am Pult (O-7)**
 - Abgeglichen mit dem M32-Handbuch (normales M32, kein LIVE).
