@@ -27,7 +27,9 @@
       f1: [8, 'II'], f2: [8, 'II'], f3: [8, 'II'], f4: [8, 'II'], f5: [8, 'II'],
       /* Ausbau 2 */
       bf: [6, 'VI'], be: [6, 'III'], bu: [6, 'II'], pe: [6, 'VII'], pz: [6, 'VII'], pu: [6, 'VII'],
-      tz: [7, 'I'], tf: [7, 'II'], gf: [7, 'V'], gu: [7, 'V'], ge: [7, 'V'], fz: [8, 'II'], fe: [8, 'II'], fu: [8, 'II']
+      tz: [7, 'I'], tf: [7, 'II'], gf: [7, 'V'], gu: [7, 'V'], ge: [7, 'V'], fz: [8, 'II'], fe: [8, 'II'], fu: [8, 'II'],
+      /* Themen-Ausbau: M5 Größen */
+      e1: [5, 'V'], e2: [5, 'V'], ef: [5, 'V'], ee: [5, 'V']
     }
   };
   /* Text für die Auswertung, z. B. „Grundwissen 5/6, Klasse 6, Kap. II Addition und Subtraktion von Brüchen, S. 38“ */

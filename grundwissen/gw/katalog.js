@@ -9,7 +9,8 @@
       { lb: '1', titel: 'Natürliche und ganze Zahlen: Addition und Subtraktion', typen: [] },
       { lb: '2', titel: 'Geometrische Figuren und Lagebeziehungen', typen: [] },
       { lb: '3', titel: 'Natürliche und ganze Zahlen: Multiplikation und Division', typen: [] },
-      { lb: '4', titel: 'Größen', typen: [], plan: ['Einheiten umrechnen', 'Schlussrechnung'] } ] },
+      { lb: '4.1', titel: 'Größen: Geld, Länge, Masse, Zeit', typen: ['e1', 'e2', 'ef', 'ee'], plan: ['Maßstab'] },
+      { lb: '4.2', titel: 'Größen: Flächeninhalt', typen: [], plan: ['Flächeneinheiten umrechnen'] } ] },
     { jg: 6, lbs: [
       { lb: '1.1', titel: 'Bruchteile', typen: ['b1'] },
       { lb: '1.2', titel: 'Dezimalbrüche', typen: [] },
