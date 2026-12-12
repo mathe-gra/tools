@@ -95,16 +95,33 @@ footer{color:var(--mute);font-size:13px;margin-top:22px}footer a{color:inherit}
 @keyframes welle{from{opacity:.9}to{opacity:0}}
 .pbox .strahl{opacity:0;transition:opacity .6s}.pbox .st.on .strahl{opacity:.55}.pbox .welle{opacity:0}.pbox .welle.an{opacity:.8}
 .pbox .stl{font:700 26px Barlow,system-ui,sans-serif;fill:#e9e7ee}.pbox .sts{font:600 19px Barlow,system-ui,sans-serif;fill:#a9a5b3}.pbox .st.on .stl{fill:#ff8ac4}
-.bbox{aspect-ratio:2/1;margin-top:12px}@media(max-width:640px){.bbox{aspect-ratio:3/2}}
-.dmxctl{background:var(--well);border-radius:12px;padding:10px 14px;margin:10px 0 0;display:grid;gap:8px}
-.dmxctl label{display:grid;gap:2px;font-weight:600;font-size:16px}.dmxctl input[type=range]{width:100%;min-height:32px;accent-color:var(--tape)}
-.dmxctl .dmxk{margin:0}.dmxctl .row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:600;font-size:16px}
-.farben{display:flex;gap:6px;flex-wrap:wrap}.farben button{width:44px;height:40px;border-radius:9px;border:3px solid var(--line)}.farben button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--tape)}
-.seg{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}.seg button{border:0;background:var(--case);padding:8px 14px;font-weight:700;min-height:40px}.seg button[aria-pressed=true]{background:var(--tape);color:#fff}
-.dmxctl .chk{display:flex;align-items:center;gap:8px}.dmxctl .chk input{width:22px;height:22px;accent-color:var(--tape)}
-.dmxstat{margin:0;font-weight:600;padding:8px 10px;border-radius:9px;background:var(--case)}.dmxstat.warn{border-left:4px solid #e8a33d}.dmxstat.ok{border-left:4px solid var(--ok)}
+.dmxh{margin:18px 0 4px}.dmxk{margin:0 0 6px}
+.dmxauf{list-style:none;padding:0!important;margin:6px 0 10px;display:grid;gap:4px}.dmxauf li{font-weight:600;color:var(--mute)}.dmxauf li.ok{color:var(--ok)}.dmxauf li.ok::before{content:"✓ "}.dmxauf li.jetzt{color:var(--tape)}.dmxauf li.jetzt::before{content:"→ "}
+.kette{display:flex;align-items:stretch;background:#141318;border-radius:14px;padding:12px;gap:0;color:#e9e7ee}
+@media(max-width:640px){.kette{flex-direction:column}}
+.gerat{flex:1 1 0;background:#24232b;border:2px solid #3a3942;border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-width:0}
+.gerat b{font:700 17px Barlow,system-ui,sans-serif}.gerat small{color:#a9a5b3;font-size:13px;line-height:1.25}
+.gerat svg{width:100%;max-width:130px;height:96px;display:block}
+.disp7{display:grid;grid-template-columns:44px 44px;gap:6px;justify-content:center}.disp7 output{grid-column:1/3;grid-row:1;text-align:center}.disp7 output{font:700 22px/1 ui-monospace,Menlo,Consolas,monospace;color:#ff3b3b;background:#0a0a0c;border:2px solid #3a3942;border-radius:6px;padding:6px 8px;letter-spacing:2px;text-shadow:0 0 6px #ff3b3b;min-width:84px}
+.disp7 button{width:40px;height:40px;border-radius:8px;border:1px solid #55535e;background:#3a3942;color:#fff;font-weight:700;font-size:20px}
+.lst{font-size:13px;font-weight:600;line-height:1.25;min-height:2.5em}.lst.ok{color:#45d989}.lst.warn{color:#ffc46b}.lst.aus{color:#a9a5b3}
+.kab{flex:0 0 56px;display:flex;align-items:center;justify-content:center;position:relative;border:0;background:none;color:#e9e7ee;padding:0;font:600 12px Barlow,system-ui,sans-serif}
+.kab::before{content:"";position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;background:#4a4852;border-radius:3px}
+.kab.an::before{background:#ff4fa3}.kab.los::before{background:none;border-top:3px dashed #6a6873}
+.kab span{position:relative;background:#141318;padding:2px 4px;border-radius:6px}
+button.kab.los span{border:2px dashed #ff4fa3;color:#ff8ac4;padding:6px 6px;line-height:1.1}
+@media(max-width:640px){.kab{flex-basis:50px}.kab::before{left:50%;right:auto;top:0;bottom:0;width:6px;height:auto;margin:0 0 0 -3px}.kab.los::before{border-top:0;border-left:3px dashed #6a6873}}
+.term{flex:0 0 96px}.term.leer{border-style:dashed;cursor:pointer}.term .stk{font:700 15px Barlow,system-ui,sans-serif;background:#c4006a;color:#fff;border-radius:8px;padding:8px 6px}
+.term.leer .stk{background:none;border:2px dashed #ff4fa3;color:#ff8ac4}
+@media(max-width:640px){.term{flex-basis:auto}}
+.qlc{background:#1b1a21;color:#e9e7ee;border-radius:12px;padding:10px 12px;margin-top:10px}.qlch{margin:0 0 6px;font-weight:700}.qlch span{font-weight:400;color:#a9a5b3;font-size:14px}
+.regler{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px 14px}
+.regler label{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:center;font-size:14px}
+.regler label b{font:700 15px ui-monospace,Menlo,Consolas,monospace;color:#ff8ac4}.regler input{width:100%;min-height:30px;accent-color:#ff4fa3}
+.regler label i{grid-column:1/3;font-style:normal;color:#a9a5b3;font-size:13px}.regler label i.warn{color:#ffc46b}
+.dmxstat{margin:10px 0 0;font-weight:600;padding:8px 10px;border-radius:9px;background:var(--case)}.dmxstat.warn{border-left:4px solid #e8a33d}.dmxstat.ok{border-left:4px solid var(--ok)}
 
-</style><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Willkommen im Technik-Team"><meta property="og:description" content="Neu im Technik-Team? In wenigen Minuten: wer wir sind, Orte, das Pult, Ablauf, Regeln und dein Lernweg"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-12.42">
+</style><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Willkommen im Technik-Team"><meta property="og:description" content="Neu im Technik-Team? In wenigen Minuten: wer wir sind, Orte, das Pult, Ablauf, Regeln und dein Lernweg"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-12.43">
 </head>
 <body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
 <nav class="appnav" aria-label="Bereiche"><a href="index.html" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb">Trainer</a><a href="m32.html" class="ueb">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a><a href="anfrage.html" class="lkr">Anfragen</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
@@ -139,17 +156,14 @@ const K=[
 <p class="note">Das ist nur ein kurzer Einstieg. Jede weitere Taste erklärt <a href="m32.html#erkunden">Pult erkunden →</a></p>`},
 {i:'🔊',t:'Der Weg des Tons',init:()=>FLUG('ton'),h:`<p>Vom Mikro bis zur Box: Wir fliegen einmal den Signalweg entlang. Kommt kein Ton, suchst du genau so – Station für Station.</p>
 <div class="pbox fbox" id="fb_ton"></div><div class="tourbox" id="ft_ton" aria-live="polite"></div>`},
-{i:'💡',t:'Der Weg des Lichts',init:()=>FLUG('licht'),h:`<p>Vom Laptop bis zur Lampe: Licht wird über <b>DMX</b> gesteuert. Erst der Flug, dann probierst du selbst, was man an einer Lampe einstellen kann.</p>
+{i:'💡',t:'Der Weg des Lichts',init:()=>FLUG('licht'),h:`<p>Vom Laptop bis zur Lampe: Licht wird über <b>DMX</b> gesteuert. Erst der Flug, dann schließt du selbst zwei Lampen an und stellst ihre Adressen ein.</p>
 <div class="pbox fbox" id="fb_licht"></div><div class="tourbox" id="ft_licht" aria-live="polite"></div>
-<div id="dmxspiel" hidden><div class="pbox bbox" id="bb"></div>
-<div class="dmxctl"><p class="dmxk">Die Regler in QLC+ schicken Post an <b>Adresse 150</b> (Moving Head L).</p>
-<label>Helligkeit <input type="range" id="d_dim" min="0" max="100" value="80"></label>
-<div class="row2"><span>Farbe</span><span class="farben" id="d_farbe"></span></div>
-<label>Bewegung links/rechts (Pan) <input type="range" id="d_pan" min="0" max="100" value="50"></label>
-<label>Bewegung hoch/runter (Tilt) <input type="range" id="d_tilt" min="0" max="100" value="40"></label>
-<div class="row2"><span>Moving Head R hat Adresse</span><span class="seg" id="d_adr"><button type="button" data-a="170" aria-pressed="true">170</button><button type="button" data-a="150" aria-pressed="false">150</button><button type="button" data-a="160" aria-pressed="false">160</button></span></div>
-<label class="chk"><input type="checkbox" id="d_term" checked> Terminator steckt am Ende der Kette</label>
-<p class="dmxstat" id="d_stat" aria-live="polite"></p></div></div>`},
+<div id="dmxspiel" hidden><h3 class="dmxh">Jetzt du: Lampen anschließen</h3>
+<p class="dmxk">Vereinfacht: Der <b>Moving Head</b> hat hier 4 Kanäle (Helligkeit, Farbe, Drehung, Neigung), der <b>Scheinwerfer</b> 2 (Helligkeit, Farbe). Echte Moving Heads haben bis zu 18.</p>
+<ol class="dmxauf" id="d_auf"></ol>
+<div class="kette" id="d_kette"></div>
+<div class="qlc"><p class="qlch">QLC+ <span>– jeder Regler schickt Post an eine Adresse</span></p><div class="regler" id="d_regler"></div></div>
+<p class="dmxstat" id="d_stat" aria-live="polite"></p></div>`},
 {i:'🗓️',t:'Ablauf einer Veranstaltung',h:`<ol class="weg">
 <li><b>Anfrage</b>Eine Lehrkraft fragt an. Wie viel Vorlauf wir brauchen, hängt von der Größe ab und wird pro Veranstaltung abgesprochen.</li>
 <li><b>Planen</b>Welche Mikros, welche Kanäle, welches Licht? Mit „Planen“ entstehen Kanalliste, Szene fürs Midas und der Lichtablauf.</li>
@@ -324,43 +338,59 @@ function FLUG(k){const F=FLUEGE[k],box=document.getElementById('fb_'+k),tb=docum
   F.st.forEach((s,j)=>document.getElementById(`st_${k}_${j}`).classList.toggle('on',j<=i&&i<n));
   if(k==='ton')[0,1,2].forEach(j=>{const w=document.getElementById('w_'+j);w.classList.toggle('an',i>=n-1);w.style.animationDelay=(j*.25)+'s'});
   if(i<0){fliege([0,0,F.W,F.H]);tb.innerHTML=`<p class="sn">Überblick</p><h3>${k==='ton'?'Vom Mikro zur Box':'Vom Laptop zur Lampe'}</h3><p>${n} Stationen. Das Signal fließt von links nach rechts.</p><button type="button" class="btn" data-f="vor">Los: losfliegen ›</button>`;return}
-  if(i>=n){fliege([0,0,F.W,F.H]);tb.innerHTML=`<p class="sn">Angekommen</p><h3>${k==='ton'?'Jetzt ist es im Saal zu hören':'Das Licht geht an'}</h3><p>${F.ende}</p>`+(k==='licht'?`<button type="button" class="btn" data-f="spiel">Jetzt du: Lampen einstellen ›</button> `:'')+`<button type="button" class="btn g" data-f="neu">Nochmal fliegen</button>`;return}
+  if(i>=n){fliege([0,0,F.W,F.H]);tb.innerHTML=`<p class="sn">Angekommen</p><h3>${k==='ton'?'Jetzt ist es im Saal zu hören':'Das Licht geht an'}</h3><p>${F.ende}</p>`+(k==='licht'?`<button type="button" class="btn" data-f="spiel">Jetzt du: Lampen anschließen ›</button> `:'')+`<button type="button" class="btn g" data-f="neu">Nochmal fliegen</button>`;return}
   const s=F.st[i];fliege([s.x-260,Y-150,520,385]);
   tb.innerHTML=`<p class="sn">Station ${i+1} von ${n}</p><h3>${s.t}</h3><p>${s.info}</p><button type="button" class="btn g" data-f="zur"${i===0?' disabled':''}>‹</button> <button type="button" class="btn" data-f="vor">${i<n-1?'Nächste Station ›':'Ankommen ›'}</button>`}
  tb.onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=b.dataset.f;
   if(f==='vor')i++;else if(f==='zur')i=Math.max(0,i-1);else if(f==='neu')i=-1;else if(f==='spiel'){const d=document.getElementById('dmxspiel');d.hidden=false;DMX();d.scrollIntoView({behavior:ruhig?'auto':'smooth',block:'start'});return}zeig()};
  zeig()}
-function DMX(){const bb=document.getElementById('bb');if(!bb||bb.dataset.ok)return;bb.dataset.ok=1;
- const FARB=[['Weiß','#fff7e0'],['Rot','#ff3b3b'],['Grün','#3ddc6f'],['Blau','#3b7bff'],['Magenta','#ff3dd0']];
- const fz=document.getElementById('d_farbe');fz.innerHTML=FARB.map((f,i)=>`<button type="button" data-c="${i}" aria-label="${f[0]}" title="${f[0]}" aria-pressed="${i===0}" style="background:${f[1]}"></button>`).join('');
- const L={dim:80,c:0,pan:50,tilt:40},stat=document.getElementById('d_stat');let adr=170,term=true;
- const lampe=(x,n,a)=>`<g id="lp${n}"><rect x="${x-50}" y="38" width="100" height="14" fill="#6a6873"/><path id="bm${n}" d="" fill="#fff" opacity="0"/><g id="hd${n}"><path d="M${x-30} 52v34h60v-34" fill="none" stroke="#55535e" stroke-width="7"/><rect x="${x-20}" y="70" width="40" height="44" rx="10" fill="#3a3942" stroke="#55535e" stroke-width="3"/><circle id="ln${n}" cx="${x}" cy="108" r="9" fill="#1b1a21"/></g><text x="${x}" y="30" class="sts" text-anchor="middle" id="lt${n}">${n==='L'?'L · Adresse 150':'R · Adresse '+a}</text></g>`;
- bb.innerHTML=`<svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Bühne mit zwei Moving Heads"><rect x="0" y="0" width="600" height="300" fill="#141318"/><rect x="20" y="40" width="560" height="10" fill="#4a4852"/><rect x="0" y="262" width="600" height="38" fill="#24232b"/>${lampe(190,'L',150)}${lampe(410,'R',adr)}</svg>`;
- function zeichne(n,x,v){const hd=document.getElementById('hd'+n),bm=document.getElementById('bm'+n),ln=document.getElementById('ln'+n);
-  const ang=(v.pan-50)*1.1,len=80+v.tilt*.8,on=v.dim>2,col=FARB[v.c][1],r=ang*Math.PI/180,bx=x+Math.sin(-r)*len,by=108+Math.cos(r)*len;
-  hd.setAttribute('transform',`rotate(${ang} ${x} 92)`);
-  const w=10+len*.2,px=Math.cos(r)*w,py=Math.sin(r)*w;
-  bm.setAttribute('d',`M${x-8} 108L${bx-px} ${by-py}L${bx+px} ${by+py}L${x+8} 108z`);bm.setAttribute('fill',col);bm.setAttribute('opacity',on?(.12+.55*v.dim/100).toFixed(2):0);ln.setAttribute('fill',on?col:'#1b1a21')}
- let tick=0;
- function alles(){const fl=!term&&Math.random()<.5;
-  const l=Object.assign({},L);if(fl){l.dim=Math.random()*100;l.pan=L.pan+(Math.random()*20-10)}
-  let r={dim:0,c:0,pan:50,tilt:40};
-  if(adr===150)r=Object.assign({},L);
-  else if(adr===160)r={dim:L.pan,c:Math.floor(L.tilt/21)%5,pan:L.dim,tilt:(L.dim*7+tick*3)%100};
-  if(fl&&adr!==170)r.dim=Math.random()*100;if(!term&&adr===170&&Math.random()<.3)r.dim=Math.random()*60;
-  zeichne('L',190,l);zeichne('R',410,r);document.getElementById('ltR').textContent='R · Adresse '+adr;
-  let t,cl;if(!term){t='⚠ Kein Terminator: Das Signal wird am Ende der Kette zurückgeworfen – die Lampen flackern.';cl='warn'}
-  else if(adr===150){t='⚠ Beide haben Adresse 150: Die Post landet in zwei Briefkästen – R macht alles mit. Fast immer ein Fehler beim Aufbau.';cl='warn'}
-  else if(adr===160){t='⚠ Adressen überschneiden sich: L belegt 150 bis 167. R beginnt bei 160 und liest Teile von Ls Post – R macht unsinnige Dinge.';cl='warn'}
-  else{t='✓ Jede Lampe hat ihre eigene Adresse: Nur L bekommt die Post und reagiert. R wartet auf Post an 170.';cl='ok'}
-  if(stat.textContent!==t){stat.textContent=t;stat.className='dmxstat '+cl}}
- ['dim','pan','tilt'].forEach(n=>document.getElementById('d_'+n).addEventListener('input',e=>{L[n]=+e.target.value;alles()}));
- fz.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;L.c=+b.dataset.c;fz.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));alles()});
- document.getElementById('d_adr').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;adr=+b.dataset.a;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));alles()});
- document.getElementById('d_term').addEventListener('change',e=>{term=e.target.checked;alles()});
+function DMX(){const kt=document.getElementById('d_kette');if(!kt||kt.dataset.ok)return;kt.dataset.ok=1;
  const ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const iv=setInterval(()=>{if(!document.body.contains(bb)){clearInterval(iv);return}tick++;if((!term||adr===160)&&!ruhig)alles()},140);
- alles();window.__D={L,get adr(){return adr},get term(){return term}}}
+ const FARB=[['weiß','#fff7e0'],['rot','#ff3b3b'],['grün','#3ddc6f'],['blau','#3b7bff'],['magenta','#ff3dd0']],farbe=v=>FARB[Math.min(4,Math.floor(v/20))];
+ const G=[{n:'Moving Head',k:['Helligkeit','Farbe','Drehung','Neigung'],a:1},{n:'Scheinwerfer',k:['Helligkeit','Farbe'],a:1}];
+ const V=[80,30,50,50,80,50],S={kabel:false,term:false,tick:0};
+ kt.innerHTML=`<div class="gerat"><b>Laptop + Interface</b><svg viewBox="0 0 120 90"><rect x="18" y="10" width="84" height="54" rx="5" fill="#3a3942" stroke="#55535e" stroke-width="3"/><rect x="26" y="18" width="68" height="38" fill="#0d1f2b"/><rect x="32" y="30" width="8" height="20" fill="#7fb4d6"/><rect x="46" y="26" width="8" height="24" fill="#7fb4d6"/><rect x="60" y="34" width="8" height="16" fill="#7fb4d6"/><rect x="74" y="28" width="8" height="22" fill="#7fb4d6"/><path d="M8 66h104l-8 10H16z" fill="#4a4852"/></svg><small>QLC+ schickt die Post</small></div>
+<div class="kab an"><span>DMX</span></div>
+${G.map((g,i)=>`<div class="gerat" id="g${i}"><b>${g.n}</b><svg viewBox="0 0 120 96" id="gs${i}"></svg><div class="disp7"><button type="button" data-g="${i}" data-d="-1" aria-label="${g.n}: Adresse kleiner">−</button><output id="ga${i}" aria-live="polite"></output><button type="button" data-g="${i}" data-d="1" aria-label="${g.n}: Adresse größer">+</button></div><small>${g.k.length} Kanäle: ${g.k.join(', ')}</small><span class="lst" id="gl${i}"></span></div>`+(i===0?`<button type="button" class="kab los" id="d_kab"><span>Kabel<br>stecken</span></button>`:'')).join('')}
+<div class="kab" id="d_kab2"></div>
+<div class="gerat term leer" id="d_term" role="button" tabindex="0" aria-label="Terminator aufstecken"><b>Ende</b><span class="stk" id="d_tst">Terminator<br>aufstecken</span><small id="d_tsm">am Ausgang der letzten Lampe</small></div>`;
+ const rg=document.getElementById('d_regler');rg.innerHTML=V.map((v,i)=>`<label><b>${String(i+1).padStart(3,'0')}</b><input type="range" min="0" max="100" value="${v}" data-r="${i}" aria-label="Regler Adresse ${i+1}"><i id="ri${i}"></i></label>`).join('');
+ const AUF=[['Kabel vom Moving Head zum Scheinwerfer stecken',()=>S.kabel],['Terminator ans Ende stecken',()=>S.term],['Adresse am Scheinwerfer so einstellen, dass er eigene Post bekommt',()=>ok()],['Regler in QLC+ ausprobieren: Farbe, Helligkeit, Drehung',()=>S.probiert]];
+ const bel=i=>{const a=G[i].a;return[a,a+G[i].k.length-1]};
+ function ok(){const[a0,e0]=bel(0),[a1,e1]=bel(1);return e0<=6&&e1<=6&&(e0<a1||e1<a0)}
+ function empf(i){return i===0||S.kabel}
+ function wert(adr){return adr>=1&&adr<=6?V[adr-1]:0}
+ function zeichne(i,fl){const g=G[i],sv=document.getElementById('gs'+i),an=empf(i);let dim=an?wert(g.a):0,c=farbe(an?wert(g.a+1):0)[1];if(fl&&an)dim=Math.random()*100;
+  const op=(dim/100*.85).toFixed(2);
+  if(i===0){const pan=(wert(g.a+2)-50)*1.6*(an?1:0),tl=an?wert(g.a+3):50,len=28+tl*.5;
+   sv.innerHTML=`<rect x="30" y="2" width="60" height="10" fill="#6a6873"/><g transform="rotate(${pan.toFixed(1)} 60 34)"><path d="M54 40L${60-10-len*.35} ${40+len}H${60+10+len*.35}L66 40z" fill="${c}" opacity="${op}"/><path d="M40 12v24h40v-24" fill="none" stroke="#55535e" stroke-width="5"/><rect x="48" y="22" width="24" height="22" rx="6" fill="#3a3942" stroke="#55535e" stroke-width="2"/><circle cx="60" cy="40" r="5" fill="${dim>2?c:'#1b1a21'}"/></g>`}
+  else sv.innerHTML=`<rect x="40" y="2" width="40" height="8" fill="#6a6873"/><path d="M50 36L22 94H98L70 36z" fill="${c}" opacity="${op}"/><rect x="44" y="8" width="32" height="30" rx="6" fill="#3a3942" stroke="#55535e" stroke-width="2"/><circle cx="60" cy="34" r="7" fill="${dim>2?c:'#1b1a21'}"/>`}
+ function status(){const out=[];
+  G.forEach((g,i)=>{const[a,e]=bel(i),l=document.getElementById('gl'+i);let t,c;const j=1-i,[b,f]=bel(j);
+   if(!empf(i)){t='Kein Signal – Kabel davor fehlt';c='aus'}
+   else if(a===b&&empf(j)){t=`Gleiche Adresse wie ${G[j].n} – beide bekommen dieselbe Post`;c='warn'}
+   else if(a<=f&&b<=e&&empf(j)){t=`Überschneidet sich: ${G[j].n} belegt ${b}–${f}`;c='warn'}
+   else if(a>6){t=`Belegt ${a}–${e} – dorthin schickt QLC+ hier nichts`;c='aus'}
+   else{t=`✓ Belegt ${a}–${e}`;c='ok'}
+   l.textContent=t;l.className='lst '+c;document.getElementById('ga'+i).textContent='d'+String(a).padStart(3,'0')});
+  for(let r=1;r<=6;r++){const wer=[];G.forEach((g,i)=>{const k=r-g.a;if(empf(i)&&k>=0&&k<g.k.length)wer.push(`${g.n}: ${g.k[k]}`)});const el=document.getElementById('ri'+(r-1));el.textContent=wer.length?wer.join(' + '):'– keine Lampe';el.className=wer.length>1?'warn':''}
+  const ka=document.getElementById('d_kab');ka.className='kab '+(S.kabel?'an':'los');ka.innerHTML=S.kabel?'<span>DMX</span>':'<span>Kabel<br>stecken</span>';ka.setAttribute('aria-label',S.kabel?'Kabel abziehen':'Kabel stecken');
+  document.getElementById('d_kab2').className='kab'+(S.term?' an':'');
+  const tm=document.getElementById('d_term');tm.className='gerat term'+(S.term?'':' leer');document.getElementById('d_tst').innerHTML=S.term?'120 Ω':'Terminator<br>aufstecken';tm.setAttribute('aria-label',S.term?'Terminator abziehen':'Terminator aufstecken');
+  let aufI=AUF.findIndex(a=>!a[1]());document.getElementById('d_auf').innerHTML=AUF.map((a,i)=>`<li class="${a[1]()?'ok':i===aufI?'jetzt':''}">${a[0]}</li>`).join('');
+  const st=document.getElementById('d_stat');let t,c;
+  if(!S.term&&S.kabel){t='⚠ Kein Terminator am Ende: Das Signal wird zurückgeworfen – die Lampen flackern.';c='warn'}
+  else if(!S.kabel){t='Der Scheinwerfer bleibt dunkel: Ohne Kabel kommt keine Post bei ihm an. DMX läuft von Lampe zu Lampe.';c='warn'}
+  else if(!ok()){t='⚠ Die Adressen passen nicht. Der Moving Head belegt 4 Adressen hintereinander – der Scheinwerfer braucht eine Adresse dahinter.';c='warn'}
+  else{t='✓ Alles richtig: Jede Lampe hat ihre eigenen Adressen und bekommt ihre eigene Post. So wird es beim Aufbau auch gemacht.';c='ok'}
+  if(st.textContent!==t){st.textContent=t;st.className='dmxstat '+c}}
+ function alles(){const fl=!S.term&&S.kabel&&!ruhig;G.forEach((g,i)=>zeichne(i,fl));status()}
+ kt.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){const g=G[+b.dataset.g];g.a=Math.max(1,Math.min(512,g.a+ +b.dataset.d));alles();return}
+  if(e.target.closest('#d_kab')){S.kabel=!S.kabel;alles();return}if(e.target.closest('#d_term')){S.term=!S.term;alles()}});
+ document.getElementById('d_term').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();S.term=!S.term;alles()}});
+ rg.addEventListener('input',e=>{const r=e.target.dataset.r;if(r==null)return;V[+r]=+e.target.value;if(ok()&&S.kabel&&S.term)S.probiert=true;alles()});
+ const iv=setInterval(()=>{if(!document.body.contains(kt)){clearInterval(iv);return}if(!S.term&&S.kabel&&!ruhig)alles()},150);
+ alles();window.__D={S,G,V,ok}}
 const F=[
 {q:'Bei der Probe kommt ein Kanal nicht an. Du überlegst, im Midas das Routing zu ändern. Was tust du?',o:[
  ['Erst fragen: Routing nur nach Absprache oder wenn du dich sicher auskennst.',1,'Genau. Eine falsche Änderung kann den ganzen Saal stumm schalten. Meist ist es etwas Einfaches – „Fehler finden“ hilft.'],
