@@ -374,13 +374,17 @@
   };
 
   /* ---------- Klassen-Code ---------- */
-  // Inhalt: Version (2 Bit) · Rundenlänge 10? (1 Bit) · Startwert (15 Bit) · Bitmaske der Aufgabentypen (nach fester Nummer nr)
-  // Base32 ohne verwechselbare Zeichen (kein 0/O, 1/I), plus Prüfzeichen gegen Tippfehler.
+  // Version 1 (Kern, Build .28): Version 01 (2 Bit) · Rundenlänge 10? (1 Bit) · Startwert (15 Bit) · Bitmaske der Aufgabentypen (nach fester Nummer nr)
+  // Version 2 (Ausbau 2):      Version 10 (2 Bit) · Anzahl − 1 (5 Bit, 1–32) · gestaffelt I→II→III (1 Bit) · Startwert (15 Bit) · Bitmaske
+  // Base32 ohne verwechselbare Zeichen (kein 0/O, 1/I), plus Prüfzeichen gegen Tippfehler. Alte Codes (Version 1) bleiben lesbar
+  // und ergeben dieselben Aufgaben wie vorher (ungestaffelt, 5 oder 10 Aufgaben).
   var ALPH = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
   GW.code = {
     ALPH: ALPH,
     enc: function (o) {
-      var bits = [0, 1, o.n === 10 ? 1 : 0], i;
+      var bits, i;
+      if (o.v === 1) bits = [0, 1, o.n === 10 ? 1 : 0];
+      else { bits = [1, 0]; for (i = 4; i >= 0; i--) bits.push(((o.n - 1) >> i) & 1); bits.push(o.st === false ? 0 : 1); }
       for (i = 14; i >= 0; i--) bits.push((o.seed >> i) & 1);
       var max = Math.max.apply(null, o.nrs.concat([0]));
       for (i = 1; i <= max; i++) bits.push(o.nrs.indexOf(i) >= 0 ? 1 : 0);
@@ -396,25 +400,34 @@
       var body = s.slice(0, -1), sum = 7, bits = [], i;
       for (i = 0; i < body.length; i++) { var v = ALPH.indexOf(body[i]); if (v < 0) return null; sum = (sum * 31 + v * (i + 3)) % 32; for (var b = 4; b >= 0; b--) bits.push((v >> b) & 1); }
       if (ALPH[sum] !== s[s.length - 1]) return null;
-      if (bits[0] !== 0 || bits[1] !== 1) return null;
-      var n = bits[2] ? 10 : 5, seed = 0;
-      for (i = 3; i < 18; i++) seed = seed * 2 + bits[i];
+      var v, n, st, seed = 0, p;
+      if (bits[0] === 0 && bits[1] === 1) { v = 1; n = bits[2] ? 10 : 5; st = false; p = 3; }
+      else if (bits[0] === 1 && bits[1] === 0) { v = 2; n = 0; for (i = 2; i < 7; i++) n = n * 2 + bits[i]; n++; st = !!bits[7]; p = 8; if (n > GW.MAXN) return null; }
+      else return null;
+      for (i = p; i < p + 15; i++) seed = seed * 2 + bits[i];
       var nrs = [];
-      for (i = 18; i < bits.length; i++) if (bits[i]) nrs.push(i - 17);
-      return { n: n, seed: seed, nrs: nrs };
+      for (i = p + 15; i < bits.length; i++) if (bits[i]) nrs.push(i - p - 14);
+      return { v: v, n: n, st: st, seed: seed, nrs: nrs };
     }
   };
+  GW.MAXN = 30;
+  GW.AFB = { I: 1, II: 2, III: 3 };
+  GW.AFB_NAME = { I: 'Reproduzieren', II: 'Zusammenhänge herstellen', III: 'Verallgemeinern und Reflektieren' };
+  GW.K_NAME = { K1: 'Mathematisch argumentieren', K2: 'Probleme mathematisch lösen', K3: 'Mathematisch modellieren', K4: 'Mathematische Darstellungen verwenden', K5: 'Mit symbolischen, formalen und technischen Elementen umgehen', K6: 'Kommunizieren' };
 
   /* ---------- Aufgabentypen registrieren ---------- */
+  // Pflicht je Typ (Ausbau 2): op (Operator), afb ('I'|'II'|'III'), k (Kompetenzen K1–K6), fehler (typische Fehler, für die Lehrkraft)
   GW.typ = function (def) {
     if (GW.typen[def.id]) throw new Error('Typ doppelt: ' + def.id);
     for (var k in GW.typen) if (GW.typen[k].nr === def.nr) throw new Error('Nummer doppelt: ' + def.nr);
+    if (!def.op || !GW.AFB[def.afb] || !def.k || !def.k.length || !def.fehler || !def.fehler.length) throw new Error('Typ ' + def.id + ': op/afb/k/fehler fehlen');
     GW.typen[def.id] = def;
   };
   GW.nachNr = function (nr) { for (var k in GW.typen) if (GW.typen[k].nr === nr) return GW.typen[k]; return null; };
 
-  /* Runde erzeugen: dieselben Aufgaben für denselben Startwert und dieselbe Auswahl (Klassen-Code) */
-  GW.runde = function (ids, n, seed) {
+  /* Runde erzeugen: dieselben Aufgaben für denselben Startwert und dieselbe Auswahl (Klassen-Code).
+     gestaffelt: erst alle Aufgaben mit AFB I, dann II, dann III (innerhalb gemischt). Ungestaffelt = Verhalten von Version 1. */
+  GW.runde = function (ids, n, seed, gestaffelt) {
     ids = ids.slice().sort(function (a, b) { return GW.typen[a].nr - GW.typen[b].nr; });
     var r = GW.rng(seed), folge = [];
     while (folge.length < n) {
@@ -423,6 +436,13 @@
       folge = folge.concat(block);
     }
     folge = folge.slice(0, n);
+    if (gestaffelt) {
+      var stufe = function (id) { return GW.AFB[GW.typen[id].afb]; };
+      folge = folge.map(function (id, i) { return [id, i]; }).sort(function (a, b) { return stufe(a[0]) - stufe(b[0]) || a[1] - b[1]; }).map(function (x) { return x[0]; });
+      for (var j = 1; j < folge.length - 1; j++) if (folge[j] === folge[j - 1]) {   // gleiche Typen nicht direkt hintereinander (innerhalb der Stufe tauschen)
+        for (var m = j + 1; m < folge.length && stufe(folge[m]) === stufe(folge[j]); m++) if (folge[m] !== folge[j]) { var t = folge[j]; folge[j] = folge[m]; folge[m] = t; break; }
+      }
+    }
     var sigs = {}, out = [];
     folge.forEach(function (id, i) {
       var a, v = 0;
@@ -444,5 +464,104 @@
       if ((z.art === 'bruch' || z.art === 'gemischt') && GW.ggt(z.z, z.n) !== 1) return { ok: false, form: true, z: z, tipp: 'Richtiger Wert, aber noch nicht vollständig gekürzt: ' + z.z + ' und ' + z.n + ' haben noch einen gemeinsamen Teiler.' };
     }
     return { ok: ok, z: z };
+  };
+
+  /* ---------- Neue Formate (Ausbau 2): Auswahl, Gleichung ---------- */
+  // Auswahlfeld: { id, art: 'wahl', vor, opt: [{ w: Wert, h: HTML }], klein: true = kurze Knöpfe nebeneinander, beamer: false = am Beamer nicht auflisten }
+  GW.wahl = function (id, vor, opt, x) { var f = { id: id, art: 'wahl', vor: vor, opt: opt }; for (var k in (x || {})) f[k] = x[k]; return f; };
+  GW.buchst = function (i) { return 'ABCDEFGH'[i]; };
+  /* mehrere Auswahlfelder prüfen: soll = { id: Wert }; tipps(falscheIds, w) → Tipp-Text */
+  GW.pruefWahl = function (w, felder, soll, tipps) {
+    var leer = felder.filter(function (f) { return f.art === 'wahl' && !w[f.id]; });
+    if (leer.length) return { ungueltig: true, leer: leer.length === felder.length, tipp: 'Noch nicht alles ausgewählt' + (leer[0].vor ? ': ' + leer[0].vor.replace(/<[^>]+>/g, '') : '') + '.' };
+    var falsch = Object.keys(soll).filter(function (id) { return String(w[id]) !== String(soll[id]); });
+    if (!falsch.length) return { ok: true };
+    return { ok: false, falsch: falsch, tipp: tipps ? tipps(falsch, w) : '' };
+  };
+  /* Gleichung „Term = Term“ lesen → { L, R (Polynome), astL, astR } oder { ungueltig, tipp } */
+  GW.leseGleichung = function (s, vars) {
+    vars = vars || ['x'];
+    var t = GW.norm(s);
+    if (!t) return { ungueltig: true, leer: true, tipp: 'Noch nichts eingegeben.' };
+    var teile = t.split('=');
+    if (teile.length !== 2) return { ungueltig: true, tipp: teile.length < 2 ? 'Eine Gleichung braucht ein „=“: links ein Term, rechts ein Term.' : 'Nur ein „=“ verwenden.' };
+    var l = GW.versuchParse(teile[0], vars), r = GW.versuchParse(teile[1], vars);
+    if (l.fehler) return { ungueltig: true, tipp: 'Links vom „=“: ' + l.fehler + '.' };
+    if (r.fehler) return { ungueltig: true, tipp: 'Rechts vom „=“: ' + r.fehler + '.' };
+    var L = GW.polyOder(l.ast), R = GW.polyOder(r.ast);
+    if (!L || !R) return { ungueltig: true, tipp: 'Nicht durch einen Term mit ' + vars.join(', ') + ' teilen.' };
+    return { L: L, R: R, astL: l.ast, astR: r.ast };
+  };
+  GW.schritte = function (zeilen) { return '<ol class="schritte">' + zeilen.map(function (z) { return '<li><span class="sz">' + z + '</span></li>'; }).join('') + '</ol>'; };
+
+  /* Fehler finden (K1/K6): fertige Lösung mit genau einem Fehler; Schritt und Fehlerart wählen.
+     o = { term, schritte (HTML, mit Fehler), k (Schritt mit Fehler, ab 1), art, arten [{w,h}], richtig (HTML-Zeilen), sig, daten } */
+  GW.fehlerAufgabe = function (o) {
+    var nr = o.schritte.map(function (_, i) { return { w: String(i + 1), h: String(i + 1) }; });
+    var felder = [GW.wahl('s', 'Fehler in Schritt', nr, { klein: true, beamer: false }), GW.wahl('a', 'Art des Fehlers', o.arten)];
+    var artH = o.arten.filter(function (x) { return x.w === o.art; })[0].h, soll = { s: String(o.k), a: o.art };
+    return {
+      frage: 'In dieser Lösung steckt genau ein Fehler. In welchem Schritt – und welcher Fehler ist es?', term: o.term, bild: GW.schritte(o.schritte), felder: felder,
+      tipp: 'Jeden Schritt einzeln mit der Zeile davor vergleichen: Ist er richtig gerechnet?',
+      pruefe: function (w) {
+        return GW.pruefWahl(w, felder, soll, function (f, w) {
+          if (f.indexOf('s') >= 0) return +w.s < o.k ? 'Schritt ' + w.s + ' ist noch richtig. Weiter unten nachrechnen.' : 'Der Fehler passiert schon früher. Von oben Schritt für Schritt nachrechnen.';
+          return 'Der Schritt stimmt – aber die Art des Fehlers nicht. Schritt ' + o.k + ' genau mit der Zeile davor vergleichen.';
+        });
+      },
+      loesung: 'Fehler in Schritt ' + o.k + ': ' + artH, weg: ['So wäre es richtig:'].concat(o.richtig),
+      muster: soll, sig: o.sig, daten: o.daten
+    };
+  };
+
+  /* Entscheiden und begründen (K1): Aussage wahr/falsch + passende Begründung.
+     o = { aussage (HTML), wahr (bool), R (Begründung, die die richtige Entscheidung trägt), G (spricht für das Gegenteil),
+           S (gleiche Entscheidung, Begründung trägt aber nicht), warumS, weg, sig, daten } */
+  GW.entscheidAufgabe = function (r, o) {
+    var ord = r.shuffle(['R', 'G', 'S']), opt = ord.map(function (k, i) { return { w: GW.buchst(i), h: o[k], k: k }; });
+    var richtig = GW.buchst(ord.indexOf('R')), sBuchst = GW.buchst(ord.indexOf('S'));
+    var felder = [GW.wahl('wf', 'Die Aussage ist', [{ w: 'wahr', h: 'wahr' }, { w: 'falsch', h: 'falsch' }], { klein: true, beamer: false }), GW.wahl('b', 'Begründung', opt)];
+    var soll = { wf: o.wahr ? 'wahr' : 'falsch', b: richtig };
+    return {
+      frage: 'Wahr oder falsch? Entscheiden und die passende Begründung wählen.', term: o.aussage, satz: true, felder: felder,
+      tipp: 'An einem Zahlenbeispiel nachprüfen. Die Begründung muss die Entscheidung wirklich tragen.',
+      pruefe: function (w) {
+        return GW.pruefWahl(w, felder, soll, function (f, w) {
+          if (f.indexOf('wf') >= 0) return o.tippWf || 'Die Entscheidung stimmt noch nicht. Mit einem Zahlenbeispiel nachrechnen.';
+          if (w.b === sBuchst) return 'Die Entscheidung stimmt – aber diese Begründung trägt nicht: ' + o.warumS;
+          return 'Die Entscheidung stimmt – aber diese Begründung spricht für das Gegenteil.';
+        });
+      },
+      loesung: 'Die Aussage ist ' + soll.wf + '. ' + o.R, weg: o.weg || [o.R], muster: soll, sig: o.sig, daten: o.daten
+    };
+  };
+
+  /* Zuordnen (K3/K4): links nummerierte Einträge, rechts Karten A, B, … (auch eine zu viel möglich).
+     o = { frage, links [HTML], rechts [{ h: HTML, zu: Index links oder −1 }], tipp, weg, sig, daten, bildKarten: true = Karten sind Bilder } */
+  GW.zuordAufgabe = function (r, o) {
+    var rechts = r.shuffle(o.rechts), opt = rechts.map(function (_, i) { return { w: GW.buchst(i), h: GW.buchst(i) }; }), soll = {};
+    var felder = o.links.map(function (l, i) {
+      var j = rechts.map(function (x) { return x.zu; }).indexOf(i); soll['z' + (i + 1)] = GW.buchst(j);
+      return GW.wahl('z' + (i + 1), '(' + (i + 1) + ') gehört zu', opt, { klein: true, beamer: false });
+    });
+    var bild = '<div class="zuord"><ol class="zl">' + o.links.map(function (l, i) { return '<li><b>(' + (i + 1) + ')</b> ' + l + '</li>'; }).join('') + '</ol>' +
+      '<div class="zr' + (o.bildKarten ? ' bk' : '') + '">' + rechts.map(function (x, i) { return '<div class="zk"><b>' + GW.buchst(i) + '</b>' + x.h + '</div>'; }).join('') + '</div></div>';
+    return {
+      frage: o.frage, term: '', bild: bild, felder: felder, tipp: o.tipp,
+      pruefe: function (w) {
+        var r = GW.pruefWahl(w, felder, soll, function (f) { return (f.length === 1 ? 'Eine Zuordnung stimmt noch nicht: (' + f[0].slice(1) + ').' : f.length + ' Zuordnungen stimmen noch nicht.') + ' ' + o.tipp; });
+        return r;
+      },
+      loesung: o.links.map(function (_, i) { return '(' + (i + 1) + ') → ' + soll['z' + (i + 1)]; }).join(' · '),
+      weg: o.weg, muster: soll, sig: o.sig, daten: o.daten
+    };
+  };
+
+  /* lineare Gleichung in x: Art der Lösungsmenge */
+  GW.linLoesung = function (L, R) {
+    var d = P.add(L, P.neg(R)), a = P.koef(d, 'x1'), b = P.koef(d, '').neg();
+    if (Object.keys(d).some(function (k) { return k !== 'x1' && k !== ''; })) return null;
+    if (a.isZero()) return { art: b.isZero() ? 'alle' : 'leer' };
+    return { art: 'eine', s: b.div(a) };
   };
 })(typeof window !== 'undefined' ? window : globalThis);

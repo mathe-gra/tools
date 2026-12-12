@@ -87,6 +87,7 @@ ol.punkte li.f{background:var(--fehlbg);color:var(--fehl);border-color:var(--feh
 .frage{font-size:19px;font-weight:600;margin-bottom:8px}
 .termgross{font-size:clamp(26px,5vw,38px);margin:6px 0 12px;line-height:1.6;overflow-x:auto}
 #bild svg{width:min(100%,360px);height:auto;display:block;margin:4px 0 10px}
+.termgross.satz{font-size:clamp(20px,3vw,25px);line-height:1.55;font-weight:600;background:#faf8f4;border-left:5px solid var(--c);border-radius:8px;padding:8px 14px}
 .felder{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 4px}
 .feld{display:inline-flex;align-items:center;gap:8px;font-size:22px;max-width:100%}
 .feld input{font:inherit;font-size:22px;width:9.5em;max-width:100%;min-height:50px;padding:4px 10px;border:2px solid #9aa0a8;border-radius:10px;background:#fff;color:var(--text)}
@@ -154,7 +155,7 @@ body.bm{background:#fff}body.bm main{max-width:none;padding:4px 3vw 0}
 .btext{flex:1;min-width:0}
 #bThema{font-size:clamp(16px,1.8vw,26px);color:#333}
 #bFrage{font-size:max(4.4vw,26px);font-weight:700;line-height:1.25;margin:1vh 0}
-#bTerm{font-size:max(5.4vw,34px);line-height:1.5}
+#bTerm{font-size:max(5.4vw,34px);line-height:1.5}#bTerm.satz{font-size:max(3.4vw,26px);font-weight:600}
 #bBild svg{height:min(55vh,60vw);width:auto;max-width:100%;display:block}
 #bLoesung{margin-top:2vh;font-size:max(4.4vw,24px);color:#0a4d22;border-top:3px dashed #0a4d22;padding-top:1vh}
 #bLoesung .bl{font-weight:700}
@@ -205,18 +206,148 @@ noscript div{background:#fff3d6;border:1px solid #c58a1a;border-radius:12px;padd
   ul.lbs{padding-left:4px}ul.typen,ul.plan{padding-left:22px}
   .tk{min-height:46px;font-size:19px}
 }
+/* ===== Ausbau 2 ===== */
+/* Ansicht Schüler / Lehrkraft */
+.kopfz{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:6px 14px}
+.ansicht{margin-top:12px}.ansicht button{min-height:40px;padding:0 12px;font-size:15px}
+body.sus .nurLk{display:none!important}body.lk .nurSus{display:none!important}
+.sus-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.sus-grid .karte{margin-top:0}
+.codek{background:var(--infobg);border-color:#9db4d9}
+.codek p,.selbst p{margin:0 0 10px;color:#3d4350;font-size:15.5px}
+.selbst label{display:flex;flex-direction:column;gap:4px;font-size:15px;font-weight:600;margin-bottom:10px}
+.selbst select{width:100%}
+details#themenBox>summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;font-size:18px;list-style:none}
+details#themenBox>summary::-webkit-details-marker{display:none}
+details#themenBox>summary:before{content:'▸';color:var(--grau);transition:transform .15s}
+details#themenBox[open]>summary:before{transform:rotate(90deg)}
+#themenZahl{font-size:14px;font-weight:400;color:var(--grau)}
+body.lk details#themenBox>summary{pointer-events:none}body.lk details#themenBox>summary:before{display:none}
+/* Filter (Lehrkraft) */
+.filter{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:2px 0 10px;font-size:14px;color:#3d4350}
+.filter .fl{font-weight:700;margin-right:2px}
+.chip{min-height:36px;min-width:40px;padding:0 10px;border:1px solid var(--rand);border-radius:999px;background:#fff;font-size:14px;font-weight:700;color:var(--text)}
+.chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+#filterHin{font-size:13px;color:var(--warn);font-weight:600}
+.afb{font-size:11.5px;font-weight:700;color:#474d59;background:#eceae4;border-radius:6px;padding:1px 6px;white-space:nowrap;margin-left:4px}
+ul.typen li{display:flex;align-items:center;gap:4px}ul.typen li label{flex:1 1 auto}
+.info{flex:0 0 auto;min-width:36px;min-height:36px;border:0;background:none;color:var(--c);font-size:19px;border-radius:50%}
+.info:hover{background:var(--infobg)}
+/* Anzahl frei */
+#nEigen{width:4.2em;min-height:44px;border:0;border-left:1px solid var(--rand);font:inherit;font-weight:700;text-align:center;padding:0 4px;background:#fff;color:var(--text)}
+#nEigen.an{background:var(--c);color:#fff}#nEigen::placeholder{color:#8a919c;font-weight:400;font-size:13px}
+.staffel{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#3d4350;min-height:44px}
+/* Hintergrund-Fenster */
+.dbox.gross{max-width:720px;max-height:88vh;overflow:auto}
+.dkopf{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.dkopf h2{margin:0}
+.dx{min-width:44px;min-height:44px;border:0;background:#eceae4;border-radius:50%;font-size:18px}
+dl.hg{margin:10px 0 0;font-size:15.5px}dl.hg dt{font-weight:700;color:var(--c2);margin-top:10px}dl.hg dd{margin:2px 0 0}
+dl.hg ul{margin:2px 0 0;padding-left:20px}dl.hg a{color:var(--c)}
+.bsp{background:#faf8f4;border:1px dashed var(--rand);border-radius:10px;padding:8px 10px}
+.bspT{font-size:22px;margin:4px 0}.bspB svg{width:min(100%,260px);height:auto}.bspL{margin-top:6px;color:var(--ok)}
+/* neue Antwortformate */
+.stufe{font-size:11.5px;font-weight:700;color:#fff;background:#5a6270;border-radius:999px;padding:1px 8px;margin-left:4px;white-space:nowrap}
+.feld.wahl{display:flex;flex-direction:column;align-items:stretch;gap:6px;width:100%;font-size:17px}
+.feld.wahl .vor{font-size:15px;font-weight:700;color:#3d4350;white-space:normal}
+.feld.wahl .opts{display:flex;flex-direction:column;gap:6px}
+.feld.wahl.klein{flex-direction:row;flex-wrap:wrap;align-items:center;width:auto;margin-right:12px}
+.feld.wahl.klein .opts{flex-direction:row;flex-wrap:wrap}
+.feld.wahl button{display:flex;align-items:flex-start;gap:10px;text-align:left;min-height:46px;padding:10px 12px;border:2px solid #c9c3b6;border-radius:12px;background:#fff;color:var(--text);font-size:16.5px;line-height:1.35}
+.feld.wahl.klein button{min-width:52px;justify-content:center;text-align:center;font-weight:700;font-size:18px;padding:8px 12px}
+.feld.wahl button[aria-checked=true]{border-color:var(--c);background:var(--infobg);box-shadow:inset 0 0 0 1px var(--c)}
+.feld.wahl button[aria-checked=true]:after{content:'●';margin-left:auto;color:var(--c);font-size:13px;padding-left:6px}
+.feld.wahl.klein button[aria-checked=true]:after{content:none}.feld.wahl.klein button[aria-checked=true]{background:var(--c);color:#fff}
+.ob{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#eceae4;font-size:14px}
+.feld.wahl.falsch button[aria-checked=true]{border-color:var(--fehl);background:var(--fehlbg)}
+.feld.wahl.richtig button[aria-checked=true]{border-color:var(--ok);background:var(--okbg);color:var(--text)}
+.feld.wahl button:disabled{cursor:default;opacity:1}
+.felder.mitWahl{gap:12px 18px}
+ol.schritte{margin:4px 0 10px;padding-left:0;list-style:none;counter-reset:s;font-size:20px;line-height:1.7}
+ol.schritte li{counter-increment:s;display:flex;gap:10px;align-items:baseline;padding:2px 0;border-bottom:1px solid #f0ece4;overflow-x:auto}
+ol.schritte .sz{flex:1 1 auto;min-width:0}
+ol.schritte li:before{content:counter(s);flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#eceae4;font:700 14px/1 'Atkinson Hyperlegible',sans-serif;color:#3d4350;transform:translateY(-2px)}
+.op{margin-left:14px;color:var(--grau);font-size:.85em;white-space:nowrap}
+.zuord{display:flex;flex-wrap:wrap;gap:12px 24px;margin:4px 0 10px}
+ol.zl{list-style:none;margin:0;padding:0;flex:1 1 300px;font-size:19px;line-height:1.5}ol.zl li{padding:4px 0}
+.zr{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 300px;align-content:flex-start}
+.zk{display:flex;align-items:center;gap:10px;border:1px solid var(--rand);border-radius:12px;padding:6px 12px;background:#faf8f4;font-size:20px;min-height:46px}
+.zk>b{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--c2);color:#fff;font-size:15px;flex:0 0 auto}
+.zr.bk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.zr.bk .zk{flex-direction:column;align-items:flex-start;padding:6px}
+.zr.bk svg{width:100%;height:auto;display:block}
+/* Schmierblatt */
+details.schmier{margin-top:14px;border-top:1px solid #ece7dd;padding-top:4px}
+details.schmier>summary{min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;cursor:pointer;color:var(--c);font-weight:600}
+details.schmier>summary small{color:var(--grau);font-weight:400}
+.sbw{position:relative}
+#sbC{display:block;width:100%;height:260px;background:#fff;border:1px solid var(--rand);border-radius:12px;touch-action:none;
+  background-image:radial-gradient(circle,#cfc8ba 1px,transparent 1.2px);background-size:20px 20px;cursor:crosshair}
+.sbk{display:flex;gap:8px;margin-top:6px}.sbk button{min-height:40px}
+.sbk button[aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--c)}
+/* Auswertung */
+.afbz{display:grid;grid-template-columns:minmax(120px,220px) 1fr auto;gap:10px;align-items:center;margin:6px 0;font-size:15.5px}
+.balken{display:inline-block;height:12px;background:#eceae4;border-radius:6px;overflow:hidden;width:100%;min-width:60px;vertical-align:middle}
+.balken>span{display:block;height:100%;background:var(--ok)}
+.afbw{font-weight:700;white-space:nowrap}
+#endeFazit{font-size:17.5px;font-weight:600;background:#fff;border-left:5px solid var(--c);border-radius:8px;padding:10px 14px;margin:12px 0}
+#endeLuecken h2{margin:18px 0 8px}
+.luecke{background:#fff;border:1px solid var(--rand);border-radius:14px;padding:10px 14px;margin-bottom:10px}
+.luecke h3{margin:0 0 4px;font-size:17px}.luecke h3 small{font-weight:400;color:var(--grau);font-size:13.5px}
+.luecke p{margin:4px 0;font-size:15.5px}.luecke a{color:var(--c);display:inline-block;min-height:32px;padding-top:4px}
+.extern{font-size:13px;color:var(--grau)}
+details.alle{margin-top:10px}details.alle>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--c);font-weight:600}
+.vertiefen{background:var(--infobg);border:1px solid #9db4d9;border-radius:14px;padding:10px 14px;margin-top:14px}
+.vertiefen p{margin:0 0 8px;font-weight:700;font-size:17px}
+.abgabe{background:#fff;border:2px solid var(--c);border-radius:14px;padding:10px 14px;margin-top:14px}
+.abgabe p{margin:0 0 8px;font-size:15.5px}
+/* Ticket */
+.twege{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:10px}
+.tweg{background:#fff;border:1px solid var(--rand);border-radius:16px;padding:12px 16px}
+.tweg h2{margin:0 0 6px}.tweg p{margin:6px 0;font-size:15.5px;color:#3d4350}
+#tQr svg{display:block;width:min(100%,300px);height:auto;margin:6px auto;border:1px solid var(--rand)}
+#tKenn{font:600 14px ui-monospace,Menlo,monospace;word-break:break-all;color:var(--grau)}
+a.knopf{display:inline-flex;align-items:center;text-decoration:none}
+/* Tickets (Lehrkraft) */
+.tleiste{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+label.knopf{display:inline-flex;align-items:center;cursor:pointer}
+#tText{width:100%;min-height:90px;font:14px ui-monospace,Menlo,monospace;border:1px solid var(--rand);border-radius:10px;padding:8px}
+#tMeld{font-weight:700;color:var(--ok);min-height:1.4em}
+.leer{color:var(--grau)}.tkopf{font-size:16px}.thin{background:var(--warnbg);border-radius:10px;padding:8px 12px}
+table.ttab td:nth-child(2),table.ttab th:nth-child(2){text-align:left}table.ttab td:nth-child(3){white-space:nowrap}table.ttab .balken{width:90px}table.ttab tr.schwach td:first-child{box-shadow:inset 4px 0 0 var(--fehl)}
+/* Beamer: Auswahl-Antworten */
+.bopt{margin-top:1.5vh;font-size:max(2.2vw,18px)}.bol{font-weight:700;color:#333}.bopt ol{list-style:none;margin:.5vh 0 0;padding:0}.bopt li{margin:.6vh 0}
+.bopt li{display:flex;gap:.6em}.bopt li b{flex:0 0 1.2em}
+#sBeamer ol.schritte{font-size:max(3vw,22px)}#sBeamer ol.zl{font-size:max(2.6vw,20px)}#sBeamer .zk{font-size:max(2.4vw,20px)}#sBeamer .zr.bk{grid-template-columns:repeat(4,1fr)}
+/* Beamer kompakt: Aufgaben mit Schritten, Karten oder Antwortlisten passen auf einen Bildschirm */
+#bAufg.kompakt #bFrage{font-size:max(2.5vw,20px);margin:.5vh 0}
+#bAufg.kompakt #bTerm{font-size:max(3vw,24px);line-height:1.3}#bAufg.kompakt #bTerm.satz{font-size:max(2.9vw,24px)}
+#bAufg.kompakt ol.schritte{font-size:max(2.2vw,19px);line-height:1.4}#bAufg.kompakt ol.schritte li{padding:0}
+#bAufg.kompakt .bopt{font-size:max(1.8vw,17px)}
+#bAufg.kompakt .zr.bk svg{width:100%;height:auto;max-height:36vh}#sBeamer .zr.bk{flex:2 1 600px}
+@media(min-width:1000px){#bAufg.mitOpt .btext{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:3vw;align-items:start}
+  #bAufg.mitOpt #bFrage,#bAufg.mitOpt #bTerm,#bAufg.mitOpt #bLoesung{grid-column:1/-1}#bAufg.mitOpt #bBild{grid-column:1}#bAufg.mitOpt #bOpt{grid-column:2;margin-top:0}}
+@media(max-width:520px){.afbz{grid-template-columns:1fr auto}.afbz .balken{grid-column:1/-1;grid-row:2}ol.schritte{font-size:18px}.feld.wahl button{font-size:15.5px}}
+@media print{.schmier{display:none!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.leiste,.tastatur,.knoepfe,#mgbar{display:none!important}}
 </style>
-<meta name="build" content="2026-12-12.37"><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Grundwissen-Trainer · Mathe"><meta property="og:description" content="Grundwissen von Jgst. 5 bis 13 wiederholen: Themen wählen, neue Aufgaben, sofortige Rückmeldung."><meta property="og:image" content="https://mathe-gra.github.io/tools/logo/og-m.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><link rel="apple-touch-icon" href="../logo/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../logo/favicon-32.png"></head>
-<body>
+<meta name="build" content="2026-12-12.41"><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Grundwissen-Trainer · Mathe"><meta property="og:description" content="Grundwissen von Jgst. 5 bis 13 wiederholen: Themen wählen, neue Aufgaben, sofortige Rückmeldung."><meta property="og:image" content="https://mathe-gra.github.io/tools/logo/og-m.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><link rel="apple-touch-icon" href="../logo/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../logo/favicon-32.png"></head>
+<body class="sus">
 <noscript><div><b>Hinweis:</b> Der Grundwissen-Trainer braucht JavaScript. Bitte im Browser (z. B. Safari) öffnen – nicht in einer Dateivorschau.</div></noscript><div id="mgbar" role="navigation" aria-label="Übersicht und Teilen"><a class="mgb mgf" href="../#fm" aria-label="Zur Übersicht Mathematik" title="Zur Übersicht Mathematik"><img src="../logo/fach-m.svg" alt="">Mathematik</a><button type="button" class="sh mgb" data-u="https://mathe-gra.github.io/tools/k/gw/" data-q="../k/gw/qr.svg" data-t="Grundwissen-Trainer" aria-label="Grundwissen-Trainer teilen" title="Teilen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Teilen</button></div><style>#mgbar{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:none;margin:0;padding:6px max(2vw,10px) 0;box-sizing:border-box;position:relative;z-index:5;color:inherit}.mgb{display:inline-flex!important;align-items:center;justify-content:center;width:34px;height:34px;min-height:34px;padding:0!important;font-size:0!important;line-height:0!important;color:inherit!important;background:rgba(127,127,127,.16)!important;border:0!important;border-radius:50%!important;text-decoration:none!important;cursor:pointer;margin:0!important;box-shadow:none!important;opacity:.85}.mgb:hover,.mgb:focus-visible{opacity:1;background:rgba(127,127,127,.28)!important}.mgb:focus-visible{outline:2px solid currentColor;outline-offset:2px}.mgb svg{width:18px!important;height:18px!important}.mgf{background:none!important;opacity:1}.mgf img{width:34px;height:34px;display:block}.mgf:hover,.mgf:focus-visible{background:none!important;filter:brightness(1.12)}@media print{#mgbar{display:none!important}}</style>
 <main>
 <!-- Auswahl -->
 <section id="sAuswahl">
-  <h1>Grundwissen-Trainer <small>Mathematik · Gymnasium Bayern (LehrplanPLUS) · Jahrgangsstufen 5 bis 13</small></h1>
+  <div class="kopfz"><h1>Grundwissen-Trainer <small>Mathematik · Gymnasium Bayern (LehrplanPLUS) · Jahrgangsstufen 5 bis 13</small></h1>
+    <div class="seg ansicht" role="group" aria-label="Ansicht"><span>Ansicht</span><button type="button" id="ansSus" aria-pressed="true">Schüler</button><button type="button" id="ansLk" aria-pressed="false">Lehrkraft</button></div></div>
   <p class="intro">Themen wählen, eine Runde mit immer neuen Aufgaben rechnen und sofort Rückmeldung bekommen – mit Tipp und zweitem Versuch.</p>
-  <div class="karte">
+  <div class="sus-grid nurSus">
+    <div class="karte codek"><h2>Mit der Klasse</h2><p>Code vom Beamer eingeben – dann kommen dieselben Aufgaben wie vorne.</p><button type="button" class="primaer" id="codeEinSus">Klassen-Code eingeben</button></div>
+    <div class="karte selbst"><h2>Selbst üben</h2>
+      <label>Grundwissen bis Jahrgangsstufe <select id="susJg"><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option></select></label>
+      <label>bis einschließlich <select id="susKap" aria-label="bis einschließlich Kapitel bzw. Lernbereich"></select></label>
+    </div>
+  </div>
+  <div class="karte nurLk">
     <h2>Jahrgangsstufen</h2>
     <div class="bereich">
       <label for="von">von</label><input type="range" id="von" min="5" max="13" step="1" value="5"><output id="vonOut" for="von">5</output>
@@ -224,27 +355,35 @@ noscript div{background:#fff3d6;border:1px solid #c58a1a;border-radius:12px;padd
       <div class="skala" aria-hidden="true"><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span></div>
     </div>
   </div>
-  <div class="karte">
-    <h2>Themen</h2>
+  <details class="karte" id="themenBox"><summary><span class="nurSus">Themen einzeln wählen</span><span class="nurLk">Themen</span> <span id="themenZahl"></span></summary>
+    <div class="filter nurLk" id="filter" role="group" aria-label="Filter"><span class="fl">Filter</span>
+      <button type="button" class="chip" data-afb="I" aria-pressed="true" title="Anforderungsbereich I: Reproduzieren">AFB I</button><button type="button" class="chip" data-afb="II" aria-pressed="true" title="Anforderungsbereich II: Zusammenhänge herstellen">AFB II</button><button type="button" class="chip" data-afb="III" aria-pressed="true" title="Anforderungsbereich III: Verallgemeinern und Reflektieren">AFB III</button>
+      <span class="fl" style="margin-left:8px">Kompetenz</span>
+      <button type="button" class="chip" data-k="K1" aria-pressed="false" title="K1 Mathematisch argumentieren">K1</button><button type="button" class="chip" data-k="K2" aria-pressed="false" title="K2 Probleme mathematisch lösen">K2</button><button type="button" class="chip" data-k="K3" aria-pressed="false" title="K3 Mathematisch modellieren">K3</button><button type="button" class="chip" data-k="K4" aria-pressed="false" title="K4 Mathematische Darstellungen verwenden">K4</button><button type="button" class="chip" data-k="K5" aria-pressed="false" title="K5 Mit symbolischen, formalen und technischen Elementen umgehen">K5</button><button type="button" class="chip" data-k="K6" aria-pressed="false" title="K6 Kommunizieren">K6</button>
+      <button type="button" class="knopf" id="filterAus">Filter aus</button><span id="filterHin" hidden>Filter aktiv – nur passende Aufgabentypen werden geübt.</span></div>
     <div class="schnell">
       <button type="button" class="knopf" id="alle">Alle</button>
       <button type="button" class="knopf" id="keine">Keine</button>
-      <label><span id="bisKapL">Alles bis einschließlich</span> <select id="bisKap" aria-label="Alles bis einschließlich Kapitel bzw. Lernbereich"></select></label>
+      <label class="nurLk"><span id="bisKapL">Alles bis einschließlich</span> <select id="bisKap" aria-label="Alles bis einschließlich Kapitel bzw. Lernbereich"></select></label>
     </div>
     <div id="baum"></div>
-  </div>
+  </details>
   <div class="leiste">
     <span id="anzahl" aria-live="polite"></span>
-    <div class="seg" id="rundenl" role="group" aria-label="Aufgaben pro Runde"><span>Aufgaben</span><button type="button" data-n="5" aria-pressed="true">5</button><button type="button" data-n="10" aria-pressed="false">10</button></div>
+    <div class="seg" id="rundenl" role="group" aria-label="Aufgaben pro Runde"><span>Aufgaben</span><button type="button" data-n="5" aria-pressed="true">5</button><button type="button" data-n="10" aria-pressed="false">10</button><input id="nEigen" type="number" min="1" max="30" step="1" inputmode="numeric" placeholder="1–30" aria-label="eigene Anzahl Aufgaben (1 bis 30)"></div>
+    <label class="staffel nurLk" title="erst Reproduzieren (AFB I), dann Zusammenhänge (II), dann Verallgemeinern (III)"><input type="checkbox" id="staffel" checked> gestaffelt I → II → III</label>
     <button type="button" class="primaer" id="los">Üben ▸</button>
-    <button type="button" class="knopf" id="beamer" title="Große Darstellung für die ganze Klasse, mit Klassen-Code">Beamer</button>
-    <button type="button" class="knopf" id="codeEin">Klassen-Code eingeben</button>
+    <button type="button" class="knopf nurLk" id="beamer" title="Große Darstellung für die ganze Klasse, mit Klassen-Code">Beamer</button>
+    <button type="button" class="knopf nurLk" id="codeEin">Klassen-Code eingeben</button>
+    <button type="button" class="knopf nurLk" id="tickets" title="Ergebnisse der Klasse ansehen: Tickets einlesen">Tickets</button>
   </div>
   <details class="mehr"><summary>Link, Fortschritt, Hinweise</summary>
     <button type="button" class="knopf" id="linkKopieren">Link zu dieser Auswahl kopieren</button><button type="button" class="knopf" id="reset">Fortschritt zurücksetzen</button>
     <input id="linkText" readonly hidden aria-label="Link zu dieser Auswahl">
     <p>Der Fortschritt (wie viele Aufgaben je Thema beim ersten Versuch richtig waren) und die letzte Auswahl bleiben nur auf diesem Gerät – ohne Namen, nichts wird gesendet.</p>
-    <p><b>Beamer und Klassen-Code:</b> Am Beamer „Beamer“ wählen – dort erscheint ein Code. Wer ihn am iPad unter „Klassen-Code eingeben“ eintippt, bekommt genau dieselben Aufgaben in derselben Reihenfolge. Dafür wird nichts übertragen: Der Code enthält nur Themen, Anzahl und einen Startwert für den Zufall.</p>
+    <p><b>Beamer und Klassen-Code:</b> Am Beamer „Beamer“ wählen (Ansicht „Lehrkraft“) – dort erscheint ein Code. Wer ihn am iPad unter „Klassen-Code eingeben“ eintippt, bekommt genau dieselben Aufgaben in derselben Reihenfolge. Dafür wird nichts übertragen: Der Code enthält nur Themen, Anzahl und einen Startwert für den Zufall.</p>
+    <p><b>Abgeben (Ticket):</b> Nach einer Klassen-Code-Runde erzeugt „Abgeben“ ein Ticket ohne Namen – nur Klassen-Code und je Aufgabe richtig/falsch. Es geht als QR-Code (Scan an der Tür mit der Kamera-App) oder als Datei (AirDrop, IServ) an die Lehrkraft. Eingelesene Tickets bleiben nur auf dem Gerät der Lehrkraft und werden nach 12 Stunden gelöscht.</p>
+    <p><b>Aufgabenarten:</b> Neben Grundaufgaben (Anforderungsbereich I) gibt es Aufgaben zum Verstehen und Begründen (Fehler finden, Entscheiden und begründen, Zuordnen; AFB II) und Umkehraufgaben (AFB III). Runden beginnen mit den Grundaufgaben.</p>
     <p>Grau = noch nicht gebaut, kommt nach und nach dazu.</p>
   </details>
 </section>
@@ -269,6 +408,10 @@ noscript div{background:#fff3d6;border:1px solid #c58a1a;border-radius:12px;padd
     </div>
     <div class="rueck" id="rueck" aria-live="polite"></div>
     <div class="weg" id="weg" hidden></div>
+    <details class="schmier" id="schmier"><summary>✎ Schmierblatt <small>zum Rechnen mit Stift oder Finger – wird nicht ausgewertet und nicht gespeichert</small></summary>
+      <div class="sbw"><canvas id="sbC" aria-label="Schmierblatt zum Zeichnen"></canvas>
+        <div class="sbk"><button type="button" class="knopf" id="sbStift" aria-pressed="true">✎ Stift</button><button type="button" class="knopf" id="sbRadier" aria-pressed="false">Radierer</button><button type="button" class="knopf" id="sbLeer">Leeren</button></div></div>
+    </details>
   </div>
 </section>
 
@@ -276,27 +419,63 @@ noscript div{background:#fff3d6;border:1px solid #c58a1a;border-radius:12px;padd
 <section id="sEnde" hidden>
   <h1>Auswertung</h1>
   <p class="intro" id="endeKopf"></p>
-  <table class="ende" id="endeTab"></table>
+  <div id="endeAfb"></div>
+  <p id="endeFazit"></p>
+  <div class="abgabe" id="abgabe" hidden><p><b>Klassen-Runde:</b> Das Ergebnis ohne Namen an die Lehrkraft geben.</p><button type="button" class="primaer" id="abgeben">Abgeben (Ticket) ▸</button></div>
+  <div id="endeLuecken"></div>
+  <div class="vertiefen" id="vertiefen" hidden><p>Soll das noch vertieft werden?</p><button type="button" class="primaer" id="gezielt">Ja, üben ▸</button></div>
+  <details class="alle"><summary>Alle Ergebnisse dieser Runde</summary><table class="ende" id="endeTab"></table></details>
   <div class="knoepfe" style="margin-top:14px">
-    <button type="button" class="primaer" id="gezielt">Gezielt üben ▸</button>
     <button type="button" class="knopf" id="nochmal">Neue Runde</button>
     <button type="button" class="knopf" id="zurAuswahl">Zur Auswahl</button>
   </div>
+</section>
+
+<!-- Ticket abgeben (Schüler) -->
+<section id="sTicket" hidden>
+  <h1>Ergebnis abgeben</h1>
+  <p class="intro">Ohne Namen – das Ticket enthält nur den Klassen-Code und je Aufgabe richtig oder falsch.</p>
+  <div class="twege">
+    <div class="tweg"><h2>An der Tür zeigen</h2><div id="tQr"></div><p>Die Lehrkraft scannt den Code mit der Kamera.</p></div>
+    <div class="tweg"><h2>Als Datei senden</h2>
+      <div class="knoepfe"><button type="button" class="primaer" id="tTeilen">Teilen … (AirDrop)</button><a class="knopf" id="tLaden" href="#" download>Datei sichern</a></div>
+      <p>Für IServ: „Datei sichern“, dann in der IServ-Aufgabe hochladen.</p><p id="tMeldung" role="status"></p></div>
+  </div>
+  <p id="tKenn"></p>
+  <div class="knoepfe"><button type="button" class="knopf" id="tZurueck">‹ Zurück zur Auswertung</button></div>
+</section>
+
+<!-- Tickets einlesen (Lehrkraft) -->
+<section id="sTickets" hidden>
+  <h1>Tickets der Klasse</h1>
+  <p class="intro">Tickets enthalten nur Klassen-Code und Ergebnisse, keine Namen. Sie bleiben nur auf diesem Gerät und werden nach 12 Stunden gelöscht.</p>
+  <div class="tleiste">
+    <label class="knopf">Dateien wählen … (auch IServ-ZIP)<input type="file" id="tDateien" multiple accept=".txt,.zip,text/plain,application/zip" hidden></label>
+    <button type="button" class="knopf" id="tEinf">Text einfügen</button>
+    <button type="button" class="knopf" id="tLeeren">Liste leeren</button>
+    <button type="button" class="knopf" id="tZurAuswahl">‹ Auswahl</button>
+  </div>
+  <div id="tTextBox" hidden><textarea id="tText" placeholder="Tickets hier einfügen (z. B. aus AirDrop-Notizen oder einer Mail) – eines oder viele"></textarea><button type="button" class="knopf" id="tTextOk">Übernehmen</button></div>
+  <p id="tMeld" role="status"></p>
+  <label id="tCodeL" hidden>Runde <select id="tCode"></select></label>
+  <div id="tUeber"></div>
+  <div class="knoepfe"><button type="button" class="knopf" id="tKopieren" hidden>Als Text kopieren</button></div>
 </section>
 
 <!-- Beamer -->
 <section id="sBeamer" class="beamer" hidden>
   <div class="bkopf"><span id="bPos"></span><span id="bThema"></span><span class="sp"></span><span id="bCodeKlein" class="code"></span>
     <label>Timer <select id="bZeit"><option value="0">aus</option><option value="30">30 s</option><option value="60">1 min</option><option value="90">1:30 min</option><option value="120">2 min</option></select></label>
-    <button type="button" class="knopf" id="bVoll">Vollbild</button><button type="button" class="knopf" id="bEnde">Beenden</button></div>
+    <button type="button" class="knopf" id="bVoll">Vollbild</button><button type="button" class="knopf" id="bTickets" title="Runde beenden und die Tickets dieser Runde ansehen">Tickets</button><button type="button" class="knopf" id="bEnde">Beenden</button></div>
   <div class="bintro" id="bIntro">
     <p>Klassen-Code für die iPads:</p>
     <div id="bCode"></div>
     <p>Grundwissen-Trainer öffnen → <b>„Klassen-Code eingeben“</b><br>→ dieselben Aufgaben in derselben Reihenfolge</p>
+    <p class="bhin">Am Ende <b>„Abgeben“</b>: Ticket an der Tür zeigen oder per AirDrop/IServ senden.</p>
   </div>
   <div id="bAufg" hidden>
     <div class="bhaupt">
-      <div class="btext"><div id="bFrage"></div><div id="bTerm"></div><div id="bBild"></div><div id="bLoesung" hidden></div></div>
+      <div class="btext"><div id="bFrage"></div><div id="bTerm"></div><div id="bBild"></div><div id="bOpt" hidden></div><div id="bLoesung" hidden></div></div>
       <div class="btimer" id="bTimer" hidden><div id="bTimerZ" aria-live="off"></div></div>
     </div>
   </div>
@@ -314,9 +493,16 @@ noscript div{background:#fff3d6;border:1px solid #c58a1a;border-radius:12px;padd
   </div>
 </div>
 
+<div class="dialog" id="dInfo" hidden role="dialog" aria-modal="true" aria-labelledby="dInfoT">
+  <div class="dbox gross"><div class="dkopf"><h2 id="dInfoT"></h2><button type="button" class="dx" id="dInfoX" aria-label="Schließen">✕</button></div><div id="dInfoB"></div></div>
+</div>
+
 <script src="gw/kern.js"></script>
+<script src="gw/qr.js"></script>
 <script src="gw/katalog.js"></script>
 <script src="gw/kapitel.js"></script>
+<script src="gw/heft.js"></script>
+<script src="gw/hintergrund.js"></script>
 <script src="gw/typen/bruch.js"></script>
 <script src="gw/typen/prozent.js"></script>
 <script src="gw/typen/terme.js"></script>

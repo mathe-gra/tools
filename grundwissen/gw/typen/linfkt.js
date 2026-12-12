@@ -34,7 +34,7 @@
       muster: { m: m.toString(), t: t.toString() }, sig: 'f1|' + m + '|' + t + '|' + p.tausch, daten: p
     };
   }
-  GW.typ({ id: 'f1', nr: 16, titel: 'm und t aus der Gleichung ablesen', jg: 8, lb: '2', thema: 'Lineare Funktionen', make: f1,
+  GW.typ({ id: 'f1', op: 'ablesen', afb: 'I', k: ['K4', 'K5'], fehler: ['m und t vertauscht', 'Vorzeichen von m nicht mitgenommen'], nr: 16, titel: 'm und t aus der Gleichung ablesen', jg: 8, lb: '2', thema: 'Lineare Funktionen', make: f1,
     gen: function (r) {
       var m = r.chance(0.1) ? Q(0) : r.chance(0.6) ? Q(r.intNZ(-6, 6)) : r.pick(MS), t = r.chance(0.12) ? Q(0) : Q(r.intNZ(-9, 9));
       if (m.isZero() && t.isZero()) t = Q(3);
@@ -59,7 +59,7 @@
       muster: { a: m.toString() }, sig: 'f2|' + [p.x1, p.y1, p.x2, p.y2].join(','), daten: p
     };
   }
-  GW.typ({ id: 'f2', nr: 17, titel: 'Steigung aus zwei Punkten', jg: 8, lb: '2', thema: 'Lineare Funktionen', make: f2,
+  GW.typ({ id: 'f2', op: 'berechnen', afb: 'I', k: ['K5'], fehler: ['Kehrwert (Δx : Δy)', 'Punkte in Zähler und Nenner in verschiedener Reihenfolge'], nr: 17, titel: 'Steigung aus zwei Punkten', jg: 8, lb: '2', thema: 'Lineare Funktionen', make: f2,
     gen: function (r) {
       var p; do { p = { x1: r.int(-6, 6), y1: r.int(-6, 6), x2: r.int(-6, 6), y2: r.int(-6, 6) }; } while (p.x1 === p.x2 || p.y1 === p.y2 || Math.abs(p.x2 - p.x1) === Math.abs(p.y2 - p.y1) && r.chance(0.6));
       return f2(p);
@@ -90,7 +90,7 @@
       muster: { a: m.toString() + '*x+(' + t.toString() + ')' }, sig: 'f3|' + [p.x1, p.y1, p.x2, p.y2].join(','), daten: p
     };
   }
-  GW.typ({ id: 'f3', nr: 18, titel: 'Geradengleichung durch zwei Punkte', jg: 8, lb: '2', thema: 'Lineare Funktionen', make: f3,
+  GW.typ({ id: 'f3', op: 'aufstellen', afb: 'II', k: ['K5'], fehler: ['t nicht durch Einsetzen eines Punkts bestimmt', 'Steigung als Kehrwert'], nr: 18, titel: 'Geradengleichung durch zwei Punkte', jg: 8, lb: '2', thema: 'Lineare Funktionen', make: f3,
     gen: function (r) {
       for (;;) {
         var m = r.chance(0.5) ? Q(r.intNZ(-4, 4)) : r.pick(MS), t = Q(r.int(-6, 6));
@@ -123,7 +123,7 @@
       muster: { a: x0.toString() }, sig: 'f4|' + m + '|' + t, daten: p
     };
   }
-  GW.typ({ id: 'f4', nr: 19, titel: 'Nullstelle berechnen', jg: 8, lb: '2', thema: 'Lineare Funktionen', make: f4,
+  GW.typ({ id: 'f4', op: 'berechnen', afb: 'I', k: ['K5'], fehler: ['Vorzeichenfehler beim Auflösen', 't als Nullstelle angegeben'], nr: 19, titel: 'Nullstelle berechnen', jg: 8, lb: '2', thema: 'Lineare Funktionen', make: f4,
     gen: function (r) {
       for (;;) {
         var m = r.chance(0.6) ? Q(r.intNZ(-6, 6)) : r.pick(MS), t = Q(r.intNZ(-12, 12)), x0 = t.neg().div(m);
@@ -180,7 +180,7 @@
       muster: { m: m.toString(), t: t.toString() }, sig: 'f5|' + m + '|' + t, daten: p
     };
   }
-  GW.typ({ id: 'f5', nr: 20, titel: 'm und t am Graphen ablesen', jg: 8, lb: '2', thema: 'Lineare Funktionen', make: f5,
+  GW.typ({ id: 'f5', op: 'ablesen', afb: 'I', k: ['K4'], fehler: ['Vorzeichen von m bei fallender Gerade', 'm als Kehrwert abgelesen', 'm und t vertauscht'], nr: 20, titel: 'm und t am Graphen ablesen', jg: 8, lb: '2', thema: 'Lineare Funktionen', make: f5,
     gen: function (r) {
       for (;;) {
         var m = r.chance(0.5) ? Q(r.intNZ(-3, 3)) : r.pick(MS.filter(function (q) { return q.d <= 3; })), t = Q(r.int(-4, 4));
@@ -188,4 +188,103 @@
         return f5({ m: m, t: t });
       }
     } });
+
+  /* ===== Ausbau 2: AFB II/III ===== */
+  /* fz – Zuordnen: Gleichung ↔ Graph (3 Gleichungen, 4 Graphen) */
+  function fz(p) {
+    var L = p.g.map(function (x) { return { m: Q(x[0], x[1]), t: Q(x[2]) }; });
+    return GW.zuordAufgabe(GW.rng(p.mix), { frage: 'Jeder Gleichung den passenden Graphen zuordnen (ein Graph bleibt übrig):',
+      links: L.slice(0, 3).map(function (g) { return gl(g.m, g.t); }),
+      rechts: L.map(function (g, i) { return { h: svg(g.m, g.t, false), zu: i < 3 ? i : -1 }; }), bildKarten: true,
+      tipp: 'Zuerst t vergleichen (Schnitt mit der y-Achse), dann m: steigt oder fällt die Gerade, wie steil?',
+      weg: L.slice(0, 3).map(function (g, i) { return '(' + (i + 1) + ') ' + gl(g.m, g.t) + ': schneidet die y-Achse bei ' + GW.q(g.t) + ', ' + (g.m.isZero() ? 'waagrecht' : g.m.n > 0 ? 'steigt' : 'fällt') + ' mit m = ' + GW.q(g.m); }),
+      sig: 'fz|' + JSON.stringify(p.g), daten: p });
+  }
+  GW.typ({ id: 'fz', op: 'zuordnen', afb: 'II', k: ['K4'], fehler: ['Nur t oder nur m verglichen', 'Vorzeichen von m (steigt/fällt) verwechselt'],
+    nr: 32, titel: 'Zuordnen: Gleichung und Graph', jg: 8, lb: '2', thema: 'Lineare Funktionen', make: fz,
+    gen: function (r) {
+      for (;;) {
+        var m0 = r.pick([[1, 1], [2, 1], [1, 2], [3, 1], [2, 3], [1, 3]]), t0 = r.intNZ(-3, 3), t1 = r.int(-3, 3);
+        var g = [[m0[0], m0[1], t0], [-m0[0], m0[1], t0], [m0[0], m0[1], t1], r.chance(0.5) ? [-m0[0], m0[1], t1] : [m0[0] * (m0[1] === 1 ? 2 : 1), m0[1] === 1 ? 1 : m0[1] / GW.ggt(m0[1], 2) , t0]];
+        if (t0 === t1) continue;
+        var sigs = g.map(function (x) { return Q(x[0], x[1]) + '|' + x[2]; });
+        if (sigs.some(function (s, i) { return sigs.indexOf(s) !== i; })) continue;
+        return fz({ g: r.shuffle(g.slice(0, 3)).concat([g[3]]), mix: r.int(0, 1e9) });
+      }
+    } });
+
+  /* fe – Entscheiden und begründen: lineare Funktionen */
+  function fe(p) {
+    var m = Q(p.m[0], p.m[1]), t = Q(p.t), o = { sig: 'fe|' + JSON.stringify(p), daten: p }, G0 = gl(m, t);
+    if (p.a === 'steigt') {
+      o.aussage = 'Der Graph von ' + G0 + ' steigt.'; o.wahr = m.n > 0;
+      o.R = 'm = ' + GW.q(m) + ' ist ' + (m.n > 0 ? 'positiv' : 'negativ') + ' – die Gerade ' + (m.n > 0 ? 'steigt' : 'fällt') + '.';
+      o.G = 't = ' + GW.q(t) + ' ist ' + (t.n > 0 ? 'positiv' : 'negativ') + ', also ' + (t.n > 0 ? 'steigt' : 'fällt') + ' die Gerade.';
+      o.S = 'Die Gerade schneidet die y-Achse ' + (t.n > 0 ? 'oberhalb' : 'unterhalb') + ' der x-Achse.';
+      o.warumS = 'Wo die Gerade die y-Achse schneidet, sagt nichts über steigen oder fallen. Das zeigt nur das Vorzeichen von m.';
+    } else if (p.a === 'punkt') {
+      var y = m.mul(Q(p.x)).add(t), ist = Q(p.y);
+      o.aussage = 'Der Punkt P(' + GW.zahl(p.x) + ' | ' + GW.zahl(p.y) + ') liegt auf der Geraden ' + G0 + '.'; o.wahr = y.eq(ist);
+      o.R = 'Punktprobe: ' + GW.koef(m, true) + (m.abs().eq(Q(1)) ? '' : ' · ') + GW.zk(Q(p.x)) + (t.n < 0 ? ' − ' : ' + ') + GW.q(t.abs()) + ' = ' + GW.q(y) + (o.wahr ? ' – das ist die y-Koordinate von P.' : ' ≠ ' + GW.zahl(p.y) + '.');
+      o.G = o.wahr ? 'Die y-Koordinate von P ist nicht ' + GW.q(t) + ', also liegt P nicht auf der Geraden.' : 'Die x-Koordinate von P ist ' + (p.x > 0 ? 'positiv' : 'negativ') + ' – dort verläuft die Gerade, also liegt P darauf.';
+      o.S = o.wahr ? 'P liegt im ' + (p.x > 0 ? (p.y > 0 ? 'I.' : 'IV.') : (p.y > 0 ? 'II.' : 'III.')) + ' Quadranten.' : 'Die Koordinaten von P sind ganze Zahlen.';
+      o.warumS = 'Das allein entscheidet nichts. Nur die Punktprobe (x einsetzen, y vergleichen) zeigt es.';
+    } else if (p.a === 'parallel') {
+      var m2 = Q(p.m2[0], p.m2[1]), t2 = Q(p.t2), G2 = gl(m2, t2);
+      o.aussage = 'Die Geraden ' + G0 + ' und ' + G2 + ' sind parallel.'; o.wahr = m.eq(m2);
+      o.R = o.wahr ? 'Beide haben die Steigung ' + GW.q(m) + ' (und verschiedene t) – also parallel.' : 'Die Steigungen ' + GW.q(m) + ' und ' + GW.q(m2) + ' sind verschieden – die Geraden schneiden sich.';
+      o.G = o.wahr ? 'Die y-Achsenabschnitte ' + GW.q(t) + ' und ' + GW.q(t2) + ' sind verschieden, also schneiden sie sich.' : 'Beide Geraden ' + (m.n * m2.n > 0 ? (m.n > 0 ? 'steigen' : 'fallen') : 'sind Geraden') + ' – also sind sie parallel.';
+      o.S = o.wahr ? 'Beide Gleichungen haben die Form y = mx + t.' : 'Die y-Achsenabschnitte sind verschieden.';
+      o.warumS = 'Für parallel oder nicht zählt nur die Steigung m.';
+    } else { // Nullstelle = t?
+      var x0 = t.neg().div(m);
+      o.aussage = 'Die Gerade ' + G0 + ' schneidet die x-Achse bei <i>x</i> = ' + GW.q(t) + '.'; o.wahr = x0.eq(t);
+      o.R = 'Nullstelle: 0 = ' + G0.replace('<i>y</i> = ', '') + ' ⇒ x = ' + GW.q(x0) + '.';
+      o.G = o.wahr ? 'Die Nullstelle ist immer ' + M + 't, hier also ' + GW.q(t.neg()) + '.' : 't gibt an, wo die Gerade die x-Achse schneidet.';
+      o.S = o.wahr ? 'Weil m negativ ist.' : 'Die Gerade schneidet die x-Achse bei x = m = ' + GW.q(m) + '.';
+      o.warumS = o.wahr ? 'Das allein reicht nicht – erst die Rechnung 0 = mx + t zeigt die Nullstelle.' : 'Auch das ist falsch. Die Nullstelle ergibt sich aus 0 = mx + t.';
+    }
+    o.weg = [o.R];
+    return GW.entscheidAufgabe(GW.rng(p.mix), o);
+  }
+  GW.typ({ id: 'fe', op: 'entscheiden und begründen', afb: 'II', k: ['K1'], fehler: ['t statt m für steigen/fallen herangezogen', 't mit der Nullstelle verwechselt', 'Parallelität an t statt an m festgemacht'],
+    nr: 33, titel: 'Entscheiden und begründen: lineare Funktionen', jg: 8, lb: '2', thema: 'Lineare Funktionen', make: fe,
+    gen: function (r) {
+      for (;;) {
+        var a = r.pick(['steigt', 'punkt', 'punkt', 'parallel', 'null']), mm = r.pick([[1, 1], [2, 1], [3, 1], [1, 2], [2, 3], [3, 2]]), p = { a: a, m: [mm[0] * r.sign(), mm[1]], t: r.intNZ(-6, 6), mix: r.int(0, 1e9) };
+        var m = Q(p.m[0], p.m[1]);
+        if (a === 'steigt') { if ((m.n > 0) === (p.t > 0)) continue; return fe(p); }   // t passt nicht zum Steigen → G/S lassen sich unterscheiden
+        if (a === 'punkt') { p.x = r.intNZ(-4, 4) * m.d; var y = m.mul(Q(p.x)).add(Q(p.t)); p.y = y.n + (r.chance(0.5) ? 0 : r.intNZ(-2, 2)); if (!p.y) continue; return fe(p); }
+        if (a === 'parallel') { var gleich = r.chance(0.5); p.m2 = gleich ? p.m : [-p.m[0], p.m[1]]; p.t2 = r.intNZ(-6, 6); if (p.t2 === p.t) continue; return fe(p); }
+        if (r.chance(0.3)) { p.m = [-1, 1]; }   // m = −1: Nullstelle = t (wahr)
+        return fe(p);
+      }
+    } });
+
+  /* fu – Umkehraufgabe: Gerade durch P mit einer Eigenschaft angeben */
+  function fu(p) {
+    var B = { faellt: 'die <b>fällt</b>', flach: 'die steigt, aber <b>flacher</b> als die Gerade <i>y</i> = <i>x</i>', unten: 'die die y-Achse <b>unterhalb</b> von 0 schneidet' }[p.b];
+    var P0 = punkt(p.x, p.y), mm = p.b === 'faellt' ? Q(-1) : p.b === 'flach' ? Q(1, 2) : Q(p.y + 1, p.x), tt = Q(p.y).sub(mm.mul(Q(p.x)));
+    function erfuellt(m, t) { return p.b === 'faellt' ? m.n < 0 : p.b === 'flach' ? m.n > 0 && m.cmp(Q(1)) < 0 : t.n < 0; }
+    return {
+      frage: 'Gleichung einer Geraden angeben, die durch P' + P0 + ' verläuft und ' + B + '. (Es gibt viele richtige Antworten.)', term: '',
+      felder: [{ id: 'a', art: 'term', vor: '<i>y</i> =', vars: ['x'] }],
+      tipp: 'Erst eine passende Steigung m wählen, dann t so bestimmen, dass P auf der Geraden liegt: ' + GW.zahl(p.y) + ' = m · ' + GW.zk(Q(p.x)) + ' + t.',
+      pruefe: function (w) {
+        var r = GW.leseTerm(w.a, ['x']); if (r.ungueltig) return r;
+        if (P.grad(r.p, 'x') > 1) return { ok: false, tipp: 'Eine Gerade hat die Form <i>m</i><i>x</i> + <i>t</i> – kein x².' };
+        var m = P.koef(r.p, 'x1'), t = P.koef(r.p, ''), y = m.mul(Q(p.x)).add(t);
+        if (!y.eq(Q(p.y))) return { ok: false, tipp: 'P liegt nicht auf dieser Geraden: Für x = ' + GW.zahl(p.x) + ' ergibt sich y = ' + GW.q(y) + ' statt ' + GW.zahl(p.y) + '. t anpassen.' };
+        if (!erfuellt(m, t)) return { ok: false, tipp: p.b === 'faellt' ? 'Die Gerade geht durch P, fällt aber nicht: m muss negativ sein.' : p.b === 'flach' ? 'Flacher als <i>y</i> = <i>x</i> und steigend heißt: 0 < m < 1.' : 'Der y-Achsenabschnitt t soll negativ sein.' };
+        return { ok: true };
+      },
+      loesung: 'z. B. ' + gl(mm, tt),
+      weg: ['Steigung wählen: m = ' + GW.q(mm) + (p.b === 'unten' ? ' (so gewählt, dass t = −1 wird)' : ''), 'P einsetzen: ' + GW.zahl(p.y) + ' = ' + GW.q(mm) + ' · ' + GW.zk(Q(p.x)) + ' + t ⇒ t = ' + GW.q(tt), gl(mm, tt)],
+      muster: { a: mm.toString() + '*x+(' + tt.toString() + ')' }, stoer: { a: mm.toString() + '*x+(' + tt.add(Q(1)).toString() + ')' },
+      sig: 'fu|' + p.b + '|' + p.x + '|' + p.y, daten: p
+    };
+  }
+  GW.typ({ id: 'fu', op: 'angeben (Umkehraufgabe)', afb: 'III', k: ['K2'], fehler: ['Bedingung erfüllt, aber P liegt nicht auf der Geraden (t nicht angepasst)', '„flacher“ mit negativer Steigung verwechselt'],
+    nr: 34, titel: 'Umkehraufgabe: Gerade durch einen Punkt', jg: 8, lb: '2', thema: 'Lineare Funktionen', make: fu,
+    gen: function (r) { return fu({ b: r.pick(['faellt', 'flach', 'unten']), x: r.intNZ(-4, 4) * 2, y: r.int(-5, 5) }); } });
 })(typeof window !== 'undefined' ? window : globalThis);

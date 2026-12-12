@@ -1,10 +1,14 @@
-/* Grundwissen-Trainer – Oberfläche: Auswahl, Üben (iPad / zu Hause), Beamer, Klassen-Code.
-   Speichert nur lokal: Fortschritt je Aufgabentyp und letzte Auswahl (ohne Namen). Code: MIT · mathe-gra (GRA) */
+/* Grundwissen-Trainer – Oberfläche: Auswahl (Schüler- und Lehrkraft-Ansicht), Üben (iPad / zu Hause), Beamer, Klassen-Code,
+   Auswertung mit Verweisen, Abgeben (Ticket), Tickets einlesen, Schmierblatt.
+   Speichert nur lokal: Fortschritt je Aufgabentyp, letzte Auswahl und Ansicht (ohne Namen); auf dem Lehrergerät zusätzlich
+   eingelesene Tickets (nur Ergebnisse + Klassen-Code, ohne Namen, nach 12 Stunden gelöscht). Code: MIT · mathe-gra (GRA) */
 (function () {
   'use strict';
   var GW = window.GW, $ = function (id) { return document.getElementById(id); }, M = '−';
   var GROB = window.matchMedia && matchMedia('(pointer: coarse)').matches;
   var KAT = GW.katalog, TYP = GW.typen;
+  function txt(h) { return String(h || '').replace(/<sup>(\d+)<\/sup>/g, '^$1').replace(/<span class="fr"><span>(.*?)<\/span><span>(.*?)<\/span><\/span>/g, function (_, z, n) { var e = function (t) { t = t.replace(/<[^>]+>/g, ''); return /^[\w−-]+$/.test(t) ? t : '(' + t + ')'; }; return e(z) + '/' + e(n); }).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); }
+  function alle(sel) { return [].slice.call(document.querySelectorAll(sel)); }
 
   /* ---------- Speicher (nur lokal) ---------- */
   var SP = {
@@ -14,13 +18,32 @@
   };
   var FP = SP.lies('fortschritt', {});
 
+  /* ---------- Ansicht: SuS (einfach) / Lehrkraft (voll) ---------- */
+  var LK = SP.lies('ansicht', 'sus') === 'lk';
+  function ansicht(lk) {
+    LK = lk; SP.schreib('ansicht', lk ? 'lk' : 'sus');
+    document.body.classList.toggle('lk', lk); document.body.classList.toggle('sus', !lk);
+    $('ansSus').setAttribute('aria-pressed', lk ? 'false' : 'true'); $('ansLk').setAttribute('aria-pressed', lk ? 'true' : 'false');
+    if (lk) $('themenBox').open = true;
+    zeichneAuswahl();
+  }
+  $('ansSus').addEventListener('click', function () { ansicht(false); });
+  $('ansLk').addEventListener('click', function () { ansicht(true); });
+
   /* ---------- Auswahl ---------- */
-  var A = { von: 5, bis: 8, sel: {}, n: 5 };
+  var A = { von: 5, bis: 8, sel: {}, n: 5, st: true, afb: { I: true, II: true, III: true }, kf: {} };
   function gebaut(jg) { var out = []; KAT.forEach(function (j) { if (jg == null || j.jg === jg) j.lbs.forEach(function (l) { l.typen.forEach(function (t) { if (TYP[t]) out.push(t); }); }); }); return out; }
   function imBereich() { var out = []; KAT.forEach(function (j) { if (j.jg >= A.von && j.jg <= A.bis) out = out.concat(gebaut(j.jg)); }); return out; }
-  function gewaehlt() { return imBereich().filter(function (t) { return A.sel[t]; }); }
+  function filterAktiv() { return LK && (!A.afb.I || !A.afb.II || !A.afb.III || Object.keys(A.kf).some(function (k) { return A.kf[k]; })); }
+  function passt(t) {   // Filter nur in der Lehrkraft-Ansicht
+    if (!LK) return true;
+    var T = TYP[t], ks = Object.keys(A.kf).filter(function (k) { return A.kf[k]; });
+    return A.afb[T.afb] && (!ks.length || T.k.some(function (k) { return ks.indexOf(k) >= 0; }));
+  }
+  function gewaehlt() { return imBereich().filter(function (t) { return A.sel[t] && passt(t); }); }
   function alleWaehlen(an) { imBereich().forEach(function (t) { A.sel[t] = an; }); }
   function kapitelVon(jg, lb) { var k = (GW.kapitel[jg] || {})[String(lb).split('.')[0]]; return k && k.length ? k : null; }
+  function nGueltig(n) { n = parseInt(n, 10); return isNaN(n) ? 5 : Math.max(1, Math.min(GW.MAXN, n)); }
 
   function liesHash() {
     var h = location.hash.replace(/^#/, ''), o = {};
@@ -28,62 +51,59 @@
     return o;
   }
   function schreibHash() {
-    var t = gewaehlt(), alle = imBereich(), h = 'j=' + A.von + '-' + A.bis + (t.length === alle.length ? '' : '&t=' + t.join(',')) + (A.n === 10 ? '&n=10' : '');
+    var t = gewaehlt(), alleT = imBereich().filter(passt), h = 'j=' + A.von + '-' + A.bis + (t.length === alleT.length && !filterAktiv() ? '' : '&t=' + t.join(',')) + (A.n === 5 ? '' : '&n=' + A.n);
     try { history.replaceState(null, '', '#' + h); } catch (e) {}
-    SP.schreib('auswahl', { von: A.von, bis: A.bis, t: t, n: A.n });
-  }
-  function start() {
-    var h = liesHash(), s = SP.lies('auswahl', null), m;
-    if (h.j && (m = /^(\d{1,2})(?:-(\d{1,2}))?$/.exec(h.j))) {
-      A.von = clamp(+m[1]); A.bis = clamp(m[2] ? +m[2] : +m[1]); if (A.von > A.bis) { var x = A.von; A.von = A.bis; A.bis = x; }
-      if (h.t) h.t.split(',').forEach(function (t) { if (TYP[t]) A.sel[t] = true; }); else alleWaehlen(true);
-      if (h.n === '10') A.n = 10;
-    } else if (s) {
-      A.von = clamp(s.von); A.bis = clamp(s.bis); (s.t || []).forEach(function (t) { if (TYP[t]) A.sel[t] = true; }); A.n = s.n === 10 ? 10 : 5;
-    } else alleWaehlen(true);
-    $('von').value = A.von; $('bis').value = A.bis;
-    zeichneAuswahl();
-    if (h.c) { var c = GW.code.dec(h.c); if (c) return codeRunde(c, h.c); codeDialog(h.c); }
+    SP.schreib('auswahl', { von: A.von, bis: A.bis, t: t, n: A.n, st: A.st });
   }
   function clamp(v) { v = parseInt(v, 10); return isNaN(v) ? 5 : Math.max(5, Math.min(13, v)); }
 
   function zeichneAuswahl() {
-    $('vonOut').textContent = A.von; $('bisOut').textContent = A.bis;
+    $('vonOut').textContent = A.von; $('bisOut').textContent = A.bis; $('von').value = A.von; $('bis').value = A.bis;
     var html = '';
     KAT.forEach(function (j) {
       if (j.jg < A.von || j.jg > A.bis) return;
-      var g = gebaut(j.jg), an = g.filter(function (t) { return A.sel[t]; }).length;
+      var g = gebaut(j.jg).filter(passt), an = g.filter(function (t) { return A.sel[t]; }).length;
       html += '<details class="jg"' + (g.length ? ' open' : '') + '><summary><span class="jgt">Jgst. ' + j.jg + '</span>' +
         (g.length ? '<label class="ganz" onclick="event.stopPropagation()"><input type="checkbox" data-jg="' + j.jg + '"' + (an === g.length ? ' checked' : '') + (an && an < g.length ? ' data-teil="1"' : '') + '> ganze Jgst.</label><span class="zahl">' + an + ' von ' + g.length + '</span>'
-          : '<span class="kommt">kommt</span>') + '</summary><ul class="lbs">';
+          : '<span class="kommt">' + (gebaut(j.jg).length ? 'durch Filter ausgeblendet' : 'kommt') + '</span>') + '</summary><ul class="lbs">';
       j.lbs.forEach(function (l) {
-        var ts = l.typen.filter(function (t) { return TYP[t]; }), kap = kapitelVon(j.jg, l.lb), lan = ts.filter(function (t) { return A.sel[t]; }).length;
+        var alleTs = l.typen.filter(function (t) { return TYP[t]; }), ts = alleTs.filter(passt), kap = kapitelVon(j.jg, l.lb), lan = ts.filter(function (t) { return A.sel[t]; }).length;
         var titel = '<span class="lbn">LB ' + l.lb + '</span> ' + GW.esc(l.titel) + (kap ? ' <span class="kap" title="Lambacher Schweizer">Kap. ' + kap.map(function (k) { return GW.esc(k[0]); }).join(', ') + '</span>' : '');
-        if (!ts.length) { html += '<li class="lb grau"><span class="lbz">' + titel + '</span> <span class="kommt">kommt</span>' + planHTML(l) + '</li>'; return; }
+        if (!ts.length) { html += '<li class="lb grau"><span class="lbz">' + titel + '</span> <span class="kommt">' + (alleTs.length ? 'ausgeblendet' : 'kommt') + '</span>' + (alleTs.length ? '' : planHTML(l)) + '</li>'; return; }
         html += '<li class="lb"><label class="lbz"><input type="checkbox" data-lb="' + j.jg + '|' + l.lb + '"' + (lan === ts.length ? ' checked' : '') + (lan && lan < ts.length ? ' data-teil="1"' : '') + '>' + titel + '</label><ul class="typen">';
         ts.forEach(function (t) {
-          var f = FP[t];
-          html += '<li><label><input type="checkbox" data-typ="' + t + '"' + (A.sel[t] ? ' checked' : '') + '>' + GW.esc(TYP[t].titel) +
-            (f && f.n ? ' <span class="fp" title="beim ersten Versuch richtig / bearbeitet">' + f.r1 + '/' + f.n + ' ✓</span>' : '') + '</label></li>';
+          var f = FP[t], T = TYP[t];
+          html += '<li><label><input type="checkbox" data-typ="' + t + '"' + (A.sel[t] ? ' checked' : '') + '><span class="tn">' + GW.esc(T.titel) + '</span>' +
+            '<span class="afb nurLk" title="Anforderungsbereich ' + T.afb + ' (' + GW.AFB_NAME[T.afb] + ') · ' + T.k.join(', ') + '">' + T.afb + ' · ' + T.k.join(' ') + '</span>' +
+            (f && f.n ? ' <span class="fp" title="beim ersten Versuch richtig / bearbeitet">' + f.r1 + '/' + f.n + ' ✓</span>' : '') + '</label>' +
+            '<button type="button" class="info nurLk" data-info="' + t + '" aria-label="Hintergrund: ' + GW.esc(T.titel) + '" title="Hintergrund für Lehrkräfte">ⓘ</button></li>';
         });
         html += '</ul>' + planHTML(l) + '</li>';
       });
       html += '</ul></details>';
     });
     $('baum').innerHTML = html;
-    [].forEach.call(document.querySelectorAll('#baum [data-teil]'), function (c) { c.indeterminate = true; });
+    alle('#baum [data-teil]').forEach(function (c) { c.indeterminate = true; });
     var n = gewaehlt().length;
     $('anzahl').textContent = n ? n + (n === 1 ? ' Aufgabentyp' : ' Aufgabentypen') + ' gewählt' : 'Noch nichts gewählt';
+    $('themenZahl').textContent = n ? '(' + n + ' gewählt)' : '(nichts gewählt)';
     $('los').disabled = $('beamer').disabled = !n;
-    [].forEach.call(document.querySelectorAll('#rundenl button'), function (b) { b.setAttribute('aria-pressed', +b.dataset.n === A.n ? 'true' : 'false'); });
-    // „bis Kapitel …“ für die Jgst. „bis“
-    var jb = KAT.filter(function (j) { return j.jg === A.bis; })[0], opt = '<option value="">bis … (Jgst. ' + A.bis + ')</option>';
+    alle('#rundenl button').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.n === A.n ? 'true' : 'false'); });
+    $('nEigen').value = A.n === 5 || A.n === 10 ? '' : A.n;
+    $('nEigen').classList.toggle('an', A.n !== 5 && A.n !== 10);
+    $('staffel').checked = A.st;
+    alle('#filter [data-afb]').forEach(function (b) { b.setAttribute('aria-pressed', A.afb[b.dataset.afb] ? 'true' : 'false'); });
+    alle('#filter [data-k]').forEach(function (b) { b.setAttribute('aria-pressed', A.kf[b.dataset.k] ? 'true' : 'false'); });
+    $('filterHin').hidden = !filterAktiv();
+    // „bis Kapitel …“ für die Jgst. „bis“ (beide Ansichten)
+    var jb = KAT.filter(function (j) { return j.jg === A.bis; })[0], opt = '<option value="">' + (LK ? 'bis … (Jgst. ' + A.bis + ')' : 'ganze Jahrgangsstufe ' + A.bis) + '</option>';
     jb.lbs.forEach(function (l, i) {
-      var kap = kapitelVon(A.bis, l.lb);
-      opt += '<option value="' + i + '">' + (kap ? 'Kap. ' + GW.esc(kap[0][0]) + ' · ' : '') + 'LB ' + l.lb + ' ' + GW.esc(l.titel) + '</option>';
+      var kap = kapitelVon(A.bis, l.lb), gb = l.typen.some(function (t) { return TYP[t]; });
+      opt += '<option value="' + i + '">' + (kap ? 'Kap. ' + GW.esc(kap[0][0]) + ' · ' : '') + 'LB ' + l.lb + ' ' + GW.esc(l.titel) + (gb ? '' : ' (kommt)') + '</option>';
     });
-    $('bisKap').innerHTML = opt;
+    $('bisKap').innerHTML = opt; $('susKap').innerHTML = opt;
     $('bisKapL').textContent = 'Alles ab Jgst. ' + A.von + ' bis einschließlich';
+    $('susJg').value = A.bis;
     schreibHash();
   }
   function planHTML(l) { return l.plan && l.plan.length ? '<ul class="plan">' + l.plan.map(function (p) { return '<li class="grau">' + GW.esc(p) + ' <span class="kommt">kommt</span></li>'; }).join('') + '</ul>' : ''; }
@@ -91,33 +111,46 @@
   $('baum').addEventListener('change', function (e) {
     var c = e.target, an = c.checked;
     if (c.dataset.typ) A.sel[c.dataset.typ] = an;
-    if (c.dataset.jg) gebaut(+c.dataset.jg).forEach(function (t) { A.sel[t] = an; });
-    if (c.dataset.lb) { var p = c.dataset.lb.split('|'); KAT.forEach(function (j) { if (j.jg === +p[0]) j.lbs.forEach(function (l) { if (l.lb === p[1]) l.typen.forEach(function (t) { if (TYP[t]) A.sel[t] = an; }); }); }); }
-    var offen = [].map.call(document.querySelectorAll('#baum details'), function (d) { return d.open; });
+    if (c.dataset.jg) gebaut(+c.dataset.jg).filter(passt).forEach(function (t) { A.sel[t] = an; });
+    if (c.dataset.lb) { var p = c.dataset.lb.split('|'); KAT.forEach(function (j) { if (j.jg === +p[0]) j.lbs.forEach(function (l) { if (l.lb === p[1]) l.typen.forEach(function (t) { if (TYP[t] && passt(t)) A.sel[t] = an; }); }); }); }
+    var offen = alle('#baum details').map(function (d) { return d.open; });
     zeichneAuswahl();
-    [].forEach.call(document.querySelectorAll('#baum details'), function (d, i) { if (offen[i] != null) d.open = offen[i]; });
+    alle('#baum details').forEach(function (d, i) { if (offen[i] != null) d.open = offen[i]; });
   });
+  $('baum').addEventListener('click', function (e) { var b = e.target.closest('[data-info]'); if (b) zeigeInfo(b.dataset.info); });
   function bereich(e) {
     var v = clamp($('von').value), b = clamp($('bis').value);
     if (v > b) { if (e && e.target.id === 'von') b = v; else v = b; }
     var alt = imBereich();
-    A.von = v; A.bis = b; $('von').value = v; $('bis').value = b;
+    A.von = v; A.bis = b;
     imBereich().forEach(function (t) { if (alt.indexOf(t) < 0) A.sel[t] = true; });   // neu sichtbare Stufen: alles an
     zeichneAuswahl();
   }
   $('von').addEventListener('input', bereich); $('bis').addEventListener('input', bereich);
   $('alle').addEventListener('click', function () { alleWaehlen(true); zeichneAuswahl(); });
   $('keine').addEventListener('click', function () { A.sel = {}; zeichneAuswahl(); });
-  $('bisKap').addEventListener('change', function () {
-    var i = this.value; if (i === '') return;
+  function bisKapitel(i) {
+    if (i === '') { alleWaehlen(true); zeichneAuswahl(); return; }
     A.sel = {};
     KAT.forEach(function (j) {
       if (j.jg < A.von || j.jg > A.bis) return;
       j.lbs.forEach(function (l, k) { if (j.jg < A.bis || k <= +i) l.typen.forEach(function (t) { if (TYP[t]) A.sel[t] = true; }); });
     });
-    var wert = i; zeichneAuswahl(); $('bisKap').value = wert;
-  });
+    zeichneAuswahl(); $('bisKap').value = i; $('susKap').value = i;
+  }
+  $('bisKap').addEventListener('change', function () { if (this.value !== '') bisKapitel(this.value); });
+  $('susKap').addEventListener('change', function () { bisKapitel(this.value); });
+  $('susJg').addEventListener('change', function () { A.von = 5; A.bis = clamp(this.value); alleWaehlen(true); zeichneAuswahl(); });
   $('rundenl').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; A.n = +b.dataset.n; zeichneAuswahl(); });
+  $('nEigen').addEventListener('change', function () { if (this.value === '') return; A.n = nGueltig(this.value); zeichneAuswahl(); });
+  $('staffel').addEventListener('change', function () { A.st = this.checked; schreibHash(); });
+  $('filter').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.afb) { A.afb[b.dataset.afb] = !A.afb[b.dataset.afb]; if (!A.afb.I && !A.afb.II && !A.afb.III) A.afb[b.dataset.afb] = true; }
+    if (b.dataset.k) A.kf[b.dataset.k] = !A.kf[b.dataset.k];
+    if (b.id === 'filterAus') { A.afb = { I: true, II: true, III: true }; A.kf = {}; }
+    zeichneAuswahl();
+  });
   $('linkKopieren').addEventListener('click', function () {
     var u = location.href, b = this;
     function ok() { b.textContent = 'Link kopiert ✓'; setTimeout(function () { b.textContent = 'Link zu dieser Auswahl kopieren'; }, 2000); }
@@ -130,49 +163,78 @@
     FP = {}; SP.weg('fortschritt'); delete b.dataset.sicher; b.textContent = 'Fortschritt gelöscht ✓'; zeichneAuswahl();
   });
 
+  /* ---------- Hintergrund für Lehrkräfte ---------- */
+  function zeigeInfo(t) {
+    var T = TYP[t], kat = null; KAT.forEach(function (j) { j.lbs.forEach(function (l) { if (l.typen.indexOf(t) >= 0) kat = { jg: j.jg, l: l }; }); });
+    var e = (GW.lp[T.jg] || {})[T.lb] || {}, bsp = T.gen(GW.rng(GW.zufallsStart(32))), heft = GW.heftVerweis(t), se = GW.serlo[t] || [];
+    $('dInfoT').textContent = T.titel;
+    $('dInfoB').innerHTML =
+      '<dl class="hg"><dt>Lehrplanbezug</dt><dd>Mathematik ' + T.jg + ' · LB ' + T.lb + ' ' + GW.esc(kat ? kat.l.titel : '') + ' – <a href="' + GW.lpUrl(T.jg, T.lb) + '" target="_blank" rel="noopener noreferrer">LehrplanPLUS ↗</a></dd>' +
+      (e.ke ? '<dt>Kompetenzerwartung (sinngemäß)</dt><dd>' + GW.esc(e.ke) + '</dd>' : '') +
+      '<dt>Operator</dt><dd>' + GW.esc(T.op) + '</dd>' +
+      '<dt>Anforderungsbereich</dt><dd>AFB ' + T.afb + ' – ' + GW.AFB_NAME[T.afb] + '</dd>' +
+      '<dt>Kompetenzen</dt><dd>' + T.k.map(function (k) { return k + ' ' + GW.K_NAME[k]; }).join('<br>') + '</dd>' +
+      '<dt>Typische Fehler</dt><dd><ul>' + T.fehler.map(function (f) { return '<li>' + GW.esc(f) + '</li>'; }).join('') + '</ul></dd>' +
+      (heft ? '<dt>Grundwissen-Heft</dt><dd>' + GW.esc(heft) + ' (Lambacher Schweizer, Klett)</dd>' : '') +
+      (se.length ? '<dt>Zum Wiederholen (serlo.org)</dt><dd>' + se.map(function (s) { return '<a href="' + s[1] + '" target="_blank" rel="noopener noreferrer">' + GW.esc(s[0]) + ' ↗</a>'; }).join(' · ') + '</dd>' : '') +
+      '<dt>Beispiel</dt><dd class="bsp">' + bsp.frage + (bsp.term ? '<div class="bspT">' + bsp.term + '</div>' : '') + (bsp.bild ? '<div class="bspB">' + bsp.bild + '</div>' : '') + '<div class="bspL">Lösung: ' + bsp.loesung + '</div></dd></dl>';
+    $('dInfo').hidden = false; $('dInfoX').focus();
+  }
+  $('dInfoX').addEventListener('click', function () { $('dInfo').hidden = true; });
+  $('dInfo').addEventListener('click', function (e) { if (e.target === this) this.hidden = true; });
+
   /* ---------- Bildschirme ---------- */
+  var SCHIRME = ['sAuswahl', 'sAufgabe', 'sEnde', 'sBeamer', 'sTicket', 'sTickets'];
   function zeige(id) {
-    ['sAuswahl', 'sAufgabe', 'sEnde', 'sBeamer'].forEach(function (s) { $(s).hidden = s !== id; });
+    SCHIRME.forEach(function (s) { $(s).hidden = s !== id; });
     document.body.classList.toggle('bm', id === 'sBeamer');
     window.scrollTo(0, 0);
   }
 
   /* ---------- Runde (iPad / zu Hause / Klassen-Code) ---------- */
   var R = null;
-  function neueRunde(ids, n, seed, code) {
-    R = { auf: GW.runde(ids, n, seed), i: 0, erg: [], code: code || null, ids: ids, n: n };
+  function neueRunde(ids, n, seed, code, st) {
+    R = { auf: GW.runde(ids, n, seed, st), i: 0, erg: [], det: [], code: code || null, ids: ids, n: n, st: st };
     zeige('sAufgabe'); zeigeAufgabe();
   }
-  $('los').addEventListener('click', function () { var ids = gewaehlt(); if (ids.length) neueRunde(ids, A.n, GW.zufallsStart(32)); });
+  $('los').addEventListener('click', function () { var ids = gewaehlt(); if (ids.length) neueRunde(ids, A.n, GW.zufallsStart(32), null, LK ? A.st : true); });
 
-  var akt = null, versuch = 0, fertig = false, aktFeld = null, mengeWahl = null;
+  var akt = null, versuch = 0, fertig = false, aktFeld = null, mengeWahl = null, WA = {};
   function zeigeAufgabe() {
     var a = R.auf[R.i], T = TYP[a.typ];
-    akt = a; versuch = 0; fertig = false; mengeWahl = null;
+    akt = a; versuch = 0; fertig = false; mengeWahl = null; WA = {};
     $('pos').textContent = 'Aufgabe ' + (R.i + 1) + ' von ' + R.auf.length;
     $('codeAnz').textContent = R.code ? 'Klassen-Code ' + R.code : '';
     $('punkte').innerHTML = R.auf.map(function (_, i) {
       var e = R.erg[i], s = e === 1 ? '✓' : e === 2 ? '✓' : e === 0 ? '✗' : (i + 1);
       return '<li class="' + (e === 1 ? 'r1' : e === 2 ? 'r2' : e === 0 ? 'f' : '') + (i === R.i ? ' akt' : '') + '" aria-label="Aufgabe ' + (i + 1) + (e === 1 ? ': richtig' : e === 2 ? ': im 2. Versuch richtig' : e === 0 ? ': falsch' : '') + '">' + s + '</li>';
     }).join('');
-    $('thema').textContent = T.thema + ' · ' + T.titel + ' · Jgst. ' + T.jg;
+    $('thema').innerHTML = GW.esc(T.thema + ' · ' + T.titel + ' · Jgst. ' + T.jg) + (T.afb !== 'I' ? ' <span class="stufe">' + (T.afb === 'II' ? 'Verstehen' : 'Knobeln') + '</span>' : '');
     $('frage').innerHTML = a.frage;
-    $('term').innerHTML = a.term || ''; $('term').hidden = !a.term;
+    $('term').innerHTML = a.term || ''; $('term').hidden = !a.term; $('term').classList.toggle('satz', !!a.satz);
     $('bild').innerHTML = a.bild || ''; $('bild').hidden = !a.bild;
     $('felder').innerHTML = a.felder.map(feldHTML).join('');
+    $('felder').classList.toggle('mitWahl', a.felder.some(function (f) { return f.art === 'wahl'; }));
     $('rueck').innerHTML = ''; $('rueck').className = 'rueck'; $('weg').hidden = true; $('weg').innerHTML = '';
     $('pruefen').hidden = false; $('weiter').hidden = true; $('aufgeben').hidden = true; $('wegZeigen').hidden = true;
     $('vorschau').innerHTML = '';
+    schmierLeeren();
     var erstes = document.querySelector('#felder input');
-    if (erstes) { aktFeld = erstes; if (!GROB) erstes.focus(); }
+    aktFeld = erstes || null; if (erstes && !GROB) erstes.focus();
     tastatur();
   }
   function feldHTML(f) {
-    var im = GROB ? ' inputmode="none"' : (f.art === 'term' ? '' : ' inputmode="decimal"');
-    var inp = '<input id="f_' + f.id + '" data-art="' + f.art + '" data-id="' + f.id + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"' + im + ' aria-label="' + (f.vor ? f.vor.replace(/<[^>]+>/g, '') : 'Antwort') + '">';
+    if (f.art === 'wahl') {
+      return '<div class="feld wahl' + (f.klein ? ' klein' : '') + '" role="radiogroup" data-gruppe="' + f.id + '" aria-label="' + GW.esc(txt(f.vor)) + '">' + (f.vor ? '<span class="vor">' + f.vor + '</span>' : '') +
+        '<div class="opts">' + f.opt.map(function (o, i) {
+          return '<button type="button" role="radio" aria-checked="false" data-f="' + f.id + '" data-w="' + GW.esc(o.w) + '">' + (f.klein ? '' : '<b class="ob">' + GW.buchst(i) + '</b>') + '<span>' + o.h + '</span></button>';
+        }).join('') + '</div></div>';
+    }
+    var im = GROB ? ' inputmode="none"' : (f.art === 'term' || f.art === 'gleichung' ? '' : ' inputmode="decimal"');
+    var inp = '<input id="f_' + f.id + '" data-art="' + f.art + '" data-id="' + f.id + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"' + im + ' aria-label="' + (f.vor ? txt(f.vor) : f.art === 'gleichung' ? 'Gleichung' : 'Antwort') + '">';
     if (f.art === 'menge') return '<div class="feld menge"><span class="vor">L = {</span>' + inp + '<span class="nach">}</span></div>' +
       '<div class="mengeKn" role="group" aria-label="Sonderfälle"><button type="button" data-m="LEER" aria-pressed="false">keine Lösung: L = { }</button><button type="button" data-m="ALLE" aria-pressed="false">alle Zahlen: L = ℚ</button></div>';
-    return '<label class="feld' + (f.art === 'term' ? ' breit' : '') + '">' + (f.vor ? '<span class="vor">' + f.vor + '</span>' : '') + inp + (f.nach ? '<span class="nach">' + f.nach + '</span>' : '') + '</label>';
+    return '<label class="feld' + (f.art === 'term' || f.art === 'gleichung' ? ' breit' : '') + '">' + (f.vor ? '<span class="vor">' + f.vor + '</span>' : '') + inp + (f.nach ? '<span class="nach">' + f.nach + '</span>' : '') + '</label>';
   }
   $('felder').addEventListener('focusin', function (e) { if (e.target.tagName === 'INPUT') { aktFeld = e.target; tastatur(); vorschau(); } });
   $('felder').addEventListener('input', function (e) {
@@ -180,30 +242,47 @@
     e.target.classList.remove('falsch'); vorschau();
   });
   $('felder').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-m]'); if (!b || fertig) return;
+    if (fertig) return;
+    var w = e.target.closest('[data-f]');
+    if (w) {
+      WA[w.dataset.f] = w.dataset.w;
+      alle('#felder [data-f="' + w.dataset.f + '"]').forEach(function (b) { b.setAttribute('aria-checked', b === w ? 'true' : 'false'); });
+      var g = w.closest('.wahl'); g.classList.remove('falsch');
+      return;
+    }
+    var b = e.target.closest('[data-m]'); if (!b) return;
     mengeWahl = mengeWahl === b.dataset.m ? null : b.dataset.m;
     if (mengeWahl) { var i = document.querySelector('#felder input[data-art="menge"]'); i.value = ''; }
     mengeKn(); vorschau();
   });
-  function mengeKn() { [].forEach.call(document.querySelectorAll('[data-m]'), function (b) { b.setAttribute('aria-pressed', b.dataset.m === mengeWahl ? 'true' : 'false'); }); }
+  function mengeKn() { alle('[data-m]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.m === mengeWahl ? 'true' : 'false'); }); }
   $('felder').addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); if (!fertig) pruefen(); else weiter(); }
   });
   function werte() {
     var w = {};
-    akt.felder.forEach(function (f) { var v = $('f_' + f.id).value; w[f.id] = f.art === 'menge' && mengeWahl ? mengeWahl : v; });
+    akt.felder.forEach(function (f) {
+      if (f.art === 'wahl') { w[f.id] = WA[f.id] || ''; return; }
+      var v = $('f_' + f.id).value; w[f.id] = f.art === 'menge' && mengeWahl ? mengeWahl : v;
+    });
     return w;
   }
   function vorschau() {
     if (!aktFeld || fertig) { $('vorschau').innerHTML = ''; return; }
-    var art = aktFeld.dataset.art, v = aktFeld.value, h = '';
-    if (art === 'term' && v.trim()) {
-      var f = akt.felder.filter(function (x) { return x.id === aktFeld.dataset.id; })[0], r = GW.versuchParse(v, f.vars || ['x']);
-      h = r.ast ? '<span class="vl">Eingabe:</span> ' + GW.astHTML(r.ast) : '<span class="vl">Eingabe:</span> <span class="vf">' + GW.esc(r.fehler) + '</span>';
+    var art = aktFeld.dataset.art, v = aktFeld.value, h = '', f = akt.felder.filter(function (x) { return x.id === aktFeld.dataset.id; })[0];
+    if ((art === 'term' || art === 'gleichung') && v.trim()) {
+      var teile = art === 'gleichung' ? GW.norm(v).split('=') : [v], out = [];
+      for (var i = 0; i < teile.length; i++) {
+        if (!teile[i].trim()) { out.push('…'); continue; }
+        var r = GW.versuchParse(teile[i], f.vars || ['x']);
+        if (!r.ast) { out = null; h = '<span class="vl">Eingabe:</span> <span class="vf">' + GW.esc(r.fehler) + '</span>'; break; }
+        out.push(GW.astHTML(r.ast));
+      }
+      if (out) h = '<span class="vl">Eingabe:</span> ' + out.join(' = ');
     } else if (/\//.test(v)) {
       var z = GW.leseZahl(v);
       if (z && z.art === 'bruch') h = '<span class="vl">Eingabe:</span> ' + (z.q.n < 0 ? M : '') + GW.frac(z.z, z.n);
-      else if (z && z.art === 'gemischt') h = '<span class="vl">Eingabe:</span> ' + (z.q.n < 0 ? M : '') + z.g + ' ' + GW.frac(z.z, z.n);
+      else if (z && z.art === 'gemischt') h = '<span class="vl">Eingabe:</span> ' + (z.q.n < 0 ? M : '') + z.g + ' ' + GW.frac(z.z, z.n);
     }
     $('vorschau').innerHTML = h;
   }
@@ -212,15 +291,15 @@
   function tastatur() {
     if (!aktFeld || fertig) { $('tastatur').innerHTML = ''; $('tastatur').hidden = true; return; }
     var art = aktFeld.dataset.art, f = akt.felder.filter(function (x) { return x.id === aktFeld.dataset.id; })[0], rows;
-    if (art === 'term') {
+    if (art === 'term' || art === 'gleichung') {
       var vs = f.vars || ['x'];
-      rows = [['7', '8', '9', '+', M, '⌫'], ['4', '5', '6', '·', '/', '←'], ['1', '2', '3', '(', ')', '→'], ['0', ','].concat(vs).concat(['²', '^']).slice(0, 6)];
+      rows = [['7', '8', '9', '+', M, '⌫'], ['4', '5', '6', '·', '/', '←'], ['1', '2', '3', '(', ')', '→'], (art === 'gleichung' ? ['0', ','].concat(vs).concat(['²', '=']) : ['0', ','].concat(vs).concat(['²', '^'])).slice(0, 6)];
     } else rows = [['7', '8', '9', '/', '⌫'], ['4', '5', '6', M, '←'], ['1', '2', '3', ',', '→'], ['0'].concat(art === 'bruch' ? ['␣'] : [])];
     $('tastatur').hidden = false;
     $('tastatur').innerHTML = rows.map(function (r) {
       return '<div class="tr">' + r.map(function (k) {
         var lab = k === '␣' ? 'Leerzeichen' : k === '⌫' ? 'Löschen' : k === '←' ? 'Cursor links' : k === '→' ? 'Cursor rechts' : k;
-        return '<button type="button" class="tk' + (/^[0-9]$/.test(k) ? ' z' : '') + (/^[a-z]$/.test(k) ? ' v' : '') + '" data-k="' + k + '" aria-label="' + lab + '">' + (/^[a-z]$/.test(k) ? '<i>' + k + '</i>' : k === '␣' ? '␣' : k) + '</button>';
+        return '<button type="button" class="tk' + (/^[0-9]$/.test(k) ? ' z' : '') + (/^[a-z]$/.test(k) ? ' v' : '') + '" data-k="' + k + '" aria-label="' + lab + '">' + (/^[a-z]$/.test(k) ? '<i>' + k + '</i>' : k) + '</button>';
       }).join('') + '</div>';
     }).join('');
   }
@@ -231,7 +310,7 @@
     if (k === '⌫') { if (s === en && s > 0) s--; el.setRangeText('', s, en, 'end'); }
     else if (k === '←') { s = Math.max(0, s - 1); el.setSelectionRange(s, s); }
     else if (k === '→') { s = Math.min(el.value.length, en + 1); el.setSelectionRange(s, s); }
-    else { var t = k === '␣' ? ' ' : k === '·' ? '·' : k; el.setRangeText(t, s, en, 'end'); }
+    else { el.setRangeText(k === '␣' ? ' ' : k, s, en, 'end'); }
     if (el.dataset.art === 'menge' && mengeWahl) { mengeWahl = null; mengeKn(); }
     el.classList.remove('falsch');
     if (!GROB) el.focus();
@@ -245,17 +324,18 @@
     var box = $('rueck');
     if (r.ungueltig) { box.className = 'rueck info'; box.innerHTML = '<b>ⓘ</b> ' + r.tipp; return; }
     versuch++;
-    var felder = document.querySelectorAll('#felder input');
+    var felder = alle('#felder input, #felder .wahl');
     if (r.ok) {
-      [].forEach.call(felder, function (i) { i.classList.add('richtig'); });
+      felder.forEach(function (i) { i.classList.add('richtig'); });
       box.className = 'rueck ok'; box.innerHTML = '<b>✓ Richtig!</b>' + (versuch > 1 ? ' – im zweiten Versuch.' : '');
       abschluss(versuch === 1 ? 1 : 2);
       $('wegZeigen').hidden = false;
       return;
     }
-    [].forEach.call(felder, function (i) { if (!r.falsch || r.falsch.indexOf(i.dataset.id) >= 0) i.classList.add('falsch'); });
+    felder.forEach(function (i) { var id = i.dataset.id || i.dataset.gruppe; if (!r.falsch || r.falsch.indexOf(id) >= 0) i.classList.add('falsch'); });
     if (versuch === 1) {
-      box.className = 'rueck tipp'; box.innerHTML = '<b>✗ Noch nicht.</b> <span class="tl">Tipp:</span> ' + (r.tipp || akt.tipp) + '<br><small>Zweiter Versuch – Eingabe ändern und nochmal prüfen.</small>';
+      R.det[R.i] = { tipp: txt(r.tipp || akt.tipp) };
+      box.className = 'rueck tipp'; box.innerHTML = '<b>✗ Noch nicht.</b> <span class="tl">Tipp:</span> ' + (r.tipp || akt.tipp) + '<br><small>Zweiter Versuch – Antwort ändern und nochmal prüfen.</small>';
       $('aufgeben').hidden = false;
       return;
     }
@@ -264,8 +344,8 @@
   }
   function zeigeWeg() { $('weg').innerHTML = '<h3>Lösungsweg</h3>' + akt.weg.map(function (z) { return '<div class="wz">' + z + '</div>'; }).join(''); $('weg').hidden = false; $('wegZeigen').hidden = true; }
   function abschluss(e) {
-    fertig = true; R.erg[R.i] = e;
-    [].forEach.call(document.querySelectorAll('#felder input, #felder button'), function (i) { i.disabled = true; });
+    fertig = true; R.erg[R.i] = e; R.det[R.i] = R.det[R.i] || {};
+    alle('#felder input, #felder button').forEach(function (i) { i.disabled = true; });
     $('pruefen').hidden = true; $('aufgeben').hidden = true; $('weiter').hidden = false; $('weiter').textContent = R.i + 1 < R.auf.length ? 'Weiter ▸' : 'Auswertung ▸';
     $('vorschau').innerHTML = ''; tastatur();
     var f = FP[akt.typ] || { n: 0, r1: 0 }; f.n++; if (e === 1) f.r1++; FP[akt.typ] = f; SP.schreib('fortschritt', FP);
@@ -281,36 +361,195 @@
   $('weiter').addEventListener('click', weiter);
   $('abbruch').addEventListener('click', function () { zeige('sAuswahl'); zeichneAuswahl(); });
 
+  /* ---------- Auswertung: Fehler und Lücken, Schlussfolgerung, Verweise, Vertiefen ---------- */
+  var STUFE_SUS = { I: 'Grundaufgaben', II: 'Verstehen und Begründen', III: 'Knobeln (Umkehraufgaben)' };
+  function auswerten(auf, erg) {
+    var je = {}, reihe = [], afb = {};
+    auf.forEach(function (a, i) {
+      var T = TYP[a.typ];
+      if (!je[a.typ]) { je[a.typ] = { r1: 0, r2: 0, f: 0, n: 0, tipps: [] }; reihe.push(a.typ); }
+      var x = je[a.typ], e = erg[i]; x.n++;
+      if (e === 1) x.r1++; else if (e === 2) x.r2++; else x.f++;
+      var s = afb[T.afb] = afb[T.afb] || { r1: 0, n: 0 }; s.n++; if (e === 1) s.r1++;
+    });
+    return { je: je, reihe: reihe, afb: afb };
+  }
   function ende() {
     zeige('sEnde');
-    var r1 = R.erg.filter(function (e) { return e === 1; }).length, r2 = R.erg.filter(function (e) { return e === 2; }).length, n = R.auf.length;
+    var r1 = R.erg.filter(function (e) { return e === 1; }).length, r2 = R.erg.filter(function (e) { return e === 2; }).length, n = R.auf.length, A2 = auswerten(R.auf, R.erg);
+    R.auf.forEach(function (a, i) { var d = R.det[i]; if (d && d.tipp && R.erg[i] !== 1) { var l = A2.je[a.typ].tipps; if (l.indexOf(d.tipp) < 0) l.push(d.tipp); } });
     $('endeKopf').innerHTML = '<b>' + r1 + ' von ' + n + '</b> beim ersten Versuch richtig' + (r2 ? ', ' + r2 + ' im zweiten' : '') + '.' + (R.code ? ' <span class="code">Klassen-Code ' + R.code + '</span>' : '');
-    var je = {}, reihe = [];
-    R.auf.forEach(function (a, i) { if (!je[a.typ]) { je[a.typ] = [0, 0, 0]; reihe.push(a.typ); } je[a.typ][R.erg[i] === 1 ? 0 : R.erg[i] === 2 ? 1 : 2]++; });
+    // je Anforderungsbereich
+    $('endeAfb').innerHTML = ['I', 'II', 'III'].filter(function (k) { return A2.afb[k]; }).map(function (k) {
+      var s = A2.afb[k], p = Math.round(100 * s.r1 / s.n);
+      return '<div class="afbz"><span class="afbn">' + STUFE_SUS[k] + '</span><span class="balken" aria-hidden="true"><span style="width:' + p + '%"></span></span><span class="afbw">' + s.r1 + ' von ' + s.n + '</span></div>';
+    }).join('');
+    // Schlussfolgerung
+    var q = function (k) { var s = A2.afb[k]; return s ? s.r1 / s.n : null; }, I = q('I'), II = q('II'), III = q('III'), fz;
+    var schwach = A2.reihe.filter(function (t) { return A2.je[t].r1 < A2.je[t].n; });
+    if (!schwach.length) fz = 'Alles beim ersten Versuch richtig.' + (II == null && III == null ? ' Nächster Schritt: Aufgaben zum Verstehen und Begründen (Fehler finden, Entscheiden, Umkehraufgaben) dazunehmen.' : ' Nächster Schritt: ein weiteres Thema oder mehr Aufgaben.');
+    else if (I != null && I < 0.6) fz = 'Zuerst die Grundaufgaben sichern – dort entstehen die meisten Fehler. Die Verweise unten helfen beim Wiederholen.';
+    else if (I != null && I >= 0.8 && ((II != null && II < 0.6) || (III != null && III < 0.6))) fz = 'Die Grundaufgaben sitzen. Lücken zeigen sich beim Verstehen und Begründen – genau dort lohnt sich das Vertiefen.';
+    else if (schwach.length === 1) fz = 'Fast alles sicher – nur bei „' + TYP[schwach[0]].titel + '“ gab es Schwierigkeiten.';
+    else fz = 'Bei ' + schwach.length + ' Themen gab es Fehler. Am besten diese gezielt wiederholen.';
+    $('endeFazit').textContent = fz;
+    // Lücken mit Hinweisen und Verweisen
+    $('endeLuecken').innerHTML = schwach.length ? '<h2>Noch Lücken</h2>' + schwach.map(function (t) {
+      var x = A2.je[t], T = TYP[t], heft = GW.heftVerweis(t), se = GW.serlo[t] || [];
+      return '<div class="luecke"><h3>' + GW.esc(T.titel) + ' <small>' + GW.esc(T.thema) + ' · Jgst. ' + T.jg + '</small></h3>' +
+        '<p class="lw">' + (x.f ? '✗ ' + x.f + ' falsch' : '') + (x.f && x.r2 ? ', ' : '') + (x.r2 ? '✓ ' + x.r2 + ' erst im zweiten Versuch' : '') + ' (von ' + x.n + ')</p>' +
+        (x.tipps.length ? '<p class="lt"><b>Woran es lag:</b> ' + x.tipps.slice(0, 2).map(GW.esc).join(' · ') + '</p>' : '') +
+        '<p class="lz"><b>Zum Wiederholen:</b> ' + (heft ? GW.esc(heft) + ' (Lambacher Schweizer)' : '') + (heft && se.length ? '<br>' : '') +
+        se.map(function (s) { return '<a href="' + s[1] + '" target="_blank" rel="noopener noreferrer">serlo: ' + GW.esc(s[0]) + ' ↗</a>'; }).join(' · ') + '</p></div>';
+    }).join('') + '<p class="extern">serlo.org ist ein freies Lernangebot (externe Seite, öffnet in neuem Fenster).</p>' : '';
     $('endeTab').innerHTML = '<thead><tr><th>Thema</th><th title="beim ersten Versuch richtig">✓</th><th title="im zweiten Versuch richtig">✓ 2.</th><th title="falsch">✗</th></tr></thead><tbody>' +
-      reihe.map(function (t) { var x = je[t]; return '<tr><td>' + GW.esc(TYP[t].titel) + '<small>' + GW.esc(TYP[t].thema) + ' · Jgst. ' + TYP[t].jg + '</small></td><td>' + x[0] + '</td><td>' + x[1] + '</td><td>' + x[2] + '</td></tr>'; }).join('') + '</tbody>';
-    var schwach = reihe.filter(function (t) { return je[t][1] + je[t][2] > 0; });
-    $('gezielt').hidden = !schwach.length; $('gezielt').dataset.ids = schwach.join(',');
-    $('gezielt').textContent = 'Gezielt üben: ' + (schwach.length === 1 ? TYP[schwach[0]].titel : schwach.length + ' Themen mit Fehlern') + ' ▸';
-    $('nochmal').focus();
+      A2.reihe.map(function (t) { var x = A2.je[t]; return '<tr><td>' + GW.esc(TYP[t].titel) + '<small>' + GW.esc(TYP[t].thema) + ' · Jgst. ' + TYP[t].jg + ' · ' + STUFE_SUS[TYP[t].afb] + '</small></td><td>' + x.r1 + '</td><td>' + x.r2 + '</td><td>' + x.f + '</td></tr>'; }).join('') + '</tbody>';
+    $('vertiefen').hidden = !schwach.length; $('gezielt').dataset.ids = schwach.join(',');
+    $('gezielt').textContent = 'Ja, ' + (schwach.length === 1 ? '„' + TYP[schwach[0]].titel + '“' : 'diese ' + schwach.length + ' Themen') + ' üben ▸';
+    $('abgabe').hidden = !R.code;
+    (R.code ? $('abgeben') : $('nochmal')).focus();
   }
-  $('gezielt').addEventListener('click', function () { neueRunde(this.dataset.ids.split(','), R.n, GW.zufallsStart(32)); });
-  $('nochmal').addEventListener('click', function () { neueRunde(R.ids, R.n, GW.zufallsStart(32)); });
+  $('gezielt').addEventListener('click', function () { neueRunde(this.dataset.ids.split(','), Math.max(5, R.n), GW.zufallsStart(32), null, true); });
+  $('nochmal').addEventListener('click', function () { neueRunde(R.ids, R.n, GW.zufallsStart(32), null, R.st); });
   $('zurAuswahl').addEventListener('click', function () { if (R && R.code) { try { history.replaceState(null, '', location.pathname); } catch (e) {} } zeige('sAuswahl'); zeichneAuswahl(); });
 
+  /* ---------- Abgeben: Ticket (nur Klassen-Code + Ergebnisse, kein Name) ---------- */
+  // Format: GW1.<Code ohne Bindestriche>.<je Aufgabe 1 = 1. Versuch, 2 = 2. Versuch, 0 = falsch>.<Zufallskennung gegen Doppelte>
+  var TICKET_RE = /GW1\.([2-9A-HJ-NP-Z]{5,})\.([012]{1,30})\.([2-9A-HJ-NP-Z]{4})/g;
+  function ticketText() {
+    var id = ''; for (var i = 0; i < 4; i++) id += GW.code.ALPH[GW.zufallsStart(5)];
+    return 'GW1.' + R.code.replace(/-/g, '') + '.' + R.erg.map(function (e) { return e === 1 ? 1 : e === 2 ? 2 : 0; }).join('') + '.' + id;
+  }
+  var TK = null;
+  $('abgeben').addEventListener('click', function () {
+    if (!R || !R.code) return;
+    TK = TK && TK.runde === R ? TK : { t: ticketText(), runde: R };
+    var url = location.href.split('#')[0] + '#t=' + TK.t;
+    $('tQr').innerHTML = GW.qrSvg(url, 'QR-Code mit dem Ergebnis (Ticket)');
+    $('tKenn').textContent = TK.t;
+    var datei = 'gw-ticket-' + R.code.replace(/-/g, '') + '-' + TK.t.slice(-4) + '.txt', inhalt = 'Grundwissen-Trainer – Ticket (ohne Namen)\n' + TK.t + '\n' + url + '\n';
+    TK.blob = new Blob([inhalt], { type: 'text/plain' }); TK.datei = datei;
+    var a = $('tLaden'); try { URL.revokeObjectURL(a.href); } catch (e) {} a.href = URL.createObjectURL(TK.blob); a.download = datei;
+    var kannTeilen = false; try { kannTeilen = !!(navigator.canShare && navigator.canShare({ files: [new File([TK.blob], datei, { type: 'text/plain' })] })); } catch (e) {}
+    $('tTeilen').hidden = !kannTeilen; $('tMeldung').textContent = '';
+    zeige('sTicket');
+  });
+  $('tTeilen').addEventListener('click', function () {
+    try {
+      navigator.share({ files: [new File([TK.blob], TK.datei, { type: 'text/plain' })], title: 'Grundwissen-Ticket' })
+        .then(function () { $('tMeldung').textContent = 'Gesendet ✓'; }, function (e) { if (e && e.name !== 'AbortError') $('tMeldung').textContent = 'Teilen hat nicht geklappt – „Datei sichern“ nutzen.'; });
+    } catch (e) { $('tMeldung').textContent = 'Teilen hat nicht geklappt – „Datei sichern“ nutzen.'; }
+  });
+  $('tZurueck').addEventListener('click', function () { zeige('sEnde'); });
+
+  /* ---------- Tickets einlesen (Lehrkraft): Datei(en), IServ-ZIP, eingefügter Text oder Scan an der Tür (#t=…) ---------- */
+  var HALTBAR = 12 * 3600 * 1000;
+  function ticketsLesen() { var l = SP.lies('tickets', []), jetzt = Date.now(); l = l.filter(function (x) { return jetzt - x.z < HALTBAR; }); return l; }
+  function ticketsAus(text) {   // alle gültigen Tickets aus einem Text
+    var out = [], m; TICKET_RE.lastIndex = 0;
+    while ((m = TICKET_RE.exec(text))) { var c = GW.code.dec(m[1]); if (c && c.n === m[2].length) out.push(m[0]); }
+    return out;
+  }
+  function ticketsDazu(liste) {
+    var l = ticketsLesen(), neu = 0, schon = {};
+    l.forEach(function (x) { schon[x.t] = 1; });
+    liste.forEach(function (t) { if (!schon[t]) { l.push({ t: t, z: Date.now() }); schon[t] = 1; neu++; } });
+    SP.schreib('tickets', l);
+    return neu;
+  }
+  function zipTexte(buf) {   // ZIP (z. B. Sammel-Download aus IServ) → Promise mit den Texten aller Dateien
+    var dv = new DataView(buf), n = buf.byteLength, eocd = -1, p, i;
+    for (p = n - 22; p >= Math.max(0, n - 65557); p--) if (dv.getUint32(p, true) === 0x06054b50) { eocd = p; break; }
+    if (eocd < 0) return Promise.resolve([]);
+    var anz = dv.getUint16(eocd + 10, true), cd = dv.getUint32(eocd + 16, true), jobs = [];
+    for (i = 0, p = cd; i < anz && dv.getUint32(p, true) === 0x02014b50; i++) {
+      var meth = dv.getUint16(p + 10, true), cs = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), el = dv.getUint16(p + 30, true), kl = dv.getUint16(p + 32, true), lo = dv.getUint32(p + 42, true);
+      var start = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true), roh = buf.slice(start, start + cs);
+      if (cs && cs < 2e6) {
+        if (meth === 0) jobs.push(Promise.resolve(new TextDecoder().decode(roh)));
+        else if (meth === 8 && typeof DecompressionStream !== 'undefined') jobs.push(new Response(new Blob([roh]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text().catch(function () { return ''; }));
+      }
+      p += 46 + nl + el + kl;
+    }
+    return Promise.all(jobs);
+  }
+  $('tDateien').addEventListener('change', function () {
+    var dateien = [].slice.call(this.files || []), texte = [];
+    Promise.all(dateien.map(function (f) {
+      return f.arrayBuffer().then(function (b) {
+        var u = new Uint8Array(b);
+        if (u[0] === 0x50 && u[1] === 0x4b) return zipTexte(b).then(function (t) { texte = texte.concat(t); });
+        texte.push(new TextDecoder().decode(b));
+      });
+    })).then(function () {
+      var gef = []; texte.forEach(function (t) { gef = gef.concat(ticketsAus(t)); });
+      var neu = ticketsDazu(gef);
+      $('tMeld').textContent = dateien.length + (dateien.length === 1 ? ' Datei' : ' Dateien') + ' gelesen: ' + gef.length + ' Tickets gefunden, ' + neu + ' neu.';
+      $('tDateien').value = ''; zeigeTickets(gef.length ? gef[gef.length - 1].split('.')[1] : null);
+    });
+  });
+  $('tEinf').addEventListener('click', function () { $('tTextBox').hidden = !$('tTextBox').hidden; if (!$('tTextBox').hidden) $('tText').focus(); });
+  $('tTextOk').addEventListener('click', function () {
+    var gef = ticketsAus($('tText').value), neu = ticketsDazu(gef);
+    $('tMeld').textContent = gef.length + ' Tickets gefunden, ' + neu + ' neu.'; $('tText').value = ''; $('tTextBox').hidden = true;
+    zeigeTickets(gef.length ? gef[gef.length - 1].split('.')[1] : null);
+  });
+  $('tLeeren').addEventListener('click', function () {
+    var b = this;
+    if (!b.dataset.sicher) { b.dataset.sicher = '1'; b.textContent = 'Wirklich alle löschen? Nochmal tippen'; setTimeout(function () { delete b.dataset.sicher; b.textContent = 'Liste leeren'; }, 4000); return; }
+    delete b.dataset.sicher; b.textContent = 'Liste leeren'; SP.weg('tickets'); $('tMeld').textContent = 'Alle Tickets gelöscht.'; zeigeTickets();
+  });
+  $('tZurAuswahl').addEventListener('click', function () { try { history.replaceState(null, '', location.pathname); } catch (e) {} zeige('sAuswahl'); zeichneAuswahl(); });
+  $('tickets').addEventListener('click', function () { $('tMeld').textContent = ''; zeigeTickets(); });
+  $('tCode').addEventListener('change', function () { zeigeTickets(this.value); });
+  var UEB = '';
+  function zeigeTickets(code) {
+    zeige('sTickets');
+    var l = ticketsLesen(), nach = {};
+    SP.schreib('tickets', l);
+    l.forEach(function (x) { var c = x.t.split('.')[1]; (nach[c] = nach[c] || []).push(x.t); });
+    var codes = Object.keys(nach).sort(function (a, b) { return nach[b].length - nach[a].length; });
+    if (!code || !nach[code]) code = codes[0];
+    $('tCode').innerHTML = codes.map(function (c) { return '<option value="' + c + '"' + (c === code ? ' selected' : '') + '>Code ' + c.replace(/(.{4})(?=.)/g, '$1-') + ' · ' + nach[c].length + (nach[c].length === 1 ? ' Ticket' : ' Tickets') + '</option>'; }).join('');
+    $('tCodeL').hidden = !codes.length; $('tKopieren').hidden = !codes.length;
+    if (!codes.length) { $('tUeber').innerHTML = '<p class="leer">Noch keine Tickets. Am Ende einer Klassen-Code-Runde tippen die Schüler auf „Abgeben“: QR-Code an der Tür scannen (Kamera-App) oder Datei per AirDrop/IServ senden und hier einlesen.</p>'; UEB = ''; return; }
+    var c = GW.code.dec(code), ids = c.nrs.map(function (nr) { var t = GW.nachNr(nr); return t && t.id; });
+    if (ids.some(function (x) { return !x; })) { $('tUeber').innerHTML = '<p class="leer">Dieser Code passt nicht zu dieser Version des Trainers.</p>'; return; }
+    var auf = GW.runde(ids, c.n, c.seed, c.st), ts = nach[code], n = ts.length;
+    var pos = auf.map(function () { return [0, 0, 0]; });
+    ts.forEach(function (t) { t.split('.')[2].split('').forEach(function (d, i) { pos[i][d === '1' ? 0 : d === '2' ? 1 : 2]++; }); });
+    var proz = function (a) { return Math.round(100 * a / n); };
+    var zeilen = auf.map(function (a, i) {
+      var T = TYP[a.typ], p = pos[i];
+      return '<tr' + (proz(p[0]) < 50 ? ' class="schwach"' : '') + '><td>' + (i + 1) + '</td><td>' + GW.esc(T.titel) + '<small>' + GW.esc(txt(a.term || a.frage).slice(0, 70)) + ' · AFB ' + T.afb + '</small></td>' +
+        '<td><span class="balken" aria-hidden="true"><span style="width:' + proz(p[0]) + '%"></span></span> ' + proz(p[0]) + ' %</td><td>' + p[1] + '</td><td>' + p[2] + '</td></tr>';
+    });
+    var afb = {}; auf.forEach(function (a, i) { var k = TYP[a.typ].afb; afb[k] = afb[k] || [0, 0]; afb[k][0] += pos[i][0]; afb[k][1] += n; });
+    var schwach = auf.map(function (a, i) { return [i, pos[i][0] / n]; }).filter(function (x) { return x[1] < 0.5; }).sort(function (a, b) { return a[1] - b[1]; });
+    $('tUeber').innerHTML = '<p class="tkopf"><b>' + n + (n === 1 ? ' Ticket' : ' Tickets') + '</b> · ' + c.n + ' Aufgaben · ' + ['I', 'II', 'III'].filter(function (k) { return afb[k]; }).map(function (k) { return 'AFB ' + k + ': ' + proz(afb[k][0] / (afb[k][1] / n)) + ' % beim 1. Versuch'; }).join(' · ') + '</p>' +
+      (schwach.length ? '<p class="thin"><b>Nochmal aufgreifen:</b> ' + schwach.slice(0, 3).map(function (x) { return 'Aufgabe ' + (x[0] + 1) + ' (' + GW.esc(TYP[auf[x[0]].typ].titel) + ', ' + Math.round(100 * x[1]) + ' %)'; }).join(' · ') + '</p>' : '<p class="thin">Keine Aufgabe unter 50 % – gut gesichert.</p>') +
+      '<table class="ende ttab"><thead><tr><th>Nr.</th><th>Aufgabe</th><th>✓ 1. Versuch</th><th title="im zweiten Versuch richtig">✓ 2.</th><th title="falsch">✗</th></tr></thead><tbody>' + zeilen.join('') + '</tbody></table>';
+    UEB = 'Grundwissen-Trainer · Code ' + code + ' · ' + n + ' Tickets · ' + c.n + ' Aufgaben\n' + auf.map(function (a, i) { var p = pos[i]; return (i + 1) + '. ' + TYP[a.typ].titel + ' (AFB ' + TYP[a.typ].afb + '): ' + proz(p[0]) + ' % richtig im 1. Versuch, ' + p[1] + ' im 2., ' + p[2] + ' falsch'; }).join('\n');
+  }
+  $('tKopieren').addEventListener('click', function () {
+    var b = this;
+    try { navigator.clipboard.writeText(UEB).then(function () { b.textContent = 'Kopiert ✓'; setTimeout(function () { b.textContent = 'Als Text kopieren'; }, 2000); }); } catch (e) {}
+  });
+
   /* ---------- Klassen-Code ---------- */
-  function codeRunde(c, txt) {
+  function codeRunde(c, txtCode) {
     var ids = [], fehlt = 0;
     c.nrs.forEach(function (nr) { var t = GW.nachNr(nr); if (t) ids.push(t.id); else fehlt++; });
-    if (fehlt || !ids.length) { codeDialog(txt, 'Dieser Code passt nicht zu dieser Version des Trainers. Seite neu laden und nochmal versuchen.'); return; }
+    if (fehlt || !ids.length) { codeDialog(txtCode, 'Dieser Code passt nicht zu dieser Version des Trainers. Seite neu laden und nochmal versuchen.'); return; }
     $('dCode').hidden = true;
-    neueRunde(ids, c.n, c.seed, GW.code.enc(c));
+    neueRunde(ids, c.n, c.seed, GW.code.enc(c), c.st);
   }
   function codeDialog(vor, fehler) {
     $('dCode').hidden = false; $('codeIn').value = vor || ''; $('codeFehler').textContent = fehler || '';
     setTimeout(function () { $('codeIn').focus(); }, 30);
   }
   $('codeEin').addEventListener('click', function () { codeDialog(''); });
+  $('codeEinSus').addEventListener('click', function () { codeDialog(''); });
   $('codeAbbr').addEventListener('click', function () { $('dCode').hidden = true; });
   function codeLos() {
     var c = GW.code.dec($('codeIn').value);
@@ -320,27 +559,36 @@
   $('codeOk').addEventListener('click', codeLos);
   $('codeIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); codeLos(); } if (e.key === 'Escape') $('dCode').hidden = true; });
   $('dCode').addEventListener('click', function (e) { if (e.target === this) this.hidden = true; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('dInfo').hidden) $('dInfo').hidden = true; });
 
   /* ---------- Beamer ---------- */
   var B = null, wake = null, tim = null;
   $('beamer').addEventListener('click', function () {
     var ids = gewaehlt(); if (!ids.length) return;
-    var seed = GW.zufallsStart(15), nrs = ids.map(function (t) { return TYP[t].nr; }), code = GW.code.enc({ n: A.n, seed: seed, nrs: nrs });
-    B = { auf: GW.runde(ids, A.n, seed), i: -1, code: code, offen: false };
+    var seed = GW.zufallsStart(15), nrs = ids.map(function (t) { return TYP[t].nr; }), code = GW.code.enc({ n: A.n, st: A.st, seed: seed, nrs: nrs });
+    B = { auf: GW.runde(ids, A.n, seed, A.st), i: -1, code: code, offen: false };
     zeige('sBeamer'); $('bCode').textContent = code; $('bCodeKlein').textContent = 'Code ' + code;
     beamerZeig();
     try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (w) { wake = w; }, function () {}); } catch (e) {}
   });
+  function optHTML(a) {   // Auswahl-Antworten am Beamer auflisten (Fehlerarten, Begründungen)
+    return a.felder.filter(function (f) { return f.art === 'wahl' && f.beamer !== false; }).map(function (f) {
+      return '<div class="bopt"><div class="bol">' + f.vor + '</div><ol>' + f.opt.map(function (o, i) { return '<li><b>' + GW.buchst(i) + '</b> ' + o.h + '</li>'; }).join('') + '</ol></div>';
+    }).join('');
+  }
   function beamerZeig() {
     clearInterval(tim); $('bTimer').hidden = true;
     var intro = B.i < 0;
     $('bIntro').hidden = !intro; $('bAufg').hidden = intro;
     $('bZurueck').disabled = intro; $('bLsg').hidden = intro; $('bWeiter').textContent = intro ? 'Start ▸' : B.i + 1 < B.auf.length ? 'Weiter ▸' : 'Ende';
     $('bPos').textContent = intro ? 'Klassen-Code' : 'Aufgabe ' + (B.i + 1) + ' von ' + B.auf.length;
-    if (intro) { $('bWeiter').focus(); return; }
+    if (intro) { $('bThema').textContent = ''; $('bWeiter').focus(); return; }
     var a = B.auf[B.i], T = TYP[a.typ];
     $('bThema').textContent = T.thema + ' · ' + T.titel;
-    $('bFrage').innerHTML = a.frage; $('bTerm').innerHTML = a.term || ''; $('bTerm').hidden = !a.term; $('bBild').innerHTML = a.bild || ''; $('bBild').hidden = !a.bild;
+    $('bFrage').innerHTML = a.frage; $('bTerm').innerHTML = a.term || ''; $('bTerm').hidden = !a.term; $('bTerm').classList.toggle('satz', !!a.satz); $('bBild').innerHTML = a.bild || ''; $('bBild').hidden = !a.bild;
+    $('bOpt').innerHTML = optHTML(a); $('bOpt').hidden = !$('bOpt').innerHTML;
+    $('bAufg').classList.toggle('kompakt', !!(a.bild || $('bOpt').innerHTML || a.satz));
+    $('bAufg').classList.toggle('mitOpt', !!($('bOpt').innerHTML && a.bild));
     $('bLoesung').hidden = true; $('bLoesung').innerHTML = '<div class="bl">' + a.loesung + '</div>' + a.weg.map(function (z) { return '<div class="wz">' + z + '</div>'; }).join('');
     $('bLsg').textContent = 'Lösung zeigen';
     var sek = +$('bZeit').value;
@@ -366,6 +614,7 @@
   }
   $('bWeiter').addEventListener('click', bWeiter); $('bZurueck').addEventListener('click', bZurueck); $('bLsg').addEventListener('click', bLsg);
   $('bEnde').addEventListener('click', beamerEnde);
+  $('bTickets').addEventListener('click', function () { var c = B && B.code.replace(/-/g, ''); beamerEnde(); $('tMeld').textContent = ''; zeigeTickets(c); });
   $('bVoll').addEventListener('click', function () {
     var an = !document.body.classList.contains('voll');
     document.body.classList.toggle('voll', an);
@@ -380,5 +629,58 @@
     else if ((e.key === 'l' || e.key === 'L') && B.i >= 0) bLsg();
   });
 
+  /* ---------- Schmierblatt (Stift oder Finger; wird nicht ausgewertet und nicht gespeichert) ---------- */
+  var SB = { c: $('sbC'), ctx: null, zug: null, radier: false };
+  function sbGroesse() {
+    var c = SB.c, w = c.parentNode.clientWidth, h = Math.max(220, Math.min(420, Math.round(w * 0.42))), d = window.devicePixelRatio || 1;
+    if (!w) return;
+    var alt = null; if (SB.ctx && c.width) { try { alt = SB.ctx.getImageData(0, 0, c.width, c.height); } catch (e) {} }
+    c.width = Math.round(w * d); c.height = Math.round(h * d); c.style.height = h + 'px';
+    SB.ctx = c.getContext('2d'); SB.ctx.setTransform(d, 0, 0, d, 0, 0); SB.ctx.lineCap = SB.ctx.lineJoin = 'round';
+    if (alt) SB.ctx.putImageData(alt, 0, 0);
+  }
+  function schmierLeeren() { if (SB.ctx) SB.ctx.clearRect(0, 0, SB.c.width, SB.c.height); }
+  $('schmier').addEventListener('toggle', function () { SP.schreib('schmier', this.open); if (this.open) sbGroesse(); });
+  window.addEventListener('resize', function () { if ($('schmier').open) sbGroesse(); });
+  function sbPunkt(e) { var r = SB.c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top, e.pointerType === 'pen' && e.pressure ? e.pressure : 0.5]; }
+  SB.c.addEventListener('pointerdown', function (e) {
+    if (!SB.ctx) sbGroesse();
+    e.preventDefault(); try { SB.c.setPointerCapture(e.pointerId); } catch (x) {}
+    SB.zug = sbPunkt(e);
+  });
+  SB.c.addEventListener('pointermove', function (e) {
+    if (!SB.zug) return;
+    var p = sbPunkt(e), g = SB.ctx;
+    g.globalCompositeOperation = SB.radier ? 'destination-out' : 'source-over';
+    g.strokeStyle = '#1b1f27'; g.lineWidth = SB.radier ? 22 : 1.4 + 2.6 * p[2];
+    g.beginPath(); g.moveTo(SB.zug[0], SB.zug[1]); g.lineTo(p[0], p[1]); g.stroke();
+    SB.zug = p;
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (t) { SB.c.addEventListener(t, function () { SB.zug = null; }); });
+  $('sbStift').addEventListener('click', function () { SB.radier = false; this.setAttribute('aria-pressed', 'true'); $('sbRadier').setAttribute('aria-pressed', 'false'); });
+  $('sbRadier').addEventListener('click', function () { SB.radier = true; this.setAttribute('aria-pressed', 'true'); $('sbStift').setAttribute('aria-pressed', 'false'); });
+  $('sbLeer').addEventListener('click', schmierLeeren);
+
+  /* ---------- Start ---------- */
+  function start() {
+    var h = liesHash(), s = SP.lies('auswahl', null), m;
+    if (h.v === 'lk') LK = true;
+    if (h.j && (m = /^(\d{1,2})(?:-(\d{1,2}))?$/.exec(h.j))) {
+      A.von = clamp(m[1]); A.bis = clamp(m[2] ? m[2] : m[1]); if (A.von > A.bis) { var x = A.von; A.von = A.bis; A.bis = x; }
+      if (h.t) h.t.split(',').forEach(function (t) { if (TYP[t]) A.sel[t] = true; }); else alleWaehlen(true);
+      if (h.n) A.n = nGueltig(h.n);
+    } else if (s) {
+      A.von = clamp(s.von); A.bis = clamp(s.bis); (s.t || []).forEach(function (t) { if (TYP[t]) A.sel[t] = true; }); A.n = nGueltig(s.n || 5); A.st = s.st !== false;
+    } else alleWaehlen(true);
+    if (SP.lies('schmier', false)) $('schmier').open = true;
+    ansicht(LK);
+    if (h.t && /^GW1\./.test(h.t)) {   // Ticket per Scan an der Tür
+      var gef = ticketsAus(h.t), neu = ticketsDazu(gef);
+      $('tMeld').textContent = gef.length ? (neu ? 'Ticket empfangen ✓' : 'Dieses Ticket war schon da.') : 'Kein gültiges Ticket im Link.';
+      try { history.replaceState(null, '', location.pathname); } catch (e) {}
+      zeigeTickets(gef.length ? gef[0].split('.')[1] : null); return;
+    }
+    if (h.c) { var c = GW.code.dec(h.c); if (c) return codeRunde(c, h.c); codeDialog(h.c); }
+  }
   start();
 })();
