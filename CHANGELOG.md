@@ -2,6 +2,17 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.54
+**Grundwissen-Trainer: Themen-Ausbau 2 – Potenzen (Jgst. 7 und 8)**
+- Sechs neue Aufgabentypen (nr 39–44), zugeordnet nach LehrplanPLUS:
+  - **Potenzen berechnen** (Jgst. 7, LB 1.1, AFB I): auch negative Exponenten, hoch 0, Brüche als Basis, (−3)² gegen −3², kleine Summen wie 2⁻¹ + 3⁻². Gezielte Tipps bei 2⁻³ = −8, 3⁴ = 12, a⁰ = 0, vergessenem Kehrwert, Klammer-Fehler.
+  - **Potenzgesetze anwenden** (Jgst. 7, LB 1.2, AFB I): Produkte mit gleicher Basis oder gleichem Exponenten und Potenzen von Potenzen als **eine** Potenz schreiben (z. B. a³ · a⁴, (x²)³, 2⁴ · 5⁴). Tipps bei multiplizierten statt addierten Exponenten, 2³ · 2⁴ = 4⁷, a ohne Exponent.
+  - **Potenzgesetze mit ganzzahligen Exponenten** (Jgst. 8, LB 4, AFB I): x⁵ · x⁻², x³/x⁵, (x⁻²)³, 1/x⁴ – Exponent angeben.
+  - **Fehler finden: Potenzgesetze** (AFB II), **Entscheiden und begründen: Potenzen** (AFB II, z. B. a² + a² = a⁴?, (−2)³ = −2³?, ist 2⁻³ negativ?), **Umkehraufgabe: Potenz in einem Bereich** (AFB III: b^n mit negativem n zwischen 0,01 und 0,05 – jede passende Antwort zählt).
+- Lehrkraft-Ansicht: Lehrplanbezug ergänzt (Jgst. 7 LB 1.1/1.2, Jgst. 8 LB 4), Grundwissen-Heft (7/8, Kap. I, II, IV), serlo-Links zu Potenzen, Potenzgesetzen und negativen Exponenten (geprüft).
+- Klassen-Code: Mit allen Typen wird der Code 14 Zeichen lang; die Prüfziffer erkennt dort Tippfehler jetzt so zuverlässig wie vorher. Bisherige Codes bleiben unverändert gültig.
+- Bei wahr/falsch war eine falsch markierte Wahl kaum lesbar (weiße Schrift auf Hellrosa) – jetzt dunkle Schrift.
+- Geprüft: 44 000 Aufgaben unabhängig nachgerechnet (neue Typen mit SymPy/Brüchen), 160 Fallen und Schreibweisen, alte Klassen-Codes unverändert (20 000 verglichen), Oberflächentest 55/55, serlo-Links 45/45, iPhone SE bis Laptop ohne Fehler und ohne seitliches Verschieben (neue Aufgaben auf iPhone SE und Laptop angesehen).
 ## 2026-12-12.53
 **Technik-Team: Melodien klingen wie Geige (Wunsch Luca)**
 - Pult-Tour (Willkommen) und Hörbeispiele im M32-Kurs: Der Ton klingt jetzt wie eine Geige statt wie ein elektronischer Piepton – Obertöne wie beim Geigenkorpus, weicher Bogenansatz, Vibrato setzt erst nach dem Anstrich ein, Töne gehen ineinander über.

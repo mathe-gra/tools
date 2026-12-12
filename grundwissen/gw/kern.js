@@ -379,6 +379,9 @@
   // Base32 ohne verwechselbare Zeichen (kein 0/O, 1/I), plus Prüfzeichen gegen Tippfehler. Alte Codes (Version 1) bleiben lesbar
   // und ergeben dieselben Aufgaben wie vorher (ungestaffelt, 5 oder 10 Aufgaben).
   var ALPH = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+  /* Gewicht der Prüfziffer je Stelle: bis Stelle 13 wie bisher (i + 3, alte Codes bleiben gültig); ab Stelle 14 ungerade
+     (2i + 1), sonst bliebe dort jeder zweite Tippfehler unbemerkt (Gewicht 16). Codes ab 14 Zeichen gibt es erst seit nr 39+. */
+  function gew(i) { return i < 13 ? i + 3 : 2 * i + 1; }
   GW.code = {
     ALPH: ALPH,
     enc: function (o) {
@@ -390,7 +393,7 @@
       for (i = 1; i <= max; i++) bits.push(o.nrs.indexOf(i) >= 0 ? 1 : 0);
       while (bits.length % 5) bits.push(0);
       var s = '', sum = 7;
-      for (i = 0; i < bits.length; i += 5) { var v = bits[i] * 16 + bits[i + 1] * 8 + bits[i + 2] * 4 + bits[i + 3] * 2 + bits[i + 4]; s += ALPH[v]; sum = (sum * 31 + v * (i / 5 + 3)) % 32; }
+      for (i = 0; i < bits.length; i += 5) { var v = bits[i] * 16 + bits[i + 1] * 8 + bits[i + 2] * 4 + bits[i + 3] * 2 + bits[i + 4]; s += ALPH[v]; sum = (sum * 31 + v * gew(i / 5)) % 32; }
       s += ALPH[sum];
       return s.replace(/(.{4})(?=.)/g, '$1-');
     },
@@ -398,7 +401,7 @@
       var s = String(str || '').toUpperCase().replace(/[^0-9A-Z]/g, '');   // 0, 1, I, O kommen nicht vor → ungültig
       if (s.length < 5) return null;
       var body = s.slice(0, -1), sum = 7, bits = [], i;
-      for (i = 0; i < body.length; i++) { var v = ALPH.indexOf(body[i]); if (v < 0) return null; sum = (sum * 31 + v * (i + 3)) % 32; for (var b = 4; b >= 0; b--) bits.push((v >> b) & 1); }
+      for (i = 0; i < body.length; i++) { var v = ALPH.indexOf(body[i]); if (v < 0) return null; sum = (sum * 31 + v * gew(i)) % 32; for (var b = 4; b >= 0; b--) bits.push((v >> b) & 1); }
       if (ALPH[sum] !== s[s.length - 1]) return null;
       var v, n, st, seed = 0, p;
       if (bits[0] === 0 && bits[1] === 1) { v = 1; n = bits[2] ? 10 : 5; st = false; p = 3; }
