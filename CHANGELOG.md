@@ -2,6 +2,14 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.27
+**Technik-Team: Veranstaltung planen – Ton und Licht getrennt**
+- Nach „Was findet statt?“ ein Umschalter **Ton (Midas M32) | Licht (QLC+ am Laptop)**; er bleibt beim Scrollen oben stehen. Jeder Teil hat eigene Schritte und einen eigenen Download: Ton 2 Buchsen · 3 Pult-Ansicht · 4 Herunterladen; Licht 2 Lichtdatei und Aufbau · 3 Ablauf des Abends · 4 Herunterladen. Vorher stand Licht als Schritt 5 ganz unten (am iPhone nach fast der ganzen Seite).
+- Die Auswahl wird gemerkt; `planer.html#licht` bzw. `#ton` öffnet direkt den Teil (z. B. QR-Code am Licht-Laptop). „Planung speichern/öffnen“ gibt es in beiden Teilen und sichert Ton und Licht zusammen.
+- Neu im Licht-Teil: „Am Abend“ in vier Schritten und „Erst testen“ mit den häufigsten Fehlern.
+- Handy: Tabelle „Geräte und DMX-Adressen“ war unlesbar (Gerätenamen überlappten, Spalten gequetscht) – jetzt normale Tabelle mit kurzen Spaltenköpfen (Univ., Adresse, Kan.) bis 320 px Breite.
+
+
 ## 2026-12-12.26
 **Sicherheit (alle Seiten)**
 - Jede Seite hat jetzt eine Content-Security-Policy: Skripte, Stile, Bilder und Verbindungen nur von dieser Seite; einzige Ausnahme GeoGebra (geogebra.org) auf den GeoGebra-Seiten, wie bisher erst nach Klick. Keine Formular-Weiterleitung, keine Plugins, kein Umlenken der Basis-Adresse. Dazu Referrer-Regel: fremde Seiten sehen nur die Domain, nicht die genaue Unterseite.
