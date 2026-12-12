@@ -42,7 +42,14 @@
   }
   function gewaehlt() { return imBereich().filter(function (t) { return A.sel[t] && passt(t); }); }
   function alleWaehlen(an) { imBereich().forEach(function (t) { A.sel[t] = an; }); }
-  function kapitelVon(jg, lb) { var k = (GW.kapitel[jg] || {})[String(lb).split('.')[0]]; return k && k.length ? k : null; }
+  /* Kapitel zu einem Lernbereich: Buchkapitel der Seite (9, 10, 12, 13); sonst für Jgst. 5–8 das Lambacher Grundwissen-Heft (L-16) */
+  function kapitelVon(jg, lb) {
+    var k = (GW.kapitel[jg] || {})[String(lb).split('.')[0]];
+    if (k && k.length) return { k: k, txt: 'Kap. ' + k.map(function (x) { return x[0]; }).join(', '), tip: 'Lambacher Schweizer, Kapitel ' + k.map(function (x) { return x[0] + ' ' + x[1]; }).join(', ') };
+    var h = jg <= 8 && GW.heftKap ? GW.heftKap(jg, lb) : null;
+    if (h && h.length) return { k: h, txt: 'GW-Heft ' + h.map(function (x) { return x[0]; }).join(', '), tip: 'Lambacher Schweizer Grundwissen ' + GW.heft.kapitel[jg].heft + ', Klasse ' + jg + ': ' + h.map(function (x) { return 'Kap. ' + x[0] + ' ' + x[1] + ', S. ' + x[2]; }).join('; ') };
+    return null;
+  }
   function nGueltig(n) { n = parseInt(n, 10); return isNaN(n) ? 5 : Math.max(1, Math.min(GW.MAXN, n)); }
 
   function liesHash() {
@@ -68,7 +75,7 @@
           : '<span class="kommt">' + (gebaut(j.jg).length ? 'durch Filter ausgeblendet' : 'kommt') + '</span>') + '</summary><ul class="lbs">';
       j.lbs.forEach(function (l) {
         var alleTs = l.typen.filter(function (t) { return TYP[t]; }), ts = alleTs.filter(passt), kap = kapitelVon(j.jg, l.lb), lan = ts.filter(function (t) { return A.sel[t]; }).length;
-        var titel = '<span class="lbn">LB ' + l.lb + '</span> ' + GW.esc(l.titel) + (kap ? ' <span class="kap" title="Lambacher Schweizer">Kap. ' + kap.map(function (k) { return GW.esc(k[0]); }).join(', ') + '</span>' : '');
+        var titel = '<span class="lbt"><span class="lbn">LB ' + l.lb + '</span> ' + GW.esc(l.titel) + (kap ? ' <span class="kap" title="' + GW.esc(kap.tip) + '">' + GW.esc(kap.txt) + '</span>' : '') + '</span>';
         if (!ts.length) { html += '<li class="lb grau"><span class="lbz">' + titel + '</span> <span class="kommt">' + (alleTs.length ? 'ausgeblendet' : 'kommt') + '</span>' + (alleTs.length ? '' : planHTML(l)) + '</li>'; return; }
         html += '<li class="lb"><label class="lbz"><input type="checkbox" data-lb="' + j.jg + '|' + l.lb + '"' + (lan === ts.length ? ' checked' : '') + (lan && lan < ts.length ? ' data-teil="1"' : '') + '>' + titel + '</label><ul class="typen">';
         ts.forEach(function (t) {
@@ -99,7 +106,7 @@
     var jb = KAT.filter(function (j) { return j.jg === A.bis; })[0], opt = '<option value="">' + (LK ? 'bis … (Jgst. ' + A.bis + ')' : 'ganze Jahrgangsstufe ' + A.bis) + '</option>';
     jb.lbs.forEach(function (l, i) {
       var kap = kapitelVon(A.bis, l.lb), gb = l.typen.some(function (t) { return TYP[t]; });
-      opt += '<option value="' + i + '">' + (kap ? 'Kap. ' + GW.esc(kap[0][0]) + ' · ' : '') + 'LB ' + l.lb + ' ' + GW.esc(l.titel) + (gb ? '' : ' (kommt)') + '</option>';
+      opt += '<option value="' + i + '">' + (kap ? GW.esc(kap.txt) + ' · ' : '') + 'LB ' + l.lb + ' ' + GW.esc(l.titel) + (gb ? '' : ' (kommt)') + '</option>';
     });
     $('bisKap').innerHTML = opt; $('susKap').innerHTML = opt;
     $('bisKapL').textContent = 'Alles ab Jgst. ' + A.von + ' bis einschließlich';
