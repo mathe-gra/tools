@@ -2,6 +2,20 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-13.1
+**Technik-Team: Ton-Weg mit Rückweg über AES50 (Rückmeldung Luca)**
+- AES50 läuft in beide Richtungen: Die Mikros kommen über das Netzwerkkabel zum Pult, der fertige Mix geht über dasselbe Kabel zurück zur Stagebox und von deren Ausgängen ins AMP-Rack (Weiche, Endstufen) und zu den Boxen. Laut der gesicherten Szene hängen die Saalboxen an der Matrix „Buehne L/R“ (OUT 1/2), nicht an OUT 15/16 hinten am Pult; dort steckt kein Kabel.
+- Willkommen, „Der Weg des Tons“: jetzt 8 Stationen – Mikrofon → Stagebox → AES50 hin → Midas M32 → AES50 zurück → Stagebox-Ausgang → AMP-Rack → Boxen. Am Ende als Prüfschritte auch Matrix und das Kabel zum AMP-Rack.
+- M32-Kurs, Lektion „Anschlüsse & Stagebox“: Erklärung und Schaubild mit Rückweg; die Frage heißt jetzt „Welcher Ausgang schickt den Ton zu den Saalboxen?“ (richtig: Matrix „Buehne L/R“). Vorher war „Über AES50“ als falsch markiert. Dazu: Wer hinten zu wenig hört – zusätzliche Boxen über die Matrix „SaalMitte L/R“, wenn sie aufgebaut sind.
+- Technik-Trainer: Schaubild „Signalweg Ton“ und die Reihenfolge-Frage zum Funkmikro mit dem Schritt „Stagebox-Ausgang (über AES50 zurück)“; Hintergrund der KI-Frage in Trainer und M32-Kurs angepasst.
+- Geprüft: Flug am Laptop und iPhone (WebKit) durchgespielt, alle 8 Stationen; Start, M32-Kurs und Trainer auf allen Geräteprofilen ohne Fehler.
+
+## 2026-12-12.55
+**Technik-Trainer: Lichtpult – welche Stecker stecken bleiben (Rückmeldung Luca)**
+- Level „Licht stecken & schalten“: Der Hinweis unter dem Stromverteiler sagt jetzt klar „Bildschirm und Element bleiben immer stecken – beim Ausschalten nur ‚Bühne innen‘ ziehen“. Vorher stand dort „Zum Ziehen auf eine Buchse tippen“, das klang, als müsste man alles ziehen.
+- Beim Ausschalten und in der Reihenfolge-Frage „Bühnenlicht ausschalten“ steht dazu: Bildschirm und Element bleiben stecken, gezogen wird nur „Bühne innen“. Die Prüfung selbst ist unverändert (Fader runter, Element herunterfahren, Schlüsselschalter auf 0, „Bühne innen“ ziehen).
+- Geprüft: Ausschalt-Prüfung verlangt nur Schlüsselschalter und „Bühne innen“; Trainer auf allen Geräteprofilen ohne Fehler.
+
 ## 2026-12-12.54
 **Grundwissen-Trainer: Themen-Ausbau 2 – Potenzen (Jgst. 7 und 8)**
 - Sechs neue Aufgabentypen (nr 39–44), zugeordnet nach LehrplanPLUS:
