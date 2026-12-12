@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.24
+**Technik anfragen**
+- Das „i“ bei der Tonabnahme sitzt jetzt klein im Kasten direkt hinter dem Sternchen; Antippen zeigt den Hinweis, ohne das Kästchen anzukreuzen.
+
 ## 2026-12-12.23
 **Technik anfragen**
 - Bei „Größe der Veranstaltung“ lässt sich per Haken „Teilnehmerzahl schätzen“ ein Feld „ca. … Personen“ zuschalten; in der Anfrage steht dann z. B. „(Mehrzweckhalle, Größe: mittel, ca. 150 Personen)“.
