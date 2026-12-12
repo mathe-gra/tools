@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.10
+**Technik-Team: neue Seite „Technik anfragen“ (für Lehrkräfte)**
+- Formulierungshilfe für Anfragen an das Technik-Team (Anrede „ihr“, nach dem Text des Technik-Teams): Was (mit erwarteter Personenzahl), Wann (Datum, Beginn/Ende, Aufbau ab/Abbau bis, Probe), Wo (Mehrzweckhalle, Pausenhalle, Aula/Musiksaal, Außengelände/Sportplatz oder freies Feld), Technikbedarf zum Ankreuzen (Mikros mit Anzahl, Musik, Band/Chor, Bühnenlicht, Lichtshow, Beamer mit Anschluss, Bühne/Podeste), wer die Technik bedient, Besonderheiten, Ansprechpartner/in.
+- Abschnitt „Vorher klären“: Räume selbst blocken/buchen/sperren lassen, Vorlauf für Auf- und Abbau absprechen – beides geht als Stand in die Anfrage.
+- Daraus entsteht eine fertige Anfrage mit Betreff; Hinweis, welche Angaben noch fehlen; „⧉ Text kopieren“. Keine Mail-Adresse auf der Seite, speichert und sendet nichts. Dank des Technik-Teams unten.
+- Kachel „Technik anfragen“ auf der Technik-Startseite; eigener Kurzlink und Link-Vorschau.
+
 ## 2026-12-12.9
 **Technik-Team: Banner 1 neu**
 - Neue Fassung von Banner 1: Auf dem Flightcase steht jetzt „Konzerte · Theater & Musical · Schulveranstaltungen“ (statt „Equipment-Verleih“). Wieder im Logo-Pink (H, TEAM, „LICHT · TON · BÜHNE“) wie Banner 2.
