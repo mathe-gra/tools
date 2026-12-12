@@ -2,6 +2,15 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.20
+**Technik anfragen: Zeiten werden geprüft**
+- Kein Datum in der Vergangenheit (auch nicht bei „anderer Tag“); das Datumsfeld bietet frühere Tage gar nicht erst an.
+- Ende nach Beginn; für Veranstaltungen über Mitternacht (z. B. 19:00–01:00) gibt es „endet nach Mitternacht“ – in der Anfrage steht dann „(Ende am nächsten Tag)“.
+- Aufbau muss vor dem Beginn möglich sein, der Raum bis nach dem Ende frei sein (auch über Mitternacht und über mehrere Tage), Abbau nicht vor Aufbau. Geprüft wird nur, was ausgefüllt ist.
+- Widersprüche: Feld rot markiert, kurze Erklärung im Abschnitt „Wann?“, Kopieren erst nach Korrektur. Mikro-Anzahl auf 1–12 begrenzt.
+- Hinweis zur Tonabnahme heißt jetzt „* Rücksprache zum weiteren Bedarf notwendig (z. B. Besetzung, Anzahl der Mikrofone)“, in der Anfrage entsprechend.
+- Getestet mit 21 Fällen (Vergangenheit, Ende vor Beginn, Mitternacht, Vortag, nächster Schultag, anderer Tag vor/nach der Veranstaltung …) – alle richtig erkannt.
+
 ## 2026-12-12.18
 **Technik anfragen: Zeiten, Pflichtfelder, Checkliste**
 - Pflichtfelder (mit * gekennzeichnet): Veranstaltung, Datum, Ansprechpartner/in. Ohne sie wird nicht kopiert – die leeren Felder werden rot markiert. Der * steht in derselben Zeile wie die Beschriftung (vorher rutschte „(Pflichtfeld)“ in eine eigene Zeile und verschob das Feld).
