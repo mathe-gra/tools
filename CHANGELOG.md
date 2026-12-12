@@ -2,6 +2,36 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.30
+**Technik-Team: M32-Kurs – Pult wie das echte M32, aber kompakt**
+- Kanalzug in der echten Reihenfolge SEL → Pegel-LEDs → SOLO → Display → MUTE → Fader, mit den Farben des Pults: SEL hellblau (leuchtet beim gewählten Kanal), SOLO orange, MUTE rosa-rot, Display farbig mit „Ch01“ und Name.
+- Pegel-LEDs senkrecht mit der echten Beschriftung CLIP · −6 · −12 · −18 · −30 · −60; senkrechte Fader mit Skala 10 · 5 · 0 · 5 · 10 · 20 · ∞ (auch DCA, Bus und Main).
+- Config/Preamp: Eingangs-Meter SIG … CLIP direkt unter dem Gain-Regler. Main-Meter L/R jetzt rechts im Bildschirm wie am echten Pult. Ebenen-Tasten im Pult-Stil, die aktive leuchtet orange.
+- Bewusst kompakt statt 1:1-Nachbau (Entscheidung Luca): keine Tasten ohne Funktion, kurze Fader; am Laptop alle 8 Kanalzüge in einer Reihe, das ganze Pult etwa eine Bildschirmhöhe (1085 px statt 1850 px beim 1:1-Entwurf). Am Handy die Kanalzüge als Reihe zum Wischen.
+- Am Pult der Schule steht ein normales M32 (kein M32 LIVE): Aufnahme weiterhin über USB-Stick am RECORDER.
+- Geprüft: Laptop, iPad quer/hoch, iPad Air, iPhone, iPhone SE – nichts überlappt, kein seitliches Verschieben, Feedback-Aufgabe weiter lösbar, keine Skriptfehler.
+
+## 2026-12-12.29
+**Technik-Team: M32-Kurs – Pult zeigt Pegel wie echt**
+- Display wie am M32: Kanalnummer und Name, Gain, 48V/LC/DYN als Anzeige, kleine EQ-Kurve (Low/Mid/High), große Pegel-LED-Kette mit Skala (−54 … 0 dB) und CLIP-Lampe.
+- Jeder Kanalzug hat Pegel-LEDs (grün – gelb – rot), die mit dem Signal mitschwanken (Eingangspegel vor dem Fader, wie am Pult). Rechts am Main-Fader eine Anzeige L/R wie die Meterbridge mit CLIP-Lampe. CLIP bleibt nach einer Übersteuerung kurz stehen, damit man sie nicht verpasst.
+- Rückkopplung sichtbar (Lektion „Klang & Probleme“): Der betroffene Kanal und Main schaukeln sich bis in den roten Bereich hoch, im Display blinkt FEEDBACK. Gain runter → Anzeige fällt sofort zurück.
+- Optional „🔊 Pfeifton“ (leiser Ton vom Gerät, nur solange es pfeift); standardmäßig aus und wird nicht gespeichert.
+- Bei „Bewegung reduzieren“ ruhige Anzeige ohne Zappeln und ohne Blinken.
+- Geprüft: Feedback an/aus über Gain, Laptop, iPad (reduzierte Bewegung), iPhone und iPhone SE ohne seitliches Verschieben, keine Skriptfehler.
+
+## 2026-12-12.28
+**Neu: Grundwissen-Trainer (Mathe, jahrgangsübergreifend)** – `grundwissen/grundwissen.html`, Kurzlink `k/gw/`
+- Ein Trainer für alle Jahrgangsstufen: von/bis (5–13) einstellen, Themen anklicken, „ganze Jgst.“ oder „Alles bis einschließlich Kapitel/Lernbereich …“. Themenbaum nach LehrplanPLUS (alle Lernbereiche 5–13); noch nicht Gebautes grau mit „kommt“. Bei Jgst. 9, 10, 12, 13 steht das Lambacher-Schweizer-Kapitel dabei – automatisch aus der Kapitelzuordnung der Seite.
+- Kern (20 Aufgabentypen): Bruchrechnung (kürzen, addieren/subtrahieren, multiplizieren/dividieren, Punkt vor Strich), Prozent (Prozentwert, Grundwert, Prozentsatz, Prozentpunkte, erhöhter/verminderter Grundwert), Terme (ausmultiplizieren, ausklammern, binomische Formeln vorwärts und rückwärts), lineare Gleichungen (auch mit Klammern, L = { } und L = ℚ), lineare Funktionen (m und t aus Gleichung und Graph, Steigung aus zwei Punkten, Geradengleichung, Nullstelle).
+- Üben (iPad / zu Hause): Runde mit 5 oder 10 Aufgaben; bei Fehler gezielter Tipp zum typischen Fehler (z. B. „Nenner werden nicht addiert“, „mittleres Glied fehlt“, „Prozentpunkte ≠ Prozent“), zweiter Versuch, dann Lösungsweg. Auswertung je Thema mit „Gezielt üben“. Eigene Tastatur (−, /, x, ², Klammern) und Formelanzeige beim Tippen. Leere/unlesbare Eingaben kosten keinen Versuch.
+- Beamer: große Schrift (≥ 56 px bei 1280 px), Lösung erst auf Klick, optional Timer je Aufgabe, Vollbild, Pfeiltasten.
+- Klassen-Code: Der Beamer zeigt einen Code; wer ihn am iPad eingibt, bekommt dieselben Aufgaben in derselben Reihenfolge – ohne Server, ohne Datenübertragung (Code = Themen, Anzahl, Startwert; mit Prüfzeichen gegen Tippfehler).
+- Fortschritt je Thema und letzte Auswahl nur lokal, ohne Namen, mit „Zurücksetzen“. Auswahl als Link teilbar (`#j=5-8&t=…`).
+- Jede Mathe-Jahrgangsseite: Abschnitt „Jahrgangsübergreifend“ mit Karte, vorausgewählt Jgst. 5 bis zu dieser Stufe.
+- Datenschutz- und Lizenzseite ergänzt (Code neuer Werkzeuge zusätzlich MIT, E19).
+- Geprüft: 20 000 Zufallsaufgaben (1000 je Typ) unabhängig in Python/SymPy nachgerechnet, 48 typische Fehler, 24 gleichwertige Schreibweisen, die 5 Prüfaufgaben des Steckbriefs, Klassen-Code (2000 × hin und zurück, Tippfehler), 30 Bedien-Prüfungen im Browser (iPad-Taps, Beamer ↔ iPad gleiche Aufgaben), 6 Geräteprofile inkl. iPhone SE. Tests: `tests/grundwissen.py`, `tests/grundwissen_ui.py`.
+
 ## 2026-12-12.27
 **Technik-Team: Veranstaltung planen – Ton und Licht getrennt**
 - Nach „Was findet statt?“ ein Umschalter **Ton (Midas M32) | Licht (QLC+ am Laptop)**; er bleibt beim Scrollen oben stehen. Jeder Teil hat eigene Schritte und einen eigenen Download: Ton 2 Buchsen · 3 Pult-Ansicht · 4 Herunterladen; Licht 2 Lichtdatei und Aufbau · 3 Ablauf des Abends · 4 Herunterladen. Vorher stand Licht als Schritt 5 ganz unten (am iPhone nach fast der ganzen Seite).

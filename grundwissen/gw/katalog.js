@@ -1,0 +1,70 @@
+/* Grundwissen-Trainer – Themenbaum nach LehrplanPLUS Mathematik Gymnasium Bayern (G9).
+   Jgst. → Lernbereich → Aufgabentypen (ids aus gw/typen/*.js). Lernbereiche ohne gebaute Typen erscheinen grau („kommt“);
+   „plan“ nennt vorgesehene Aufgabentypen für den Ausbau (ebenfalls grau).
+   Lernbereichs-Titel sinngemäß gekürzt, Quelle: lehrplanplus.bayern.de. Code: MIT · mathe-gra (GRA). */
+(function (G) {
+  var GW = G.GW = G.GW || {};
+  GW.katalog = [
+    { jg: 5, lbs: [
+      { lb: '1', titel: 'Natürliche und ganze Zahlen: Addition und Subtraktion', typen: [] },
+      { lb: '2', titel: 'Geometrische Figuren und Lagebeziehungen', typen: [] },
+      { lb: '3', titel: 'Natürliche und ganze Zahlen: Multiplikation und Division', typen: [] },
+      { lb: '4', titel: 'Größen', typen: [], plan: ['Einheiten umrechnen', 'Schlussrechnung'] } ] },
+    { jg: 6, lbs: [
+      { lb: '1.1', titel: 'Bruchteile', typen: ['b1'] },
+      { lb: '1.2', titel: 'Dezimalbrüche', typen: [] },
+      { lb: '1.3', titel: 'Addition und Subtraktion rationaler Zahlen', typen: ['b2'] },
+      { lb: '1.4', titel: 'Multiplikation und Division rationaler Zahlen', typen: ['b3'] },
+      { lb: '1.5', titel: 'Verbindung der Grundrechenarten', typen: ['b4'] },
+      { lb: '2', titel: 'Flächeninhalt und Volumen', typen: [], plan: ['Flächeninhalt Dreieck, Parallelogramm, Trapez', 'Volumeneinheiten'] },
+      { lb: '3', titel: 'Prozentrechnung, Daten und Diagramme', typen: ['p1', 'p2', 'p3', 'p4'] } ] },
+    { jg: 7, lbs: [
+      { lb: '1.1', titel: 'Terme aufstellen und interpretieren', typen: [] },
+      { lb: '1.2', titel: 'Terme umformen', typen: ['t1', 't2', 't3', 't4'], plan: ['Potenzgesetze'] },
+      { lb: '2', titel: 'Symmetrie und Winkel', typen: [] },
+      { lb: '3', titel: 'Lineare Gleichungen, Vertiefung Prozentrechnung', typen: ['g1', 'g2', 'p5'] },
+      { lb: '4', titel: 'Kenngrößen von Daten', typen: [], plan: ['Median, Mittelwert, Quartile'] },
+      { lb: '5', titel: 'Kongruenz, besondere Dreiecke, Konstruktionen', typen: [] } ] },
+    { jg: 8, lbs: [
+      { lb: '1', titel: 'Funktion und Term', typen: [] },
+      { lb: '2', titel: 'Lineare Funktionen', typen: ['f1', 'f2', 'f3', 'f4', 'f5'], plan: ['Proportionalität'] },
+      { lb: '3', titel: 'Gebrochen-rationale Funktionen', typen: [] },
+      { lb: '4', titel: 'Bruchterme und Bruchgleichungen', typen: [], plan: ['Potenzen mit ganzzahligen Exponenten'] },
+      { lb: '5', titel: 'Laplace-Experimente', typen: [], plan: ['Laplace-Wahrscheinlichkeit'] },
+      { lb: '6', titel: 'Lineare Gleichungssysteme', typen: [], plan: ['LGS mit zwei Unbekannten'] },
+      { lb: '7', titel: 'Kreis und Zylinder', typen: [] } ] },
+    { jg: 9, lbs: [
+      { lb: '1', titel: 'Quadratwurzeln', typen: [], plan: ['Wurzeln vereinfachen, Nenner rational machen'] },
+      { lb: '2', titel: 'Quadratische Funktionen und Gleichungen', typen: [], plan: ['Quadratische Gleichungen (kurz) – ausführlich: Selbsttests Mathe 9'] },
+      { lb: '3', titel: 'Wahrscheinlichkeit verknüpfter Ereignisse', typen: [] },
+      { lb: '4', titel: 'Ähnlichkeit und Strahlensatz', typen: [] },
+      { lb: '5', titel: 'Potenzfunktionen, Erweiterung des Potenzbegriffs', typen: [] },
+      { lb: '6', titel: 'Satz des Pythagoras', typen: [], plan: ['Pythagoras'] },
+      { lb: '7', titel: 'Trigonometrie', typen: [], plan: ['sin, cos, tan im rechtwinkligen Dreieck'] } ] },
+    { jg: 10, lbs: [
+      { lb: '1', titel: 'Exponentielles Wachstum und Logarithmus', typen: [], plan: ['Logarithmus'] },
+      { lb: '2', titel: 'Zusammengesetzte Zufallsexperimente', typen: [] },
+      { lb: '3', titel: 'Sinus- und Kosinusfunktion', typen: [], plan: ['Sinus- und Kosinuswerte am Einheitskreis'] },
+      { lb: '4', titel: 'Ganzrationale Funktionen', typen: [] },
+      { lb: '5', titel: 'Raumgeometrie', typen: [] } ] },
+    { jg: 11, lbs: [
+      { lb: '1', titel: 'Spezielle Eigenschaften von Funktionen', typen: [] },
+      { lb: '2', titel: 'Gebrochen-rationale Funktionen: Grenzwerte und Asymptoten', typen: [] },
+      { lb: '3', titel: 'Bedingte Wahrscheinlichkeit, Unabhängigkeit', typen: [] },
+      { lb: '4', titel: 'Grundlagen der Differentialrechnung', typen: [], plan: ['Ableitungsregeln (Faktor-, Summenregel)'] } ] },
+    { jg: 12, lbs: [
+      { lb: '1', titel: 'Stammfunktion, Produkt- und Kettenregel', typen: [], plan: ['Produkt- und Kettenregel', 'Stammfunktionen'] },
+      { lb: '2', titel: 'Zufallsgrößen und Binomialverteilung', typen: [], plan: ['Binomialverteilung'] },
+      { lb: '3', titel: 'Einseitiger Signifikanztest', typen: [] },
+      { lb: '4', titel: 'Quotientenregel, Umkehrfunktion', typen: [] },
+      { lb: '5', titel: 'Koordinatengeometrie im Raum', typen: [], plan: ['Vektoren: Länge, Skalarprodukt'] } ] },
+    { jg: 13, lbs: [
+      { lb: '1', titel: 'Flächeninhalt und bestimmtes Integral', typen: [], plan: ['Stammfunktionen und Integrale'] },
+      { lb: '2', titel: 'Normalverteilung', typen: [] },
+      { lb: '3', titel: 'Geraden und Ebenen im Raum', typen: [] },
+      { lb: '4', titel: 'Anwendungen der Differential- und Integralrechnung', typen: [] } ] }
+  ];
+  /* Buchkapitel (Lambacher Schweizer) je Jgst. und Lernbereich – wird beim Bauen der Seite aus der
+     Kapitelzuordnung der Seite erzeugt (gw/kapitel.js); hier nur der Platzhalter. */
+  GW.kapitel = GW.kapitel || {};
+})(typeof window !== 'undefined' ? window : globalThis);
