@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.52
+**Grundwissen-Trainer: Kapitel aus dem Grundwissensheft (Jgst. 5–8)**
+- Themenbaum und „bis einschließlich …“ zeigen bei Jgst. 5–8 zu jedem Lernbereich das Kapitel im Lambacher Schweizer Grundwissen-Heft, z. B. „GW-Heft V“ bei LB 4.1 Größen. Antippen bzw. Darüberfahren zeigt Heft, Kapiteltitel und Seite. Die Gliederung bleibt nach LehrplanPLUS (Entscheidung Luca, L-16). Bei 9, 10, 12, 13 stehen weiter die Buchkapitel der Seite.
+- iPhone SE: In der Lehrkraft-Ansicht lief die Themenliste 1 px über den Rand (ⓘ-Knöpfe) – behoben.
+- Geprüft: jeder Lernbereich 5–8 hat ein Heft-Kapitel, und der Heft-Verweis jedes Aufgabentyps liegt im Kapitel seines Lernbereichs (Test); 38 000 Aufgaben weiter bestanden; Oberflächentest 55/55; iPhone SE ohne seitliches Verschieben (Schüler- und Lehrkraft-Ansicht).
+
 ## 2026-12-12.51
 **Technik-Team: Willkommen – Pult-Tour mit echtem Ton (Wunsch Luca)**
 - Tippt man in der Pult-Tour auf „🎤 Sänger singt“, erklingt eine Melodie: der Anfang von Mozarts „Eine kleine Nachtmusik“ (gemeinfrei, selbst erzeugt, keine Aufnahme). Der Ton läuft durch das nachgezeichnete Pult: MUTE macht still, der Kanal-Fader und MAIN regeln die Lautstärke, GAIN bis CLIP verzerrt und knistert.

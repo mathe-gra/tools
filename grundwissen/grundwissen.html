@@ -47,7 +47,7 @@ li.lb{margin:6px 0}
 .lbz{display:flex;align-items:flex-start;gap:8px;font-weight:600;min-height:40px;padding-top:9px}
 li.lb.grau{padding:9px 0 0 30px}li.lb.grau .lbz{display:inline;padding:0}li.lb.grau>.kommt{margin-left:6px}
 .lbn{display:inline-block;font-size:12.5px;font-weight:700;color:#474d59;background:#eceae4;border-radius:6px;padding:1px 6px;margin-right:2px;white-space:nowrap}
-.kap{font-size:12.5px;font-weight:700;color:var(--c);border:1px solid currentColor;border-radius:6px;padding:0 5px;white-space:nowrap}
+.lbt{min-width:0}.kap{display:inline-block;font-size:12.5px;font-weight:700;color:var(--c);border:1px solid currentColor;border-radius:6px;padding:0 5px;white-space:nowrap}
 ul.typen{padding-left:30px}
 ul.typen label{display:flex;align-items:center;gap:8px;min-height:40px}
 ul.plan{padding-left:30px;font-size:14.5px}
@@ -230,7 +230,7 @@ body.lk details#themenBox>summary{pointer-events:none}body.lk details#themenBox>
 .chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
 #filterHin{font-size:13px;color:var(--warn);font-weight:600}
 .afb{font-size:11.5px;font-weight:700;color:#474d59;background:#eceae4;border-radius:6px;padding:1px 6px;white-space:nowrap;margin-left:4px}
-ul.typen li{display:flex;align-items:center;gap:4px}ul.typen li label{flex:1 1 auto}
+ul.typen li{display:flex;align-items:center;gap:4px}ul.typen li label{flex:1 1 auto;min-width:0}
 .info{flex:0 0 auto;min-width:36px;min-height:36px;border:0;background:none;color:var(--c);font-size:19px;border-radius:50%}
 .info:hover{background:var(--infobg)}
 /* Anzahl frei */
@@ -331,7 +331,7 @@ table.ttab td:nth-child(2),table.ttab th:nth-child(2){text-align:left}table.ttab
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.leiste,.tastatur,.knoepfe,#mgbar{display:none!important}}
 </style>
-<meta name="build" content="2026-12-12.51"><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Grundwissen-Trainer · Mathe"><meta property="og:description" content="Grundwissen von Jgst. 5 bis 13 wiederholen: Themen wählen, neue Aufgaben, sofortige Rückmeldung."><meta property="og:image" content="https://mathe-gra.github.io/tools/logo/og-m.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><link rel="apple-touch-icon" href="../logo/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../logo/favicon-32.png"></head>
+<meta name="build" content="2026-12-12.52"><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Grundwissen-Trainer · Mathe"><meta property="og:description" content="Grundwissen von Jgst. 5 bis 13 wiederholen: Themen wählen, neue Aufgaben, sofortige Rückmeldung."><meta property="og:image" content="https://mathe-gra.github.io/tools/logo/og-m.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><link rel="apple-touch-icon" href="../logo/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../logo/favicon-32.png"></head>
 <body class="sus">
 <noscript><div><b>Hinweis:</b> Der Grundwissen-Trainer braucht JavaScript. Bitte im Browser (z. B. Safari) öffnen – nicht in einer Dateivorschau.</div></noscript><div id="mgbar" role="navigation" aria-label="Übersicht und Teilen"><a class="mgb mgf" href="../#fm" aria-label="Zur Übersicht Mathematik" title="Zur Übersicht Mathematik"><img src="../logo/fach-m.svg" alt="">Mathematik</a><button type="button" class="sh mgb" data-u="https://mathe-gra.github.io/tools/k/gw/" data-q="../k/gw/qr.svg" data-t="Grundwissen-Trainer" aria-label="Grundwissen-Trainer teilen" title="Teilen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Teilen</button></div><style>#mgbar{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:none;margin:0;padding:6px max(2vw,10px) 0;box-sizing:border-box;position:relative;z-index:5;color:inherit}.mgb{display:inline-flex!important;align-items:center;justify-content:center;width:34px;height:34px;min-height:34px;padding:0!important;font-size:0!important;line-height:0!important;color:inherit!important;background:rgba(127,127,127,.16)!important;border:0!important;border-radius:50%!important;text-decoration:none!important;cursor:pointer;margin:0!important;box-shadow:none!important;opacity:.85}.mgb:hover,.mgb:focus-visible{opacity:1;background:rgba(127,127,127,.28)!important}.mgb:focus-visible{outline:2px solid currentColor;outline-offset:2px}.mgb svg{width:18px!important;height:18px!important}.mgf{background:none!important;opacity:1}.mgf img{width:34px;height:34px;display:block}.mgf:hover,.mgf:focus-visible{background:none!important;filter:brightness(1.12)}@media print{#mgbar{display:none!important}}</style>
 <main>

@@ -18,6 +18,13 @@
       11: { heft: '11/12', kap: [['I', 'Spezielle Eigenschaften von Funktionen', 4], ['II', 'Gebrochen-rationale Funktionen', 6], ['III', 'Bedingte Wahrscheinlichkeit', 8], ['IV', 'Lokales und globales Differenzieren', 10], ['V', 'Anwendungen der Differentialrechnung', 12]], test: 18 },
       12: { heft: '11/12', kap: [['I', 'Funktionenscharen, Stammfunktionen und weitere Ableitungsregeln', 36], ['II', 'Natürliche Exponentialfunktion', 38], ['III', 'Zufallsgrößen und Binomialverteilung', 40], ['IV', 'Beurteilende Statistik', 42], ['V', 'Quotientenregel und Funktionsuntersuchungen', 44], ['VI', 'Wurzelfunktion', 46], ['VII', 'Natürliche Logarithmusfunktion', 48], ['VIII', 'Grundlagen der Koordinatengeometrie im Raum', 50]], test: 58 }
     },
+    /* Lernbereich (wie in katalog.js) → Heft-Kapitel; Anzeige im Themenbaum für Jgst. 5–8 (Entscheidung Luca 12.12.2026, L-16) */
+    lb: {
+      5: { '1': ['I', 'II'], '2': ['III'], '3': ['IV'], '4.1': ['V'], '4.2': ['VI'] },
+      6: { '1.1': ['I'], '1.2': ['I'], '1.3': ['II'], '1.4': ['III'], '1.5': ['VI'], '2': ['IV', 'V'], '3': ['VII'] },
+      7: { '1.1': ['I'], '1.2': ['II'], '2': ['III', 'IV'], '3': ['V'], '4': ['VI'], '5': ['VII'] },
+      8: { '1': ['I'], '2': ['II'], '3': ['III'], '4': ['IV'], '5': ['V'], '6': ['VI'], '7': ['VII'] }
+    },
     /* Aufgabentyp → [Jgst., Kapitel] */
     typ: {
       b1: [6, 'I'], b2: [6, 'II'], b3: [6, 'III'], b4: [6, 'VI'],
@@ -31,6 +38,11 @@
       /* Themen-Ausbau: M5 Größen */
       e1: [5, 'V'], e2: [5, 'V'], ef: [5, 'V'], ee: [5, 'V']
     }
+  };
+  /* Heft-Kapitel eines Lernbereichs: [[Kap., Titel, Seite], …] oder null */
+  GW.heftKap = function (jg, lb) {
+    var m = (GW.heft.lb[jg] || {})[lb], j = GW.heft.kapitel[jg]; if (!m || !j) return null;
+    return m.map(function (nr) { var k = j.kap.filter(function (x) { return x[0] === nr; })[0]; return k ? [k[0], k[1], k[2]] : null; }).filter(Boolean);
   };
   /* Text für die Auswertung, z. B. „Grundwissen 5/6, Klasse 6, Kap. II Addition und Subtraktion von Brüchen, S. 38“ */
   GW.heftVerweis = function (typId) {
