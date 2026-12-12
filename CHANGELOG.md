@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.13
+**Technik-Team: Reiter „Anfragen“**
+- Menü auf allen Technik-Seiten hat am Ende den Reiter „Anfragen“ in Bernstein (Farbe für Lehrkräfte); auf der Anfrage-Seite ist er markiert.
+
 ## 2026-12-12.12
 **Technik-Team: neue Seite „Technik anfragen“ (für Lehrkräfte)**
 - Formulierungshilfe für Anfragen an das Technik-Team (Anrede „Sie“ – das Technik-Team sind Schülerinnen und Schüler; Text nach der Bitte des Technik-Teams). Eigene Farbe Bernstein mit Schild „Für Lehrkräfte“ (wie Petrol für den Übungsraum): Was (mit Größe klein/mittel/groß), Wann (Datum, Beginn/Ende, Aufbau ab/Abbau bis, Probe), Wo (Mehrzweckhalle, Pausenhalle, Aula/Musiksaal, Außengelände/Sportplatz oder freies Feld), Technikbedarf zum Ankreuzen (Mikrofone: Handmikros/Headsets ankreuzen, dann wird das Anzahl-Feld aktiv, Mikro am Rednerpult; Musik, Band/Chor, Bühnenlicht, Lichtshow/Effekte, Beamer mit Anschluss, „Unsicher – bitte beraten“) plus „Rednerpult ja/nein“ und freies Feld „Sonstiges“; Hinweis: Das Technik-Team stellt Equipment und Personal für Licht und Ton, Bühne/Podeste macht das Aufbau-Team, die Bestuhlung der Hausmeister, wer die Technik bedient, Besonderheiten, Ansprechpartner/in.
