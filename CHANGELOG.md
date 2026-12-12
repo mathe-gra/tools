@@ -2,6 +2,15 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.38
+**Technik-Team: „Willkommen im Team“ – geführter Einstieg (O-11)**
+- Neue Seite `technik/start.html` (Kurzlink `k/tkneu/`): 6 kurze Karten mit Weiter-Knopf, etwa 5 Minuten, kein Test. 1 Wer wir sind (was wir machen und was nicht) · 2 Orte und Equipment (Rack und Stagebox, Midas, Element/QLC+, Hallen-Tableau, Pausenhalle, Schlüssel im Sekretariat) · 3 Ablauf einer Veranstaltung (Anfrage → Planen → Aufbau → Soundcheck → Show → Abbau) · 4 Verhalten im Team (Team-Regeln) · 5 Sicherheit kurz mit Link zu allen Regeln · 6 Dein Lernweg (Trainer → M32-Kurs → Pult erkunden → Fehler finden).
+- Zum Schluss drei Fragen zum Nachdenken mit sofortiger Rückmeldung (falsche Antwort: Erklärung, neu wählen), danach „Los geht’s: zum Technik-Trainer“.
+- Startseite: Kachel „Willkommen im Team“ an erster Stelle, beim ersten Besuch hervorgehoben mit „Neu im Team? Hier starten“. Wer den Einstieg geschafft hat, sieht sie unauffällig am Ende.
+- Stand (Karte, Antworten) nur lokal im Browser, ohne Namen, mit „Von vorn beginnen“. Am Handy bleiben Zurück/Weiter unten stehen; Pfeiltasten am Laptop.
+- „Pult erkunden“ und Spickzettel: Kennzeichnung „nur mit Lehrkraft“ heißt jetzt „Nur nach Absprache / wenn du dich auskennst“ (Team-Regel „nichts verstellen“). Warnungen bleiben (z. B. Routing kann den Saal stumm schalten). Kursende im M32-Kurs: „ab ans echte Pult, am Anfang zusammen mit den Älteren im Team“.
+- Geprüft: alle Karten und Fragen durchgeklickt, Stand nach Neuladen erhalten, Kachel vor/nach dem Abschluss; iPhone, iPhone SE, iPad hoch/quer, Android, Laptop ohne Fehler und ohne seitliches Verschieben.
+
 ## 2026-12-12.37
 **Technik-Team: M32-Kurs – Übersteuerung deutlich hörbar**
 - Kanal auf Rot: kräftiges Knistern über dem verzerrten Klang (gemessen: sauber 0 Knackser, Rot rund 1400 pro Sekunde und 6 dB lauter).
