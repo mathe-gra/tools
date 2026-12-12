@@ -2,6 +2,18 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.28
+**Neu: Grundwissen-Trainer (Mathe, jahrgangsübergreifend)** – `grundwissen/grundwissen.html`, Kurzlink `k/gw/`
+- Ein Trainer für alle Jahrgangsstufen: von/bis (5–13) einstellen, Themen anklicken, „ganze Jgst.“ oder „Alles bis einschließlich Kapitel/Lernbereich …“. Themenbaum nach LehrplanPLUS (alle Lernbereiche 5–13); noch nicht Gebautes grau mit „kommt“. Bei Jgst. 9, 10, 12, 13 steht das Lambacher-Schweizer-Kapitel dabei – automatisch aus der Kapitelzuordnung der Seite.
+- Kern (20 Aufgabentypen): Bruchrechnung (kürzen, addieren/subtrahieren, multiplizieren/dividieren, Punkt vor Strich), Prozent (Prozentwert, Grundwert, Prozentsatz, Prozentpunkte, erhöhter/verminderter Grundwert), Terme (ausmultiplizieren, ausklammern, binomische Formeln vorwärts und rückwärts), lineare Gleichungen (auch mit Klammern, L = { } und L = ℚ), lineare Funktionen (m und t aus Gleichung und Graph, Steigung aus zwei Punkten, Geradengleichung, Nullstelle).
+- Üben (iPad / zu Hause): Runde mit 5 oder 10 Aufgaben; bei Fehler gezielter Tipp zum typischen Fehler (z. B. „Nenner werden nicht addiert“, „mittleres Glied fehlt“, „Prozentpunkte ≠ Prozent“), zweiter Versuch, dann Lösungsweg. Auswertung je Thema mit „Gezielt üben“. Eigene Tastatur (−, /, x, ², Klammern) und Formelanzeige beim Tippen. Leere/unlesbare Eingaben kosten keinen Versuch.
+- Beamer: große Schrift (≥ 56 px bei 1280 px), Lösung erst auf Klick, optional Timer je Aufgabe, Vollbild, Pfeiltasten.
+- Klassen-Code: Der Beamer zeigt einen Code; wer ihn am iPad eingibt, bekommt dieselben Aufgaben in derselben Reihenfolge – ohne Server, ohne Datenübertragung (Code = Themen, Anzahl, Startwert; mit Prüfzeichen gegen Tippfehler).
+- Fortschritt je Thema und letzte Auswahl nur lokal, ohne Namen, mit „Zurücksetzen“. Auswahl als Link teilbar (`#j=5-8&t=…`).
+- Jede Mathe-Jahrgangsseite: Abschnitt „Jahrgangsübergreifend“ mit Karte, vorausgewählt Jgst. 5 bis zu dieser Stufe.
+- Datenschutz- und Lizenzseite ergänzt (Code neuer Werkzeuge zusätzlich MIT, E19).
+- Geprüft: 20 000 Zufallsaufgaben (1000 je Typ) unabhängig in Python/SymPy nachgerechnet, 48 typische Fehler, 24 gleichwertige Schreibweisen, die 5 Prüfaufgaben des Steckbriefs, Klassen-Code (2000 × hin und zurück, Tippfehler), 30 Bedien-Prüfungen im Browser (iPad-Taps, Beamer ↔ iPad gleiche Aufgaben), 6 Geräteprofile inkl. iPhone SE. Tests: `tests/grundwissen.py`, `tests/grundwissen_ui.py`.
+
 ## 2026-12-12.27
 **Technik-Team: Veranstaltung planen – Ton und Licht getrennt**
 - Nach „Was findet statt?“ ein Umschalter **Ton (Midas M32) | Licht (QLC+ am Laptop)**; er bleibt beim Scrollen oben stehen. Jeder Teil hat eigene Schritte und einen eigenen Download: Ton 2 Buchsen · 3 Pult-Ansicht · 4 Herunterladen; Licht 2 Lichtdatei und Aufbau · 3 Ablauf des Abends · 4 Herunterladen. Vorher stand Licht als Schritt 5 ganz unten (am iPhone nach fast der ganzen Seite).

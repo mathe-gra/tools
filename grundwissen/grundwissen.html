@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grundwissen-Trainer · Mathematik</title>
+<meta name="description" content="Grundwissen von Jgst. 5 bis 13 wiederholen: Themen wählen, neue Aufgaben, sofortige Rückmeldung.">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<!-- Grundwissen-Trainer · mathe-gra (GRA) · Code MIT, Texte CC BY-SA 4.0 · keine Verbindung nach außen -->
+<style>
+:root{--c:#174C86;--c2:#0f3a6a;--bg:#f5f3ef;--karte:#fff;--rand:#d9d3c7;--text:#1b1f27;--grau:#5a6270;--ok:#14652f;--okbg:#e5f4e9;--warn:#7a4a00;--warnbg:#fff3d6;--fehl:#a3261b;--fehlbg:#fdeceb;--info:#1f4e9a;--infobg:#e8eef8}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.45 'Atkinson Hyperlegible',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--text);background:var(--bg)}
+main{max-width:1040px;margin:0 auto;padding:6px max(3vw,12px) 40px}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.15;margin:8px 0 2px;color:var(--c2)}
+h1 small{display:block;font-size:15px;font-weight:400;color:var(--grau);margin-top:4px}
+h2{font-size:18px;margin:0 0 10px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #b45309;outline-offset:2px}
+.intro{margin:6px 0 14px;color:#3d4350;max-width:760px}
+.karte{background:var(--karte);border:1px solid var(--rand);border-radius:16px;padding:14px 16px;margin-top:12px}
+/* Jahrgangsstufen von/bis */
+.bereich{display:grid;grid-template-columns:auto 1fr auto;gap:8px 12px;align-items:center}
+.bereich label{font-weight:700;min-width:2.6em}
+.bereich output{font-weight:700;font-size:20px;min-width:2ch;text-align:right;color:var(--c2)}
+input[type=range]{width:100%;height:44px;accent-color:var(--c);margin:0}
+.skala{grid-column:2;display:flex;justify-content:space-between;font-size:12.5px;color:var(--grau);margin:-10px 6px 0}
+/* Schnellwahl */
+.schnell{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.knopf{min-height:44px;padding:0 14px;border:1px solid var(--rand);border-radius:10px;background:#faf8f4;color:var(--text);font-weight:600}
+.knopf:hover{border-color:var(--c);color:var(--c)}
+.schnell label{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:15px;color:#3d4350;flex:1 1 260px;min-width:0;max-width:100%}.schnell select{flex:1 1 200px;min-width:0;width:100%}
+select{font:inherit;font-size:15px;min-height:44px;max-width:100%;border:1px solid var(--rand);border-radius:10px;padding:0 8px;background:#fff;color:var(--text)}
+/* Themenbaum */
+#baum details.jg{border-top:1px solid #ece7dd;padding:4px 0}
+#baum summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;min-height:44px;cursor:pointer;list-style:none}
+#baum summary::-webkit-details-marker{display:none}
+#baum summary:before{content:'▸';color:var(--grau);transition:transform .15s}
+#baum details[open]>summary:before{transform:rotate(90deg)}
+.jgt{font-weight:700;font-size:18px;color:var(--c2)}
+.ganz{display:inline-flex;align-items:center;gap:6px;font-size:15px;min-height:40px}
+.zahl{font-size:13px;color:var(--grau)}
+ul.lbs,ul.typen,ul.plan{list-style:none;margin:0;padding:0}
+ul.lbs{padding-left:14px}
+li.lb{margin:6px 0}
+.lbz{display:flex;align-items:flex-start;gap:8px;font-weight:600;min-height:40px;padding-top:9px}
+li.lb.grau{padding:9px 0 0 30px}li.lb.grau .lbz{display:inline;padding:0}li.lb.grau>.kommt{margin-left:6px}
+.lbn{display:inline-block;font-size:12.5px;font-weight:700;color:#474d59;background:#eceae4;border-radius:6px;padding:1px 6px;margin-right:2px;white-space:nowrap}
+.kap{font-size:12.5px;font-weight:700;color:var(--c);border:1px solid currentColor;border-radius:6px;padding:0 5px;white-space:nowrap}
+ul.typen{padding-left:30px}
+ul.typen label{display:flex;align-items:center;gap:8px;min-height:40px}
+ul.plan{padding-left:30px;font-size:14.5px}
+ul.plan li{min-height:30px;display:flex;align-items:center;gap:6px}
+.grau{color:#6b7280}
+.kommt{font-size:11.5px;font-weight:700;color:#5f6672;background:#eceae4;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.fp{font-size:12.5px;color:var(--ok);font-weight:700;white-space:nowrap}
+input[type=checkbox]{width:22px;height:22px;flex:0 0 22px;accent-color:var(--c);margin:0}
+/* Leiste unten */
+.leiste{position:sticky;bottom:0;z-index:4;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;background:rgba(245,243,239,.97);border-top:1px solid var(--rand);padding:10px 0 calc(10px + env(safe-area-inset-bottom));margin-top:14px}
+#anzahl{flex:1 1 160px;font-size:15px;color:#3d4350}
+.seg{display:inline-flex;align-items:center;gap:0;border:1px solid var(--rand);border-radius:10px;overflow:hidden;background:#fff}
+.seg span{font-size:14px;color:var(--grau);padding:0 8px}
+.seg button{min-height:44px;min-width:44px;border:0;border-left:1px solid var(--rand);background:#fff;font-weight:700;color:var(--text)}
+.seg button[aria-pressed=true]{background:var(--c);color:#fff}
+.primaer{min-height:48px;padding:0 22px;border:0;border-radius:12px;background:var(--c);color:#fff;font-weight:700;font-size:18px}
+.primaer:hover{background:var(--c2)}
+.primaer:disabled,.knopf:disabled{opacity:.45;cursor:not-allowed}
+details.mehr{margin-top:10px;font-size:15px}
+details.mehr summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--c);font-weight:600}
+details.mehr .knopf{margin:4px 8px 4px 0}
+#linkText{width:100%;font:14px ui-monospace,Menlo,monospace;margin-top:6px}
+/* Aufgabe */
+.kopf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:4px 0 8px}
+.kopf .knopf{min-height:40px}
+#pos{font-weight:700}
+.code{font-size:14px;font-weight:700;color:var(--c2);background:var(--infobg);border-radius:8px;padding:2px 8px}
+#codeAnz:empty{display:none}
+ol.punkte{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0}
+ol.punkte li{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;background:#fff;border:1px solid var(--rand);color:var(--grau)}
+ol.punkte li.akt{outline:3px solid var(--c);outline-offset:1px}
+ol.punkte li.r1{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+ol.punkte li.r2{background:var(--warnbg);color:var(--warn);border-color:var(--warn)}
+ol.punkte li.f{background:var(--fehlbg);color:var(--fehl);border-color:var(--fehl)}
+.aufgabe{background:#fff;border:1px solid var(--rand);border-radius:18px;padding:16px clamp(14px,3vw,26px) 18px}
+.thema{font-size:13.5px;color:var(--grau);margin-bottom:6px}
+.frage{font-size:19px;font-weight:600;margin-bottom:8px}
+.termgross{font-size:clamp(26px,5vw,38px);margin:6px 0 12px;line-height:1.6;overflow-x:auto}
+#bild svg{width:min(100%,360px);height:auto;display:block;margin:4px 0 10px}
+.felder{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 4px}
+.feld{display:inline-flex;align-items:center;gap:8px;font-size:22px;max-width:100%}
+.feld input{font:inherit;font-size:22px;width:9.5em;max-width:100%;min-height:50px;padding:4px 10px;border:2px solid #9aa0a8;border-radius:10px;background:#fff;color:var(--text)}
+.feld.breit{flex:1 1 280px}.feld.breit input{width:100%;min-width:0;flex:1}
+.feld.menge input{width:7em}
+.feld input:focus{border-color:var(--c)}
+.feld input.falsch{border-color:var(--fehl);background:var(--fehlbg)}
+.feld input.richtig{border-color:var(--ok);background:var(--okbg)}
+.feld input:disabled{color:var(--text);-webkit-text-fill-color:var(--text);opacity:1}
+.vor,.nach{white-space:nowrap}
+.mengeKn{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.mengeKn button{min-height:44px;padding:0 12px;border:1px solid var(--rand);border-radius:10px;background:#faf8f4;font-size:15.5px}
+.mengeKn button[aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--c)}
+.vorschau{min-height:28px;font-size:20px;color:#3d4350;margin:2px 0}
+.vl{font-size:13px;color:var(--grau)}.vf{font-size:14px;color:var(--warn)}
+.tastatur{display:flex;flex-direction:column;gap:6px;margin:8px 0;max-width:460px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.tr{display:flex;gap:6px}
+.tk{flex:1 1 0;min-width:0;min-height:48px;border:1px solid #c9c3b6;border-radius:10px;background:#eceae4;font-size:21px;font-weight:600;color:var(--text);padding:0}
+.tk.z{background:#fff}.tk.v{background:var(--infobg);color:var(--c2)}
+.tk:active{transform:scale(.96);background:#dcd7cc}
+.knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.rueck{margin-top:12px;border-radius:12px;padding:0;font-size:17px}
+.rueck:not(:empty){padding:12px 14px}
+.rueck.ok{background:var(--okbg);color:var(--ok);border:1px solid var(--ok)}
+.rueck.tipp{background:var(--warnbg);color:#4a3000;border:1px solid #c58a1a}
+.rueck.falsch{background:var(--fehlbg);color:#5c140e;border:1px solid var(--fehl)}
+.rueck.info{background:var(--infobg);color:#16345f;border:1px solid #9db4d9}
+.rueck small{color:inherit;opacity:.85}
+.tl{font-weight:700}
+.lsg{margin-top:8px;font-size:20px;color:var(--text)}
+.weg{margin-top:12px;background:#faf8f4;border:1px dashed var(--rand);border-radius:12px;padding:10px 14px;font-size:19px;line-height:1.9;overflow-x:auto}
+.weg h3{font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--grau);margin:0 0 4px}
+.weg svg{width:min(100%,320px);height:auto;display:block}
+/* Formelsatz */
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em;line-height:1.1}
+.fr>span{padding:0 .15em}
+.fr>span:first-child{border-bottom:.07em solid currentColor;padding-bottom:.04em}
+.fr .fr{font-size:.9em}
+sup{font-size:.62em;line-height:0}
+i{font-style:italic;font-family:'Times New Roman',Times,serif;font-size:1.08em}
+/* Koordinatensystem */
+.ks .gl{stroke:#e1ddd3;stroke-width:1}.ks .ax{stroke:#333;stroke-width:1.6}.ks .gr{stroke:#174C86;stroke-width:3.5;stroke-linecap:round}
+.ks .lb{font:italic 16px 'Times New Roman',serif;fill:#222}.ks .nb{font:12px sans-serif;fill:#444}
+.ks .dr{fill:none;stroke:#b45309;stroke-width:3;stroke-dasharray:6 4}.ks .dt{font:bold 15px sans-serif;fill:#8a3c00}.ks .pt{fill:#b45309}
+/* Ende */
+table.ende{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;margin-top:10px;font-size:16px}
+table.ende th,table.ende td{padding:9px 10px;border-bottom:1px solid #ece7dd;text-align:center}
+table.ende th:first-child,table.ende td:first-child{text-align:left}
+table.ende td small{display:block;font-size:12.5px;color:var(--grau)}
+/* Code-Dialog */
+.dialog{position:fixed;inset:0;background:rgba(20,24,34,.55);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+.dialog[hidden]{display:none}
+.dbox{background:#fff;border-radius:18px;padding:20px;max-width:420px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.dbox input{font:700 26px ui-monospace,Menlo,monospace;letter-spacing:.08em;width:100%;min-height:54px;padding:4px 10px;border:2px solid #9aa0a8;border-radius:10px;text-transform:uppercase}
+.dbox p{margin:6px 0 12px;color:#3d4350;font-size:15px}
+#codeFehler{color:var(--fehl);font-weight:600;min-height:1.4em}
+/* Beamer: Kontrast ≥ 7:1, Grundschrift ≥ 56 px bei 1280 px Breite */
+body.bm{background:#fff}body.bm main{max-width:none;padding:4px 3vw 0}
+.beamer{color:#111;display:flex;flex-direction:column;min-height:calc(100vh - 48px)}.beamer[hidden]{display:none}#bIntro,#bAufg{flex:1 0 auto}
+.bkopf{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:clamp(14px,1.4vw,22px);color:#222;padding:4px 0 8px;border-bottom:2px solid #111}
+.bkopf .sp{flex:1}
+.bkopf select,.bkopf .knopf{font-size:clamp(14px,1.4vw,20px);min-height:44px}
+#bPos{font-weight:700}
+.bhaupt{display:flex;gap:3vw;align-items:flex-start;margin-top:2vh}
+.btext{flex:1;min-width:0}
+#bThema{font-size:clamp(16px,1.8vw,26px);color:#333}
+#bFrage{font-size:max(4.4vw,26px);font-weight:700;line-height:1.25;margin:1vh 0}
+#bTerm{font-size:max(5.4vw,34px);line-height:1.5}
+#bBild svg{height:min(55vh,60vw);width:auto;max-width:100%;display:block}
+#bLoesung{margin-top:2vh;font-size:max(4.4vw,24px);color:#0a4d22;border-top:3px dashed #0a4d22;padding-top:1vh}
+#bLoesung .bl{font-weight:700}
+#bLoesung .wz{line-height:1.7;font-size:.75em}
+#bLoesung svg{height:45vh;width:auto;max-width:100%}
+.btimer{flex:0 0 auto;text-align:center;font-weight:700;color:#111;border:4px solid #111;border-radius:2vh;padding:1vh 2vw}
+.btimer.aus{background:#111;color:#fff}
+#bTimerZ{font-size:25vh;line-height:1;font-variant-numeric:tabular-nums}
+.bintro{text-align:center;margin-top:6vh}
+.bintro p{font-size:max(2.6vw,20px);margin:1vh 0}
+#bCode{display:inline-block;font:700 max(9vw,48px)/1.1 ui-monospace,Menlo,monospace;letter-spacing:.06em;border:5px solid #111;border-radius:3vh;padding:2vh 4vw;margin:2vh 0}
+.bfuss{position:sticky;bottom:0;display:flex;justify-content:space-between;gap:12px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:2px solid #111;margin-top:3vh}
+.bfuss button{min-height:60px;font-size:clamp(18px,2vw,28px);padding:0 2.4vw;border-radius:14px}
+.bfuss .knopf{border:2px solid #111;background:#fff;color:#111}
+.bfuss .primaer{background:#0b3a75}
+body.voll #mgbar{display:none!important}
+body.voll main{max-width:none;padding:1vh 3vw}
+noscript div{background:#fff3d6;border:1px solid #c58a1a;border-radius:12px;padding:12px 16px;margin:12px}
+@media(max-width:520px){
+  body{font-size:16px}
+  .leiste .primaer{flex:1 1 100%}
+  .leiste .knopf{flex:1 1 calc(50% - 5px)}
+  .feld,.feld input{font-size:20px}
+  .feld input{width:7.5em}
+  ul.lbs{padding-left:4px}ul.typen,ul.plan{padding-left:22px}
+  .tk{min-height:46px;font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.leiste,.tastatur,.knoepfe,#mgbar{display:none!important}}
+</style>
+<meta name="build" content="2026-12-12.28"><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Grundwissen-Trainer · Mathe"><meta property="og:description" content="Grundwissen von Jgst. 5 bis 13 wiederholen: Themen wählen, neue Aufgaben, sofortige Rückmeldung."><meta property="og:image" content="https://mathe-gra.github.io/tools/logo/og-m.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><link rel="apple-touch-icon" href="../logo/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../logo/favicon-32.png"></head>
+<body>
+<noscript><div><b>Hinweis:</b> Der Grundwissen-Trainer braucht JavaScript. Bitte im Browser (z. B. Safari) öffnen – nicht in einer Dateivorschau.</div></noscript><div id="mgbar" role="navigation" aria-label="Übersicht und Teilen"><a class="mgb mgf" href="../#fm" aria-label="Zur Übersicht Mathematik" title="Zur Übersicht Mathematik"><img src="../logo/fach-m.svg" alt="">Mathematik</a><button type="button" class="sh mgb" data-u="https://mathe-gra.github.io/tools/k/gw/" data-q="../k/gw/qr.svg" data-t="Grundwissen-Trainer" aria-label="Grundwissen-Trainer teilen" title="Teilen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Teilen</button></div><style>#mgbar{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:none;margin:0;padding:6px max(2vw,10px) 0;box-sizing:border-box;position:relative;z-index:5;color:inherit}.mgb{display:inline-flex!important;align-items:center;justify-content:center;width:34px;height:34px;min-height:34px;padding:0!important;font-size:0!important;line-height:0!important;color:inherit!important;background:rgba(127,127,127,.16)!important;border:0!important;border-radius:50%!important;text-decoration:none!important;cursor:pointer;margin:0!important;box-shadow:none!important;opacity:.85}.mgb:hover,.mgb:focus-visible{opacity:1;background:rgba(127,127,127,.28)!important}.mgb:focus-visible{outline:2px solid currentColor;outline-offset:2px}.mgb svg{width:18px!important;height:18px!important}.mgf{background:none!important;opacity:1}.mgf img{width:34px;height:34px;display:block}.mgf:hover,.mgf:focus-visible{background:none!important;filter:brightness(1.12)}@media print{#mgbar{display:none!important}}</style>
+<main>
+<!-- Auswahl -->
+<section id="sAuswahl">
+  <h1>Grundwissen-Trainer <small>Mathematik · Gymnasium Bayern (LehrplanPLUS) · Jahrgangsstufen 5 bis 13</small></h1>
+  <p class="intro">Themen wählen, eine Runde mit immer neuen Aufgaben rechnen und sofort Rückmeldung bekommen – mit Tipp und zweitem Versuch.</p>
+  <div class="karte">
+    <h2>Jahrgangsstufen</h2>
+    <div class="bereich">
+      <label for="von">von</label><input type="range" id="von" min="5" max="13" step="1" value="5"><output id="vonOut" for="von">5</output>
+      <label for="bis">bis</label><input type="range" id="bis" min="5" max="13" step="1" value="8"><output id="bisOut" for="bis">8</output>
+      <div class="skala" aria-hidden="true"><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span></div>
+    </div>
+  </div>
+  <div class="karte">
+    <h2>Themen</h2>
+    <div class="schnell">
+      <button type="button" class="knopf" id="alle">Alle</button>
+      <button type="button" class="knopf" id="keine">Keine</button>
+      <label><span id="bisKapL">Alles bis einschließlich</span> <select id="bisKap" aria-label="Alles bis einschließlich Kapitel bzw. Lernbereich"></select></label>
+    </div>
+    <div id="baum"></div>
+  </div>
+  <div class="leiste">
+    <span id="anzahl" aria-live="polite"></span>
+    <div class="seg" id="rundenl" role="group" aria-label="Aufgaben pro Runde"><span>Aufgaben</span><button type="button" data-n="5" aria-pressed="true">5</button><button type="button" data-n="10" aria-pressed="false">10</button></div>
+    <button type="button" class="primaer" id="los">Üben ▸</button>
+    <button type="button" class="knopf" id="beamer" title="Große Darstellung für die ganze Klasse, mit Klassen-Code">Beamer</button>
+    <button type="button" class="knopf" id="codeEin">Klassen-Code eingeben</button>
+  </div>
+  <details class="mehr"><summary>Link, Fortschritt, Hinweise</summary>
+    <button type="button" class="knopf" id="linkKopieren">Link zu dieser Auswahl kopieren</button><button type="button" class="knopf" id="reset">Fortschritt zurücksetzen</button>
+    <input id="linkText" readonly hidden aria-label="Link zu dieser Auswahl">
+    <p>Der Fortschritt (wie viele Aufgaben je Thema beim ersten Versuch richtig waren) und die letzte Auswahl bleiben nur auf diesem Gerät – ohne Namen, nichts wird gesendet.</p>
+    <p><b>Beamer und Klassen-Code:</b> Am Beamer „Beamer“ wählen – dort erscheint ein Code. Wer ihn am iPad unter „Klassen-Code eingeben“ eintippt, bekommt genau dieselben Aufgaben in derselben Reihenfolge. Dafür wird nichts übertragen: Der Code enthält nur Themen, Anzahl und einen Startwert für den Zufall.</p>
+    <p>Grau = noch nicht gebaut, kommt nach und nach dazu.</p>
+  </details>
+</section>
+
+<!-- Aufgabe -->
+<section id="sAufgabe" hidden>
+  <div class="kopf"><button type="button" class="knopf" id="abbruch">‹ Auswahl</button><span id="pos" aria-live="polite"></span><span id="codeAnz" class="code"></span></div>
+  <ol class="punkte" id="punkte" aria-label="Fortschritt der Runde"></ol>
+  <div class="aufgabe">
+    <div class="thema" id="thema"></div>
+    <div class="frage" id="frage"></div>
+    <div class="termgross" id="term"></div>
+    <div id="bild"></div>
+    <form id="antwort" onsubmit="return false"><div class="felder" id="felder"></div></form>
+    <div class="vorschau" id="vorschau" aria-live="polite"></div>
+    <div class="tastatur" id="tastatur" aria-label="Eingabetasten"></div>
+    <div class="knoepfe">
+      <button type="button" class="primaer" id="pruefen">Prüfen</button>
+      <button type="button" class="primaer" id="weiter" hidden>Weiter ▸</button>
+      <button type="button" class="knopf" id="aufgeben" hidden>Lösungsweg zeigen</button>
+      <button type="button" class="knopf" id="wegZeigen" hidden>Lösungsweg ansehen</button>
+    </div>
+    <div class="rueck" id="rueck" aria-live="polite"></div>
+    <div class="weg" id="weg" hidden></div>
+  </div>
+</section>
+
+<!-- Auswertung -->
+<section id="sEnde" hidden>
+  <h1>Auswertung</h1>
+  <p class="intro" id="endeKopf"></p>
+  <table class="ende" id="endeTab"></table>
+  <div class="knoepfe" style="margin-top:14px">
+    <button type="button" class="primaer" id="gezielt">Gezielt üben ▸</button>
+    <button type="button" class="knopf" id="nochmal">Neue Runde</button>
+    <button type="button" class="knopf" id="zurAuswahl">Zur Auswahl</button>
+  </div>
+</section>
+
+<!-- Beamer -->
+<section id="sBeamer" class="beamer" hidden>
+  <div class="bkopf"><span id="bPos"></span><span id="bThema"></span><span class="sp"></span><span id="bCodeKlein" class="code"></span>
+    <label>Timer <select id="bZeit"><option value="0">aus</option><option value="30">30 s</option><option value="60">1 min</option><option value="90">1:30 min</option><option value="120">2 min</option></select></label>
+    <button type="button" class="knopf" id="bVoll">Vollbild</button><button type="button" class="knopf" id="bEnde">Beenden</button></div>
+  <div class="bintro" id="bIntro">
+    <p>Klassen-Code für die iPads:</p>
+    <div id="bCode"></div>
+    <p>Grundwissen-Trainer öffnen → <b>„Klassen-Code eingeben“</b><br>→ dieselben Aufgaben in derselben Reihenfolge</p>
+  </div>
+  <div id="bAufg" hidden>
+    <div class="bhaupt">
+      <div class="btext"><div id="bFrage"></div><div id="bTerm"></div><div id="bBild"></div><div id="bLoesung" hidden></div></div>
+      <div class="btimer" id="bTimer" hidden><div id="bTimerZ" aria-live="off"></div></div>
+    </div>
+  </div>
+  <div class="bfuss"><button type="button" class="knopf" id="bZurueck">‹ Zurück</button><button type="button" class="knopf" id="bLsg">Lösung zeigen</button><button type="button" class="primaer" id="bWeiter">Start ▸</button></div>
+</section>
+</main>
+
+<div class="dialog" id="dCode" hidden role="dialog" aria-modal="true" aria-labelledby="dCodeT">
+  <div class="dbox">
+    <h2 id="dCodeT">Klassen-Code eingeben</h2>
+    <p>Den Code vom Beamer abtippen – dann kommen dieselben Aufgaben wie vorne.</p>
+    <input id="codeIn" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="z. B. 7KQM-4P2X" aria-label="Klassen-Code">
+    <p id="codeFehler" role="alert"></p>
+    <div class="knoepfe"><button type="button" class="primaer" id="codeOk">Start ▸</button><button type="button" class="knopf" id="codeAbbr">Abbrechen</button></div>
+  </div>
+</div>
+
+<script src="gw/kern.js"></script>
+<script src="gw/katalog.js"></script>
+<script src="gw/kapitel.js"></script>
+<script src="gw/typen/bruch.js"></script>
+<script src="gw/typen/prozent.js"></script>
+<script src="gw/typen/terme.js"></script>
+<script src="gw/typen/lingl.js"></script>
+<script src="gw/typen/linfkt.js"></script>
+<script src="gw/app.js"></script>
+<div id="shbox" role="dialog" aria-modal="true" aria-labelledby="shT" hidden><div class="shc"><button type="button" class="shx" aria-label="Schließen">✕</button><h2 id="shT"></h2><p class="shs">Diesen Link oder QR-Code weitergeben.</p><img id="shQ" alt="QR-Code" width="220" height="220"><p class="shl" id="shL"></p><div class="shb"><button type="button" id="shC">Link kopieren</button><button type="button" id="shN" hidden>Teilen …</button></div><p class="shm" id="shM" role="status"></p></div></div>
+<style>.sh{position:relative;z-index:2;display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:11.5px;font-weight:700;color:#4f5664;border:1px solid #d9d3c7;border-radius:6px;padding:0 8px;min-height:26px;background:#faf8f4;cursor:pointer}.sh svg{width:13px;height:13px}.shi{padding:0 7px;min-width:30px;justify-content:center}.shi svg{width:15px;height:15px}.sh:hover{border-color:var(--c,#174C86);color:var(--c,#174C86)}.shp{font-size:14px;min-height:40px;padding:0 14px;border-radius:999px}.shp svg{width:16px;height:16px}.pshare{display:flex;justify-content:flex-end;margin:14px 0 -6px}
+#shbox{font:16px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;position:fixed;inset:0;background:rgba(20,24,34,.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}#shbox[hidden]{display:none}.shc{position:relative;background:#fff;color:#1f2430;max-width:420px;width:100%;border-radius:18px;padding:22px 22px 18px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.3)}.shc h2{font-size:19px;margin:0 30px 2px;display:block}.shs{margin:0 0 12px;color:#5a6270;font-size:14px}#shQ{width:min(220px,60vw);height:auto;display:block;margin:0 auto}.shl{font-family:ui-monospace,Menlo,monospace;font-size:15px;word-break:break-all;margin:10px 0}.shb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.shb button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid var(--c,#174C86);background:var(--c,#174C86);color:#fff;cursor:pointer}.shb #shN{background:#fff;color:var(--c,#174C86)}.shx{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;background:none;font-size:20px;cursor:pointer;color:#5a6270}.shm{min-height:20px;margin:8px 0 0;font-size:14px;color:#1d7a3e;font-weight:600}</style>
+<script>(function(){var box=document.getElementById('shbox'),cur=null,last=null;function $(i){return document.getElementById(i)}
+document.addEventListener('click',function(e){var b=e.target.closest('.sh');if(!b)return;e.preventDefault();e.stopPropagation();last=b;cur={u:b.dataset.u,t:b.dataset.t};$('shT').textContent=cur.t;$('shQ').src=b.dataset.q;$('shQ').alt='QR-Code: '+cur.t;$('shL').textContent=cur.u.replace(/^https:\/\//,'').replace(/\/$/,'');$('shM').textContent='';$('shN').hidden=!navigator.share;box.hidden=false;$('shC').focus()},true);
+function zu(){box.hidden=true;if(last)last.focus()}box.addEventListener('click',function(e){if(e.target===box||e.target.closest('.shx'))zu()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!box.hidden)zu()});
+$('shC').addEventListener('click',function(){var u=cur.u;function ok(){$('shM').textContent='Link kopiert.'}function no(){$('shM').textContent='Kopieren nicht möglich – Link oben markieren.'}try{navigator.clipboard.writeText(u).then(ok,no)}catch(x){no()}});
+$('shN').addEventListener('click',function(){try{navigator.share({title:cur.t,url:cur.u}).catch(function(){})}catch(x){}});})();</script></body>
+</html>
