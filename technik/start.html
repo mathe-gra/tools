@@ -67,7 +67,7 @@ h1{font-size:clamp(32px,6vw,52px)}h1 span{background:var(--tape);color:#fff;padd
 @media(prefers-reduced-motion:no-preference){.karte.ein{animation:ein .25s ease}}
 @keyframes ein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 footer{color:var(--mute);font-size:13px;margin-top:22px}footer a{color:inherit}
-.pbox{position:relative;margin:8px 0 0;border-radius:14px;overflow:hidden;background:#141318;aspect-ratio:16/9}@media(max-width:640px){.pbox{aspect-ratio:1/1}}
+.pbox{position:relative;margin:8px 0 0;border-radius:14px;overflow:hidden;background:#141318;aspect-ratio:16/9;max-height:52vh;width:100%}@media(max-width:640px){.pbox{aspect-ratio:1/1}}
 .pbox svg{display:block;width:100%;height:100%;font-family:Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none}
 .pbox .zoom{position:absolute;right:8px;top:8px;border:1px solid #55535e;background:rgba(20,19,24,.85);color:#fff;border-radius:9px;padding:6px 10px;font:600 14px Barlow,system-ui,sans-serif;min-height:36px}
 .pbox [data-p]{cursor:pointer}.pbox [data-p]:focus{outline:none}.pbox [data-p]:focus-visible>.hit{stroke:#ff4fa3;stroke-width:3}
@@ -86,7 +86,7 @@ footer{color:var(--mute);font-size:13px;margin-top:22px}footer a{color:inherit}
 .tourbox{background:var(--well);border-radius:12px;padding:10px 14px;margin:10px 0 0;min-height:118px}
 .tourbox .sn{font:700 13px Barlow,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0}
 .tourbox h3{margin:2px 0 4px}.tourbox p{margin:4px 0}.tourbox .tu{font-weight:600;color:var(--tape)}.tourbox .gut{color:var(--ok);font-weight:700}
-.tourbox .btn{margin-top:6px;min-height:44px;padding:8px 16px;font-size:16px}
+.tourbox.oben{margin:8px 0 0;min-height:0}.tourbox .btn{margin-top:6px;min-height:44px;padding:8px 16px;font-size:16px}
 .fbox{aspect-ratio:2/1}@media(max-width:640px){.fbox{aspect-ratio:4/3}}
 .pbox .ln{fill:none;stroke:#4a4852;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
 .pbox .sig{fill:none;stroke:#ff4fa3;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:18 16}
@@ -121,7 +121,7 @@ button.kab.los span{border:2px dashed #ff4fa3;color:#ff8ac4;padding:6px 6px;line
 .regler label i{grid-column:1/3;font-style:normal;color:#a9a5b3;font-size:13px}.regler label i.warn{color:#ffc46b}
 .dmxstat{margin:10px 0 0;font-weight:600;padding:8px 10px;border-radius:9px;background:var(--case)}.dmxstat.warn{border-left:4px solid #e8a33d}.dmxstat.ok{border-left:4px solid var(--ok)}
 
-</style><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Willkommen im Technik-Team"><meta property="og:description" content="Neu im Technik-Team? In wenigen Minuten: wer wir sind, Orte, das Pult, Ablauf, Regeln und dein Lernweg"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-12.43">
+</style><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Willkommen im Technik-Team"><meta property="og:description" content="Neu im Technik-Team? In wenigen Minuten: wer wir sind, Orte, das Pult, Ablauf, Regeln und dein Lernweg"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-12.44">
 </head>
 <body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
 <nav class="appnav" aria-label="Bereiche"><a href="index.html" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb">Trainer</a><a href="m32.html" class="ueb">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a><a href="anfrage.html" class="lkr">Anfragen</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
@@ -150,9 +150,9 @@ const K=[
 <h3>Pausenhalle</h3><ul><li>Fest eingebaute Anlage mit eigenem Pult, z. B. für Reden. Für kleine Veranstaltungen (auch im Innenhof) gibt es das <b>TINY-Case</b> mit Mackie-Pult und zwei JBL-Boxen.</li></ul>
 <p class="wichtig">🔑 Die Schlüssel für Rack und Technikraum gibt es im Sekretariat.</p>`},
 {i:'🎚️',t:'Das Pult kurz erklärt',init:()=>PULT(),h:`<p>Das ist unser Tonpult, das <b>Midas M32</b> – hier nachgezeichnet. Wir fliegen kurz hinein und du probierst die wichtigsten Tasten selbst aus.</p>
+<div class="tourbox oben" id="tourbox" aria-live="polite"></div>
 <div class="pbox" id="pbox"></div>
 <div class="saalz"><button type="button" class="sing" id="sing" aria-pressed="false">🎤 Sänger singt</button><span class="mm" aria-hidden="true"><b>MAIN</b><span class="mbar"><i id="mbar"></i></span></span><span class="saal" id="saal" aria-live="polite">Saal: still</span></div>
-<div class="tourbox" id="tourbox" aria-live="polite"></div>
 <p class="note">Das ist nur ein kurzer Einstieg. Jede weitere Taste erklärt <a href="m32.html#erkunden">Pult erkunden →</a></p>`},
 {i:'🔊',t:'Der Weg des Tons',init:()=>FLUG('ton'),h:`<p>Vom Mikro bis zur Box: Wir fliegen einmal den Signalweg entlang. Kommt kein Ton, suchst du genau so – Station für Station.</p>
 <div class="pbox fbox" id="fb_ton"></div><div class="tourbox" id="ft_ton" aria-live="polite"></div>`},
@@ -240,7 +240,7 @@ function PULT(){
  g+=`<g class="fz" data-p="fm" role="slider" tabindex="0" aria-label="MAIN-Fader"><rect class="hit" x="1058" y="${FY0-14}" width="124" height="${FY1-FY0+28}" fill="transparent"/>${kap('capm',1078)}</g>`;
  g+=`<rect class="ring" id="ring" x="0" y="0" width="0" height="0"/>`;
  const ov=(x,y,t)=>`<g class="ov"><rect x="${x-6}" y="${y-26}" width="${t.length*13+12}" height="36" rx="8" fill="#c4006a"/>${T(x,y,t,'class="ovt"')}</g>`;
- g+=ov(40,140,'Kanal-Bereich')+ov(700,214,'Bildschirm')+ov(60,560,'Kanalzüge 1–8')+ov(560,560,'Gruppen (DCA)')+ov(1060,600,'MAIN');
+ g+=ov(232,224,'Kanal-Bereich')+ov(700,214,'Bildschirm')+ov(44,416,'Kanalzüge 1–8')+ov(560,380,'Gruppen (DCA)')+ov(1070,400,'MAIN');
  box.innerHTML=`<svg id="pultsvg" viewBox="0 0 1200 680" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Midas M32, nachgezeichnet"><style>.lb{font:700 15px Barlow,system-ui,sans-serif;fill:#b9b6c3;letter-spacing:1px}.sm{font:600 13px Barlow,system-ui,sans-serif;fill:#b9b6c3}.bt{font:700 26px Barlow,system-ui,sans-serif;fill:#fff}.scr{font:700 34px Barlow,system-ui,sans-serif;fill:#cfeaff}.ovt{font:700 22px Barlow,system-ui,sans-serif;fill:#fff}</style>${g}</svg><button type="button" class="zoom" id="zoom">⤢ Ganzes Pult</button>`;
  const svg=box.querySelector('svg'),$=id=>svg.getElementById?svg.getElementById(id):document.getElementById(id);
  const S={sing:0,sel:0,mute:0,mw:0,g:30,p:.75,f:0,fmin:0,pm:.75,m:0,mmin:0,clipw:0,clipT:-1e9,j:0};

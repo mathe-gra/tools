@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.44
+**Technik-Team: Willkommen – Pult-Tour besser sichtbar (Rückmeldung Luca)**
+- „Los: hineinfliegen“ und die Anweisungen der Pult-Tour stehen jetzt über dem Pult statt darunter; vorher lag der Knopf am Laptop unter der Leiste Zurück/Weiter.
+- Pult-Zeichnung am Laptop höchstens etwa halbe Bildschirmhöhe (gilt auch für die Flüge).
+- Übersicht: Die Schilder „Kanal-Bereich“, „Kanalzüge 1–8“, „Gruppen (DCA)“ und „MAIN“ liegen jetzt auf freien Stellen und verdecken keine Regler mehr.
+- Geprüft: Knöpfe frei bei Laptop 1366×700, iPad quer, iPhone und iPhone SE (Pult-Tour und beide Flüge); Pult-Tour, Lampen anschließen und ganzer Einstieg erneut durchgespielt, ohne Fehler.
+
 ## 2026-12-12.43
 **Technik-Team: Willkommen im Team – Lampen anschließen (schlicht)**
 - Karte 5 „Der Weg des Lichts“: Statt der Bühne mit zwei Moving Heads jetzt ein schlichtes Schaubild „Jetzt du: Lampen anschließen“. Kette Laptop + Interface → Moving Head (4 Kanäle: Helligkeit, Farbe, Drehung, Neigung) → Scheinwerfer (2 Kanäle: Helligkeit, Farbe) → Ende. Als vereinfacht gekennzeichnet (echte Moving Heads bis 18 Kanäle).
