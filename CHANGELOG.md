@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.26
+**Sicherheit (alle Seiten)**
+- Jede Seite hat jetzt eine Content-Security-Policy: Skripte, Stile, Bilder und Verbindungen nur von dieser Seite; einzige Ausnahme GeoGebra (geogebra.org) auf den GeoGebra-Seiten, wie bisher erst nach Klick. Keine Formular-Weiterleitung, keine Plugins, kein Umlenken der Basis-Adresse. Dazu Referrer-Regel: fremde Seiten sehen nur die Domain, nicht die genaue Unterseite.
+- Neue Sicherheitsprüfung `werkzeuge/sicherheit.py`; ihr Dateiteil läuft bei jedem Build mit und stoppt die Auslieferung bei Fehlern.
+- `SECURITY.md` im Repository: wie man eine Lücke vertraulich meldet.
+- Geprüft: alle 65 Seiten ohne CSP-Verstoß und ohne Skriptfehler, alle 14 GeoGebra-Seiten laden, Technik-App offline (Service Worker), Downloads im Planer (.scn, .qxw); Test mit eingeschleustem Code in allen Eingabefeldern und in der Adresse (#…) – nirgends ausgeführt.
+
 ## 2026-12-12.25
 - Technik anfragen: Beschriftung „Tonabnahme (Band, Chor …)“ gekürzt, damit sie auch auf schmalen Handys in eine Zeile passt; Details im i.
 
