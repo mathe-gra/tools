@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.50
+**Technik-Team: Willkommen – weitermachen oder von vorn (Rückmeldung Luca)**
+- Wer den Einstieg verlässt und später wiederkommt, wird gefragt: „Willkommen zurück – du warst bei Karte 4 von 9: Der Weg des Tons“ mit „Weiter bei Karte 4“ oder „Von vorn beginnen“ (setzt alles zurück). Vorher ging es ohne Frage mitten im Einstieg weiter.
+- Wer schon alles durch hat, startet ohne Frage wieder bei Karte 1; ein Direktlink auf eine Karte (z. B. „Zurück“ im Browser) führt ohne Frage dorthin.
+- Kachel auf der Technik-Startseite zeigt nach einer Unterbrechung „Angefangen: weiter bei Karte … von 9“.
+- Geprüft: erster Besuch, Rückkehr über die Kachel, Weiter, Von vorn, Direktlink, abgeschlossener Einstieg; Startseite und Einstieg auf allen Geräteprofilen ohne Fehler.
+
 ## 2026-12-12.49
 **Technik-Team: Willkommen – Lampen und Regler zusammen, Moving Head, Schichten (Rückmeldung Luca vom iPhone)**
 - Lampen anschließen: Die Lampenkette bleibt beim Scrollen oben stehen und ist kompakt (Moving Head – Scheinwerfer – Ende in einer Reihe), Regler am Handy zweispaltig – Lampen und alle sechs Regler sind gleichzeitig zu sehen (Laptop 1366×650, iPhone).
