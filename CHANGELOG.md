@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.53
+**Technik-Team: Melodien klingen wie Geige (Wunsch Luca)**
+- Pult-Tour (Willkommen) und Hörbeispiele im M32-Kurs: Der Ton klingt jetzt wie eine Geige statt wie ein elektronischer Piepton – Obertöne wie beim Geigenkorpus, weicher Bogenansatz, Vibrato setzt erst nach dem Anstrich ein, Töne gehen ineinander über.
+- Ruhiger: „Eine kleine Nachtmusik“ (Pult-Tour) langsamer, mit langem Schlusston, Atempause und etwas Raumhall; „Ode an die Freude“ (M32-Kurs) langsamer, ohne Hall, damit EQ, Low Cut und Kompressor klar hörbar bleiben.
+- Lautstärke wie vorher, Pult-Tour etwas lauter für Handy-Lautsprecher.
+- Geprüft: Tonhöhen nachgemessen; M32-Hörbeispiele weiter wirksam (dumpf → EQ High öffnet die Höhen hörbar, Kompressor gleicht „mal laut, mal leise“ von rund 22 auf 3 dB aus); Klang wird schnell erzeugt (Pult-Tour etwa 0,1 s, M32-Kurs etwa 0,3 s auf einem langsamen Rechner); Ton-Weg der Pult-Tour, ganzer Einstieg, M32-Kurs und Einstieg auf allen Geräteprofilen ohne Fehler.
+
 ## 2026-12-12.52
 **Grundwissen-Trainer: Kapitel aus dem Grundwissensheft (Jgst. 5–8)**
 - Themenbaum und „bis einschließlich …“ zeigen bei Jgst. 5–8 zu jedem Lernbereich das Kapitel im Lambacher Schweizer Grundwissen-Heft, z. B. „GW-Heft V“ bei LB 4.1 Größen. Antippen bzw. Darüberfahren zeigt Heft, Kapiteltitel und Seite. Die Gliederung bleibt nach LehrplanPLUS (Entscheidung Luca, L-16). Bei 9, 10, 12, 13 stehen weiter die Buchkapitel der Seite.
