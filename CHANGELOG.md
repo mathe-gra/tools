@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.16
+**Technik anfragen**
+- „Band, Chor, Instrumente“ heißt jetzt „Tonabnahme für Band, Chor oder Instrumente*“ (* Rücksprache notwendig – steht so auch in der Anfrage). Kleines „i“ daneben: zeigt beim Darüberfahren oder Antippen, dass die Mitwirkenden ihre Instrumente selbst mitbringen und das Technik-Team die Tonabnahme übernimmt.
+
 ## 2026-12-12.14
 **Technik anfragen**
 - Ansprechpartner/in ist Pflichtfeld (gekennzeichnet): Ohne Namen bzw. Kürzel wird nicht kopiert – das Feld wird rot markiert und angesprungen.
