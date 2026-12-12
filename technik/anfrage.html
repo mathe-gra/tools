@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technik anfragen – Formulierungshilfe</title>
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#17161b"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="icons/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="KHG Technik"><link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f0ec,#131217);--case:light-dark(#fff,#1e1d24);--ink:light-dark(#17161b,#f1eff4);--mute:light-dark(#5e5b66,#a9a5b3);--line:light-dark(#d8d4cd,#36343e);--tape:light-dark(#c4006a,#ff4fa3);--ok:light-dark(#0a7a3d,#45d989);--well:light-dark(#ebe8e2,#16151b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--tape);outline-offset:2px}
+.band{padding:clamp(18px,3vw,36px) max(4vw,14px)}.wrap{max-width:1150px;margin:0 auto}
+h1{font-size:clamp(34px,6vw,56px)}h1 span{background:var(--tape);color:#fff;padding:0 .15em;margin-left:.1em}
+.lead{color:var(--mute);max-width:70ch;margin:6px 0 0}
+.card{background:var(--case);border:1px solid var(--line);border-radius:16px;padding:16px clamp(14px,2.4vw,24px);margin:16px 0}
+.card h2{font-size:28px;display:flex;gap:10px;align-items:center}.card h2 b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--case);font-size:18px}
+.note{color:var(--mute);font-size:14px;margin:6px 0}
+.arts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.arts button{border:2px solid var(--line);background:var(--well);border-radius:12px;padding:10px 16px;font-weight:700;min-height:48px}
+.arts button[aria-pressed=true]{border-color:var(--tape);background:var(--tape);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+input[type=text],select{border:1.5px solid var(--line);background:var(--case);border-radius:9px;padding:7px 9px;min-height:40px}
+.ev{min-width:min(100%,320px)}
+table.b{width:100%;border-collapse:collapse;margin-top:8px}
+table.b th{font:700 13px Barlow;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);text-align:left;padding:6px 4px;border-bottom:2px solid var(--line)}
+table.b td{padding:4px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.b td.nr{font:700 18px "Barlow Condensed";width:42px;text-align:center}
+table.b input[type=text],table.b select{width:100%;max-width:100%}
+table.b .mv{white-space:nowrap}.mv button{border:1px solid var(--line);background:var(--well);border-radius:8px;width:34px;height:34px;margin-left:2px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tag{font:700 11px Barlow;padding:1px 6px;border-radius:5px;background:#e7a400;color:#000;margin-left:4px}
+.fix td{color:var(--mute)}
+.chk{display:flex;gap:8px;align-items:center;min-height:40px}
+.chk input{width:22px;height:22px}
+.appnav a.navlogo{padding:3px 8px 3px 2px!important}.appnav a.navlogo img{display:block;width:36px;height:36px;border-radius:8px}.appnav a.navlogo[aria-current]{background:none!important}.appnav a.ueb{color:#46d3e3}.appnav a.ueb[aria-current]{background:#0e8a9a;color:#fff}.appnav a.navlogo{position:sticky;left:0;z-index:2;background:#17161b!important;box-shadow:-14px 0 0 #17161b,10px 0 10px -6px #17161b}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px 16px;margin-top:10px}
+.f label,.lb{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:15px}
+.f input,.f select,textarea{width:100%;border:1.5px solid var(--line);background:var(--case);border-radius:9px;padding:7px 9px;min-height:42px;font:inherit;color:inherit}
+textarea{min-height:88px;resize:vertical}
+.f .w{grid-column:1/-1}
+.need{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.need label{flex-direction:row;align-items:center;gap:8px;border:2px solid var(--line);background:var(--well);border-radius:12px;padding:8px 12px;min-height:46px;font-weight:600;cursor:pointer}
+.need label:has(input:checked){border-color:var(--tape)}
+.need input{width:20px;height:20px;accent-color:var(--tape)}
+.sub{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.sub[hidden]{display:none}.sub label{flex-direction:row;align-items:center;gap:6px;font-weight:500}.sub input{width:70px;min-height:38px}
+.out textarea{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;min-height:300px;background:var(--well)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btns button,.btns a{border:2px solid var(--line);background:var(--well);border-radius:12px;padding:10px 16px;font-weight:700;min-height:48px;text-decoration:none;color:inherit;display:inline-flex;align-items:center}
+.btns .pri{background:var(--tape);border-color:var(--tape);color:#fff}
+.miss{color:var(--tape);font-weight:600;margin:6px 0}
+.miss[hidden]{display:none}
+footer{color:var(--mute);font-size:13px;padding:10px max(4vw,14px) 30px;max-width:1150px;margin:0 auto}footer a{color:inherit}
+</style>
+<style>.appnav{position:sticky;top:0;z-index:30;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px max(4vw,10px);background:#17161b;font:600 15px Barlow,system-ui,sans-serif}.appnav::-webkit-scrollbar{display:none}.appnav a{flex:none;color:#f1eff4;text-decoration:none;padding:8px 12px;border-radius:9px;min-height:28px;display:flex;align-items:center}.appnav a[aria-current=page]{background:#c4006a;color:#fff}.appnav a:focus-visible{outline:3px solid #ff4fa3;outline-offset:1px}@media(max-width:430px){.appnav{gap:0;padding:5px 6px;font-size:14.5px}.appnav a{padding:8px 9px}}.refnav{top:46px!important}.simL,.lgrid.has .lL{top:56px!important}@media print{.appnav{display:none}}</style><style>h1 span{white-space:nowrap;display:inline-block}.appnav a.navlogo{padding:3px 8px 3px 2px!important}.appnav a.navlogo img{display:block;width:36px;height:36px;border-radius:8px}.appnav a.navlogo[aria-current]{background:none!important}.appnav a.ueb{color:#46d3e3}.appnav a.ueb[aria-current]{background:#0e8a9a;color:#fff}.appnav a.navlogo{position:sticky;left:0;z-index:2;background:#17161b!important;box-shadow:-14px 0 0 #17161b,10px 0 10px -6px #17161b}[hidden]{display:none!important}</style><style>:root{--tape:#a35f00!important}.kicker{display:inline-block;font:700 13px/1 Barlow,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:#a35f00;padding:5px 9px;border-radius:6px;margin:0 0 8px}</style><style>.mikr{margin-top:12px;display:flex;flex-direction:column;gap:6px}.mikr>b{font-size:15px}.mrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.mchk{flex-direction:row!important;align-items:center;gap:8px;border:2px solid var(--line);background:var(--well);border-radius:12px;padding:8px 12px;min-height:46px;font-weight:600;cursor:pointer;min-width:190px}.mchk:has(input:checked){border-color:var(--tape)}.mchk input{width:20px;height:20px;accent-color:var(--tape)}.mnum{flex-direction:row!important;align-items:center;gap:8px;font-size:14px}.mnum input{width:76px!important}.mnum:has(input:disabled){opacity:.45}</style><style>.hinw{margin:12px 0 0;padding:10px 14px;border-radius:10px;border:2px solid #a35f00;background:color-mix(in srgb,#a35f00 14%,transparent);font-weight:600;max-width:760px}</style><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Technik anfragen – Formulierungshilfe"><meta property="og:description" content="Für Lehrkräfte: Technik für eine Veranstaltung anfragen – fertiger Text zum Kopieren"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-12.11">
+</head>
+<body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
+<nav class="appnav" aria-label="Bereiche"><a href="index.html" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb">Trainer</a><a href="m32.html" class="ueb">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
+<header class="band"><div class="wrap">
+<p class="kicker">Für Lehrkräfte</p>
+<h1>Technik <span>anfragen</span></h1>
+<p class="lead">Das Technik-Team bittet Sie, alle Anfragen für Ton, Licht und weitere technische Unterstützung bei Veranstaltungen möglichst früh zu stellen. Füllen Sie die Angaben aus – daraus entsteht eine fertige Anfrage zum Kopieren.</p><p class="hinw">🔒 Diese Seite speichert keine Daten und sendet nichts. Alles bleibt nur auf Ihrem Gerät – beim Schließen oder Neuladen ist es weg. Den Text also vor dem Schließen kopieren.</p>
+</div></header>
+<main class="band" style="padding-top:0"><div class="wrap">
+<section class="card"><h2><b>1</b>Was?</h2><div class="f">
+<label class="w">Veranstaltung / Anlass<input type="text" id="was" maxlength="80" placeholder="z. B. Weihnachtskonzert der Unterstufe" autocomplete="off"></label><label>Größe der Veranstaltung<select id="pers"><option value="">– bitte wählen –</option><option value="klein">klein (z. B. Ehrung, Vortrag, Klassenveranstaltung)</option><option value="mittel">mittel (z. B. Elternabend, Jahrgangsversammlung)</option><option value="groß">groß (z. B. Konzert, Musical, Abifeier)</option></select></label></div></section>
+<section class="card"><h2><b>2</b>Wann?</h2><div class="f">
+<label>Datum<input type="date" id="dat"></label>
+<label>Beginn<input type="time" id="beg"></label>
+<label>Ende<input type="time" id="end"></label>
+<label>Aufbau ab<input type="time" id="auf"></label>
+<label>Abbau bis<input type="time" id="ab"></label>
+<label class="w">Probe / Generalprobe (falls Technik dabei sein soll)<input type="text" id="pro" maxlength="120" placeholder="z. B. Do 17.12., 14–16 Uhr" autocomplete="off"></label></div></section>
+<section class="card"><h2><b>3</b>Wo?</h2><div class="f">
+<label>Ort / Raum<select id="ort"><option value="">– bitte wählen –</option><option>Mehrzweckhalle</option><option>Pausenhalle</option><option>Aula / Musiksaal</option><option>Außengelände / Sportplatz</option><option value="x">anderer Ort …</option></select></label>
+<label id="ortxl" hidden>Anderer Ort<input type="text" id="ortx" maxlength="60" autocomplete="off"></label></div></section>
+<section class="card"><h2><b>4</b>Technikbedarf</h2><p class="note">Alles ankreuzen, was gebraucht wird. Das Technik-Team stellt Equipment und Personal für Licht und Ton und berät bei Unsicherheiten. Bühne und Podeste baut das Aufbau-Team, die Bestuhlung organisiert der Hausmeister – bitte dort anfragen.</p>
+<div class="need" id="need">
+<label><input type="checkbox" value="musik">Musik abspielen (Laptop, Handy)</label>
+<label><input type="checkbox" value="live">Band, Chor, Instrumente</label>
+<label><input type="checkbox" value="licht">Bühnenlicht</label>
+<label><input type="checkbox" value="show">Lichtshow / Effekte</label>
+<label><input type="checkbox" value="beamer">Beamer & Leinwand</label>
+<label><input type="checkbox" value="rat">Unsicher – bitte beraten</label>
+</div>
+<div class="mikr" id="mik"><b>Mikrofone</b><div class="mrow"><label class="mchk"><input type="checkbox" id="mhc">Handmikros</label><label class="mnum">Anzahl<input type="number" id="mh" min="1" max="12" value="1" disabled inputmode="numeric"></label></div><div class="mrow"><label class="mchk"><input type="checkbox" id="mkc">Headsets</label><label class="mnum">Anzahl<input type="number" id="mk" min="1" max="12" value="1" disabled inputmode="numeric"></label></div><div class="mrow"><label class="mchk"><input type="checkbox" id="mp">Mikro am Rednerpult</label></div></div>
+<div class="sub" id="bea" hidden><label>Eigener Laptop mit Anschluss <select id="ans" style="width:auto"><option value="">bitte wählen</option><option>HDMI</option><option>USB-C</option><option>anderer / unklar</option></select></label></div>
+<div class="f" style="margin-top:12px"><label>Rednerpult gebraucht?<select id="pult"><option value="">– bitte wählen –</option><option>ja</option><option>nein</option></select></label></div><div class="f" style="margin-top:12px"><label class="w">Sonstiges an Technik (freiwillig)<input type="text" id="son" maxlength="160" placeholder="z. B. Funkmikro für die Moderation, Musik vom eigenen Handy" autocomplete="off"></label></div><div class="f" style="margin-top:12px"><label class="w">Wer bedient die Technik während der Veranstaltung?<select id="bed"><option value="">– bitte wählen –</option><option>Technik-Team bedient</option><option>nur Aufbau und Einweisung, wir bedienen selbst</option><option>noch offen</option></select></label></div></section>
+
+<section class="card"><h2><b>5</b>Besonderheiten</h2><div class="f"><label class="w">z. B. Ablauf, besondere Wünsche, Einzug, Ehrungen, Aufnahme; Nebel nur in Ausnahmefällen nach Absprache<textarea id="bes" maxlength="800"></textarea></label></div></section>
+<section class="card"><h2><b>6</b>Vorher klären</h2><p class="note">Bitte Räume selbst blocken, buchen bzw. sperren lassen. Wie viel Vorlauf Aufbau und Abbau brauchen, mit dem Technik-Team absprechen – die Zeiten oben gehen in die Raumbuchung mit ein.</p><div class="f">
+<label>Raum gebucht/geblockt?<select id="raum"><option value="">– bitte wählen –</option><option>ja, gebucht</option><option>beantragt</option><option>noch nicht</option></select></label>
+<label>Auf-/Abbauzeit abgesprochen?<select id="vor"><option value="">– bitte wählen –</option><option>ja</option><option>noch nicht – bitte melden</option></select></label></div></section>
+<section class="card"><h2><b>7</b>Ansprechpartner/in</h2><p class="note">Nur Name bzw. Kürzel und dienstliche Erreichbarkeit – keine Daten von Schülerinnen und Schülern.</p><div class="f">
+<label>Name / Kürzel<input type="text" id="wer" maxlength="60" autocomplete="off"></label>
+<label>Erreichbar (dienstliche Mail oder Telefon, freiwillig)<input type="text" id="tel" maxlength="80" autocomplete="off"></label></div></section>
+<section class="card out"><h2><b>8</b>Ihre Anfrage</h2>
+<p class="miss" id="miss" hidden></p>
+<div class="btns"><button type="button" class="pri" id="cp">⧉ Text kopieren</button><button type="button" id="neu">Neu beginnen</button></div>
+<label class="lb">Vorschau (kann noch bearbeitet werden)<textarea id="txt" spellcheck="true"></textarea></label>
+<p class="note">Den Text kopieren und an das Technik-Team schicken (Adresse aus der Mitteilung der Schule). Diese Seite speichert und sendet nichts – der Text entsteht nur auf Ihrem Gerät.</p><p class="note"><b>Vielen Dank für Ihre Unterstützung und die rechtzeitigen Rückmeldungen!</b> – Ihr Technik-Team</p>
+</section>
+</div></main>
+<footer>Technik-Team Kurt-Huber-Gymnasium · keine Cookies, kein Tracking · Stand 12.12.2026<br><a href="../datenschutz.html">Datenschutz</a> · <a href="../lizenz.html">Lizenz</a> · <a href="index.html">Technik-Start</a></footer>
+<script>
+const $=id=>document.getElementById(id),ADR='';
+const NEED={rede:'Mikrofon für Reden/Ansagen',musik:'Musik abspielen',live:'Band/Chor/Instrumente',licht:'Bühnenlicht',show:'Lichtshow/Effekte',beamer:'Beamer & Leinwand',rat:'Unsicher, was wir brauchen – bitte beraten'};
+let edited=false;
+function dat(v){if(!v)return'';const d=new Date(v+'T12:00');return d.toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'})}
+function ort(){return $('ort').value==='x'?$('ortx').value.trim():$('ort').value}
+function bau(){const n=[...document.querySelectorAll('#need input:checked')].map(i=>i.value);
+ $('mh').disabled=!$('mhc').checked;$('mk').disabled=!$('mkc').checked;$('bea').hidden=!n.includes('beamer');$('ortxl').hidden=$('ort').value!=='x';
+ const t=[];{const m=[];if($('mhc').checked)m.push(($('mh').value||1)+' Handmikro'+(+$('mh').value>1?'s':''));if($('mkc').checked)m.push(($('mk').value||1)+' Headset'+(+$('mk').value>1?'s':''));if($('mp').checked)m.push('Mikro am Rednerpult');if(m.length)t.push('- Mikrofone: '+m.join(', '))}
+ n.forEach(k=>{let s='- '+NEED[k];if(k==='beamer'&&$('ans').value)s+=' (Laptop-Anschluss: '+$('ans').value+')';t.push(s)});
+ const was=$('was').value.trim(),zeit=[$('beg').value&&$('beg').value+' Uhr',$('end').value&&'bis '+$('end').value+' Uhr'].filter(Boolean).join(' '),bauz=[$('auf').value&&'Aufbau ab '+$('auf').value+' Uhr',$('ab').value&&'Abbau bis '+$('ab').value+' Uhr'].filter(Boolean).join(', ');
+ const fehlt=[!was&&'Veranstaltung',!$('auf').value&&'Aufbau ab',!$('dat').value&&'Datum',!$('beg').value&&'Beginn',!ort()&&'Ort',!n.length&&!t.length&&!$('son').value.trim()&&'Technikbedarf',!$('wer').value.trim()&&'Ansprechpartner/in'].filter(Boolean);
+ $('miss').hidden=!fehlt.length;$('miss').textContent='Es fehlen noch: '+fehlt.join(', ')+'.';
+ const betreff='Technik-Anfrage: '+(was||'Veranstaltung')+($('dat').value?', '+new Date($('dat').value+'T12:00').toLocaleDateString('de-DE'):'');
+ const body=`Liebes Technik-Team,
+
+für folgende Veranstaltung bitte ich um technische Unterstützung:
+
+Was: ${was||'…'}${$('pers').value?' (Größe: '+$('pers').value+')':''}
+Wann: ${dat($('dat').value)||'…'}${zeit?', '+zeit:''}${bauz?'\n      '+bauz:''}${$('pro').value.trim()?'\n      Probe: '+$('pro').value.trim():''}
+Wo: ${ort()||'…'}${$('raum').value?' (Raum: '+$('raum').value+')':''}
+Technikbedarf:
+${t.length?t.join('\n'):($('son').value.trim()?'':'- …')}${$('son').value.trim()?(t.length?'\n':'')+'- '+$('son').value.trim():''}
+${$('pult').value?'Rednerpult: '+$('pult').value+'\n':''}${$('bed').value?'Bedienung: '+$('bed').value+'\n':''}${$('vor').value?'Auf-/Abbauzeit abgesprochen: '+$('vor').value+'\n':''}${$('bes').value.trim()?'Besonderheiten: '+$('bes').value.trim()+'\n':''}Ansprechpartner/in: ${$('wer').value.trim()||'…'}${$('tel').value.trim()?' ('+$('tel').value.trim()+')':''}
+
+Vielen Dank!
+${$('wer').value.trim()}`;
+ return{betreff,body}}
+function zeig(){const r=bau();if(!edited)$('txt').value='Betreff: '+r.betreff+'\n\n'+r.body;}
+document.querySelector('main').addEventListener('input',e=>{if(e.target.id==='txt'){edited=true;zeig();return}edited=false;zeig()});
+document.querySelector('main').addEventListener('change',e=>{if(e.target.id!=='txt'){edited=false;zeig()}});
+$('cp').addEventListener('click',()=>{const b=$('cp'),t=$('txt');const ok=()=>{b.textContent='✓ Kopiert';setTimeout(()=>b.textContent='⧉ Text kopieren',2000)};const no=()=>{t.focus();t.select();b.textContent='Markiert – jetzt kopieren'};try{navigator.clipboard.writeText(t.value).then(ok,no)}catch(e){no()}});
+$('neu').addEventListener('click',()=>{document.querySelectorAll('main input,main select,main textarea').forEach(i=>{if(i.type==='checkbox')i.checked=false;else if(i.type==='number')i.value=(i.id==='mh'||i.id==='mk')?1:0;else i.value=''});edited=false;zeig();scrollTo(0,0)});
+[['mhc','mh'],['mkc','mk']].forEach(([c,f])=>$(c).addEventListener('change',()=>{if($(c).checked){$(f).disabled=false;$(f).focus();$(f).select()}}));
+zeig();
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</body></html>
