@@ -2,6 +2,16 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.37
+**Technik-Team: M32-Kurs – Übersteuerung deutlich hörbar**
+- Kanal auf Rot: kräftiges Knistern über dem verzerrten Klang (gemessen: sauber 0 Knackser, Rot rund 1400 pro Sekunde und 6 dB lauter).
+
+## 2026-12-12.36
+**Technik-Team: M32-Kurs – Hörbeispiele deutlicher, Pult nach „Richtig“ bedienbar**
+- Hörbeispiele bewusst deutlicher (Rückmeldung Luca: Änderungen kaum hörbar). Offline gemessen: EQ High öffnet den dumpfen Gesang um rund 30 dB in den Höhen; Low Cut nimmt das Poltern weg (Schwankung 12 → 2 dB); Dröhnen bei Nahbesprechung im hörbaren Bereich um 220 Hz, Low Cut/EQ Low senken es um rund 6 dB; zu wenig Gain = 11 dB leiser und deutlich mehr Rauschen; Rot = Übersteuerung mit rauem Klang und Knistern; Kompressor gleicht die Lautstärke aus (Schwankung 23 → 5 dB). Insgesamt lauter. Rumpeln und Dröhnen liegen jetzt auch dort, wo Handy-Lautsprecher etwas wiedergeben.
+- Nach „Richtig!“ bleibt das Pult bedienbar (vorher ausgegraut und gesperrt): z. B. Mute wieder drücken und hören, was passiert. Die Aufgabe bleibt gelöst, „Nächste Aufgabe“ bleibt stehen.
+- Geprüft: alle Lektionsaufgaben weiter lösbar, „Pult erkunden“ unverändert, keine Skriptfehler.
+
 ## 2026-12-12.35
 **Technik-Team: M32-Kurs – Hörbeispiele (O-10)**
 - In sieben Aufgaben gibt es „🎧 Anhören“: Man hört den Fehler und hört, wie er mit dem richtigen Regler verschwindet. Einpegeln: zu wenig Gain (Rauschen), Rot (Verzerrung), Chor ohne 48V (still) und Knacken, wenn 48V bei offenem Kanal geschaltet wird; roter Kanal über METERS. Klang & Probleme: dumpf ↔ klar (EQ High), Rumpeln (Low Cut), Dröhnen bei Nahbesprechung (EQ Low/Low Cut), mal laut, mal leise (Kompressor).
