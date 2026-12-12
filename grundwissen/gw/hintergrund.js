@@ -1,0 +1,70 @@
+/* Grundwissen-Trainer – Hintergrund für Lehrkräfte und Verweise zum Wiederholen (Ausbau 2).
+   - GW.lp: Lehrplanbezug je Jgst./Lernbereich – Link auf den Fachlehrplan (lehrplanplus.bayern.de, Anker aus dem
+     Inhaltsverzeichnis, geprüft 12.12.2026) und die Kompetenzerwartung SINNGEMÄSS (eigene Kurzfassung, kein Zitat).
+   - GW.serlo: je Aufgabentyp frei zugängliche Erklärungen/Übungen auf serlo.org (CC BY-SA 4.0, nur verlinkt;
+     Links geprüft 12.12.2026 mit tests/grundwissen_links.py).
+   Code: MIT · mathe-gra (GRA) */
+(function (G) {
+  var GW = G.GW = G.GW || {};
+  var LP = 'https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/';
+  GW.lpUrl = function (jg, lb) {
+    var e = (GW.lp[jg] || {})[lb] || (GW.lp[jg] || {})[String(lb).split('.')[0]];
+    return LP + jg + '/mathematik' + (e && e.a ? '#' + e.a : '');
+  };
+  GW.lp = {
+    6: {
+      '1': { a: '196953' },
+      '1.1': { a: '196956', ke: 'Anteile darstellen und bestimmen, Brüche erweitern und kürzen, Brüche vergleichen und ordnen.' },
+      '1.2': { a: '196960' },
+      '1.3': { a: '196952', ke: 'Brüche, gemischte Zahlen und Dezimalbrüche addieren und subtrahieren – auch mit Rechenvorteilen und Überschlag; Termstruktur beachten.' },
+      '1.4': { a: '196954', ke: 'Rationale Zahlen multiplizieren und dividieren und dabei Grundvorstellungen nutzen (Anteil von, Verteilen, Aufteilen).' },
+      '1.5': { a: '196957', ke: 'Terme mit allen Grundrechenarten strukturiert berechnen, Distributivgesetz nutzen, Sachprobleme lösen.' },
+      '2': { a: '196961' },
+      '3': { a: '196958', ke: 'Prozentaufgaben mit der Grundgleichung oder mit Schlussrechnung lösen; Prozent und Prozentpunkte unterscheiden.' }
+    },
+    7: {
+      '1': { a: '214360' },
+      '1.1': { a: '214338', ke: 'Terme aus Texten, Zahlen und Bildern aufstellen und interpretieren; die Struktur eines Terms benennen.' },
+      '1.2': { a: '214349', ke: 'Terme vereinfachen und Äquivalenz begründen; ausmultiplizieren, ausklammern; binomische Formeln begründen und anwenden.' },
+      '2': { a: '214351' },
+      '3': { a: '214348', ke: 'Lineare Gleichungen aufstellen und mit Äquivalenzumformungen lösen, Lösungsmenge angeben, Probe; auch komplexere Prozentaufgaben.' },
+      '4': { a: '214355' }, '5': { a: '214346' }
+    },
+    8: {
+      '1': { a: '215560' },
+      '2': { a: '215539', ke: 'Lineare Funktionen y = mx + t deuten (Steigung, y-Achsenabschnitt), Geradengleichungen aufstellen, Nullstellen und Schnittpunkte bestimmen, Sachzusammenhänge beschreiben.' },
+      '3': { a: '215563' }, '4': { a: '215546' }, '5': { a: '215555' }, '6': { a: '215550' }, '7': { a: '215551' }
+    }
+  };
+  var S = 'https://de.serlo.org/mathe/';
+  var K = {
+    kuerzen: ['Brüche kürzen und erweitern', S + '1509/brueche-kuerzen-und-erweitern'], kuerzenA: ['Aufgaben zum Kürzen', S + '25771/aufgaben-zum-kuerzen-von-bruechen'],
+    addB: ['Brüche addieren und subtrahieren', S + '1619/brueche-addieren-und-subtrahieren'], addBA: ['Aufgaben dazu', S + '25769/aufgaben-zur-addition-und-subtraktion-von-bruechen'],
+    mulB: ['Brüche multiplizieren', S + '1527/brueche-multiplizieren'], divB: ['Brüche dividieren', S + '54317/brueche-dividieren'],
+    divBA: ['Aufgaben zur Division', S + '25799/aufgaben-zur-division-von-bruechen'], gemB: ['Gemischte Aufgaben zum Rechnen mit Brüchen', S + '132201/gemischte-aufgaben-zum-rechnen-mit-bruechen'],
+    proz: ['Prozentrechnung mit Formeln', S + '2193/prozentrechnung-mittels-formeln'], prozA: ['Aufgaben zu Grundwert, Prozentwert, Prozentsatz', S + '38456/aufgaben-zu-grundwert-prozentwert-und-prozentsatz'],
+    pp: ['Prozent und Prozentpunkte', S + '37054/prozent-und-prozentpunkte'], ppA: ['Aufgaben dazu', S + '174192/aufgaben-zu-prozent-und-prozentpunkten'],
+    verm: ['Verminderter und vermehrter Grundwert', S + '116824/der-verminderte-und-vermehrte-grundwert'], vermA: ['Aufgaben dazu', S + '38457/aufgaben-zu-vermehrtem-und-vermindertem-grundwert'],
+    aufst: ['Terme aufstellen', S + '1345/terme-aufstellen'], aufstA: ['Aufgaben dazu', S + '169873/aufgaben-zum-aufstellen-von-termen-aus-zahlen'],
+    ausm: ['Klammern ausmultiplizieren', S + '1525/klammern-ausmultiplizieren'], ausmA: ['Aufgaben zum Ausmultiplizieren', S + '24491/aufgaben-zum-ausmultiplizieren'],
+    ausk: ['Ausklammern', S + '51468/ausklammern'], auskA: ['Aufgaben zum Ausklammern', S + '24492/aufgaben-zum-ausklammern'],
+    binom: ['Binomische Formeln', S + '1499/binomische-formeln'], binomA: ['Aufgaben dazu', S + '26312/aufgaben-zu-den-binomischen-formeln'],
+    aequ: ['Äquivalenzumformungen', S + '1847/aequivalenzumformungen'], linglA: ['Aufgaben zu linearen Gleichungen', S + '26258/aufgaben-zu-linearen-gleichungen'],
+    linf: ['Lineare Funktion', S + '2005/lineare-funktion'], linfA: ['Aufgaben: Geraden im Koordinatensystem', S + '31911/aufgaben-zu-linearen-funktionen-als-geraden-im-koordinatensystem'],
+    steig: ['Geradensteigung', S + '1785/geradensteigung'], gerg: ['Geradengleichung', S + '1747/geradengleichung'], gergA: ['Aufgaben zum Aufstellen der Geradengleichung', S + '172264/aufgaben-zum-aufstellen-der-geradengleichung'],
+    null: ['Nullstellen berechnen', S + '1531/nullstellen-berechnen'], nullA: ['Aufgaben zu Nullstellen und Achsenschnittpunkten', S + '26396/aufgaben-zu-linearen-funktionen-nullstellen-achsenschnittpunkten-ua']
+  };
+  GW.serloAlle = K;
+  GW.serlo = {
+    b1: [K.kuerzen, K.kuerzenA], b2: [K.addB, K.addBA], b3: [K.mulB, K.divB, K.divBA], b4: [K.gemB],
+    p1: [K.proz, K.prozA], p2: [K.proz, K.prozA], p3: [K.proz, K.prozA], p4: [K.pp, K.ppA], p5: [K.verm, K.vermA],
+    t1: [K.ausm, K.ausmA], t2: [K.ausk, K.auskA], t3: [K.binom, K.binomA], t4: [K.binom, K.binomA],
+    g1: [K.aequ, K.linglA], g2: [K.aequ, K.linglA],
+    f1: [K.linf, K.linfA], f2: [K.steig], f3: [K.gerg, K.gergA], f4: [K.null, K.nullA], f5: [K.linf, K.linfA],
+    bf: [K.addB, K.divB, K.gemB], be: [K.mulB, K.divB], bu: [K.addB, K.addBA],
+    pe: [K.pp, K.proz], pz: [K.proz, K.prozA], pu: [K.proz, K.prozA],
+    tz: [K.aufst, K.aufstA], tf: [K.ausm, K.binom],
+    gf: [K.aequ, K.linglA], gu: [K.aequ], ge: [K.verm, K.aequ],
+    fz: [K.linf, K.linfA], fe: [K.linf, K.steig], fu: [K.gerg, K.gergA]
+  };
+})(typeof window !== 'undefined' ? window : globalThis);

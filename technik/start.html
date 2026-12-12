@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Willkommen im Technik-Team</title>
+<meta name="description" content="Neu im Technik-Team? In 5 Minuten: wer wir sind, wo was steht, wie eine Veranstaltung abläuft und worauf es ankommt.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#17161b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>.appnav{position:sticky;top:0;z-index:30;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px max(4vw,10px);background:#17161b;font:600 15px Barlow,system-ui,sans-serif}.appnav::-webkit-scrollbar{display:none}.appnav a{flex:none;color:#f1eff4;text-decoration:none;padding:8px 12px;border-radius:9px;min-height:28px;display:flex;align-items:center}.appnav a[aria-current=page]{background:#c4006a;color:#fff}.appnav a:focus-visible{outline:3px solid #ff4fa3;outline-offset:1px}@media(max-width:430px){.appnav{gap:0;padding:5px 6px;font-size:14.5px}.appnav a{padding:8px 9px}}@media print{.appnav{display:none}}</style><style>h1 span{white-space:nowrap;display:inline-block}.appnav a.navlogo{padding:3px 8px 3px 2px!important}.appnav a.navlogo img{display:block;width:36px;height:36px;border-radius:8px}.appnav a.navlogo[aria-current]{background:none!important}.appnav a.ueb{color:#46d3e3}.appnav a.lkr{color:#e8a33d}.appnav a.lkr[aria-current]{background:#a35f00;color:#fff}.appnav a.ueb[aria-current]{background:#0e8a9a;color:#fff}.appnav a.navlogo{position:sticky;left:0;z-index:2;background:#17161b!important;box-shadow:-14px 0 0 #17161b,10px 0 10px -6px #17161b}[hidden]{display:none!important}</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f0ec,#131217);--case:light-dark(#fff,#1e1d24);--ink:light-dark(#17161b,#f1eff4);--mute:light-dark(#5e5b66,#a9a5b3);--line:light-dark(#d8d4cd,#36343e);--tape:light-dark(#c4006a,#ff4fa3);--ok:light-dark(#0a7a3d,#45d989);--bad:light-dark(#c0262d,#ff6b70);--well:light-dark(#ebe8e2,#16151b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--tape)}
+:focus-visible{outline:3px solid var(--tape);outline-offset:2px}
+.band{padding:clamp(16px,3vw,30px) max(4vw,14px) 40px}.wrap{max-width:820px;margin:0 auto}
+.kicker{display:inline-block;font:700 13px/1 Barlow,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:#c4006a;padding:5px 9px;border-radius:6px;margin:0 0 8px}
+h1{font-size:clamp(32px,6vw,52px)}h1 span{background:var(--tape);color:#fff;padding:0 .15em;margin-left:.1em}
+.lead{color:var(--mute);margin:6px 0 14px;max-width:62ch}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;padding:0;list-style:none}
+.dots button{min-width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--case);font-weight:700;font-size:16px;padding:0 8px}
+.dots button.ok{border-color:var(--tape);color:var(--tape)}
+.dots button[aria-current=step]{background:var(--tape);border-color:var(--tape);color:#fff}@media(max-width:400px){.dots{gap:4px}.dots button{min-width:36px;height:42px;padding:0 4px}}
+.karte{background:var(--case);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,28px);min-height:min(440px,70vh)}
+.karte:focus{outline:none}
+.karte .nr{font:700 14px Barlow,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:0 0 4px}
+.karte h2{font-size:clamp(28px,5vw,38px);display:flex;gap:12px;align-items:center;margin:0 0 12px}
+.karte h2 i{font-style:normal;font-size:1.1em}
+.karte ul{margin:6px 0 10px;padding-left:1.2em}.karte li{margin:4px 0}
+.karte h3{font-size:22px;margin:14px 0 4px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:620px){.zwei{grid-template-columns:1fr}}
+.feld{background:var(--well);border-radius:12px;padding:10px 14px}.feld h3{margin-top:2px}
+.feld.nein h3{color:var(--mute)}
+.weg{list-style:none;padding:0!important;margin:8px 0 0;counter-reset:w}
+.weg li{counter-increment:w;position:relative;padding:8px 0 8px 30px;margin:0 0 0 16px;border-left:3px solid var(--line)}
+.weg li::before{content:counter(w);position:absolute;left:-17px;top:8px;width:30px;height:30px;border-radius:50%;background:var(--tape);color:#fff;font:700 16px/30px Barlow,system-ui,sans-serif;text-align:center}
+.weg li:last-child{border-left-color:transparent}
+.weg b{display:block}
+.wichtig{border-left:4px solid var(--tape);padding:6px 0 6px 12px;margin:10px 0;font-weight:600}
+.lern{display:grid;gap:10px;margin-top:8px}
+.lern a{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;background:var(--well);border:2px solid transparent;border-radius:12px;padding:10px 14px;min-height:56px}
+.lern a:hover,.lern a:focus-visible{border-color:var(--tape)}
+.lern a>i{font-style:normal;font-size:26px;flex:none}
+.lern a span{display:flex;flex-direction:column}.lern a small{color:var(--mute);font-size:15px}
+.lern a b{font-size:18px}
+.ub{display:inline-block;font:700 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:#0e8a9a;padding:3px 6px;border-radius:4px;margin-left:6px;vertical-align:2px}
+.frage{background:var(--well);border-radius:12px;padding:12px 14px;margin:12px 0}
+.frage p.q{margin:0 0 8px;font-weight:700}
+.frage .opts{display:grid;gap:8px}
+.frage .opts button{text-align:left;border:2px solid var(--line);background:var(--case);border-radius:10px;padding:10px 12px;min-height:48px;line-height:1.3}
+.frage .opts button.rich{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--case))}
+.frage .opts button.falsch{border-color:var(--bad)}
+.frage .fb{margin:8px 0 0;font-size:16px}.frage .fb.ok{color:var(--ok);font-weight:600}
+.knoepfe{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap;position:sticky;bottom:0;z-index:5;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 14px)}
+.btn{border:2px solid var(--tape);background:var(--tape);color:#fff;border-radius:12px;padding:10px 20px;font-weight:700;min-height:48px;font-size:17px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.g{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn[disabled]{opacity:.35;cursor:default}
+@media(max-width:430px){.knoepfe .btn{flex:1;justify-content:center}}
+.fertig{text-align:center;margin:16px 0 4px}
+.note{color:var(--mute);font-size:14px;margin:12px 0 0}
+.note button{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font-size:inherit}
+@media(prefers-reduced-motion:no-preference){.karte.ein{animation:ein .25s ease}}
+@keyframes ein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+footer{color:var(--mute);font-size:13px;margin-top:22px}footer a{color:inherit}
+.pbox{position:relative;margin:8px 0 0;border-radius:14px;overflow:hidden;background:#141318;aspect-ratio:16/9}@media(max-width:640px){.pbox{aspect-ratio:1/1}}
+.pbox svg{display:block;width:100%;height:100%;font-family:Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+.pbox .zoom{position:absolute;right:8px;top:8px;border:1px solid #55535e;background:rgba(20,19,24,.85);color:#fff;border-radius:9px;padding:6px 10px;font:600 14px Barlow,system-ui,sans-serif;min-height:36px}
+.pbox [data-p]{cursor:pointer}.pbox [data-p]:focus{outline:none}.pbox [data-p]:focus-visible>.hit{stroke:#ff4fa3;stroke-width:3}
+.pbox .fz{touch-action:none;cursor:grab}
+.pbox .ov{opacity:0;transition:opacity .4s;pointer-events:none}.pbox svg.ovm .ov{opacity:1}
+.pbox .ring{fill:none;stroke:#ff4fa3;stroke-width:4;vector-effect:non-scaling-stroke;rx:10}
+@media(prefers-reduced-motion:no-preference){.pbox .ring{animation:puls 1.4s ease-in-out infinite}}
+@keyframes puls{50%{stroke-opacity:.15}}
+.saalz{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 0}
+.sing{min-height:46px;border-radius:10px;border:2px solid var(--line);background:var(--case);font-weight:700;padding:6px 14px}
+.sing[aria-pressed=true]{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--case))}
+.sing.hl{outline:3px solid var(--tape);outline-offset:2px}
+.mm{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute)}.mbar{width:110px;height:12px;border-radius:3px;background:#0c0b10;overflow:hidden;display:block}
+.mbar i{display:block;height:100%;width:var(--h,0%);background:linear-gradient(90deg,#3ddc6f 0,#3ddc6f 70%,#ffd23d 85%,#ff3030 100%);background-size:110px 100%}
+.saal{font-weight:700}
+.tourbox{background:var(--well);border-radius:12px;padding:10px 14px;margin:10px 0 0;min-height:118px}
+.tourbox .sn{font:700 13px Barlow,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0}
+.tourbox h3{margin:2px 0 4px}.tourbox p{margin:4px 0}.tourbox .tu{font-weight:600;color:var(--tape)}.tourbox .gut{color:var(--ok);font-weight:700}
+.tourbox .btn{margin-top:6px;min-height:44px;padding:8px 16px;font-size:16px}
+.fbox{aspect-ratio:2/1}@media(max-width:640px){.fbox{aspect-ratio:4/3}}
+.pbox .ln{fill:none;stroke:#4a4852;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.pbox .sig{fill:none;stroke:#ff4fa3;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:18 16}
+@media(prefers-reduced-motion:no-preference){.pbox .sig{animation:fliess .7s linear infinite}.pbox .welle.an{animation:welle 1s ease-out infinite}}
+@keyframes fliess{to{stroke-dashoffset:-34}}
+@keyframes welle{from{opacity:.9}to{opacity:0}}
+.pbox .strahl{opacity:0;transition:opacity .6s}.pbox .st.on .strahl{opacity:.55}.pbox .welle{opacity:0}.pbox .welle.an{opacity:.8}
+.pbox .stl{font:700 26px Barlow,system-ui,sans-serif;fill:#e9e7ee}.pbox .sts{font:600 19px Barlow,system-ui,sans-serif;fill:#a9a5b3}.pbox .st.on .stl{fill:#ff8ac4}
+.bbox{aspect-ratio:2/1;margin-top:12px}@media(max-width:640px){.bbox{aspect-ratio:3/2}}
+.dmxctl{background:var(--well);border-radius:12px;padding:10px 14px;margin:10px 0 0;display:grid;gap:8px}
+.dmxctl label{display:grid;gap:2px;font-weight:600;font-size:16px}.dmxctl input[type=range]{width:100%;min-height:32px;accent-color:var(--tape)}
+.dmxctl .dmxk{margin:0}.dmxctl .row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:600;font-size:16px}
+.farben{display:flex;gap:6px;flex-wrap:wrap}.farben button{width:44px;height:40px;border-radius:9px;border:3px solid var(--line)}.farben button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--tape)}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}.seg button{border:0;background:var(--case);padding:8px 14px;font-weight:700;min-height:40px}.seg button[aria-pressed=true]{background:var(--tape);color:#fff}
+.dmxctl .chk{display:flex;align-items:center;gap:8px}.dmxctl .chk input{width:22px;height:22px;accent-color:var(--tape)}
+.dmxstat{margin:0;font-weight:600;padding:8px 10px;border-radius:9px;background:var(--case)}.dmxstat.warn{border-left:4px solid #e8a33d}.dmxstat.ok{border-left:4px solid var(--ok)}
+
+</style><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Willkommen im Technik-Team"><meta property="og:description" content="Neu im Technik-Team? In wenigen Minuten: wer wir sind, Orte, das Pult, Ablauf, Regeln und dein Lernweg"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-12.42">
+</head>
+<body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
+<nav class="appnav" aria-label="Bereiche"><a href="index.html" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb">Trainer</a><a href="m32.html" class="ueb">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a><a href="anfrage.html" class="lkr">Anfragen</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
+<main class="band"><div class="wrap">
+<p class="kicker">Neu im Team</p>
+<h1>Willkommen im <span>Technik-Team</span></h1>
+<p class="lead">Etwa 8 Minuten: wer wir sind, wo was steht, wie Pult, Ton und Licht funktionieren, wie eine Veranstaltung abläuft und worauf es ankommt. Kein Test – einfach durchklicken.</p>
+<ol class="dots" id="dots" aria-label="Karten"></ol>
+<section class="karte" id="karte" tabindex="-1" aria-live="polite"></section>
+<div class="knoepfe"><button type="button" class="btn g" id="zur">‹ Zurück</button><button type="button" class="btn" id="vor">Weiter ›</button></div>
+<p class="note">Dein Stand bleibt nur auf diesem Gerät gespeichert, ohne Namen. <button type="button" id="reset">Von vorn beginnen</button></p>
+<footer>Technik-Team Kurt-Huber-Gymnasium · Stand 12.12.2026 · <a href="../datenschutz.html">Datenschutz</a> · <a href="../lizenz.html">Lizenz</a></footer>
+</div></main>
+<script>
+(function(){
+const K=[
+{i:'👋',t:'Wer wir sind',h:`<p>Wir sind Schülerinnen und Schüler, die bei Schulveranstaltungen <b>Licht und Ton</b> machen: Konzerte, Theater und Musical, Reden, Partys.</p>
+<div class="zwei"><div class="feld"><h3>Das machen wir</h3><ul><li>Equipment und Personal für Licht und Ton stellen</li><li>Lehrkräfte beraten, wenn sie unsicher sind, was sie brauchen</li><li>Tonabnahme bei Band, Chor oder Instrumenten</li></ul></div>
+<div class="feld nein"><h3>Das machen wir nicht</h3><ul><li>Bühne und Podeste – das macht das Aufbau-Team</li><li>Bestuhlung – das läuft über den Hausmeister</li><li>Instrumente stellen – die bringen die Mitwirkenden mit</li><li>Nebel nur als Ausnahme nach Absprache</li></ul></div></div>
+`},
+{i:'📍',t:'Orte und Equipment',h:`<h3>Mehrzweckhalle (MZH)</h3><ul>
+<li><b>Rack und Stagebox</b> stehen im Lager rechts neben der Bühne. Dort stecken die Mikrofone ein, eine feste Netzwerkleitung führt in die Regie.</li>
+<li><b>Tonpult: Midas M32</b> („Midas“) – oben in der Regie oder auf dem Podest hinten in der Halle. Lässt sich auch per iPad steuern.</li>
+<li><b>Licht:</b> das Lichtpult <b>ETC Element</b> – oder bei Partys, Konzerten und Theater <b>QLC+ am Laptop</b> über ein DMX-Interface und einen Splitter.</li>
+<li><b>Hallen-Tableau</b> (Strom, Saallicht): rechts vor der Bühne an der Wand.</li></ul>
+<h3>Pausenhalle</h3><ul><li>Fest eingebaute Anlage mit eigenem Pult, z. B. für Reden. Für kleine Veranstaltungen (auch im Innenhof) gibt es das <b>TINY-Case</b> mit Mackie-Pult und zwei JBL-Boxen.</li></ul>
+<p class="wichtig">🔑 Die Schlüssel für Rack und Technikraum gibt es im Sekretariat.</p>`},
+{i:'🎚️',t:'Das Pult kurz erklärt',init:()=>PULT(),h:`<p>Das ist unser Tonpult, das <b>Midas M32</b> – hier nachgezeichnet. Wir fliegen kurz hinein und du probierst die wichtigsten Tasten selbst aus.</p>
+<div class="pbox" id="pbox"></div>
+<div class="saalz"><button type="button" class="sing" id="sing" aria-pressed="false">🎤 Sänger singt</button><span class="mm" aria-hidden="true"><b>MAIN</b><span class="mbar"><i id="mbar"></i></span></span><span class="saal" id="saal" aria-live="polite">Saal: still</span></div>
+<div class="tourbox" id="tourbox" aria-live="polite"></div>
+<p class="note">Das ist nur ein kurzer Einstieg. Jede weitere Taste erklärt <a href="m32.html#erkunden">Pult erkunden →</a></p>`},
+{i:'🔊',t:'Der Weg des Tons',init:()=>FLUG('ton'),h:`<p>Vom Mikro bis zur Box: Wir fliegen einmal den Signalweg entlang. Kommt kein Ton, suchst du genau so – Station für Station.</p>
+<div class="pbox fbox" id="fb_ton"></div><div class="tourbox" id="ft_ton" aria-live="polite"></div>`},
+{i:'💡',t:'Der Weg des Lichts',init:()=>FLUG('licht'),h:`<p>Vom Laptop bis zur Lampe: Licht wird über <b>DMX</b> gesteuert. Erst der Flug, dann probierst du selbst, was man an einer Lampe einstellen kann.</p>
+<div class="pbox fbox" id="fb_licht"></div><div class="tourbox" id="ft_licht" aria-live="polite"></div>
+<div id="dmxspiel" hidden><div class="pbox bbox" id="bb"></div>
+<div class="dmxctl"><p class="dmxk">Die Regler in QLC+ schicken Post an <b>Adresse 150</b> (Moving Head L).</p>
+<label>Helligkeit <input type="range" id="d_dim" min="0" max="100" value="80"></label>
+<div class="row2"><span>Farbe</span><span class="farben" id="d_farbe"></span></div>
+<label>Bewegung links/rechts (Pan) <input type="range" id="d_pan" min="0" max="100" value="50"></label>
+<label>Bewegung hoch/runter (Tilt) <input type="range" id="d_tilt" min="0" max="100" value="40"></label>
+<div class="row2"><span>Moving Head R hat Adresse</span><span class="seg" id="d_adr"><button type="button" data-a="170" aria-pressed="true">170</button><button type="button" data-a="150" aria-pressed="false">150</button><button type="button" data-a="160" aria-pressed="false">160</button></span></div>
+<label class="chk"><input type="checkbox" id="d_term" checked> Terminator steckt am Ende der Kette</label>
+<p class="dmxstat" id="d_stat" aria-live="polite"></p></div></div>`},
+{i:'🗓️',t:'Ablauf einer Veranstaltung',h:`<ol class="weg">
+<li><b>Anfrage</b>Eine Lehrkraft fragt an. Wie viel Vorlauf wir brauchen, hängt von der Größe ab und wird pro Veranstaltung abgesprochen.</li>
+<li><b>Planen</b>Welche Mikros, welche Kanäle, welches Licht? Mit „Planen“ entstehen Kanalliste, Szene fürs Midas und der Lichtablauf.</li>
+<li><b>Aufbau</b>Kabel, Mikros, Boxen, Licht. Nur, wenn die Veranstaltungsleitung (die verantwortliche Lehrkraft) da ist.</li>
+<li><b>Soundcheck</b>Jedes Mikro einpegeln, Monitore einstellen, Licht testen – bevor das Publikum kommt.</li>
+<li><b>Show</b>Konzentriert am Pult und auf Stichworte achten. Handy weg.</li>
+<li><b>Abbau</b>Kabel richtig aufrollen, alles an seinen Platz, Fehler und Schäden melden.</li></ol>`},
+{i:'🤝',t:'Verhalten im Team',h:`<ul>
+<li><b>Jeder darf ans Pult.</b> Du lernst von den Älteren und bist am Anfang nicht allein.</li>
+<li><b>Sorgsam mit dem Equipment</b> – es ist teuer. Kein Essen und Trinken direkt am Pult.</li>
+<li><b>Nichts verstellen</b> – nur nach Absprache oder wenn du dich auskennst. Das gilt vor allem für Routing, Setup und Grundeinstellungen.</li>
+<li><b>Ordentlich abbauen:</b> Kabel richtig aufrollen, alles zurück an seinen Platz.</li>
+<li><b>Fehler oder Schäden sofort melden.</b> Passieren kann das jedem – verschweigen ist das Problem.</li>
+<li><b>Handy weg</b> während der Show.</li>
+<li><b>Du kannst doch nicht?</b> Rechtzeitig bei der Team-Leitung absagen.</li></ul>
+<p class="wichtig">Was wir von dir erwarten: zuverlässig sein – da sein, wenn es drauf ankommt – und teamfähig sein.</p>`},
+{i:'⚠️',t:'Sicherheit – das Wichtigste',h:`<ul>
+<li>Mitarbeiten darf nur, wer die <b>Sicherheitseinweisung</b> erhalten und unterschrieben hat (mindestens einmal pro Schuljahr).</li>
+<li>Auf- und Abbau, Proben und Veranstaltung nur, wenn die <b>Veranstaltungsleitung</b> da ist.</li>
+<li><b>Strom</b> (Verteiler, Sicherungen) und <b>Arbeiten in der Höhe</b> (Leiter, Traverse) nur mit Lehrkraft.</li>
+<li><b>Fluchtwege frei</b> halten, Kabel über Wege nur mit Kabelbrücke.</li>
+<li><b>48 V nur bei gemutetem Kanal</b> schalten – sonst knallt es im Saal.</li></ul>
+<p class="wichtig">Im Notfall: <b>Stopp sagen, nichts anfassen, Lehrkraft holen.</b></p>
+<p><a href="trainer.html#regeln">Alle Sicherheitsregeln lesen →</a></p>`},
+{i:'🧭',t:'Dein Lernweg',h:`<p>So kommst du Schritt für Schritt ans echte Pult:</p><div class="lern">
+<a href="trainer.html"><i>💡</i><span><b>1 · Technik-Trainer<em class="ub">Übungsraum</em></b><small>Stecker, Kabel, Signalwege, Licht und Ton – 12 Schritte zum Bronze-Niveau</small></span></a>
+<a href="m32.html"><i>🎚️</i><span><b>2 · M32-Kurs<em class="ub">Übungsraum</em></b><small>Das Midas in kurzen Lektionen: einpegeln, mischen, Monitore, Szenen</small></span></a>
+<a href="m32.html#erkunden"><i>ⓘ</i><span><b>3 · Pult erkunden</b><small>Jede Taste antippen und nachlesen, was sie macht</small></span></a>
+<a href="trainer.html#fehler"><i>🔧</i><span><b>4 · Fehler finden</b><small>Wenn bei einer Veranstaltung etwas nicht geht – Schritt für Schritt zur Lösung</small></span></a></div>
+<p class="note">Zum Ausdrucken: <a href="spickzettel.html">M32-Spickzettel</a>.</p>`},
+{i:'✅',t:'Kurz nachgedacht',fr:1,h:`<p>Vier Fragen zum Schluss – keine Prüfung, nur zum Nachdenken. Tipp die Antwort an, die du für richtig hältst.</p><div id="fragen"></div><div id="fertig" class="fertig" hidden><p><b>Super – du weißt, worauf es ankommt.</b></p><a class="btn" href="trainer.html">Los geht’s: zum Technik-Trainer ›</a></div>`}
+];
+
+const TOUR=[
+ {t:'Das ganze Pult',cam:'ov',tu:null,info:'Links die <b>Kanalzüge</b>: ein Zug pro Mikro. Oben der <b>Kanal-Bereich</b> zum Einstellen, in der Mitte der <b>Bildschirm</b>, rechts der <b>MAIN</b>-Regler für den ganzen Saal.'},
+ {t:'Signal kommt an',cam:'sig',ring:'leds1',sing:1,tu:'Tippe unten auf „🎤 Sänger singt“.',ok:S=>S.sing,info:'Die <b>Pegel-LEDs</b> leuchten: Am Eingang kommt Signal an. Sie messen <b>vor</b> dem Fader – sie zeigen also auch dann etwas, wenn der Kanal leise oder stumm ist.'},
+ {t:'Lauter und leiser: der Fader',cam:'fad',ring:'fad1',tu:'Zieh den Fader ganz nach unten und wieder hoch auf etwa 0.',ok:S=>S.fmin<=-40&&S.f>=-6,info:'Der <b>Fader</b> regelt, wie laut der Kanal im Saal ist. 0 ist die Normalstellung. Die LEDs bleiben dabei gleich – unten siehst du, was im Saal ankommt.'},
+ {t:'Stumm schalten: MUTE',cam:'mute',ring:'mute1',tu:'Drück MUTE – und danach noch einmal.',ok:S=>S.mw&&!S.mute,info:'<b>MUTE leuchtet = Kanal stumm</b>, egal wo der Fader steht. Die LEDs zappeln trotzdem weiter. Das ist der häufigste Grund für „Mikro geht nicht“.'},
+ {t:'Kanal auswählen: SEL',cam:'sel',ring:'sel1',tu:'Drück SEL.',ok:S=>S.sel,next:'kb',info:'<b>SEL</b> wählt den Kanal aus. Der Kanal-Bereich oben zeigt jetzt Kanal 1 – alles, was du dort drehst, gilt für diesen Kanal. Am Ton ändert SEL nichts.'},
+ {t:'Einpegeln: GAIN',cam:'gain',ring:'gain',tu:'Mit + den GAIN hochdrehen, bis CLIP rot leuchtet. Dann mit − zurück, bis die LEDs meist grün sind.',ok:S=>S.clipw&&S.g<=42,info:'<b>GAIN</b> passt das Mikro ans Pult an. Rot (CLIP) heißt verzerrt – dann GAIN runter, nicht den Fader. Einmal einstellen, danach mit dem Fader mischen.'},
+ {t:'Alles zusammen: MAIN',cam:'main',ring:'fadm',tu:'Zieh den MAIN-Fader ganz runter und wieder hoch.',ok:S=>S.mmin<=-40&&S.m>=-6,info:'<b>MAIN</b> regelt alles, was in den Saal geht. Steht er unten, ist der ganze Saal still – auch wenn jeder Kanal offen ist.'}];
+function PULT(){
+ const box=document.getElementById('pbox');if(!box)return;
+ const ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const CAM={ov:[0,0,1200,680],sig:[14,262,236,215],fad:[14,470,236,206],mute:[14,420,220,140],sel:[14,262,220,140],kb:[14,14,580,244],gain:[24,22,252,232],main:[1040,466,150,212]};
+ const FY0=526,FY1=660,IX=i=>30+i*60,GX=i=>530+i*60;
+ let g='';const R=(x,y,w,h,f,ex='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${f}" ${ex}/>`,T=(x,y,t,ex='')=>`<text x="${x}" y="${y}" ${ex}>${t}</text>`;
+ g+=R(0,0,1200,680,'#2a2931','stroke="#0c0b10" stroke-width="3"')+R(10,10,1180,252,'#222129');
+ g+=R(30,26,172,226,'#302f38')+T(116,44,'CONFIG / PREAMP','class="lb" text-anchor="middle"');
+ g+=`<g data-p="gain" role="img" aria-label="GAIN-Regler"><circle cx="116" cy="98" r="32" fill="#4a4852" stroke="#111" stroke-width="3"/><line id="knobz" x1="116" y1="98" x2="116" y2="70" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>`+T(116,146,'GAIN','class="lb" text-anchor="middle"');
+ g+=`<g data-p="gm" role="button" tabindex="0" aria-label="Gain leiser">${R(52,154,56,34,'#3a3942','class="hit" stroke="#55535e"')}${T(80,179,'−','class="bt" text-anchor="middle"')}</g><g data-p="gp" role="button" tabindex="0" aria-label="Gain lauter">${R(124,154,56,34,'#3a3942','class="hit" stroke="#55535e"')}${T(152,179,'+','class="bt" text-anchor="middle"')}</g>`;
+ for(let j=0;j<6;j++)g+=R(48+j*23,198,19,8,'#3b3a43',`id="il${j}"`);
+ g+=T(48,220,'SIG','class="sm"')+T(184,220,'CLIP','class="sm" text-anchor="end"')+R(40,228,152,20,'#0d1f2b')+T(116,243,'kein Kanal gewählt','id="kbname" class="sm" style="fill:#cfeaff" text-anchor="middle"');
+ g+=R(212,26,236,226,'#302f38')+T(330,44,'EQUALIZER','class="lb" text-anchor="middle"');
+ ['LOW','LO MID','HI MID','HIGH'].forEach((n,i)=>{g+=`<circle cx="${250+i*54}" cy="110" r="19" fill="#4a4852" stroke="#111" stroke-width="2"/>`+T(250+i*54,146,n,'class="sm" text-anchor="middle"')});
+ g+=R(458,26,126,226,'#302f38')+T(521,44,'DYNAMICS','class="lb" text-anchor="middle"')+`<circle cx="521" cy="110" r="19" fill="#4a4852" stroke="#111" stroke-width="2"/>`+R(491,160,60,28,'#3a3942');
+ g+=R(604,28,320,206,'#0d1f2b','stroke="#4b4955" stroke-width="3"')+T(620,54,'HOME','class="lb" style="fill:#7fb4d6"')+T(764,140,'–','id="scr" class="scr" text-anchor="middle"');
+ ['HOME','METERS','MUTE GRP','UTILITY'].forEach((n,i)=>{g+=R(936,32+i*50,86,38,'#3a3942')+T(979,56+i*50,n,'class="sm" text-anchor="middle"')});
+ g+=R(1036,28,144,206,'#1b1a21')+T(1108,48,'MAIN L R','class="lb" text-anchor="middle"')+R(1084,58,20,166,'#0c0b10')+R(1112,58,20,166,'#0c0b10')+`<rect id="mbl" x="1084" y="224" width="20" height="0" fill="#3ddc6f"/><rect id="mbr" x="1112" y="224" width="20" height="0" fill="#3ddc6f"/>`;
+ const strip=(x,i,inp)=>{let s=R(x,270,56,402,inp?'#302f38':'#2b2a32');
+  s+=`<g ${inp&&i===0?'data-p="sel" role="button" tabindex="0" aria-label="SEL Kanal 1"':''}>${R(x+6,280,44,30,'#aeb8cb',(inp&&i===0?'id="sel1" ':'')+'class="hit"')}${T(x+28,300,'SEL','class="sm" style="fill:#1b2230" text-anchor="middle"')}</g>`;
+  if(inp)for(let j=0;j<6;j++)s+=R(x+16,320+j*12,24,7,'#3b3a43',i===0?`id="l${j}"`:'');
+  if(inp)s+=R(x+8,398,40,22,'#c77a1e');
+  s+=R(x+4,428,48,42,'#0d1f2b')+T(x+28,445,inp?'Ch0'+(i+1):'DCA'+(i+1),'class="sm" style="fill:#7fb4d6" text-anchor="middle"')+T(x+28,462,inp&&i===0?'Gesang':'','class="sm" style="fill:#cfeaff" text-anchor="middle"');
+  s+=`<g ${inp&&i===0?'data-p="mute" role="button" tabindex="0" aria-label="MUTE Kanal 1"':''}>${R(x+6,478,44,30,'#6b3a44',(inp&&i===0?'id="mute1" ':'')+'class="hit"')}${T(x+28,498,'MUTE','class="sm" style="fill:#fff" text-anchor="middle"')}</g>`;
+  s+=R(x+26,FY0,4,FY1-FY0,'#0c0b10');
+  return s};
+ for(let i=0;i<8;i++)g+=strip(IX(i),i,1);
+ for(let i=0;i<8;i++)g+=strip(GX(i),i,0)+R(GX(i)+8,FY0+(FY1-FY0)*.25-10,40,20,'#8e8b97');
+ for(let i=0;i<4;i++)g+=R(1012,280+i*44,30,34,i?'#3a3942':'#e58a2a');
+ g+=R(1050,270,140,402,'#302f38')+T(1120,300,'MAIN','class="lb" text-anchor="middle"')+R(1096,FY0,4,FY1-FY0,'#0c0b10');
+ const kap=(id,x)=>`<g id="${id}"><rect x="${x}" y="-11" width="40" height="22" rx="4" fill="#d8d6de" stroke="#111"/><rect x="${x}" y="-1.5" width="40" height="3" fill="#2b2a31"/></g>`;
+ g+=`<g class="fz" data-p="f1" role="slider" tabindex="0" aria-label="Fader Kanal 1"><rect class="hit" x="${IX(0)}" y="${FY0-14}" width="56" height="${FY1-FY0+28}" fill="transparent"/>${kap('cap1',IX(0)+8)}</g>`;
+ g+=`<g class="fz" data-p="fm" role="slider" tabindex="0" aria-label="MAIN-Fader"><rect class="hit" x="1058" y="${FY0-14}" width="124" height="${FY1-FY0+28}" fill="transparent"/>${kap('capm',1078)}</g>`;
+ g+=`<rect class="ring" id="ring" x="0" y="0" width="0" height="0"/>`;
+ const ov=(x,y,t)=>`<g class="ov"><rect x="${x-6}" y="${y-26}" width="${t.length*13+12}" height="36" rx="8" fill="#c4006a"/>${T(x,y,t,'class="ovt"')}</g>`;
+ g+=ov(40,140,'Kanal-Bereich')+ov(700,214,'Bildschirm')+ov(60,560,'Kanalzüge 1–8')+ov(560,560,'Gruppen (DCA)')+ov(1060,600,'MAIN');
+ box.innerHTML=`<svg id="pultsvg" viewBox="0 0 1200 680" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Midas M32, nachgezeichnet"><style>.lb{font:700 15px Barlow,system-ui,sans-serif;fill:#b9b6c3;letter-spacing:1px}.sm{font:600 13px Barlow,system-ui,sans-serif;fill:#b9b6c3}.bt{font:700 26px Barlow,system-ui,sans-serif;fill:#fff}.scr{font:700 34px Barlow,system-ui,sans-serif;fill:#cfeaff}.ovt{font:700 22px Barlow,system-ui,sans-serif;fill:#fff}</style>${g}</svg><button type="button" class="zoom" id="zoom">⤢ Ganzes Pult</button>`;
+ const svg=box.querySelector('svg'),$=id=>svg.getElementById?svg.getElementById(id):document.getElementById(id);
+ const S={sing:0,sel:0,mute:0,mw:0,g:30,p:.75,f:0,fmin:0,pm:.75,m:0,mmin:0,clipw:0,clipT:-1e9,j:0};
+ const FP=[[0,-Infinity],[.06,-60],[.25,-30],[.5,-10],[.75,0],[1,10]];
+ const db=p=>{if(p<=0.005)return -Infinity;for(let i=1;i<FP.length;i++)if(p<=FP[i][0]){const[a,x]=FP[i-1],[b,y]=FP[i];return x===-Infinity?-60-(1-(p-a)/(b-a))*40:x+(y-x)*(p-a)/(b-a)}return 10};
+ let schritt=Math.min(st.tour|0,TOUR.length),zoomAus=false,vb=CAM.ov.slice(),anim=0;
+ function fliege(z){const ziel=CAM[z]||CAM.ov;svg.classList.toggle('ovm',z==='ov');cancelAnimationFrame(anim);
+  if(ruhig){vb=ziel.slice();svg.setAttribute('viewBox',vb.join(' '));return}
+  const von=vb.slice(),t0=performance.now(),D=900;
+  (function step(t){const u=Math.min(1,(t-t0)/D),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;vb=von.map((v,i)=>v+(ziel[i]-v)*e);svg.setAttribute('viewBox',vb.join(' '));if(u<1)anim=requestAnimationFrame(step)})(t0)}
+ function ring(){const r=$('ring'),x=TOUR[schritt],id=x&&!zoomAus?x.ring:null;document.getElementById('sing').classList.toggle('hl',!!(x&&x.sing&&!S.sing));
+  if(!id){r.setAttribute('width',0);return}let el=$(id==='leds1'?'l0':id==='fad1'?'cap1':id==='fadm'?'capm':id==='gain'?'knobz':id);
+  const bx={leds1:[IX(0)+10,314,36,82],fad1:[IX(0)+2,FY0-14,52,FY1-FY0+28],fadm:[1060,FY0-14,120,FY1-FY0+28],gain:[44,62,144,132],mute1:[IX(0)+2,474,52,38],sel1:[IX(0)+2,276,52,38]}[id];
+  if(bx){r.setAttribute('x',bx[0]);r.setAttribute('y',bx[1]);r.setAttribute('width',bx[2]);r.setAttribute('height',bx[3])}}
+ function kamera(){const x=TOUR[schritt];fliege(zoomAus||!x?'ov':x.cam);document.getElementById('zoom').textContent=zoomAus||!x||x.cam==='ov'?'⤡ Hineinzoomen':'⤢ Ganzes Pult';document.getElementById('zoom').hidden=!x||x.cam==='ov'&&!zoomAus;ring()}
+ function zeigTour(gerade){const tb=document.getElementById('tourbox'),x=TOUR[schritt],n=TOUR.length-1;
+  if(!x){tb.innerHTML=`<p class="sn">Geschafft</p><h3>Das war das Wichtigste am Pult</h3><p>Weiter geht’s unten mit „Weiter“. Willst du mehr? In <a href="m32.html#erkunden">Pult erkunden</a> ist jede Taste erklärt.</p><button type="button" class="btn g" data-t="neu">Pult-Tour wiederholen</button>`;kamera();return}
+  if(x.cam==='ov'){tb.innerHTML=`<p class="sn">Überblick</p><h3>${x.t}</h3><p>${x.info}</p><button type="button" class="btn" data-t="los">Los: hineinfliegen ›</button>`;kamera();return}
+  tb.innerHTML=`<p class="sn">Schritt ${schritt} von ${n}</p><h3>${x.t}</h3>`+(gerade?`<p class="gut">✓ Genau!</p><p>${x.info}</p><button type="button" class="btn" data-t="weiter">${schritt<n?'Nächster Schritt ›':'Fertig ›'}</button>`:`<p class="tu">Probier’s: ${x.tu}</p><button type="button" class="btn g" data-t="weiter">Überspringen</button>`);kamera()}
+ let fertigGerade=false;
+ function pruef(){const x=TOUR[schritt];if(!x||x.cam==='ov'||fertigGerade)return;if(x.ok(S)){fertigGerade=true;if(x.next){zoomAus=false;fliege(x.next)}zeigTour(true);if(x.next)ring()}}
+ function weiter(){fertigGerade=false;zoomAus=false;schritt++;st.tour=schritt;save();zeigTour(false)}
+ document.getElementById('tourbox').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;if(t==='los'||t==='weiter')weiter();else if(t==='neu'){schritt=0;st.tour=0;save();zeigTour(false)}};
+ document.getElementById('zoom').onclick=()=>{zoomAus=!zoomAus;kamera()};
+ function zeich(){const now=performance.now(),ein=S.sing?-54+S.g+S.j:-Infinity;if(ein>=-3){S.clipT=now;S.clipw=1}
+  const th=[-3,-6,-12,-18,-30,-60],col=d=>d===-3?'#ff3030':d>=-12?'#ffd23d':'#3ddc6f';
+  th.forEach((d,j)=>{const on=d===-3?now-S.clipT<900:ein>=d;$('l'+j).setAttribute('fill',on?col(d):'#3b3a43');$('il'+(5-j)).setAttribute('fill',S.sel&&on?col(d):'#3b3a43')});
+  $('cap1').setAttribute('transform',`translate(0 ${FY0+(1-S.p)*(FY1-FY0)})`);$('capm').setAttribute('transform',`translate(0 ${FY0+(1-S.pm)*(FY1-FY0)})`);
+  $('knobz').setAttribute('transform',`rotate(${-135+S.g/60*270} 116 98)`);
+  $('sel1').setAttribute('fill',S.sel?'#7fd3ff':'#aeb8cb');$('mute1').setAttribute('fill',S.mute?'#ff3d5a':'#6b3a44');
+  $('kbname').textContent=S.sel?'Ch01 · Gesang':'kein Kanal gewählt';$('scr').textContent=S.sel?'Ch01 Gesang':'–';
+  const out=S.mute?-Infinity:ein+S.f+S.m,h=out===-Infinity?0:Math.max(0,Math.min(1,(out+60)/60));
+  $('mbl').setAttribute('height',166*h);$('mbl').setAttribute('y',224-166*h);$('mbr').setAttribute('height',166*h);$('mbr').setAttribute('y',224-166*h);
+  const fc=h>.92?'#ff3030':h>.8?'#ffd23d':'#3ddc6f';$('mbl').setAttribute('fill',fc);$('mbr').setAttribute('fill',fc);
+  document.getElementById('mbar').style.setProperty('--h',(h*100)+'%');
+  const t=!S.sing?'Saal: still – niemand singt':S.mute?'Saal: still – Kanal stumm':S.m<-50||S.m===-Infinity?'Saal: still – MAIN unten':out<-50||out===-Infinity?'Saal: still – Fader unten':out<-34?'Saal: leise':out>-3?'Saal: viel zu laut, verzerrt':out>-12?'Saal: laut':'Saal: gut zu hören';
+  const sa=document.getElementById('saal');if(sa.textContent!==t)sa.textContent=t;document.getElementById('sing').setAttribute('aria-pressed',!!S.sing);
+  [['f1',S.p,S.f],['fm',S.pm,S.m]].forEach(([k,p,d])=>{const e=svg.querySelector(`[data-p=${k}]`);e.setAttribute('aria-valuenow',Math.round(p*100));e.setAttribute('aria-valuetext',d===-Infinity?'aus':Math.round(d)+' dB')})}
+ function setz(k,p){p=Math.max(0,Math.min(1,p));if(k==='f1'){S.p=p;S.f=db(p);S.fmin=Math.min(S.fmin,S.f)}else{S.pm=p;S.m=db(p);S.mmin=Math.min(S.mmin,S.m)}zeich();pruef()}
+ function tipp(p){if(p==='sel')S.sel=!S.sel;else if(p==='mute'){S.mute=!S.mute;if(S.mute)S.mw=1}else if(p==='gp')S.g=Math.min(60,S.g+6);else if(p==='gm')S.g=Math.max(0,S.g-6);else return;zeich();pruef()}
+ document.getElementById('sing').onclick=()=>{S.sing=!S.sing;zeich();ring();pruef()};
+ svg.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)tipp(b.dataset.p)});
+ svg.addEventListener('keydown',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=b.dataset.p;
+  if(p==='f1'||p==='fm'){const d={ArrowUp:.05,ArrowRight:.05,ArrowDown:-.05,ArrowLeft:-.05}[e.key];if(d!=null){e.preventDefault();e.stopPropagation();setz(p,(p==='f1'?S.p:S.pm)+d)}return}
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();tipp(p)}});
+ let zieh=null;const yv=e=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse()).y};
+ svg.addEventListener('pointerdown',e=>{const b=e.target.closest('.fz');if(!b)return;zieh=b.dataset.p;try{svg.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault();setz(zieh,1-(yv(e)-FY0)/(FY1-FY0))});
+ svg.addEventListener('pointermove',e=>{if(zieh)setz(zieh,1-(yv(e)-FY0)/(FY1-FY0))});
+ ['pointerup','pointercancel'].forEach(n=>svg.addEventListener(n,()=>{zieh=null}));
+ const iv=setInterval(()=>{if(!document.body.contains(svg)){clearInterval(iv);return}S.j=ruhig?0:(Math.random()*6-4);zeich()},ruhig?400:110);
+ zeich();zeigTour(false);window.__P=S;window.__PT={get schritt(){return schritt},weiter}}
+const FLUEGE={
+ ton:{W:1600,H:440,st:[
+  {x:120,t:'Mikrofon',s:'Schall → Signal',info:'Das Mikro macht aus Schall ein elektrisches Signal. Kabelmikros hängen an einem XLR-Kabel, Funkmikros funken zu einem Empfänger im Rack.'},
+  {x:350,t:'Stagebox',s:'im Lager neben der Bühne',info:'Hier stecken alle Mikros ein. Jede Buchse ist ein Kanal am Pult: Buchse 1 → Kanal 1. Darum ist die Belegung so wichtig.'},
+  {x:580,t:'Netzwerkkabel',s:'AES50',info:'Ein einziges Kabel bringt alle Kanäle digital von der Stagebox zum Pult in der Regie.'},
+  {x:810,t:'Midas M32',s:'pegeln, mischen',info:'Am Pult wird eingepegelt und gemischt – das kennst du schon aus der Pult-Tour.'},
+  {x:1040,t:'Frequenzweiche',s:'teilt hoch/tief',info:'Die Weiche teilt das Signal: tiefe Töne gehen zum Bass, hohe zu den Tops.'},
+  {x:1270,t:'Endstufen',s:'verstärken',info:'Die Endstufen verstärken das Signal, damit es die Boxen antreiben kann. Sie werden <b>zuletzt eingeschaltet und zuerst ausgeschaltet</b> – sonst knallt es.'},
+  {x:1490,t:'Boxen',s:'Tops + Bass',info:'Die Boxen machen aus dem Signal wieder Schall – jetzt ist es im Saal zu hören.'}],
+  ende:'Kein Ton? Folge dem Signal von vorn: Mikro an? Steckt es in der richtigen Buchse? Kommt am Pult etwas an? Mute, Fader, MAIN? Endstufen an? Genau so führt dich „Fehler finden“ durch.'},
+ licht:{W:1600,H:440,st:[
+  {x:120,t:'Laptop mit QLC+',s:'Lichtsoftware',info:'In QLC+ sind alle Lampen und der Ablauf des Abends gespeichert. QLC+ schickt Befehle wie „Adresse 150: Helligkeit 100 %“.'},
+  {x:380,t:'DMX-Interface',s:'USB → DMX',info:'Das Interface hängt per USB am Laptop und übersetzt in <b>DMX</b> – die Sprache der Lampen.'},
+  {x:640,t:'DMX-Splitter',s:'verstärkt, verteilt',info:'Der Splitter verstärkt das Signal und verteilt es auf mehrere Leitungen. Er braucht eigenen Strom – ohne Strom bleibt alles dunkel.'},
+  {x:900,t:'Moving Head L',s:'Adresse 150',info:'DMX läuft von Lampe zu Lampe: rein, raus, weiter zur nächsten. Jede Lampe hat eine eigene <b>Adresse</b> – wie eine Hausnummer.'},
+  {x:1160,t:'Moving Head R',s:'Adresse 170',info:'Ein Moving Head braucht viele Kanäle hintereinander (Helligkeit, Farbe, Bewegung …). L belegt 150 bis 167 – deshalb startet R erst bei 170.'},
+  {x:1420,t:'Terminator',s:'Abschluss',info:'Am Ausgang der letzten Lampe steckt der <b>Terminator</b>. Ohne ihn wird das Signal am Ende zurückgeworfen – die Lampen flackern oder spinnen.'}],
+  ende:'Eine DMX-Leitung (ein Universum) hat 512 Adressen. Jede Lampe braucht ihre eigene – sonst kommt die Post nicht richtig an.'}};
+function flugBild(k){const F=FLUEGE[k],Y=230,T=(x,y,t,c)=>`<text x="${x}" y="${y}" class="${c}" text-anchor="middle">${t}</text>`;let g='';
+ const pts=F.st.map(s=>s.x+','+Y).join(' ');g+=`<polyline class="ln" points="${pts}"/><polyline class="sig" id="sig_${k}" points="${F.st[0].x},${Y}"/>`;
+ const dk='#3a3942',hl='#55535e',ic={
+  ton:[x=>`<rect x="${x-14}" y="${Y-10}" width="28" height="90" rx="10" fill="${dk}" stroke="${hl}" stroke-width="3" transform="rotate(-20 ${x} ${Y})"/><circle cx="${x}" cy="${Y-30}" r="34" fill="#6a6873" stroke="${hl}" stroke-width="3"/><path d="M${x-22} ${Y-40}h44M${x-24} ${Y-28}h48M${x-22} ${Y-16}h44" stroke="#2b2a31" stroke-width="3"/>`,
+   x=>`<rect x="${x-70}" y="${Y-60}" width="140" height="110" rx="10" fill="${dk}" stroke="${hl}" stroke-width="3"/>${[...Array(16)].map((_,i)=>`<circle cx="${x-52+(i%4)*35}" cy="${Y-38+(i>>2)*24}" r="8" fill="#1b1a21"/>`).join('')}`,
+   x=>`<rect x="${x-26}" y="${Y-26}" width="52" height="44" rx="6" fill="#2f6f9a" stroke="#7fb4d6" stroke-width="3"/><rect x="${x-14}" y="${Y+18}" width="28" height="14" fill="#2f6f9a"/><path d="M${x-14} ${Y-12}v14M${x-5} ${Y-12}v14M${x+4} ${Y-12}v14M${x+13} ${Y-12}v14" stroke="#cfeaff" stroke-width="3"/>`,
+   x=>`<rect x="${x-90}" y="${Y-60}" width="180" height="110" rx="10" fill="${dk}" stroke="${hl}" stroke-width="3"/><rect x="${x+20}" y="${Y-50}" width="60" height="34" rx="3" fill="#0d1f2b"/>${[...Array(8)].map((_,i)=>`<rect x="${x-78+i*13}" y="${Y-10}" width="4" height="50" fill="#0c0b10"/><rect x="${x-82+i*13}" y="${Y+5+((i*17)%25)}" width="12" height="8" rx="2" fill="#d8d6de"/>`).join('')}`,
+   x=>`<rect x="${x-70}" y="${Y-34}" width="140" height="60" rx="6" fill="${dk}" stroke="${hl}" stroke-width="3"/><text x="${x-34}" y="${Y+4}" class="sts" text-anchor="middle">LOW</text><text x="${x+34}" y="${Y+4}" class="sts" text-anchor="middle">HIGH</text>`,
+   x=>`<rect x="${x-70}" y="${Y-62}" width="140" height="56" rx="6" fill="${dk}" stroke="${hl}" stroke-width="3"/><rect x="${x-70}" y="${Y}" width="140" height="56" rx="6" fill="${dk}" stroke="${hl}" stroke-width="3"/>${[0,62].map(d=>[...Array(6)].map((_,i)=>`<rect x="${x-56+i*14}" y="${Y-52+d}" width="6" height="36" rx="2" fill="#1b1a21"/>`).join('')+`<circle cx="${x+48}" cy="${Y-34+d}" r="7" fill="#3ddc6f"/>`).join('')}`,
+   x=>`<rect x="${x-46}" y="${Y-110}" width="70" height="100" rx="6" fill="${dk}" stroke="${hl}" stroke-width="3"/><circle cx="${x-11}" cy="${Y-48}" r="22" fill="#1b1a21"/><circle cx="${x-11}" cy="${Y-92}" r="9" fill="#1b1a21"/><rect x="${x-60}" y="${Y}" width="100" height="70" rx="6" fill="${dk}" stroke="${hl}" stroke-width="3"/><circle cx="${x-10}" cy="${Y+35}" r="28" fill="#1b1a21"/>${[0,1,2].map(i=>`<path class="welle" id="w_${i}" d="M${x+40+i*22} ${Y-90} q24 50 0 100" fill="none" stroke="#ff4fa3" stroke-width="5"/>`).join('')}`],
+  licht:[x=>`<rect x="${x-70}" y="${Y-64}" width="140" height="90" rx="8" fill="${dk}" stroke="${hl}" stroke-width="3"/><rect x="${x-60}" y="${Y-54}" width="120" height="70" fill="#0d1f2b"/>${[0,1,2,3].map(i=>`<rect x="${x-50+i*28}" y="${Y-30+(i%2)*10}" width="18" height="30" rx="2" fill="#7fb4d6"/>`).join('')}<path d="M${x-90} ${Y+26}h180l-14 16h-152z" fill="#4a4852"/>`,
+   x=>`<rect x="${x-50}" y="${Y-36}" width="100" height="64" rx="10" fill="${dk}" stroke="${hl}" stroke-width="3"/><text x="${x}" y="${Y+4}" class="sts" text-anchor="middle">DMX</text>`,
+   x=>`<rect x="${x-70}" y="${Y-40}" width="140" height="70" rx="6" fill="${dk}" stroke="${hl}" stroke-width="3"/>${[0,1,2,3].map(i=>`<circle cx="${x-45+i*30}" cy="${Y+4}" r="10" fill="#1b1a21"/>`).join('')}<circle cx="${x+54}" cy="${Y-26}" r="6" fill="#3ddc6f"/>`,
+   x=>mh(x,Y,'L'),x=>mh(x,Y,'R'),
+   x=>`<rect x="${x-24}" y="${Y-20}" width="48" height="40" rx="8" fill="#c4006a" stroke="#ff8ac4" stroke-width="3"/><text x="${x}" y="${Y+8}" class="sts" style="fill:#fff" text-anchor="middle">120 Ω</text>`]};
+ function mh(x,y,n){return`<rect x="${x-60}" y="${y-110}" width="120" height="16" fill="#6a6873"/><rect x="${x-40}" y="${y-94}" width="80" height="34" rx="6" fill="${dk}" stroke="${hl}" stroke-width="3"/><path d="M${x-34} ${y-60}v40h68v-40" fill="none" stroke="${hl}" stroke-width="8"/><rect x="${x-24}" y="${y-36}" width="48" height="56" rx="12" fill="${dk}" stroke="${hl}" stroke-width="3"/><path d="M${x-18} ${y+20}L${x-60} ${y+140}H${x+60}L${x+18} ${y+20}z" fill="#ffd23d" opacity=".22" class="welle2"/><path d="M${x-18} ${y+20}L${x-60} ${y+140}H${x+60}L${x+18} ${y+20}z" fill="#fff4c2" class="strahl"/>`}
+ F.st.forEach((s,i)=>{g+=`<g class="st" id="st_${k}_${i}">${ic[k][i](s.x)}${T(s.x,Y+(k==='licht'&&(i===3||i===4)?172:120),s.t,'stl')}${T(s.x,Y+(k==='licht'&&(i===3||i===4)?199:147),s.s,'sts')}</g>`});
+ return `<svg id="fsvg_${k}" viewBox="0 0 ${F.W} ${F.H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Signalweg ${k==='ton'?'Ton':'Licht'}">${g}</svg>`}
+function FLUG(k){const F=FLUEGE[k],box=document.getElementById('fb_'+k),tb=document.getElementById('ft_'+k);if(!box)return;
+ box.innerHTML=flugBild(k);const svg=box.querySelector('svg'),sig=document.getElementById('sig_'+k),ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches,Y=230;
+ let i=-1,vb=[0,0,F.W,F.H],anim=0;
+ function fliege(z){cancelAnimationFrame(anim);if(ruhig){vb=z.slice();svg.setAttribute('viewBox',vb.join(' '));return}const von=vb.slice(),t0=performance.now();
+  (function s(t){const u=Math.min(1,(t-t0)/900),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;vb=von.map((v,j)=>v+(z[j]-v)*e);svg.setAttribute('viewBox',vb.join(' '));if(u<1)anim=requestAnimationFrame(s)})(t0)}
+ function zeig(){const n=F.st.length;
+  sig.setAttribute('points',F.st.slice(0,Math.max(1,i+1)).map(s=>s.x+','+Y).join(' '));sig.style.display=i<0?'none':'';
+  F.st.forEach((s,j)=>document.getElementById(`st_${k}_${j}`).classList.toggle('on',j<=i&&i<n));
+  if(k==='ton')[0,1,2].forEach(j=>{const w=document.getElementById('w_'+j);w.classList.toggle('an',i>=n-1);w.style.animationDelay=(j*.25)+'s'});
+  if(i<0){fliege([0,0,F.W,F.H]);tb.innerHTML=`<p class="sn">Überblick</p><h3>${k==='ton'?'Vom Mikro zur Box':'Vom Laptop zur Lampe'}</h3><p>${n} Stationen. Das Signal fließt von links nach rechts.</p><button type="button" class="btn" data-f="vor">Los: losfliegen ›</button>`;return}
+  if(i>=n){fliege([0,0,F.W,F.H]);tb.innerHTML=`<p class="sn">Angekommen</p><h3>${k==='ton'?'Jetzt ist es im Saal zu hören':'Das Licht geht an'}</h3><p>${F.ende}</p>`+(k==='licht'?`<button type="button" class="btn" data-f="spiel">Jetzt du: Lampen einstellen ›</button> `:'')+`<button type="button" class="btn g" data-f="neu">Nochmal fliegen</button>`;return}
+  const s=F.st[i];fliege([s.x-260,Y-150,520,385]);
+  tb.innerHTML=`<p class="sn">Station ${i+1} von ${n}</p><h3>${s.t}</h3><p>${s.info}</p><button type="button" class="btn g" data-f="zur"${i===0?' disabled':''}>‹</button> <button type="button" class="btn" data-f="vor">${i<n-1?'Nächste Station ›':'Ankommen ›'}</button>`}
+ tb.onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=b.dataset.f;
+  if(f==='vor')i++;else if(f==='zur')i=Math.max(0,i-1);else if(f==='neu')i=-1;else if(f==='spiel'){const d=document.getElementById('dmxspiel');d.hidden=false;DMX();d.scrollIntoView({behavior:ruhig?'auto':'smooth',block:'start'});return}zeig()};
+ zeig()}
+function DMX(){const bb=document.getElementById('bb');if(!bb||bb.dataset.ok)return;bb.dataset.ok=1;
+ const FARB=[['Weiß','#fff7e0'],['Rot','#ff3b3b'],['Grün','#3ddc6f'],['Blau','#3b7bff'],['Magenta','#ff3dd0']];
+ const fz=document.getElementById('d_farbe');fz.innerHTML=FARB.map((f,i)=>`<button type="button" data-c="${i}" aria-label="${f[0]}" title="${f[0]}" aria-pressed="${i===0}" style="background:${f[1]}"></button>`).join('');
+ const L={dim:80,c:0,pan:50,tilt:40},stat=document.getElementById('d_stat');let adr=170,term=true;
+ const lampe=(x,n,a)=>`<g id="lp${n}"><rect x="${x-50}" y="38" width="100" height="14" fill="#6a6873"/><path id="bm${n}" d="" fill="#fff" opacity="0"/><g id="hd${n}"><path d="M${x-30} 52v34h60v-34" fill="none" stroke="#55535e" stroke-width="7"/><rect x="${x-20}" y="70" width="40" height="44" rx="10" fill="#3a3942" stroke="#55535e" stroke-width="3"/><circle id="ln${n}" cx="${x}" cy="108" r="9" fill="#1b1a21"/></g><text x="${x}" y="30" class="sts" text-anchor="middle" id="lt${n}">${n==='L'?'L · Adresse 150':'R · Adresse '+a}</text></g>`;
+ bb.innerHTML=`<svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Bühne mit zwei Moving Heads"><rect x="0" y="0" width="600" height="300" fill="#141318"/><rect x="20" y="40" width="560" height="10" fill="#4a4852"/><rect x="0" y="262" width="600" height="38" fill="#24232b"/>${lampe(190,'L',150)}${lampe(410,'R',adr)}</svg>`;
+ function zeichne(n,x,v){const hd=document.getElementById('hd'+n),bm=document.getElementById('bm'+n),ln=document.getElementById('ln'+n);
+  const ang=(v.pan-50)*1.1,len=80+v.tilt*.8,on=v.dim>2,col=FARB[v.c][1],r=ang*Math.PI/180,bx=x+Math.sin(-r)*len,by=108+Math.cos(r)*len;
+  hd.setAttribute('transform',`rotate(${ang} ${x} 92)`);
+  const w=10+len*.2,px=Math.cos(r)*w,py=Math.sin(r)*w;
+  bm.setAttribute('d',`M${x-8} 108L${bx-px} ${by-py}L${bx+px} ${by+py}L${x+8} 108z`);bm.setAttribute('fill',col);bm.setAttribute('opacity',on?(.12+.55*v.dim/100).toFixed(2):0);ln.setAttribute('fill',on?col:'#1b1a21')}
+ let tick=0;
+ function alles(){const fl=!term&&Math.random()<.5;
+  const l=Object.assign({},L);if(fl){l.dim=Math.random()*100;l.pan=L.pan+(Math.random()*20-10)}
+  let r={dim:0,c:0,pan:50,tilt:40};
+  if(adr===150)r=Object.assign({},L);
+  else if(adr===160)r={dim:L.pan,c:Math.floor(L.tilt/21)%5,pan:L.dim,tilt:(L.dim*7+tick*3)%100};
+  if(fl&&adr!==170)r.dim=Math.random()*100;if(!term&&adr===170&&Math.random()<.3)r.dim=Math.random()*60;
+  zeichne('L',190,l);zeichne('R',410,r);document.getElementById('ltR').textContent='R · Adresse '+adr;
+  let t,cl;if(!term){t='⚠ Kein Terminator: Das Signal wird am Ende der Kette zurückgeworfen – die Lampen flackern.';cl='warn'}
+  else if(adr===150){t='⚠ Beide haben Adresse 150: Die Post landet in zwei Briefkästen – R macht alles mit. Fast immer ein Fehler beim Aufbau.';cl='warn'}
+  else if(adr===160){t='⚠ Adressen überschneiden sich: L belegt 150 bis 167. R beginnt bei 160 und liest Teile von Ls Post – R macht unsinnige Dinge.';cl='warn'}
+  else{t='✓ Jede Lampe hat ihre eigene Adresse: Nur L bekommt die Post und reagiert. R wartet auf Post an 170.';cl='ok'}
+  if(stat.textContent!==t){stat.textContent=t;stat.className='dmxstat '+cl}}
+ ['dim','pan','tilt'].forEach(n=>document.getElementById('d_'+n).addEventListener('input',e=>{L[n]=+e.target.value;alles()}));
+ fz.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;L.c=+b.dataset.c;fz.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));alles()});
+ document.getElementById('d_adr').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;adr=+b.dataset.a;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));alles()});
+ document.getElementById('d_term').addEventListener('change',e=>{term=e.target.checked;alles()});
+ const ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const iv=setInterval(()=>{if(!document.body.contains(bb)){clearInterval(iv);return}tick++;if((!term||adr===160)&&!ruhig)alles()},140);
+ alles();window.__D={L,get adr(){return adr},get term(){return term}}}
+const F=[
+{q:'Bei der Probe kommt ein Kanal nicht an. Du überlegst, im Midas das Routing zu ändern. Was tust du?',o:[
+ ['Erst fragen: Routing nur nach Absprache oder wenn du dich sicher auskennst.',1,'Genau. Eine falsche Änderung kann den ganzen Saal stumm schalten. Meist ist es etwas Einfaches – „Fehler finden“ hilft.'],
+ ['Einfach ausprobieren – mit UNDO lässt sich alles zurücknehmen.',0,'Darauf lieber nicht verlassen. Routing nur nach Absprache oder wenn du dich auskennst.'],
+ ['Routing darf man nie anfassen.',0,'Nie ist zu streng: Nach Absprache oder wenn du dich auskennst, ist es in Ordnung.']]},
+{q:'Beim Abbau merkst du: Ein Mikrokabel hat einen Wackler. Was tust du?',o:[
+ ['Gleich melden und das Kabel kennzeichnen.',1,'Richtig – dann fliegt es nicht beim nächsten Konzert auf.'],
+ ['Ordentlich aufrollen und zurück in die Kiste.',0,'Dann hat das nächste Konzert das Problem. Schäden sofort melden.'],
+ ['Selbst aufschrauben und reparieren.',0,'Lieber nicht allein – erst melden, dann wird entschieden, was passiert.']]},
+{q:'Du bist für das Konzert eingeteilt, kannst aber doch nicht. Was tust du?',o:[
+ ['Rechtzeitig bei der Team-Leitung absagen.',1,'Richtig – dann kann jemand anderes einspringen.'],
+ ['Nichts sagen, die anderen schaffen das schon.',0,'Dann fehlt am Abend jemand, mit dem alle gerechnet haben. Zuverlässig sein heißt: rechtzeitig absagen.'],
+ ['Der Lehrkraft Bescheid geben, die das Konzert macht.',0,'Abgesagt wird bei der Team-Leitung – sie plant, wer einspringt.']]},
+{q:'Zwei Moving Heads sollen Verschiedenes machen, tun aber immer genau das Gleiche. Woran liegt das wahrscheinlich?',o:[
+ ['Beide haben dieselbe DMX-Adresse.',1,'Genau – die Post für eine Adresse landet dann bei beiden. Jede Lampe braucht ihre eigene.'],
+ ['Der Terminator fehlt.',0,'Ohne Terminator flackern die Lampen eher. Dass beide exakt dasselbe tun, spricht für dieselbe Adresse.'],
+ ['Das USB-Kabel ist zu lang.',0,'Dann käme gar nichts an. Gleiches Verhalten spricht für dieselbe Adresse.']]}
+];
+const N=K.length-1,SK='khgTechnikWillkommen';
+let st={k:0,ok:[],a:[],fertig:0,tour:0};
+try{const s=JSON.parse(localStorage.getItem(SK)||'null');if(s&&typeof s.k==='number')st=Object.assign(st,s)}catch(e){}
+function save(){try{localStorage.setItem(SK,JSON.stringify(st))}catch(e){}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const kar=document.getElementById('karte'),dots=document.getElementById('dots'),vor=document.getElementById('vor'),zur=document.getElementById('zur');
+let k=Math.max(0,Math.min(K.length-1,st.k|0));
+const hm=/^#k(\d+)$/.exec(location.hash);if(hm)k=Math.max(0,Math.min(K.length-1,+hm[1]-1));
+function fragen(){const box=document.getElementById('fragen');if(!box)return;
+ box.innerHTML=F.map((f,i)=>`<div class="frage" data-f="${i}"><p class="q">${i+1}. ${esc(f.q)}</p><div class="opts">${f.o.map((o,j)=>`<button type="button" data-o="${j}">${esc(o[0])}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`).join('');
+ F.forEach((f,i)=>{if(st.a[i]!=null)zeig(i,st.a[i])});pruef()}
+function zeig(i,j){const d=document.querySelector(`.frage[data-f="${i}"]`);if(!d)return;const o=F[i].o[j],bs=d.querySelectorAll('.opts button');
+ bs.forEach((b,x)=>{b.classList.remove('rich','falsch');if(x===j)b.classList.add(o[1]?'rich':'falsch');b.setAttribute('aria-pressed',x===j)});
+ const fb=d.querySelector('.fb');fb.textContent=(o[1]?'✓ ':'✗ ')+o[2]+(o[1]?'':' Probier eine andere Antwort.');fb.className='fb'+(o[1]?' ok':'')}
+function pruef(){const alle=F.every((f,i)=>st.a[i]!=null&&f.o[st.a[i]][1]);const fe=document.getElementById('fertig');if(fe)fe.hidden=!alle;if(alle&&!st.fertig){st.fertig=1;save()}}
+function render(fokus){const c=K[k];
+ dots.innerHTML=K.map((x,i)=>`<li><button type="button" data-k="${i}" class="${st.ok.includes(i)?'ok':''}" ${i===k?'aria-current="step"':''} aria-label="Karte ${i+1}: ${esc(x.t)}" title="${esc(x.t)}">${i<N?i+1:'?'}</button></li>`).join('');
+ kar.innerHTML=`<p class="nr">${k<N?`Karte ${k+1} von ${N}`:'Zum Schluss'}</p><h2><i aria-hidden="true">${c.i}</i>${esc(c.t)}</h2>${c.h}`;
+ kar.classList.remove('ein');void kar.offsetWidth;kar.classList.add('ein');
+ zur.disabled=k===0;vor.hidden=k===K.length-1;vor.textContent=k===N-1?'Zu den Fragen ›':'Weiter ›';
+ if(c.fr)fragen();if(c.init)c.init();
+ st.k=k;save();if(history.replaceState)history.replaceState(null,'','#k'+(k+1));
+ if(fokus){kar.focus({preventScroll:true});const top=document.querySelector('.dots').getBoundingClientRect().top+scrollY-60;if(scrollY>top)scrollTo({top:top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
+function geh(n){if(!st.ok.includes(k)&&n>k)st.ok.push(k);k=Math.max(0,Math.min(K.length-1,n));render(true)}
+vor.addEventListener('click',()=>geh(k+1));zur.addEventListener('click',()=>geh(k-1));
+dots.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)geh(+b.dataset.k)});
+kar.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;const i=+b.closest('[data-f]').dataset.f,j=+b.dataset.o;st.a[i]=j;save();zeig(i,j);pruef()});
+document.getElementById('reset').addEventListener('click',()=>{st={k:0,ok:[],a:[],fertig:0,tour:0};try{localStorage.removeItem(SK)}catch(e){}k=0;render(true)});
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select')||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight'&&k<K.length-1)geh(k+1);else if(e.key==='ArrowLeft'&&k>0)geh(k-1)});
+render(false);
+window.__W={K,F,get k(){return k},geh,get st(){return st}};
+})();
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</body></html>

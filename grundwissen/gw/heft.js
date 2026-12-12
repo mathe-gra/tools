@@ -18,13 +18,16 @@
       11: { heft: '11/12', kap: [['I', 'Spezielle Eigenschaften von Funktionen', 4], ['II', 'Gebrochen-rationale Funktionen', 6], ['III', 'Bedingte Wahrscheinlichkeit', 8], ['IV', 'Lokales und globales Differenzieren', 10], ['V', 'Anwendungen der Differentialrechnung', 12]], test: 18 },
       12: { heft: '11/12', kap: [['I', 'Funktionenscharen, Stammfunktionen und weitere Ableitungsregeln', 36], ['II', 'Natürliche Exponentialfunktion', 38], ['III', 'Zufallsgrößen und Binomialverteilung', 40], ['IV', 'Beurteilende Statistik', 42], ['V', 'Quotientenregel und Funktionsuntersuchungen', 44], ['VI', 'Wurzelfunktion', 46], ['VII', 'Natürliche Logarithmusfunktion', 48], ['VIII', 'Grundlagen der Koordinatengeometrie im Raum', 50]], test: 58 }
     },
-    /* Aufgabentyp → [Jgst., Kapitel] (Kern) */
+    /* Aufgabentyp → [Jgst., Kapitel] */
     typ: {
       b1: [6, 'I'], b2: [6, 'II'], b3: [6, 'III'], b4: [6, 'VI'],
       p1: [6, 'VII'], p2: [6, 'VII'], p3: [6, 'VII'], p4: [6, 'VII'], p5: [7, 'V'],
       t1: [7, 'II'], t2: [7, 'II'], t3: [7, 'II'], t4: [7, 'II'],
       g1: [7, 'V'], g2: [7, 'V'],
-      f1: [8, 'II'], f2: [8, 'II'], f3: [8, 'II'], f4: [8, 'II'], f5: [8, 'II']
+      f1: [8, 'II'], f2: [8, 'II'], f3: [8, 'II'], f4: [8, 'II'], f5: [8, 'II'],
+      /* Ausbau 2 */
+      bf: [6, 'VI'], be: [6, 'III'], bu: [6, 'II'], pe: [6, 'VII'], pz: [6, 'VII'], pu: [6, 'VII'],
+      tz: [7, 'I'], tf: [7, 'II'], gf: [7, 'V'], gu: [7, 'V'], ge: [7, 'V'], fz: [8, 'II'], fe: [8, 'II'], fu: [8, 'II']
     }
   };
   /* Text für die Auswertung, z. B. „Grundwissen 5/6, Klasse 6, Kap. II Addition und Subtraktion von Brüchen, S. 38“ */
