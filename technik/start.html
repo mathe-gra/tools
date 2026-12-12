@@ -82,7 +82,7 @@ footer{color:var(--mute);font-size:13px;margin-top:22px}footer a{color:inherit}
 .sing.hl{outline:3px solid var(--tape);outline-offset:2px}
 .mm{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute)}.mbar{width:110px;height:12px;border-radius:3px;background:#0c0b10;overflow:hidden;display:block}
 .mbar i{display:block;height:100%;width:var(--h,0%);background:linear-gradient(90deg,#3ddc6f 0,#3ddc6f 70%,#ffd23d 85%,#ff3030 100%);background-size:110px 100%}
-.saal{font-weight:700}
+.saal{font-weight:700}.fwert{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
 .tourbox{background:var(--well);border-radius:12px;padding:10px 14px;margin:10px 0 0;min-height:118px}
 .tourbox .sn{font:700 13px Barlow,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0}
 .tourbox h3{margin:2px 0 4px}.tourbox p{margin:4px 0}.tourbox .tu{font-weight:600;color:var(--tape)}.tourbox .gut{color:var(--ok);font-weight:700}
@@ -121,7 +121,7 @@ button.kab.los span{border:2px dashed #ff4fa3;color:#ff8ac4;padding:6px 6px;line
 .regler label i{grid-column:1/3;font-style:normal;color:#a9a5b3;font-size:13px}.regler label i.warn{color:#ffc46b}
 .dmxstat{margin:10px 0 0;font-weight:600;padding:8px 10px;border-radius:9px;background:var(--case)}.dmxstat.warn{border-left:4px solid #e8a33d}.dmxstat.ok{border-left:4px solid var(--ok)}
 
-</style><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Willkommen im Technik-Team"><meta property="og:description" content="Neu im Technik-Team? In wenigen Minuten: wer wir sind, Orte, das Pult, Ablauf, Regeln und dein Lernweg"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-12.44">
+</style><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Willkommen im Technik-Team"><meta property="og:description" content="Neu im Technik-Team? In wenigen Minuten: wer wir sind, Orte, das Pult, Ablauf, Regeln und dein Lernweg"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-12.45">
 </head>
 <body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
 <nav class="appnav" aria-label="Bereiche"><a href="index.html" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb">Trainer</a><a href="m32.html" class="ueb">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a><a href="anfrage.html" class="lkr">Anfragen</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
@@ -152,7 +152,7 @@ const K=[
 {i:'🎚️',t:'Das Pult kurz erklärt',init:()=>PULT(),h:`<p>Das ist unser Tonpult, das <b>Midas M32</b> – hier nachgezeichnet. Wir fliegen kurz hinein und du probierst die wichtigsten Tasten selbst aus.</p>
 <div class="tourbox oben" id="tourbox" aria-live="polite"></div>
 <div class="pbox" id="pbox"></div>
-<div class="saalz"><button type="button" class="sing" id="sing" aria-pressed="false">🎤 Sänger singt</button><span class="mm" aria-hidden="true"><b>MAIN</b><span class="mbar"><i id="mbar"></i></span></span><span class="saal" id="saal" aria-live="polite">Saal: still</span></div>
+<div class="saalz"><button type="button" class="sing" id="sing" aria-pressed="false">🎤 Sänger singt</button><span class="mm" aria-hidden="true"><b>MAIN</b><span class="mbar"><i id="mbar"></i></span></span><span class="saal" id="saal" aria-live="polite">Saal: still</span><span class="fwert" id="fwert"></span></div>
 <p class="note">Das ist nur ein kurzer Einstieg. Jede weitere Taste erklärt <a href="m32.html#erkunden">Pult erkunden →</a></p>`},
 {i:'🔊',t:'Der Weg des Tons',init:()=>FLUG('ton'),h:`<p>Vom Mikro bis zur Box: Wir fliegen einmal den Signalweg entlang. Kommt kein Ton, suchst du genau so – Station für Station.</p>
 <div class="pbox fbox" id="fb_ton"></div><div class="tourbox" id="ft_ton" aria-live="polite"></div>`},
@@ -223,25 +223,26 @@ function PULT(){
  g+=R(604,28,320,206,'#0d1f2b','stroke="#4b4955" stroke-width="3"')+T(620,54,'HOME','class="lb" style="fill:#7fb4d6"')+T(764,140,'–','id="scr" class="scr" text-anchor="middle"');
  ['HOME','METERS','MUTE GRP','UTILITY'].forEach((n,i)=>{g+=R(936,32+i*50,86,38,'#3a3942')+T(979,56+i*50,n,'class="sm" text-anchor="middle"')});
  g+=R(1036,28,144,206,'#1b1a21')+T(1108,48,'MAIN L R','class="lb" text-anchor="middle"')+R(1084,58,20,166,'#0c0b10')+R(1112,58,20,166,'#0c0b10')+`<rect id="mbl" x="1084" y="224" width="20" height="0" fill="#3ddc6f"/><rect id="mbr" x="1112" y="224" width="20" height="0" fill="#3ddc6f"/>`;
+ const SK=[[1,'10'],[.75,'0'],[.5,'10'],[.25,'30'],[0,'∞']],skala=x=>SK.map(([p,t])=>{const y=FY0+(1-p)*(FY1-FY0);return `<line x1="${x+11}" y1="${y}" x2="${x+15}" y2="${y}" stroke="${t==='0'?'#e9e7ee':'#8d8a97'}" stroke-width="${t==='0'?2.5:1.5}"/><text x="${x+10}" y="${y+4}" class="sk${t==='0'?' null':''}" text-anchor="end">${t}</text>`}).join('');
  const strip=(x,i,inp)=>{let s=R(x,270,56,402,inp?'#302f38':'#2b2a32');
   s+=`<g ${inp&&i===0?'data-p="sel" role="button" tabindex="0" aria-label="SEL Kanal 1"':''}>${R(x+6,280,44,30,'#aeb8cb',(inp&&i===0?'id="sel1" ':'')+'class="hit"')}${T(x+28,300,'SEL','class="sm" style="fill:#1b2230" text-anchor="middle"')}</g>`;
   if(inp)for(let j=0;j<6;j++)s+=R(x+16,320+j*12,24,7,'#3b3a43',i===0?`id="l${j}"`:'');
   if(inp)s+=R(x+8,398,40,22,'#c77a1e');
   s+=R(x+4,428,48,42,'#0d1f2b')+T(x+28,445,inp?'Ch0'+(i+1):'DCA'+(i+1),'class="sm" style="fill:#7fb4d6" text-anchor="middle"')+T(x+28,462,inp&&i===0?'Gesang':'','class="sm" style="fill:#cfeaff" text-anchor="middle"');
   s+=`<g ${inp&&i===0?'data-p="mute" role="button" tabindex="0" aria-label="MUTE Kanal 1"':''}>${R(x+6,478,44,30,'#6b3a44',(inp&&i===0?'id="mute1" ':'')+'class="hit"')}${T(x+28,498,'MUTE','class="sm" style="fill:#fff" text-anchor="middle"')}</g>`;
-  s+=R(x+26,FY0,4,FY1-FY0,'#0c0b10');
+  s+=R(x+26,FY0,4,FY1-FY0,'#0c0b10')+skala(x);
   return s};
  for(let i=0;i<8;i++)g+=strip(IX(i),i,1);
- for(let i=0;i<8;i++)g+=strip(GX(i),i,0)+R(GX(i)+8,FY0+(FY1-FY0)*.25-10,40,20,'#8e8b97');
+ for(let i=0;i<8;i++)g+=strip(GX(i),i,0)+R(GX(i)+16,FY0+(FY1-FY0)*.25-10,26,20,'#8e8b97');
  for(let i=0;i<4;i++)g+=R(1012,280+i*44,30,34,i?'#3a3942':'#e58a2a');
- g+=R(1050,270,140,402,'#302f38')+T(1120,300,'MAIN','class="lb" text-anchor="middle"')+R(1096,FY0,4,FY1-FY0,'#0c0b10');
- const kap=(id,x)=>`<g id="${id}"><rect x="${x}" y="-11" width="40" height="22" rx="4" fill="#d8d6de" stroke="#111"/><rect x="${x}" y="-1.5" width="40" height="3" fill="#2b2a31"/></g>`;
- g+=`<g class="fz" data-p="f1" role="slider" tabindex="0" aria-label="Fader Kanal 1"><rect class="hit" x="${IX(0)}" y="${FY0-14}" width="56" height="${FY1-FY0+28}" fill="transparent"/>${kap('cap1',IX(0)+8)}</g>`;
+ g+=R(1050,270,140,402,'#302f38')+T(1120,300,'MAIN','class="lb" text-anchor="middle"')+R(1096,FY0,4,FY1-FY0,'#0c0b10')+skala(1060);
+ const kap=(id,x,w=40)=>`<g id="${id}"><rect x="${x}" y="-11" width="${w}" height="22" rx="4" fill="#d8d6de" stroke="#111"/><rect x="${x}" y="-1.5" width="${w}" height="3" fill="#2b2a31"/></g>`;
+ g+=`<g class="fz" data-p="f1" role="slider" tabindex="0" aria-label="Fader Kanal 1"><rect class="hit" x="${IX(0)}" y="${FY0-14}" width="56" height="${FY1-FY0+28}" fill="transparent"/>${kap('cap1',IX(0)+16,26)}</g>`;
  g+=`<g class="fz" data-p="fm" role="slider" tabindex="0" aria-label="MAIN-Fader"><rect class="hit" x="1058" y="${FY0-14}" width="124" height="${FY1-FY0+28}" fill="transparent"/>${kap('capm',1078)}</g>`;
  g+=`<rect class="ring" id="ring" x="0" y="0" width="0" height="0"/>`;
  const ov=(x,y,t)=>`<g class="ov"><rect x="${x-6}" y="${y-26}" width="${t.length*13+12}" height="36" rx="8" fill="#c4006a"/>${T(x,y,t,'class="ovt"')}</g>`;
  g+=ov(232,224,'Kanal-Bereich')+ov(700,214,'Bildschirm')+ov(44,416,'Kanalzüge 1–8')+ov(560,380,'Gruppen (DCA)')+ov(1070,400,'MAIN');
- box.innerHTML=`<svg id="pultsvg" viewBox="0 0 1200 680" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Midas M32, nachgezeichnet"><style>.lb{font:700 15px Barlow,system-ui,sans-serif;fill:#b9b6c3;letter-spacing:1px}.sm{font:600 13px Barlow,system-ui,sans-serif;fill:#b9b6c3}.bt{font:700 26px Barlow,system-ui,sans-serif;fill:#fff}.scr{font:700 34px Barlow,system-ui,sans-serif;fill:#cfeaff}.ovt{font:700 22px Barlow,system-ui,sans-serif;fill:#fff}</style>${g}</svg><button type="button" class="zoom" id="zoom">⤢ Ganzes Pult</button>`;
+ box.innerHTML=`<svg id="pultsvg" viewBox="0 0 1200 680" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Midas M32, nachgezeichnet"><style>.lb{font:700 15px Barlow,system-ui,sans-serif;fill:#b9b6c3;letter-spacing:1px}.sm{font:600 13px Barlow,system-ui,sans-serif;fill:#b9b6c3}.bt{font:700 26px Barlow,system-ui,sans-serif;fill:#fff}.scr{font:700 34px Barlow,system-ui,sans-serif;fill:#cfeaff}.ovt{font:700 22px Barlow,system-ui,sans-serif;fill:#fff}.sk{font:600 11px Barlow,system-ui,sans-serif;fill:#8d8a97}.sk.null{fill:#fff;font-weight:700}</style>${g}</svg><button type="button" class="zoom" id="zoom">⤢ Ganzes Pult</button>`;
  const svg=box.querySelector('svg'),$=id=>svg.getElementById?svg.getElementById(id):document.getElementById(id);
  const S={sing:0,sel:0,mute:0,mw:0,g:30,p:.75,f:0,fmin:0,pm:.75,m:0,mmin:0,clipw:0,clipT:-1e9,j:0};
  const FP=[[0,-Infinity],[.06,-60],[.25,-30],[.5,-10],[.75,0],[1,10]];
@@ -277,6 +278,7 @@ function PULT(){
   const fc=h>.92?'#ff3030':h>.8?'#ffd23d':'#3ddc6f';$('mbl').setAttribute('fill',fc);$('mbr').setAttribute('fill',fc);
   document.getElementById('mbar').style.setProperty('--h',(h*100)+'%');
   const t=!S.sing?'Saal: still – niemand singt':S.mute?'Saal: still – Kanal stumm':S.m<-50||S.m===-Infinity?'Saal: still – MAIN unten':out<-50||out===-Infinity?'Saal: still – Fader unten':out<-34?'Saal: leise':out>-3?'Saal: viel zu laut, verzerrt':out>-12?'Saal: laut':'Saal: gut zu hören';
+  const fd=d=>d===-Infinity?'∞ (aus)':(d>0?'+':d<0?'−':'')+Math.abs(Math.round(d))+' dB';document.getElementById('fwert').textContent=`Fader Kanal 1: ${fd(S.f)} · MAIN: ${fd(S.m)}`;
   const sa=document.getElementById('saal');if(sa.textContent!==t)sa.textContent=t;document.getElementById('sing').setAttribute('aria-pressed',!!S.sing);
   [['f1',S.p,S.f],['fm',S.pm,S.m]].forEach(([k,p,d])=>{const e=svg.querySelector(`[data-p=${k}]`);e.setAttribute('aria-valuenow',Math.round(p*100));e.setAttribute('aria-valuetext',d===-Infinity?'aus':Math.round(d)+' dB')})}
  function setz(k,p){p=Math.max(0,Math.min(1,p));if(k==='f1'){S.p=p;S.f=db(p);S.fmin=Math.min(S.fmin,S.f)}else{S.pm=p;S.m=db(p);S.mmin=Math.min(S.mmin,S.m)}zeich();pruef()}

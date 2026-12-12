@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.45
+**Technik-Team: Willkommen – Fader mit Skala (Rückmeldung Luca)**
+- Pult-Tour: Alle Fader haben jetzt eine Skala wie am M32 (10 · 0 · 10 · 30 · ∞, die 0 hervorgehoben). Vorher hieß die Aufgabe „hoch auf etwa 0“, ohne dass man die 0 sehen konnte.
+- Unter dem Pult steht der aktuelle Wert: „Fader Kanal 1: −12 dB · MAIN: 0 dB“. Fader-Kappen schmaler, damit sie die Skala nicht verdecken.
+- Geprüft: Pult-Tour, Lampen anschließen und ganzer Einstieg erneut durchgespielt; Knöpfe frei bei Laptop 1366×700, iPad quer, iPhone, iPhone SE; alle Geräteprofile ohne Fehler.
+
 ## 2026-12-12.44
 **Technik-Team: Willkommen – Pult-Tour besser sichtbar (Rückmeldung Luca)**
 - „Los: hineinfliegen“ und die Anweisungen der Pult-Tour stehen jetzt über dem Pult statt darunter; vorher lag der Knopf am Laptop unter der Leiste Zurück/Weiter.
