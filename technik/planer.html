@@ -92,7 +92,7 @@ h1 span{white-space:nowrap;display:inline-block}
 <meta name="apple-mobile-web-app-title" content="KHG Technik">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>.appnav{position:sticky;top:0;z-index:30;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px max(4vw,10px);background:#17161b;font:600 15px Barlow,system-ui,sans-serif}.appnav::-webkit-scrollbar{display:none}.appnav a{flex:none;color:#f1eff4;text-decoration:none;padding:8px 12px;border-radius:9px;min-height:28px;display:flex;align-items:center}.appnav a[aria-current=page]{background:#c4006a;color:#fff}.appnav a:focus-visible{outline:3px solid #ff4fa3;outline-offset:1px}@media(max-width:430px){.appnav{gap:0;padding:5px 6px;font-size:14.5px}.appnav a{padding:8px 9px}}.refnav{top:46px!important}.simL,.lgrid.has .lL{top:56px!important}@media print{.appnav{display:none}}</style>
-<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Veranstaltung planen – Ton"><meta property="og:description" content="Veranstaltung planen: Licht, Ton und Bühne vorbereiten"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-12.32">
+<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Veranstaltung planen – Ton"><meta property="og:description" content="Veranstaltung planen: Licht, Ton und Bühne vorbereiten"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-12.33">
 </head>
 <body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
 <nav class="appnav" aria-label="Bereiche"><a href="index.html" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html" aria-current="page">Planen</a><a href="trainer.html" class="ueb">Trainer</a><a href="m32.html" class="ueb">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a><a href="anfrage.html" class="lkr">Anfragen</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
@@ -116,18 +116,46 @@ h1 span{white-space:nowrap;display:inline-block}
 
 <div id="teil-ton" data-teil="ton">
 
-<section class="card"><h2><b>2</b>Wer oder was hängt an welcher Buchse?</h2>
+<style>/* O-8: Kanalliste kompakt + Pult im Look des M32-Kurses */
+.tbox{max-height:min(430px,60svh);overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:8px;overscroll-behavior:contain}
+.tbox table.b{margin:0}.tbox thead th{position:sticky;top:0;z-index:1;background:var(--case)}
+#rows td{padding:2px 3px}#rows td.nr{font-size:16px;width:34px}
+#rows input[type=text],#rows select{min-height:34px;padding:2px 5px;font-size:16px;border-radius:7px}
+.tbox th:nth-child(2){width:26%}.tbox th:nth-child(6){width:96px}.tbox table.b{table-layout:fixed}.tbox th:first-child{width:36px}
+#rows .mv button{width:30px;height:30px;margin-left:1px}
+.desk .st{background:#19181d;border:1px solid #3a3942;border-radius:8px;padding:3px;gap:3px;align-items:stretch}
+.desk .sel{width:auto;height:18px;border-radius:5px;border:1px solid #7d889e;background:#aeb8cb;color:#1b2230;font:700 10px/16px Barlow;letter-spacing:.06em;text-align:center}
+.desk .lcd{height:36px;border:2px solid #0a0a0d;border-radius:4px;font-size:12px}.desk .lcd:not([class*=' c-']){background:#0d1f2b;color:#5d7f94}
+.desk .lcd small{font:700 9.5px Barlow;letter-spacing:.02em;opacity:.85}
+.desk .mut{width:auto;height:18px;border-radius:5px;background:#5a2f37;border:1px solid #7d3f49;color:#ffc4cc;font:700 9px Barlow;letter-spacing:.06em}
+.desk .fd{align-self:center;width:4px;height:32px;background:#0d0c10;border-radius:2px;margin:2px 0}.desk .fd i{left:-11px;width:26px;height:10px;border-radius:2px;background:linear-gradient(#e9e9ee,#b9b9c2);box-shadow:inset 0 -1px 0 #777}
+.desk .strips{grid-template-columns:repeat(8,minmax(0,1fr))}
+@media(min-width:1180px){
+ .paar{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:16px;align-items:start;--pw:min(1560px,calc(100vw - 2*max(4vw,14px)));width:var(--pw);margin-left:calc((100% - var(--pw))/2)}
+ .paar>.card{margin:16px 0}.paar .tbox{max-height:none;overflow:visible;border:0;border-radius:0}
+ .paar .s3{position:sticky;top:132px}.paar .desk .lcd{font-size:11px;letter-spacing:-.02em;overflow-wrap:normal}.paar .tbox thead th{position:static}
+ .paar .zone{flex-direction:column}.paar .strips{width:100%;gap:4px}.paar .dcas{width:100%;min-width:0;border-left:0;padding-left:0;border-top:2px solid #3a3940;padding-top:8px;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}}
+@media(max-width:760px){
+ #rows tr{grid-template-columns:30px repeat(3,minmax(0,1fr))!important;grid-template-areas:"nr na na mv" ". ty gr co";gap:3px!important;padding:5px 0!important}
+ #rows td:nth-child(1){grid-area:nr}#rows td:nth-child(2){grid-area:na}#rows td:nth-child(3){grid-area:ty}#rows td:nth-child(4){grid-area:gr}#rows td:nth-child(5){grid-area:co}#rows td.mv{grid-area:mv;text-align:right}
+ #rows tr.fix{grid-template-areas:"nr na na na"}#rows tr.fix td[colspan]{grid-area:na;font-size:13px}
+ #rows select{padding:2px 3px}#rows .mv button{width:28px;height:30px}
+ .tbox{max-height:58svh}.desk .strips .st,.desk .dcas .st{flex:0 0 60px}}
+</style>
+<div class="paar">
+<section class="card s2"><h2><b>2</b>Wer oder was hängt an welcher Buchse?</h2>
 <p class="note">Buchse an der Stagebox = Kanal am Pult. Leerer Name = Buchse frei. Namen höchstens 12 Zeichen (so viel passt ins Pult-Display). Umlaute werden zu ae, oe, ue.</p>
-<table class="b"><thead><tr><th>Buchse</th><th>Name im Display</th><th>Mikro / Quelle</th><th>Gruppe (DCA)</th><th>Farbe</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+<div class="tbox"><table class="b"><thead><tr><th>Buchse</th><th>Name im Display</th><th>Mikro / Quelle</th><th>Gruppe (DCA)</th><th>Farbe</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
 <label class="chk"><input type="checkbox" id="zusp" checked> Musik vom Laptop oder USB-Stick (Zuspieler) – liegt fest auf Kanal 29/30 (Klinke hinten am Pult) und USB</label>
 <div class="gfarb"><b>Farben der Gruppen (DCA)</b> <span class="note">– gelten für die Gruppen-Regler und für alle Kanäle mit „Farbe: wie Gruppe“</span><div id="gcols"></div></div>
 </section>
 
-<section class="card"><h2><b>3</b>So sieht es am Pult aus</h2>
+<section class="card s3"><h2><b>3</b>So sieht es am Pult aus</h2>
 <p class="note">Digitaler Nachbau des M32: Kanäle mit Namen und Farben, rechts die Gruppen-Regler (DCA). Am Abend bewegt man vor allem die DCAs.</p>
 <div class="desk"><div class="lay" role="group" aria-label="Ebene"><button type="button" data-l="0" aria-pressed="true">Inputs 1–16</button><button type="button" data-l="1" aria-pressed="false">Inputs 17–32</button></div>
 <p class="dleer" id="dleer">Noch leer: In Schritt 1 eine Vorlage wählen oder in Schritt 2 Namen eintragen – dann erscheinen die Kanäle hier mit Namen und Farben.</p><p class="note" style="margin:0 0 8px">Tipp: Kanal antippen → springt zu seiner Zeile in Schritt 2.</p><div class="zone"><div class="strips" id="strips"></div><div class="dcas" id="dcas"></div></div></div>
 </section>
+</div>
 
 <section class="card"><h2><b>4</b>Herunterladen</h2>
 <div class="btns"><button class="btn" type="button" id="dlScn">Szene fürs M32 (.scn)</button><button class="btn sec" type="button" id="print">Kanalliste drucken</button><button class="btn sec" type="button" id="dlJson">Planung speichern</button><label class="btn sec" style="display:inline-flex;align-items:center">Planung öffnen<input type="file" id="ldJson" accept=".json,application/json" hidden></label></div>
@@ -2333,9 +2361,9 @@ function plan(){const ch=[];for(let i=0;i<16;i++){const r=R[i],on=!!lcdName(r.na
  const z=$('zusp').checked;for(let n=17;n<=32;n++){const fix={17:'Talkback A',29:'Laptop L',30:'Laptop R',31:'Input L',32:'Input R'}[n]||'';const g=(n===29||n===30)&&z?6:0;ch.push({nr:n,name:fix,on:!!fix,fixed:true,g,col:g?GRP[6].c:(fix?'WH':'')})}return ch}
 function used(ch){const u=new Set(ch.filter(c=>c.g).map(c=>c.g));if($('zusp').checked)u.add(6);return u}
 function draw(){const ch=plan(),u=used(ch);
- $('strips').innerHTML=ch.slice(lay*16,lay*16+16).map(c=>{const col=c.col,t=c.fixed?'div':'button';return`<${t} class="st"${c.fixed?'':` type="button" data-nr="${c.nr}" aria-label="Kanal ${c.nr}${c.name?' '+esc(c.name):''} bearbeiten"`}><span class="sel"></span><div class="lcd${c.on?' c-'+col:''}"><small>${c.nr}</small>${esc(c.name||'')}</div><span class="p48">${c.p48?'48V':''}</span><span class="mut">MUTE</span><span class="fd" style="--b:${c.on&&!c.fixed?'34px':'0'}"><i></i></span></${t}>`}).join('');
+ $('strips').innerHTML=ch.slice(lay*16,lay*16+16).map(c=>{const col=c.col,t=c.fixed?'div':'button';return`<${t} class="st"${c.fixed?'':` type="button" data-nr="${c.nr}" aria-label="Kanal ${c.nr}${c.name?' '+esc(c.name):''} bearbeiten"`}><span class="sel" aria-hidden="true">SEL</span><div class="lcd${c.on?' c-'+col:''}"><small>Ch${String(c.nr).padStart(2,'0')}${c.p48?' · 48V':''}</small>${esc(c.name||'')}</div><span class="mut" aria-hidden="true">MUTE</span><span class="fd" style="--b:${c.on&&!c.fixed?'16px':'0'}"><i></i></span></${t}>`}).join('');
  $('dleer').hidden=ch.slice(0,16).some(c=>c.on);
- $('dcas').innerHTML=GRP.slice(1).map((g,k)=>{const on=u.has(k+1);return`<div class="st"><span class="sel"></span><div class="lcd${on?' c-'+g.c:''}"><small>DCA ${k+1}</small>${on?esc(g.n):''}</div><span class="p48"></span><span class="mut">MUTE</span><span class="fd" style="--b:0"><i></i></span></div>`}).join('')+
+ $('dcas').innerHTML=GRP.slice(1).map((g,k)=>{const on=u.has(k+1);return`<div class="st"><span class="sel" aria-hidden="true">SEL</span><div class="lcd${on?' c-'+g.c:''}"><small>DCA ${k+1}</small>${on?esc(g.n):''}</div><span class="mut" aria-hidden="true">MUTE</span><span class="fd" style="--b:0"><i></i></span></div>`}).join('')+
   `<div class="mg">${ch.some(c=>c.g===2)?'<span>Mute Grp 1 = alle Rollen</span>':''}${ch.some(c=>c.g===5)?'<span>Mute Grp 2 = Instrumente</span>':''}</div>`}
 /* Szene erzeugen: Basis-Szene, nur Namen, Farben, 48V, Low Cut, DCA, Mute Groups, Fader */
 function bits(set,n){let s='';for(let k=n;k>=1;k--)s+=set.has(k)?'1':'0';return '%'+s}
