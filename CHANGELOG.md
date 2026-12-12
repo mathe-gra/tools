@@ -2,6 +2,25 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.32
+**Technik-Team: M32-Kurs – Tasten oben am Pult (O-7)**
+- Abgeglichen mit dem M32-Handbuch (normales M32, kein LIVE).
+- Bildschirm-Tasten rechts am Display: HOME, METERS, MUTE GRP, UTILITY. ROUTING, SETUP, LIBRARY und EFFECTS fehlen bewusst, keine Tasten ohne Funktion.
+- METERS-Seite mit allen 16 Kanälen und Main. Ein übersteuerter Kanal bleibt rot stehen, auch wenn er auf keiner Fader-Ebene liegt.
+- Kanal-Bereich: Bus Sends (Bank 1–4) mit Regler „Bus 1 (Monitor 1)“ als zweiter Weg zum Monitor-Mix.
+- RECORDER mit USB-Stick, ACCESS-Lampe und VIEW. Auf der Recorder-Seite REC/STOP; wer den Stick während der Aufnahme zieht, verliert die Datei.
+- SHOW CONTROL mit VIEW, LAST, NEXT und NOW (laden mit Rückfrage). UTILITY auf der Szenen-Seite für Export/Import auf USB.
+- Mute-Group-Taste 1 jetzt unten rechts beim Main-Fader wie am echten Pult; die Seite MUTE GRP zeigt die Gruppen 1–6.
+- Neue Aufgaben: Einpegeln (roten Kanal über METERS finden), Monitormix (Bus-Send-Regler), Szenen & App (Szene laden, Export auf USB), Hall & USB-Aufnahme (aufnehmen, stoppen, Stick sauber ziehen). Lexikon um METERS, UTILITY, Recorder, Show Control und Bus Sends ergänzt.
+- Kompakt geblieben: Pult am Laptop 1087 px hoch (vorher 1028 px). Display breiter, damit Szenennamen nicht umbrechen.
+- Geprüft: alle neuen Aufgaben lösbar, Fehlbedienungen werden erkannt; iPhone, iPhone SE, iPad hoch/quer, Android, Laptop ohne Fehler und ohne seitliches Verschieben.
+
+## 2026-12-12.31
+**Grundwissen-Trainer: Themenauswahl kompakter**
+- Lernbereiche stehen ab mittlerer Breite in Spalten (iPad quer 2, Laptop 3) statt alle untereinander; mit Maus kleinere Zeilen und Haken, am iPad bleiben die Tippflächen groß.
+- Auswahlfeld „bis einschließlich …“ nur so breit wie nötig (vorher über die ganze Zeile); Seite am Laptop bis 1240 px breit, Aufgabe und Auswertung bleiben bei 1040 px.
+- Geprüft: 30 Bedien-Prüfungen, 6 Geräteprofile ohne seitlichen Überlauf.
+
 ## 2026-12-12.30
 **Technik-Team: M32-Kurs – Pult wie das echte M32, aber kompakt**
 - Kanalzug in der echten Reihenfolge SEL → Pegel-LEDs → SOLO → Display → MUTE → Fader, mit den Farben des Pults: SEL hellblau (leuchtet beim gewählten Kanal), SOLO orange, MUTE rosa-rot, Display farbig mit „Ch01“ und Name.
