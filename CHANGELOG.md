@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.31
+**Grundwissen-Trainer: Themenauswahl kompakter**
+- Lernbereiche stehen ab mittlerer Breite in Spalten (iPad quer 2, Laptop 3) statt alle untereinander; mit Maus kleinere Zeilen und Haken, am iPad bleiben die Tippflächen groß.
+- Auswahlfeld „bis einschließlich …“ nur so breit wie nötig (vorher über die ganze Zeile); Seite am Laptop bis 1240 px breit, Aufgabe und Auswertung bleiben bei 1040 px.
+- Geprüft: 30 Bedien-Prüfungen, 6 Geräteprofile ohne seitlichen Überlauf.
+
 ## 2026-12-12.30
 **Technik-Team: M32-Kurs – Pult wie das echte M32, aber kompakt**
 - Kanalzug in der echten Reihenfolge SEL → Pegel-LEDs → SOLO → Display → MUTE → Fader, mit den Farben des Pults: SEL hellblau (leuchtet beim gewählten Kanal), SOLO orange, MUTE rosa-rot, Display farbig mit „Ch01“ und Name.

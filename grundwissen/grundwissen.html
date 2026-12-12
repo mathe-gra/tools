@@ -12,7 +12,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font:17px/1.45 'Atkinson Hyperlegible',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--text);background:var(--bg)}
-main{max-width:1040px;margin:0 auto;padding:6px max(3vw,12px) 40px}
+main{max-width:1240px;margin:0 auto;padding:6px max(3vw,12px) 40px}
 h1{font-size:clamp(24px,4vw,32px);line-height:1.15;margin:8px 0 2px;color:var(--c2)}
 h1 small{display:block;font-size:15px;font-weight:400;color:var(--grau);margin-top:4px}
 h2{font-size:18px;margin:0 0 10px}
@@ -30,7 +30,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--c);margin:0}
 .schnell{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
 .knopf{min-height:44px;padding:0 14px;border:1px solid var(--rand);border-radius:10px;background:#faf8f4;color:var(--text);font-weight:600}
 .knopf:hover{border-color:var(--c);color:var(--c)}
-.schnell label{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:15px;color:#3d4350;flex:1 1 260px;min-width:0;max-width:100%}.schnell select{flex:1 1 200px;min-width:0;width:100%}
+.schnell label{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:15px;color:#3d4350;flex:0 1 auto;min-width:0;max-width:100%}.schnell select{flex:0 1 auto;min-width:0;width:auto;max-width:min(100%,460px)}
 select{font:inherit;font-size:15px;min-height:44px;max-width:100%;border:1px solid var(--rand);border-radius:10px;padding:0 8px;background:#fff;color:var(--text)}
 /* Themenbaum */
 #baum details.jg{border-top:1px solid #ece7dd;padding:4px 0}
@@ -173,6 +173,29 @@ body.bm{background:#fff}body.bm main{max-width:none;padding:4px 3vw 0}
 body.voll #mgbar{display:none!important}
 body.voll main{max-width:none;padding:1vh 3vw}
 noscript div{background:#fff3d6;border:1px solid #c58a1a;border-radius:12px;padding:12px 16px;margin:12px}
+
+/* Themenbaum kompakter: Lernbereiche ab mittlerer Breite in Spalten, mit Maus kleinere Zeilen (Finger: Tippflächen bleiben ≥ 40 px) */
+@media(min-width:760px){
+  ul.lbs{columns:2 340px;column-gap:28px;padding-left:4px}
+  li.lb{break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 8px;display:block}
+  #baum details.jg{padding:2px 0 6px}
+}
+@media(min-width:1180px){ul.lbs{columns:3 300px}}
+.aufgabe,#sEnde{max-width:1040px}
+@media(pointer:fine){
+  #baum summary{min-height:38px}
+  .jgt{font-size:17px}
+  .ganz{min-height:32px}
+  .lbz{min-height:30px;padding-top:5px;font-size:15.5px}
+  li.lb.grau{padding:5px 0 0 26px;font-size:15px}
+  ul.typen{padding-left:26px}
+  ul.typen label{min-height:28px;font-size:15.5px}
+  ul.plan{padding-left:26px;font-size:13.5px}
+  ul.plan li{min-height:24px}
+  input[type=checkbox]{width:18px;height:18px;flex-basis:18px}
+  .knopf{min-height:38px}
+  select{min-height:38px}
+}
 @media(max-width:520px){
   body{font-size:16px}
   .leiste .primaer{flex:1 1 100%}
@@ -185,7 +208,7 @@ noscript div{background:#fff3d6;border:1px solid #c58a1a;border-radius:12px;padd
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.leiste,.tastatur,.knoepfe,#mgbar{display:none!important}}
 </style>
-<meta name="build" content="2026-12-12.30"><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Grundwissen-Trainer · Mathe"><meta property="og:description" content="Grundwissen von Jgst. 5 bis 13 wiederholen: Themen wählen, neue Aufgaben, sofortige Rückmeldung."><meta property="og:image" content="https://mathe-gra.github.io/tools/logo/og-m.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><link rel="apple-touch-icon" href="../logo/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../logo/favicon-32.png"></head>
+<meta name="build" content="2026-12-12.31"><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Grundwissen-Trainer · Mathe"><meta property="og:description" content="Grundwissen von Jgst. 5 bis 13 wiederholen: Themen wählen, neue Aufgaben, sofortige Rückmeldung."><meta property="og:image" content="https://mathe-gra.github.io/tools/logo/og-m.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><link rel="apple-touch-icon" href="../logo/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../logo/favicon-32.png"></head>
 <body>
 <noscript><div><b>Hinweis:</b> Der Grundwissen-Trainer braucht JavaScript. Bitte im Browser (z. B. Safari) öffnen – nicht in einer Dateivorschau.</div></noscript><div id="mgbar" role="navigation" aria-label="Übersicht und Teilen"><a class="mgb mgf" href="../#fm" aria-label="Zur Übersicht Mathematik" title="Zur Übersicht Mathematik"><img src="../logo/fach-m.svg" alt="">Mathematik</a><button type="button" class="sh mgb" data-u="https://mathe-gra.github.io/tools/k/gw/" data-q="../k/gw/qr.svg" data-t="Grundwissen-Trainer" aria-label="Grundwissen-Trainer teilen" title="Teilen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Teilen</button></div><style>#mgbar{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:none;margin:0;padding:6px max(2vw,10px) 0;box-sizing:border-box;position:relative;z-index:5;color:inherit}.mgb{display:inline-flex!important;align-items:center;justify-content:center;width:34px;height:34px;min-height:34px;padding:0!important;font-size:0!important;line-height:0!important;color:inherit!important;background:rgba(127,127,127,.16)!important;border:0!important;border-radius:50%!important;text-decoration:none!important;cursor:pointer;margin:0!important;box-shadow:none!important;opacity:.85}.mgb:hover,.mgb:focus-visible{opacity:1;background:rgba(127,127,127,.28)!important}.mgb:focus-visible{outline:2px solid currentColor;outline-offset:2px}.mgb svg{width:18px!important;height:18px!important}.mgf{background:none!important;opacity:1}.mgf img{width:34px;height:34px;display:block}.mgf:hover,.mgf:focus-visible{background:none!important;filter:brightness(1.12)}@media print{#mgbar{display:none!important}}</style>
 <main>
