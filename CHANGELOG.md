@@ -2,6 +2,16 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-12.17
+**Technik anfragen: Zeiten, Pflichtfelder, Checkliste**
+- Pflichtfelder (mit * gekennzeichnet): Veranstaltung, Datum, Ansprechpartner/in. Ohne sie wird nicht kopiert – die leeren Felder werden rot markiert. Der * steht in derselben Zeile wie die Beschriftung (vorher rutschte „(Pflichtfeld)“ in eine eigene Zeile und verschob das Feld).
+- „Wann?“ in zwei Teile: Datum, Beginn, Ende – darunter „Auf- und Abbau“ als Zeitfenster, in dem der Raum frei ist: „Aufbau möglich ab“ (am selben Tag · am Vortag · anderer Tag …) und „Abbau spätestens bis“ (am selben Tag · am Tag danach · nächster Schultag · anderer Tag …), jeweils mit Uhrzeit. Die Anfrage nennt das echte Datum, z. B. „Abbau spätestens bis: Montag, 21.12.2026, 10:00 Uhr (nächster Schultag)“. Hinweis: „nächster Schultag“ überspringt das Wochenende, kennt aber keine Ferien/Feiertage.
+- „Vorher klären“ ist jetzt eine Checkliste nur für die Lehrkraft direkt vor dem Kopieren (Raum auch für Auf-/Abbau gebucht, Bühne beim Aufbau-Team, Bestuhlung beim Hausmeister, Probetermin) – kommt nicht in die Anfrage.
+
+## 2026-12-12.16
+**Technik anfragen**
+- „Band, Chor, Instrumente“ heißt jetzt „Tonabnahme für Band, Chor oder Instrumente*“ (* Rücksprache notwendig – steht so auch in der Anfrage). Kleines „i“ daneben: zeigt beim Darüberfahren oder Antippen, dass die Mitwirkenden ihre Instrumente selbst mitbringen und das Technik-Team die Tonabnahme übernimmt.
+
 ## 2026-12-12.14
 **Technik anfragen**
 - Ansprechpartner/in ist Pflichtfeld (gekennzeichnet): Ohne Namen bzw. Kürzel wird nicht kopiert – das Feld wird rot markiert und angesprungen.
