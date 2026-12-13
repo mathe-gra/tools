@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-13.10
+**Technik-Team: Lichtpult auf großen Bildschirmen ohne orange Fläche (Rückmeldung Luca)**
+- Bei breiten Fenstern bzw. kleinem Zoom war rechts neben den Fadern eine große orange Fläche zu sehen. Dort ist jetzt die graue Pultoberfläche. Orange bleiben nur die Klebestreifen zwischen den Fader-Reihen und -Blöcken wie am echten Pult.
+- Geprüft: Ansicht bei 390, 1366 und 3400 px Breite, Durchlauf aller Fehler (tests/lichtpult.py), Geräteprofile.
+
 ## 2026-12-13.9
 **Technik-Team: Lichtpult im Trainer sieht aus wie euer ETC Element 60 (O-3, Wunsch Luca)**
 - Schritt 8 „Lichtpult“: Das Pult ist jetzt nachgebaut wie in der Mehrzweckhalle – links 3 Reihen × 20 senkrechte Fader mit Bump-Tasten (gelbe LEDs), Reihe 1 „Bühnenbeleuchtung außen“ (Groß/Klein Links/Rechts), Reihe 2 „Bühnenbeleuchtung innen“ (Dimmer + Farbe für Außen Links, Mitte Links, Mitte Rechts, Außen Rechts). In der Mitte Rädchen für die Fader-Seite (1–60, 61–120 …), Load, zwei Master-Fader, Stop/Back, Go. Rechts das Tastenfeld mit Live und Blind; oben rechts Einschaltknopf, „Black Out“ mit roter LED und der Grandmaster „GM“. Klebeband-Rahmen wie am echten Pult.
