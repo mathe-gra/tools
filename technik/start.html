@@ -96,7 +96,7 @@ footer{color:var(--mute);font-size:13px;margin-top:22px}footer a{color:inherit}
 .tourbox.oben{margin:8px 0 0;min-height:0}.tourbox .btn{margin-top:6px;min-height:44px;padding:8px 16px;font-size:16px}
 .fbox{aspect-ratio:2/1;max-height:46vh}@media(max-width:640px){.fbox{aspect-ratio:4/3}}
 .pbox .ln{fill:none;stroke:#4a4852;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
-.pbox .sig{fill:none;stroke:#ff4fa3;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:18 16}
+.pbox .sig{fill:none;stroke:#ff4fa3;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:18 16}.pbox .ln.dmx{stroke:#e5007d}.pbox .sig.w{stroke:#fff;stroke-width:4}
 @media(prefers-reduced-motion:no-preference){.pbox .sig{animation:fliess .7s linear infinite}.pbox .welle.an{animation:welle 1s ease-out infinite}}
 @keyframes fliess{to{stroke-dashoffset:-34}}
 @keyframes welle{from{opacity:.9}to{opacity:0}}
@@ -126,7 +126,7 @@ button.kab.los span{border:2px dashed #ff4fa3;color:#ff8ac4;padding:6px 6px;line
 .regler label i{grid-column:1/3;font-style:normal;color:#a9a5b3;font-size:13px}.regler label i.warn{color:#ffc46b}
 .dmxstat{margin:10px 0 0;font-weight:600;padding:8px 10px;border-radius:9px;background:var(--case)}.dmxstat.warn{border-left:4px solid #e8a33d}.dmxstat.ok{border-left:4px solid var(--ok)}
 
-</style><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Willkommen im Technik-Team"><meta property="og:description" content="Neu im Technik-Team? In wenigen Minuten: wer wir sind, Orte, das Pult, Ablauf, Regeln und dein Lernweg"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-13.7">
+</style><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Willkommen im Technik-Team"><meta property="og:description" content="Neu im Technik-Team? In wenigen Minuten: wer wir sind, Orte, das Pult, Ablauf, Regeln und dein Lernweg"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-13.9">
 </head>
 <body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
 <nav class="appnav" aria-label="Bereiche"><a href="index.html" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb">Trainer</a><a href="m32.html" class="ueb">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a><a href="anfrage.html" class="lkr">Anfragen</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
@@ -163,7 +163,7 @@ const K=[
 {i:'💡',t:'Der Weg des Lichts',init:()=>FLUG('licht'),h:`<p>Vom Laptop bis zur Lampe: Licht wird über <b>DMX</b> gesteuert. Erst der Flug, dann schließt du selbst zwei Lampen an und stellst ihre Adressen ein.</p>
 <div class="tourbox oben" id="ft_licht" aria-live="polite"></div><div class="pbox fbox" id="fb_licht"></div>
 <div id="dmxspiel" hidden><h3 class="dmxh">Jetzt du: Lampen anschließen</h3>
-<p class="dmxk">Vereinfacht: Der <b>Moving Head</b> hat hier 4 Kanäle (Helligkeit, Farbe, Drehung, Neigung), der <b>Scheinwerfer</b> 2 (Helligkeit, Farbe). Echte Moving Heads haben bis zu 18.</p>
+<p class="dmxk">DMX-Kabel sind bei uns pink markiert. Vereinfacht: Der <b>Moving Head</b> hat hier 4 Kanäle (Helligkeit, Farbe, Drehung, Neigung), der <b>Scheinwerfer</b> 2 (Helligkeit, Farbe). Echte Moving Heads haben bis zu 18.</p>
 <ol class="dmxauf" id="d_auf"></ol>
 <div class="kette" id="d_kette"></div>
 <div class="qlc"><p class="qlch">QLC+ <span>– jeder Regler schickt Post an eine Adresse</span></p><p class="qtip">Tipp: Erst neigen, dann drehen. Zeigt der Moving Head senkrecht nach unten, ändert Drehen nichts am Lichtfleck – wie beim echten Gerät.</p><div class="regler" id="d_regler"></div></div>
@@ -349,14 +349,14 @@ const FLUEGE={
   ende:'Kein Ton? Folge dem Signal von vorn: Mikro an? Steckt es in der richtigen Buchse? Kommt am Pult etwas an? Mute, Fader, MAIN, Matrix? Kabel von der Stagebox zum AMP-Rack? Endstufen an? Genau so führt dich „Fehler finden“ durch.'},
  licht:{W:1600,H:440,st:[
   {x:120,t:'Laptop mit QLC+',s:'Lichtsoftware',info:'In QLC+ sind alle Lampen und der Ablauf des Abends gespeichert. QLC+ schickt Befehle wie „Adresse 150: Helligkeit 100 %“.'},
-  {x:380,t:'DMX-Interface',s:'USB → DMX',info:'Das Interface hängt per USB am Laptop und übersetzt in <b>DMX</b> – die Sprache der Lampen.'},
+  {x:380,t:'DMX-Interface',s:'USB → DMX',info:'Das Interface hängt per USB am Laptop und übersetzt in <b>DMX</b> – die Sprache der Lampen. Ab hier laufen DMX-Kabel – bei uns pink markiert.'},
   {x:640,t:'DMX-Splitter',s:'verstärkt, verteilt',info:'Der Splitter verstärkt das Signal und verteilt es auf mehrere Leitungen. Er braucht eigenen Strom – ohne Strom bleibt alles dunkel.'},
   {x:900,t:'Moving Head L',s:'Adresse 150',info:'DMX läuft von Lampe zu Lampe: rein, raus, weiter zur nächsten. Jede Lampe hat eine eigene <b>Adresse</b> – wie eine Hausnummer.'},
   {x:1160,t:'Moving Head R',s:'Adresse 170',info:'Ein Moving Head braucht viele Kanäle hintereinander (Helligkeit, Farbe, Bewegung …). L belegt 150 bis 167 – deshalb startet R erst bei 170.'},
   {x:1420,t:'Terminator',s:'Abschluss',info:'Am Ausgang der letzten Lampe steckt der <b>Terminator</b>. Ohne ihn wird das Signal am Ende zurückgeworfen – die Lampen flackern oder spinnen.'}],
   ende:'Eine DMX-Leitung (ein Universum) hat 512 Adressen. Jede Lampe braucht ihre eigene – sonst kommt die Post nicht richtig an.'}};
 function flugBild(k){const F=FLUEGE[k],Y=230,T=(x,y,t,c)=>`<text x="${x}" y="${y}" class="${c}" text-anchor="middle">${t}</text>`;let g='';
- const pts=F.st.map(s=>s.x+','+Y).join(' ');g+=`<polyline class="ln" points="${pts}"/><polyline class="sig" id="sig_${k}" points="${F.st[0].x},${Y}"/>`;
+ const pts=F.st.map(s=>s.x+','+Y).join(' ');g+=k==='licht'?`<polyline class="ln" points="${F.st[0].x},${Y} ${F.st[1].x},${Y}"/><polyline class="ln dmx" points="${F.st.slice(1).map(s=>s.x+','+Y).join(' ')}"/><text x="${(F.st[0].x+F.st[1].x)/2}" y="${Y-14}" class="sts" text-anchor="middle">USB</text><text x="${(F.st[1].x+F.st[2].x)/2}" y="${Y-14}" class="sts" text-anchor="middle">DMX</text>`:`<polyline class="ln" points="${pts}"/>`;g+=`<polyline class="sig${k==='licht'?' w':''}" id="sig_${k}" points="${F.st[0].x},${Y}"/>`;
  const dk='#3a3942',hl='#55535e',ic={
   ton:[x=>`<rect x="${x-14}" y="${Y-10}" width="28" height="90" rx="10" fill="${dk}" stroke="${hl}" stroke-width="3" transform="rotate(-20 ${x} ${Y})"/><circle cx="${x}" cy="${Y-30}" r="34" fill="#6a6873" stroke="${hl}" stroke-width="3"/><path d="M${x-22} ${Y-40}h44M${x-24} ${Y-28}h48M${x-22} ${Y-16}h44" stroke="#2b2a31" stroke-width="3"/>`,
    x=>`<rect x="${x-70}" y="${Y-60}" width="140" height="110" rx="10" fill="${dk}" stroke="${hl}" stroke-width="3"/>${[...Array(16)].map((_,i)=>`<circle cx="${x-52+(i%4)*35}" cy="${Y-38+(i>>2)*24}" r="8" fill="#1b1a21"/>`).join('')}`,

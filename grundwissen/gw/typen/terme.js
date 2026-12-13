@@ -247,23 +247,36 @@
   /* tz – Zuordnen: Text ↔ Term (M7 LB 1.1) */
   var FACH = { 2: 'Doppelte', 3: 'Dreifache', 4: 'Vierfache', 5: 'Fünffache' };
   function tz(p) {
-    var a = p.a, b = p.b, plus = p.op === '+', links, terme;
-    if (plus) {
+    var a = p.a, b = p.b, plus = p.op === '+', links, terme, X = 'einer Zahl <i>x</i>';
+    if (p.f === 'qu') {   // Quadrat (seit 13.12.2026, L-15)
+      links = ['das Quadrat ' + X + ', vermehrt um ' + b, 'das Quadrat der um ' + b + ' vermehrten Zahl <i>x</i>', 'das ' + FACH[a] + ' des Quadrats ' + X];
+      terme = ['x^2+' + b, '(x+' + b + ')^2', a + 'x^2', '(' + a + 'x)^2'];
+    } else if (p.f === 'ha') {   // die Hälfte
+      links = ['die Hälfte ' + X + ', vermehrt um ' + b, 'die Hälfte der um ' + b + ' vermehrten Zahl <i>x</i>', b + ', vermindert um die Hälfte ' + X];
+      terme = ['x/2+' + b, '(x+' + b + ')/2', b + '-x/2', 'x/2-' + b];
+    } else if (p.f === 'di') {   // Differenz
+      links = ['die Differenz aus ' + X + ' und ' + b, 'die Differenz aus ' + b + ' und ' + X, 'das ' + FACH[a] + ' der Differenz aus ' + X + ' und ' + b];
+      terme = ['x-' + b, b + '-x', a + '(x-' + b + ')', a + 'x-' + b];
+    } else if (plus) {
       links = ['das ' + FACH[a] + ' einer Zahl <i>x</i>, vermehrt um ' + b, 'das ' + FACH[a] + ' der um ' + b + ' vermehrten Zahl <i>x</i>', 'das ' + FACH[b] + ' einer Zahl <i>x</i>, vermehrt um ' + a];
       terme = [a + 'x+' + b, a + '(x+' + b + ')', b + 'x+' + a, '(' + a + '+' + b + ')x'];
     } else {
       links = ['das ' + FACH[a] + ' einer Zahl <i>x</i>, vermindert um ' + b, 'das ' + FACH[a] + ' der um ' + b + ' verminderten Zahl <i>x</i>', b + ', vermindert um das ' + FACH[a] + ' einer Zahl <i>x</i>'];
       terme = [a + 'x-' + b, a + '(x-' + b + ')', b + '-' + a + 'x', a + '-' + b + 'x'];
     }
-    var rechts = terme.map(function (t, i) { return { h: H(t, ['x']), zu: i < 3 ? i : -1 }; });
+    var rechts = terme.map(function (t, i) { return { h: '<span>' + H(t, ['x']) + '</span>', zu: i < 3 ? i : -1 }; });   // in einer span: .zk ist flex, sonst stehen Hochzahlen einzeln
     return GW.zuordAufgabe(GW.rng(p.mix), { frage: 'Jeder Beschreibung den passenden Term zuordnen (ein Term bleibt übrig):', links: links, rechts: rechts,
       tipp: 'Auf die Reihenfolge achten: Was wird zuerst gerechnet? „der um … verminderten/vermehrten Zahl“ heißt: erst die Klammer.',
       weg: links.map(function (l, i) { return '(' + (i + 1) + ') ' + l + ' → ' + H(terme[i], ['x']); }),
-      sig: 'tz|' + JSON.stringify([a, b, p.op]), daten: { p: p, terme: terme } });
+      sig: 'tz|' + JSON.stringify([p.f || '', a, b, p.op]), daten: { p: p, terme: terme } });
   }
   GW.typ({ id: 'tz', op: 'zuordnen', afb: 'II', k: ['K3', 'K6'], fehler: ['„das Doppelte der um 3 verminderten Zahl“ ohne Klammer geschrieben', 'Reihenfolge bei „b vermindert um …“ vertauscht'],
     nr: 28, titel: 'Zuordnen: Text und Term', jg: 7, lb: '1.1', thema: 'Terme', make: tz,
-    gen: function (r) { var op = r.chance(0.5) ? '+' : '-', a, b; do { a = r.int(2, 5); b = r.int(2, op === '+' ? 5 : 9); } while (a === b); return tz({ a: a, b: b, op: op, mix: r.int(0, 1e9) }); } });
+    gen: function (r) {
+      var f = r.pick(['', '', 'qu', 'ha', 'di']), op = r.chance(0.5) ? '+' : '-', a, b;   // '' = ursprüngliche Formulierungen (Vielfaches, vermehrt/vermindert)
+      do { a = r.int(2, 5); b = r.int(2, !f && op === '+' ? 5 : 9); } while (a === b);
+      return tz({ f: f || undefined, a: a, b: b, op: op, mix: r.int(0, 1e9) });
+    } });
 
   GW.typ({ id: 't4',op: 'faktorisieren', afb: 'II', k: ['K5'], fehler: ['Falsche binomische Formel erkannt (Vorzeichen des mittleren Glieds)', 'Differenz zweier Quadrate als Quadrat geschrieben'], nr: 13, titel: 'Binomische Formeln rückwärts', jg: 7, lb: '1.2', thema: 'Terme', make: t4, gen: function (r) { return t4(binomGen(r)); } });
 })(typeof window !== 'undefined' ? window : globalThis);
