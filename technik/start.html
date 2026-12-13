@@ -90,6 +90,11 @@ footer{color:var(--mute);font-size:13px;margin-top:22px}footer a{color:inherit}
 .sing[aria-pressed=true]{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--case))}
 .sing.hl{outline:3px solid var(--tape);outline-offset:2px}
 .saal{font-weight:700}.fwert{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.lbuehne{position:sticky;top:56px;z-index:5;box-shadow:0 4px 10px rgba(0,0,0,.25);height:92px;margin:10px 5px 0;border-radius:10px;background:#15141a;overflow:hidden;display:flex;justify-content:space-around;align-items:flex-start;padding:0 6%}
+.lbuehne .sp{width:16%;height:100%;background:radial-gradient(ellipse at 50% 0,rgba(255,236,170,var(--a)) 0,rgba(255,226,140,calc(var(--a)*.55)) 45%,transparent 75%)}
+.lbuehne .led{position:absolute;bottom:8px;width:13%;height:30px;border-radius:50%;filter:blur(6px);background:hsl(var(--h) 90% 60%);opacity:var(--a)}
+.lbuehne .bl{position:absolute;left:0;right:0;bottom:0;height:6px;background:#3a3942}
+.lbuehne small{position:absolute;left:8px;right:8px;top:6px;color:#e8e6ee;font:600 13px Barlow,system-ui,sans-serif;text-shadow:0 1px 2px #000}.lbuehne small b{color:#3ddc6f}
 .tourbox{background:var(--well);border-radius:12px;padding:10px 14px;margin:10px 0 0;min-height:118px}
 .tourbox .sn{font:700 13px Barlow,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0}
 .tourbox h3{margin:2px 0 4px}.tourbox p{margin:4px 0}.tourbox .tu{font-weight:600;color:var(--tape)}.tourbox .gut{color:var(--ok);font-weight:700}
@@ -126,7 +131,7 @@ button.kab.los span{border:2px dashed #ff4fa3;color:#ff8ac4;padding:6px 6px;line
 .regler label i{grid-column:1/3;font-style:normal;color:#a9a5b3;font-size:13px}.regler label i.warn{color:#ffc46b}
 .dmxstat{margin:10px 0 0;font-weight:600;padding:8px 10px;border-radius:9px;background:var(--case)}.dmxstat.warn{border-left:4px solid #e8a33d}.dmxstat.ok{border-left:4px solid var(--ok)}
 
-</style><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Willkommen im Technik-Team"><meta property="og:description" content="Neu im Technik-Team? In wenigen Minuten: wer wir sind, Orte, das Pult, Ablauf, Regeln und dein Lernweg"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-13.15">
+</style><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Willkommen im Technik-Team"><meta property="og:description" content="Neu im Technik-Team? In wenigen Minuten: wer wir sind, Orte, das Pult, Ablauf, Regeln und dein Lernweg"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-13.16">
 </head>
 <body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
 <nav class="appnav" aria-label="Bereiche"><a href="index.html" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb">Trainer</a><a href="m32.html" class="ueb">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a><a href="anfrage.html" class="lkr">Anfragen</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
@@ -161,9 +166,13 @@ const K=[
 <p class="note">Das ist nur ein kurzer Einstieg. Jede weitere Taste erklärt <a href="m32.html#erkunden">Tonpult erkunden →</a></p>`},
 {i:'🔊',t:'Der Weg des Tons',init:()=>FLUG('ton'),h:`<p>Vom Mikro bis zur Box: Wir fliegen einmal den Signalweg entlang. Kommt kein Ton, suchst du genau so – Station für Station.</p>
 <div class="tourbox oben" id="ft_ton" aria-live="polite"></div><div class="pbox fbox" id="fb_ton"></div>`},
-{i:'🎛️',t:'Das Lichtpult kurz erklärt',init:()=>EP.tour(document.getElementById('ep_box'),document.getElementById('ep_tb'),'<p>Jetzt selbst schalten: Im Trainer, Schritt 8 „Licht stecken &amp; schalten“, bedienst du dieses Pult und suchst eingebaute Fehler.</p><div class="row"><a class="btn" href="trainer.html">Zum Trainer ›</a></div>'),h:`<p>Das ist unser Lichtpult für die Bühnenbeleuchtung der Mehrzweckhalle, das <b>ETC Element 60</b> – hier nachgezeichnet. Wir fliegen einmal hinein.</p>
+{i:'🎛️',t:'Das Lichtpult kurz erklärt',init:()=>{EP.tour(document.getElementById('ep_box'),document.getElementById('ep_tb'),'<p>Jetzt bist du dran: Weiter unten schaltest du selbst das Licht an.</p><div class="row"><a class="btn" href="#el_ueb">Zur Übung ↓</a></div>');LUEB()},h:`<p>Das ist unser Lichtpult für die Bühnenbeleuchtung der Mehrzweckhalle, das <b>ETC Element 60</b> – hier nachgezeichnet. Wir fliegen einmal hinein.</p>
 <div class="tourbox oben ep-tb" id="ep_tb" aria-live="polite"></div><div id="ep_box"></div>
-<p class="note">Selbst schalten und Fehler suchen kannst du im <a href="trainer.html">Trainer, Schritt 8</a>.</p>`},
+<h3 id="el_ueb">Probier es selbst</h3>
+<div class="tourbox oben" id="lu_tb" aria-live="polite"></div>
+<div class="lbuehne" id="lu_bh" role="img" aria-label="Bühne"></div>
+<div id="lu_pult"></div>
+<p class="note">Fehler suchen wie bei einer echten Veranstaltung kannst du im <a href="trainer.html">Trainer, Schritt 8</a>.</p>`},
 {i:'💡',t:'Der Weg des Lichts',init:()=>{FLUG('elicht');FLUG('licht')},h:`<p>Licht wird über <b>DMX</b> gesteuert. Im Normalbetrieb kommt es vom Lichtpult, bei großen Veranstaltungen vom Laptop mit QLC+.</p>
 <h3 class="dmxh">Normalbetrieb: vom Lichtpult zur Lampe</h3>
 <div class="tourbox oben" id="ft_elicht" aria-live="polite"></div><div class="pbox fbox" id="fb_elicht"></div>
@@ -218,6 +227,34 @@ const TOUR=[
  {t:'Kanal auswählen: SEL',cam:'sel',ring:'sel1',tu:'Drück SEL.',ok:S=>S.sel,next:'kb',info:'<b>SEL</b> wählt den Kanal aus. Der Kanal-Bereich oben zeigt jetzt Kanal 1 – alles, was du dort drehst, gilt für diesen Kanal. Am Ton ändert SEL nichts.'},
  {t:'Einpegeln: GAIN',cam:'gain',ring:'gain',tu:'Mit + den GAIN hochdrehen, bis CLIP rot leuchtet. Dann mit − zurück, bis die LEDs meist grün sind.',ok:S=>S.clipw&&S.g<=42,info:'<b>GAIN</b> passt das Mikro ans Pult an. Rot (CLIP) heißt verzerrt – dann GAIN runter, nicht den Fader. Einmal einstellen, danach mit dem Fader mischen.'},
  {t:'Alles zusammen: MAIN',cam:'main',ring:'fadm',tu:'Zieh den MAIN-Fader ganz runter und wieder hoch.',ok:S=>S.mmin<=-40&&S.m>=-6,info:'<b>MAIN</b> regelt alles, was in den Saal geht. Steht er unten, ist der ganze Saal still – auch wenn jeder Kanal offen ist.'}];
+/* Lichtpult: kurze Mitmach-Übung (wie beim Tonpult) */
+function LUEB(){const P=document.getElementById('lu_pult'),tb=document.getElementById('lu_tb'),bh=document.getElementById('lu_bh');if(!P||P.dataset.ok)return;P.dataset.ok=1;
+ const S={el:true,live:true,bo:false,gm:0,pg:0,m1:0,m2:0},war={};let i=0,hin='';
+ const v=k=>S.live&&!S.bo&&S.pg===0?(S[k]||0)*S.gm/10000:0;
+ const A=[['Grandmaster hochschieben','Der <b>GM</b> (oben rechts) steht ganz unten – dann bleibt alles dunkel, egal was du schiebst. Schieb ihn ganz hoch.',()=>S.gm>=90],
+  ['Außenlicht einschalten','Schieb in Reihe 1 den Fader <b>„Groß Links“</b> (ganz links) hoch. Auf der Bühne geht links ein Scheinwerfer an.',()=>(S.gl||0)>=50],
+  ['Innenlicht mit Farbe','Reihe 2, Paar „Außen Links“: Schieb <b>Dimmer</b> hoch und probier dann <b>Farbe</b> aus. Farbe allein gibt kein Licht.',()=>(S.d1||0)>=50&&war.f1],
+  ['Black Out drücken','Oben rechts: Drück <b>Black Out</b>. Die rote LED leuchtet und die Bühne ist sofort dunkel – zum Beispiel für einen Szenenwechsel.',()=>S.bo],
+  ['Licht wieder da','Drück <b>Black Out</b> noch einmal. Das Licht kommt genau so zurück, wie es vorher war.',()=>!S.bo&&war.bo]];
+ function buehne(){const sp=['gl','kl','kr','gr'].map(k=>`<i class="sp" style="--a:${v(k).toFixed(2)}"></i>`).join(''),
+  led=[1,2,3,4].map(n=>`<i class="led" style="left:${8+(n-1)*24}%;--a:${v('d'+n).toFixed(2)};--h:${Math.round((S['f'+n]||0)*3.4)}"></i>`).join('');
+  bh.innerHTML=sp+led+'<i class="bl"></i><small>'+(i<A.length?`Aufgabe ${i+1}/${A.length}: ${A[i][0]}`:'<b>✓ Geschafft</b>')+(hin?' · ⚠ siehe Hinweis oben':'')+'</small>';
+  const an=[...'gl gr kl kr d1 d2 d3 d4'.split(' ')].some(k=>v(k)>.05);bh.setAttribute('aria-label','Bühne: '+(an?'Licht an':'dunkel'))}
+ function text(){if(i>=A.length){tb.innerHTML=`<p class="sn">Geschafft</p><h3>Du hast das Licht geschaltet</h3><p>GM, Fader, Farbe und Black Out sitzen. Im Trainer, Schritt 8, findest du eingebaute Fehler – so wie sie bei Veranstaltungen wirklich passieren.</p><div class="row"><a class="btn" href="trainer.html">Zum Trainer ›</a><button type="button" class="btn ghost g" data-l="neu">Nochmal</button></div>`;return}
+  tb.innerHTML=`<p class="sn">Aufgabe ${i+1} von ${A.length}</p><h3>${A[i][0]}</h3><p>${A[i][1]}</p>${hin?`<p class="tu">${hin}</p>`:''}`}
+ function pruef(){let g=false;while(i<A.length&&A[i][2]()){i++;g=true}if(g)hin='';text();buehne()}
+ function zeich(){P.innerHTML=EP.pult(S);buehne()}
+ P.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.r;if(!k)return;S[k]=+e.target.value;war[k]=1;buehne();pruef()});
+ P.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='bo'){S.bo=!S.bo;if(S.bo)war.bo=1;hin=''}
+  else if(a==='pg'){S.pg=Math.max(0,Math.min(4,S.pg+ +b.dataset.v));hin=S.pg?'Achtung: Mit dem Rädchen hast du die Fader-Seite gewechselt – jetzt steuern die Fader andere Kanäle. Dreh zurück auf Seite 1 (1–60).':''}
+  else if(a==='live'){S.live=true;hin=''}else if(a==='blind'){S.live=false;hin='BLIND: Du bereitest nur vor, auf der Bühne ändert sich nichts. Drück <b>Live</b>.'}
+  else if(a==='power')hin='Das Pult ist schon an. Ausschalten nur über den Einschaltknopf und „Shutdown“.';
+  else if(a==='bump')hin='Bump-Taste: Solange man sie gedrückt hält, geht der Kanal kurz auf voll.';
+  else hin='Diese Taste brauchst du für die Übung nicht.';
+  zeich();pruef()});
+ tb.addEventListener('click',e=>{if(e.target.closest('[data-l="neu"]')){Object.keys(S).forEach(k=>{if(!['el','live','bo','gm','pg','m1','m2'].includes(k))delete S[k]});Object.assign(S,{live:true,bo:false,gm:0,pg:0});Object.keys(war).forEach(k=>delete war[k]);i=0;hin='';zeich();text()}});
+ zeich();text()}
 function PULT(){
  const box=document.getElementById('pbox');if(!box)return;
  const ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
