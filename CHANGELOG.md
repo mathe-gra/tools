@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-13.4
+**Technik-Team: App-Symbol wie das Logo (Wunsch Luca)**
+- App-Symbol (Home-Bildschirm iPhone/iPad/Android): „TECHNIK“ jetzt weiß, nur „TEAM“ im pinken Kasten – wie im großen Logo und auf dem Banner. Vorher stand „TECHNIK TEAM“ in einem durchgehend pinken Balken. Schrift als Pfade, sieht auf allen Geräten gleich aus.
+- Tab-Symbol (Favicon, drei Regler ohne Schrift) bleibt unverändert.
+- Schon installierte Symbole ändern sich erst nach erneutem „Zum Home-Bildschirm“.
+- Geprüft: Vergleich in 120, 60, 32 und 16 px; Startseite auf allen Geräteprofilen ohne Fehler.
+
 ## 2026-12-13.3
 **Grundwissen-Trainer: Themen-Ausbau 3 – Proportionalität (Jgst. 8)**
 - Fünf neue Aufgabentypen (nr 45–49), zugeordnet nach LehrplanPLUS (direkte Proportionalität in LB 2 „Lineare Funktionen“, indirekte in LB 3 „Gebrochen-rationale Funktionen“):
