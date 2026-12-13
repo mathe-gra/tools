@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-13.16
+**Technik-Team: Mitmach-Übung am Lichtpult auf „Willkommen“ (Wunsch Luca)**
+- Die Karte „Das Lichtpult kurz erklärt“ hat jetzt wie beim Tonpult eine kurze Übung zum Selbermachen: Grandmaster hochschieben, „Groß Links“ einschalten, Innenlicht mit Dimmer und Farbe, Black Out drücken und wieder lösen. Eine kleine Bühne zeigt sofort, was passiert, und bleibt beim Scrollen oben stehen, mit der aktuellen Aufgabe.
+- Drückt man dabei Blind, dreht am Rädchen oder tippt andere Tasten, gibt es einen kurzen Hinweis.
+- Fader ziehen funktioniert in Trainer und Willkommen jetzt mit derselben Technik (Maus, Finger, Pfeiltasten).
+
 ## 2026-12-13.15
 **Technik-Team: Willkommen – Lichtpult als eigene Karte, Reihenfolge geprüft (Wunsch Luca)**
 - Neue Karte **„Das Lichtpult kurz erklärt“** (Tour zum Lichtpult, wie beim Tonpult) direkt vor **„Der Weg des Lichts“**. Licht ist damit genauso aufgebaut wie Ton: erst das Pult, dann der Weg.

@@ -68,5 +68,22 @@ function overlay(ende){const ov=document.createElement('div');ov.className='ep-o
  document.body.appendChild(ov);const prev=document.activeElement,close=()=>{ov.remove();removeEventListener('keydown',esc);prev&&prev.focus&&prev.focus()},esc=e=>{if(e.key==='Escape')close()};
  ov.querySelector('.ep-x').onclick=close;ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('[data-t="fertig"]'))close()});addEventListener('keydown',esc);
  tour(ov.querySelector('.ep-box'),ov.querySelector('.ep-tb'),ende);ov.querySelector('.ep-x').focus()}
+/* Senkrechte Fader (Element): ziehen mit Maus/Finger relativ zur Startposition, Pfeiltasten. Safari: touchmove mit passive:false abfangen. */
+(function(){let d=null;
+ const put=(el,v)=>{v=Math.max(0,Math.min(100,Math.round(v/5)*5));if(v===+el.getAttribute('aria-valuenow'))return;el.style.setProperty('--v',v);el.setAttribute('aria-valuenow',v);el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))};
+ const grab=(el,y)=>{const r=el.getBoundingClientRect().height,c=el.clientHeight||1;return{el,y0:y,v0:+el.getAttribute('aria-valuenow'),h:Math.max(20,r*(c-24)/c),go:false}};
+ const ok=el=>el&&el.dataset.r&&!el.closest('[inert]')&&!el.closest('.ep-view');
+ const mv=(y)=>put(d.el,d.v0+(d.y0-y)/d.h*100);
+ document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;const el=e.target.closest('.vf');if(!ok(el))return;d=grab(el,e.clientY);d.go=true;try{el.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+ document.addEventListener('pointermove',e=>{if(d&&d.go&&e.pointerType!=='touch')mv(e.clientY)});
+ const end=()=>{d=null};document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+ document.addEventListener('touchstart',e=>{const el=e.target.closest&&e.target.closest('.vf');if(!ok(el)||e.touches.length>1)return;d=grab(el,e.touches[0].clientY);d.x0=e.touches[0].clientX},{passive:true});
+ document.addEventListener('touchmove',e=>{if(!d||d.x0==null)return;const t=e.touches[0];
+  if(!d.go){const dx=Math.abs(t.clientX-d.x0),dy=Math.abs(t.clientY-d.y0);if(dx<4&&dy<4){e.preventDefault();return}if(dx>dy){d=null;return}d.go=true}
+  e.preventDefault();mv(t.clientY)},{passive:false});
+ document.addEventListener('touchend',end);document.addEventListener('touchcancel',end);
+ document.addEventListener('keydown',e=>{const el=e.target.closest&&e.target.closest('.vf');if(!ok(el))return;const v=+el.getAttribute('aria-valuenow'),st={ArrowUp:5,ArrowRight:5,ArrowDown:-5,ArrowLeft:-5,PageUp:20,PageDown:-20}[e.key];
+  if(e.key==='Home')put(el,0);else if(e.key==='End')put(el,100);else if(st!=null)put(el,v+st);else return;e.preventDefault()});
+})();
 window.EP={PATCH,MAX,PAGES,PAIRS,LAB,pult,fit,tour,overlay};
 })();
