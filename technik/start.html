@@ -126,7 +126,7 @@ button.kab.los span{border:2px dashed #ff4fa3;color:#ff8ac4;padding:6px 6px;line
 .regler label i{grid-column:1/3;font-style:normal;color:#a9a5b3;font-size:13px}.regler label i.warn{color:#ffc46b}
 .dmxstat{margin:10px 0 0;font-weight:600;padding:8px 10px;border-radius:9px;background:var(--case)}.dmxstat.warn{border-left:4px solid #e8a33d}.dmxstat.ok{border-left:4px solid var(--ok)}
 
-</style><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Willkommen im Technik-Team"><meta property="og:description" content="Neu im Technik-Team? In wenigen Minuten: wer wir sind, Orte, das Pult, Ablauf, Regeln und dein Lernweg"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-13.14">
+</style><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Willkommen im Technik-Team"><meta property="og:description" content="Neu im Technik-Team? In wenigen Minuten: wer wir sind, Orte, das Pult, Ablauf, Regeln und dein Lernweg"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-13.15">
 </head>
 <body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
 <nav class="appnav" aria-label="Bereiche"><a href="index.html" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb">Trainer</a><a href="m32.html" class="ueb">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a><a href="anfrage.html" class="lkr">Anfragen</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
@@ -161,17 +161,28 @@ const K=[
 <p class="note">Das ist nur ein kurzer Einstieg. Jede weitere Taste erklärt <a href="m32.html#erkunden">Tonpult erkunden →</a></p>`},
 {i:'🔊',t:'Der Weg des Tons',init:()=>FLUG('ton'),h:`<p>Vom Mikro bis zur Box: Wir fliegen einmal den Signalweg entlang. Kommt kein Ton, suchst du genau so – Station für Station.</p>
 <div class="tourbox oben" id="ft_ton" aria-live="polite"></div><div class="pbox fbox" id="fb_ton"></div>`},
-{i:'💡',t:'Der Weg des Lichts',init:()=>{FLUG('licht');EP.tour(document.getElementById('ep_box'),document.getElementById('ep_tb'),'<p>Jetzt selbst schalten: Im Trainer, Schritt 8 „Licht stecken &amp; schalten“, bedienst du dieses Pult und suchst eingebaute Fehler.</p><div class="row"><a class="btn" href="trainer.html">Zum Trainer ›</a></div>')},h:`<p>Vom Laptop bis zur Lampe: Licht wird über <b>DMX</b> gesteuert. Erst der Flug, dann schließt du selbst zwei Lampen an und stellst ihre Adressen ein.</p>
+{i:'🎛️',t:'Das Lichtpult kurz erklärt',init:()=>EP.tour(document.getElementById('ep_box'),document.getElementById('ep_tb'),'<p>Jetzt selbst schalten: Im Trainer, Schritt 8 „Licht stecken &amp; schalten“, bedienst du dieses Pult und suchst eingebaute Fehler.</p><div class="row"><a class="btn" href="trainer.html">Zum Trainer ›</a></div>'),h:`<p>Das ist unser Lichtpult für die Bühnenbeleuchtung der Mehrzweckhalle, das <b>ETC Element 60</b> – hier nachgezeichnet. Wir fliegen einmal hinein.</p>
+<div class="tourbox oben ep-tb" id="ep_tb" aria-live="polite"></div><div id="ep_box"></div>
+<p class="note">Selbst schalten und Fehler suchen kannst du im <a href="trainer.html">Trainer, Schritt 8</a>.</p>`},
+{i:'💡',t:'Der Weg des Lichts',init:()=>{FLUG('elicht');FLUG('licht')},h:`<p>Licht wird über <b>DMX</b> gesteuert. Im Normalbetrieb kommt es vom Lichtpult, bei großen Veranstaltungen vom Laptop mit QLC+.</p>
+<h3 class="dmxh">Normalbetrieb: vom Lichtpult zur Lampe</h3>
+<div class="tourbox oben" id="ft_elicht" aria-live="polite"></div><div class="pbox fbox" id="fb_elicht"></div>
+<h3 class="dmxh">Große Veranstaltung: vom Laptop zur Lampe</h3><p class="dmxk">Erst der Flug, dann schließt du selbst zwei Lampen an und stellst ihre Adressen ein.</p>
 <div class="tourbox oben" id="ft_licht" aria-live="polite"></div><div class="pbox fbox" id="fb_licht"></div>
 <div id="dmxspiel" hidden><h3 class="dmxh">Jetzt du: Lampen anschließen</h3>
 <p class="dmxk">DMX-Kabel sind bei uns pink markiert. Vereinfacht: Der <b>Moving Head</b> hat hier 4 Kanäle (Helligkeit, Farbe, Drehung, Neigung), der <b>Scheinwerfer</b> 2 (Helligkeit, Farbe). Echte Moving Heads haben bis zu 18.</p>
 <ol class="dmxauf" id="d_auf"></ol>
 <div class="kette" id="d_kette"></div>
 <div class="qlc"><p class="qlch">QLC+ <span>– jeder Regler schickt Post an eine Adresse</span></p><p class="qtip">Tipp: Erst neigen, dann drehen. Zeigt der Moving Head senkrecht nach unten, ändert Drehen nichts am Lichtfleck – wie beim echten Gerät.</p><div class="regler" id="d_regler"></div></div>
-<p class="dmxstat" id="d_stat" aria-live="polite"></p></div>
-<h3 class="dmxh">Lichtpult erkunden <small style="font-weight:600;opacity:.7">ETC Element 60</small></h3>
-<p class="dmxk">Für die Bühnenbeleuchtung der Mehrzweckhalle nehmen wir das <b>ETC Element 60</b> – hier nachgezeichnet. Wir fliegen einmal hinein.</p>
-<div class="tourbox oben ep-tb" id="ep_tb" aria-live="polite"></div><div id="ep_box"></div>`},
+<p class="dmxstat" id="d_stat" aria-live="polite"></p></div>`},
+{i:'⚠️',t:'Sicherheit – das Wichtigste',h:`<ul>
+<li>Mitarbeiten darf nur, wer die <b>Sicherheitseinweisung</b> erhalten und unterschrieben hat (mindestens einmal pro Schuljahr).</li>
+<li>Auf- und Abbau, Proben und Veranstaltung nur, wenn die <b>Veranstaltungsleitung</b> da ist.</li>
+<li><b>Strom</b> (Verteiler, Sicherungen) und <b>Arbeiten in der Höhe</b> (Leiter, Traverse) nur mit Lehrkraft.</li>
+<li><b>Fluchtwege frei</b> halten, Kabel über Wege nur mit Kabelbrücke.</li>
+<li><b>48 V nur bei gemutetem Kanal</b> schalten – sonst knallt es im Saal.</li></ul>
+<p class="wichtig">Im Notfall: <b>Stopp sagen, nichts anfassen, Lehrkraft holen.</b></p>
+<p><a href="trainer.html#regeln">Alle Sicherheitsregeln lesen →</a></p>`},
 {i:'🗓️',t:'Ablauf einer Veranstaltung',h:`<ol class="weg">
 <li><b>Anfrage</b>Eine Lehrkraft fragt an. Wie viel Vorlauf wir brauchen, hängt von der Größe ab und wird pro Veranstaltung abgesprochen.</li>
 <li><b>Einteilen</b>Wer ist dabei – Ton, Licht, Auf- und Abbau? Trag dich ein und übernimm eine Aufgabe. Je mehr Schultern, desto weniger Arbeit für jeden.</li>
@@ -190,14 +201,6 @@ const K=[
 <li><b>Handy weg</b> während der Show.</li>
 <li><b>Du kannst doch nicht?</b> Rechtzeitig bei der Team-Leitung absagen.</li></ul>
 <p class="wichtig">Was wir von dir erwarten: zuverlässig sein – da sein, wenn es drauf ankommt – und teamfähig sein.</p>`},
-{i:'⚠️',t:'Sicherheit – das Wichtigste',h:`<ul>
-<li>Mitarbeiten darf nur, wer die <b>Sicherheitseinweisung</b> erhalten und unterschrieben hat (mindestens einmal pro Schuljahr).</li>
-<li>Auf- und Abbau, Proben und Veranstaltung nur, wenn die <b>Veranstaltungsleitung</b> da ist.</li>
-<li><b>Strom</b> (Verteiler, Sicherungen) und <b>Arbeiten in der Höhe</b> (Leiter, Traverse) nur mit Lehrkraft.</li>
-<li><b>Fluchtwege frei</b> halten, Kabel über Wege nur mit Kabelbrücke.</li>
-<li><b>48 V nur bei gemutetem Kanal</b> schalten – sonst knallt es im Saal.</li></ul>
-<p class="wichtig">Im Notfall: <b>Stopp sagen, nichts anfassen, Lehrkraft holen.</b></p>
-<p><a href="trainer.html#regeln">Alle Sicherheitsregeln lesen →</a></p>`},
 {i:'🧭',t:'Dein Lernweg',h:`<p>So kommst du Schritt für Schritt ans echte Pult:</p><div class="lern">
 <a href="trainer.html"><i>💡</i><span><b>1 · Technik-Trainer<em class="ub">Übungsraum</em></b><small>Stecker, Kabel, Signalwege, Licht und Ton – 12 Schritte zum Bronze-Niveau</small></span></a>
 <a href="m32.html"><i>🎚️</i><span><b>2 · M32-Kurs<em class="ub">Übungsraum</em></b><small>Das Midas in kurzen Lektionen: einpegeln, mischen, Monitore, Szenen</small></span></a>
@@ -351,6 +354,12 @@ const FLUEGE={
   {x:1440,t:'AMP-Rack',s:'Weiche + Endstufen',info:'Die Weiche teilt das Signal (tief zum Bass, hoch zu den Tops), die Endstufen verstärken es. Endstufen werden <b>zuletzt eingeschaltet und zuerst ausgeschaltet</b> – sonst knallt es. <b>Aktive Boxen</b> haben den Verstärker schon eingebaut: Sie bekommen das Signal direkt, ohne AMP-Rack – und werden genauso zuletzt ein- und zuerst ausgeschaltet.'},
   {x:1660,t:'Boxen',s:'Tops + Bass',info:'Die Boxen machen aus dem Signal wieder Schall – jetzt ist es im Saal zu hören.'}],
   ende:'Kein Ton? Folge dem Signal von vorn: Mikro an? Steckt es in der richtigen Buchse? Kommt am Pult etwas an? Mute, Fader, MAIN, Matrix? Kabel von der Stagebox zum AMP-Rack? Endstufen an? Genau so führt dich „Fehler finden“ durch.'},
+ elicht:{W:1400,H:440,st:[
+  {x:140,t:'Lichtpult Element',s:'Fader, Live, GM',info:'Am <b>Element</b> stellst du mit den Fadern ein, wie hell jede Lampe sein soll. Das Pult schickt das als <b>DMX</b> hinaus – über das pinke DMX-Kabel.'},
+  {x:500,t:'Wandfeld',s:'Buchse „DMX Dimmer“',info:'Das DMX-Kabel kommt in die Wandbuchse <b>„DMX Dimmer“</b> (5-polig). Von dort ist die Leitung fest verlegt. „Reserve“ und „von Regie“ sind für anderes – falsch gesteckt bleibt alles dunkel.'},
+  {x:860,t:'Dimmer',s:'regelt den Strom',info:'Der <b>Dimmer</b> bekommt die DMX-Befehle und regelt den Strom für die Scheinwerfer außen. Er arbeitet nur, wenn der Schlüsselschalter „Dimmer“ auf I steht. Die LED-Leisten innen hängen direkt an DMX und bekommen Strom über „Bühne innen“.'},
+  {x:1220,t:'Scheinwerfer',s:'außen und innen',info:'Jetzt leuchtet es: außen die großen und kleinen Scheinwerfer, innen die LED-Paare in der eingestellten Farbe.'}],
+  ende:'Kein Licht? Folge dem Weg: Element an und LIVE? Black Out aus, GM oben, Fader-Seite 1? DMX-Kabel in „DMX Dimmer“? Schlüsselschalter auf I, „Bühne innen“ eingesteckt? Genau so übst du es im Trainer, Schritt 8.'},
  licht:{W:1600,H:440,st:[
   {x:120,t:'Laptop mit QLC+',s:'Lichtsoftware',info:'In QLC+ sind alle Lampen und der Ablauf des Abends gespeichert. QLC+ schickt Befehle wie „Adresse 150: Helligkeit 100 %“.'},
   {x:380,t:'DMX-Interface',s:'USB → DMX',info:'Das Interface hängt per USB am Laptop und übersetzt in <b>DMX</b> – die Sprache der Lampen. Ab hier laufen DMX-Kabel – bei uns pink markiert.'},
@@ -360,7 +369,7 @@ const FLUEGE={
   {x:1420,t:'Terminator',s:'Abschluss',info:'Am Ausgang der letzten Lampe steckt der <b>Terminator</b>. Ohne ihn wird das Signal am Ende zurückgeworfen – die Lampen flackern oder spinnen.'}],
   ende:'Eine DMX-Leitung (ein Universum) hat 512 Adressen. Jede Lampe braucht ihre eigene – sonst kommt die Post nicht richtig an.'}};
 function flugBild(k){const F=FLUEGE[k],Y=230,T=(x,y,t,c)=>`<text x="${x}" y="${y}" class="${c}" text-anchor="middle">${t}</text>`;let g='';
- const pts=F.st.map(s=>s.x+','+Y).join(' ');g+=k==='licht'?`<polyline class="ln" points="${F.st[0].x},${Y} ${F.st[1].x},${Y}"/><polyline class="ln dmx" points="${F.st.slice(1).map(s=>s.x+','+Y).join(' ')}"/><text x="${(F.st[0].x+F.st[1].x)/2}" y="${Y-14}" class="sts" text-anchor="middle">USB</text><text x="${(F.st[1].x+F.st[2].x)/2}" y="${Y-14}" class="sts" text-anchor="middle">DMX</text>`:`<polyline class="ln" points="${pts}"/>`;g+=`<polyline class="sig${k==='licht'?' w':''}" id="sig_${k}" points="${F.st[0].x},${Y}"/>`;
+ const pts=F.st.map(s=>s.x+','+Y).join(' ');g+=k==='elicht'?`<polyline class="ln dmx" points="${F.st.slice(0,3).map(s=>s.x+','+Y).join(' ')}"/><polyline class="ln" points="${F.st[2].x},${Y} ${F.st[3].x},${Y}"/><text x="${(F.st[0].x+F.st[1].x)/2}" y="${Y-14}" class="sts" text-anchor="middle">DMX</text><text x="${(F.st[2].x+F.st[3].x)/2}" y="${Y-14}" class="sts" text-anchor="middle">Strom</text>`:k==='licht'?`<polyline class="ln" points="${F.st[0].x},${Y} ${F.st[1].x},${Y}"/><polyline class="ln dmx" points="${F.st.slice(1).map(s=>s.x+','+Y).join(' ')}"/><text x="${(F.st[0].x+F.st[1].x)/2}" y="${Y-14}" class="sts" text-anchor="middle">USB</text><text x="${(F.st[1].x+F.st[2].x)/2}" y="${Y-14}" class="sts" text-anchor="middle">DMX</text>`:`<polyline class="ln" points="${pts}"/>`;g+=`<polyline class="sig${k!=='ton'?' w':''}" id="sig_${k}" points="${F.st[0].x},${Y}"/>`;
  const dk='#3a3942',hl='#55535e',ic={
   ton:[x=>`<rect x="${x-14}" y="${Y-10}" width="28" height="90" rx="10" fill="${dk}" stroke="${hl}" stroke-width="3" transform="rotate(-20 ${x} ${Y})"/><circle cx="${x}" cy="${Y-30}" r="34" fill="#6a6873" stroke="${hl}" stroke-width="3"/><path d="M${x-22} ${Y-40}h44M${x-24} ${Y-28}h48M${x-22} ${Y-16}h44" stroke="#2b2a31" stroke-width="3"/>`,
    x=>`<rect x="${x-70}" y="${Y-60}" width="140" height="110" rx="10" fill="${dk}" stroke="${hl}" stroke-width="3"/>${[...Array(16)].map((_,i)=>`<circle cx="${x-52+(i%4)*35}" cy="${Y-38+(i>>2)*24}" r="8" fill="#1b1a21"/>`).join('')}`,
@@ -374,6 +383,10 @@ function flugBild(k){const F=FLUEGE[k],Y=230,T=(x,y,t,c)=>`<text x="${x}" y="${y
    x=>`<rect x="${x-70}" y="${Y-40}" width="140" height="70" rx="6" fill="${dk}" stroke="${hl}" stroke-width="3"/>${[0,1,2,3].map(i=>`<circle cx="${x-45+i*30}" cy="${Y+4}" r="10" fill="#1b1a21"/>`).join('')}<circle cx="${x+54}" cy="${Y-26}" r="6" fill="#3ddc6f"/>`,
    x=>mh(x,Y,'L'),x=>mh(x,Y,'R'),
    x=>`<rect x="${x-24}" y="${Y-20}" width="48" height="40" rx="8" fill="#c4006a" stroke="#ff8ac4" stroke-width="3"/><text x="${x}" y="${Y+8}" class="sts" style="fill:#fff" text-anchor="middle">120 Ω</text>`]};
+ ic.elicht=[x=>`<rect x="${x-90}" y="${Y-46}" width="180" height="84" rx="8" fill="${dk}" stroke="${hl}" stroke-width="3"/>${[...Array(10)].map((_,i)=>`<rect x="${x-80+i*11}" y="${Y-36}" width="3" height="40" fill="#0c0b10"/><rect x="${x-83+i*11}" y="${Y-14+((i*13)%20)}" width="9" height="7" rx="1" fill="#d8d6de"/><circle cx="${x-78+i*11}" cy="${Y+14}" r="2.5" fill="#f7e43c"/>`).join('')}<rect x="${x+36}" y="${Y-36}" width="46" height="40" rx="3" fill="#1b1a21"/><circle cx="${x+76}" cy="${Y+24}" r="5" fill="#ff3b3b"/><rect x="${x-90}" y="${Y-50}" width="180" height="6" fill="#e5007d"/>`,
+  x=>`<rect x="${x-60}" y="${Y-50}" width="120" height="90" rx="6" fill="#c9c6cf" stroke="${hl}" stroke-width="3"/>${[0,1,2].map(i=>`<circle cx="${x-34+i*34}" cy="${Y-6}" r="12" fill="#1b1a21" stroke="${i===2?'#e5007d':'#55535e'}" stroke-width="${i===2?4:2}"/>`).join('')}<text x="${x+34}" y="${Y+28}" class="sts" style="fill:#2b2a31" text-anchor="middle">Dimmer</text>`,
+  x=>`<rect x="${x-55}" y="${Y-62}" width="110" height="110" rx="6" fill="${dk}" stroke="${hl}" stroke-width="3"/>${[0,1,2,3].map(i=>`<rect x="${x-45}" y="${Y-52+i*25}" width="90" height="18" rx="2" fill="#1b1a21"/><circle cx="${x+34}" cy="${Y-43+i*25}" r="4" fill="#3ddc6f"/>`).join('')}`,
+  x=>`<path d="M${x-30} ${Y-40}h60l-10 50h-40z" fill="${dk}" stroke="${hl}" stroke-width="3"/><circle cx="${x}" cy="${Y+14}" r="16" fill="#ffe2a0"/><path d="M${x-20} ${Y+28}L${x-60} ${Y+96}h120L${x+20} ${Y+28}z" fill="#ffd98a" opacity=".35"/>`];
  {const o=ic.ton;ic.ton=[0,1,2,3,2,1,5,6].map(j=>o[j])}
  function mh(x,y,n){return`<rect x="${x-60}" y="${y-110}" width="120" height="16" fill="#6a6873"/><rect x="${x-40}" y="${y-94}" width="80" height="34" rx="6" fill="${dk}" stroke="${hl}" stroke-width="3"/><path d="M${x-34} ${y-60}v40h68v-40" fill="none" stroke="${hl}" stroke-width="8"/><rect x="${x-24}" y="${y-36}" width="48" height="56" rx="12" fill="${dk}" stroke="${hl}" stroke-width="3"/><path d="M${x-18} ${y+20}L${x-60} ${y+140}H${x+60}L${x+18} ${y+20}z" fill="#ffd23d" opacity=".22" class="welle2"/><path d="M${x-18} ${y+20}L${x-60} ${y+140}H${x+60}L${x+18} ${y+20}z" fill="#fff4c2" class="strahl"/>`}
  F.st.forEach((s,i)=>{g+=`<g class="st" id="st_${k}_${i}">${ic[k][i](s.x)}${T(s.x,Y+(k==='licht'&&(i===3||i===4)?172:120),s.t,'stl')}${T(s.x,Y+(k==='licht'&&(i===3||i===4)?199:147),s.s,'sts')}</g>`});
@@ -387,7 +400,7 @@ function FLUG(k){const F=FLUEGE[k],box=document.getElementById('fb_'+k),tb=docum
   sig.setAttribute('points',F.st.slice(0,Math.max(1,i+1)).map(s=>s.x+','+Y).join(' '));sig.style.display=i<0?'none':'';
   F.st.forEach((s,j)=>document.getElementById(`st_${k}_${j}`).classList.toggle('on',j<=i&&i<n));
   if(k==='ton')[0,1,2].forEach(j=>{const w=document.getElementById('w_'+j);w.classList.toggle('an',i>=n-1);w.style.animationDelay=(j*.25)+'s'});
-  if(i<0){fliege([0,0,F.W,F.H]);tb.innerHTML=`<p class="sn">Überblick</p><h3>${k==='ton'?'Vom Mikro zur Box':'Vom Laptop zur Lampe'}</h3><p>${n} Stationen. Das Signal fließt von links nach rechts.</p><button type="button" class="btn" data-f="vor">Los: losfliegen ›</button>`;return}
+  if(i<0){fliege([0,0,F.W,F.H]);tb.innerHTML=`<p class="sn">Überblick</p><h3>${{ton:'Vom Mikro zur Box',licht:'Vom Laptop zur Lampe',elicht:'Vom Pult zur Lampe'}[k]}</h3><p>${n} Stationen. Das Signal fließt von links nach rechts.</p><button type="button" class="btn" data-f="vor">Los: losfliegen ›</button>`;return}
   if(i>=n){fliege([0,0,F.W,F.H]);tb.innerHTML=`<p class="sn">Angekommen</p><h3>${k==='ton'?'Jetzt ist es im Saal zu hören':'Das Licht geht an'}</h3><p>${F.ende}</p>`+(k==='licht'?`<button type="button" class="btn" data-f="spiel">Jetzt du: Lampen anschließen ›</button> `:'')+`<button type="button" class="btn g" data-f="neu">Nochmal fliegen</button>`;return}
   const s=F.st[i];fliege([s.x-260,Y-150,520,385]);
   tb.innerHTML=`<p class="sn">Station ${i+1} von ${n}</p><h3>${s.t}</h3><p>${s.info}</p><button type="button" class="btn g" data-f="zur"${i===0?' disabled':''}>‹</button> <button type="button" class="btn" data-f="vor">${i<n-1?'Nächste Station ›':'Ankommen ›'}</button>`}
@@ -463,8 +476,8 @@ const F=[
  ['Das USB-Kabel ist zu lang.',0,'Dann käme gar nichts an. Gleiches Verhalten spricht für dieselbe Adresse.']]}
 ];
 const N=K.length-1,SK='khgTechnikWillkommen';
-let st={k:0,ok:[],a:[],fertig:0,tour:0};
-try{const s=JSON.parse(localStorage.getItem(SK)||'null');if(s&&typeof s.k==='number')st=Object.assign(st,s)}catch(e){}
+let st={k:0,ok:[],a:[],fertig:0,tour:0,v:2};
+try{const s=JSON.parse(localStorage.getItem(SK)||'null');if(s&&typeof s.k==='number'){if(!s.v){/* seit Dez. 2026: Karte „Das Lichtpult kurz erklärt“ an Stelle 4, Sicherheit vor Ablauf */const M=[0,1,2,3,5,7,8,6,9,10],m=x=>M[x]!=null?M[x]:x;s.k=m(s.k);s.ok=(s.ok||[]).map(m);s.v=2}st=Object.assign(st,s)}}catch(e){}
 function save(){try{localStorage.setItem(SK,JSON.stringify(st))}catch(e){}}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const kar=document.getElementById('karte'),dots=document.getElementById('dots'),vor=document.getElementById('vor'),zur=document.getElementById('zur');
