@@ -21,7 +21,7 @@
     /* Lernbereich (wie in katalog.js) → Heft-Kapitel; Anzeige im Themenbaum für Jgst. 5–8 (Entscheidung Luca 12.12.2026, L-16) */
     lb: {
       5: { '1': ['I', 'II'], '2': ['III'], '3': ['IV'], '4.1': ['V'], '4.2': ['VI'] },
-      6: { '1.1': ['I'], '1.2': ['I'], '1.3': ['II'], '1.4': ['III'], '1.5': ['VI'], '2': ['IV', 'V'], '3': ['VII'] },
+      6: { '1.1': ['I'], '1.2': ['I'], '1.3': ['II'], '1.4': ['III'], '1.5': ['VI'], '2.1': ['IV'], '2.2': ['V'], '3': ['VII'] },
       7: { '1.1': ['I'], '1.2': ['II'], '2': ['III', 'IV'], '3': ['V'], '4': ['VI'], '5': ['VII'] },
       8: { '1': ['I'], '2': ['II'], '3': ['III'], '4': ['IV'], '5': ['V'], '6': ['VI'], '7': ['VII'] }
     },
@@ -40,7 +40,9 @@
       /* Themen-Ausbau: Potenzen (M7 LB 1.1/1.2, M8 LB 4) */
       q1: [7, 'I'], qu: [7, 'I'], q2: [7, 'II'], qf: [7, 'II'], qe: [7, 'II'], q3: [8, 'IV'],
       /* Themen-Ausbau: Proportionalität (M8 LB 2 direkt, LB 3 indirekt) */
-      r1: [8, 'II'], re: [8, 'II'], r2: [8, 'III'], rz: [8, 'III'], ru: [8, 'III']
+      r1: [8, 'II'], re: [8, 'II'], r2: [8, 'III'], rz: [8, 'III'], ru: [8, 'III'],
+      /* Themen-Ausbau: Flächeninhalt und Volumen (M6 LB 2.1/2.2) */
+      a1: [6, 'IV'], a2: [6, 'IV'], af: [6, 'IV'], ae: [6, 'IV'], au: [6, 'IV'], v1: [6, 'V'], v2: [6, 'V'], ve: [6, 'V'], vz: [6, 'V']
     }
   };
   /* Heft-Kapitel eines Lernbereichs: [[Kap., Titel, Seite], …] oder null */

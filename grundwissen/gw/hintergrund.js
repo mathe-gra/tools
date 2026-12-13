@@ -26,6 +26,8 @@
       '1.4': { a: '196954', ke: 'Rationale Zahlen multiplizieren und dividieren und dabei Grundvorstellungen nutzen (Anteil von, Verteilen, Aufteilen).' },
       '1.5': { a: '196957', ke: 'Terme mit allen Grundrechenarten strukturiert berechnen, Distributivgesetz nutzen, Sachprobleme lösen.' },
       '2': { a: '196961' },
+      '2.1': { a: '196950', ke: 'Ausgehend vom Rechteck die Flächenformeln für Parallelogramm, Dreieck und Trapez durch Zerlegen und Ergänzen begründen; die Formeln flexibel anwenden und dabei die passenden Strecken (Grundseite und zugehörige Höhe) erkennen; Flächen in Sachsituationen näherungsweise bestimmen; Oberflächen einfacher Körper planen und berechnen.' },
+      '2.2': { a: '196955', ke: 'Die Volumenformel des Quaders über das Auslegen mit Einheitswürfeln plausibel machen; Volumeneinheiten einschließlich Liter und Milliliter umrechnen und die Umrechnung begründen; die Quaderformel flexibel anwenden; Volumina von Alltagsgegenständen sinnvoll schätzen; Volumina durch Zerlegen und Ergänzen bestimmen.' },
       '3': { a: '196958', ke: 'Prozentaufgaben mit der Grundgleichung oder mit Schlussrechnung lösen; Prozent und Prozentpunkte unterscheiden.' }
     },
     7: {
@@ -70,6 +72,10 @@
     indPA: ['Aufgaben zur indirekten Proportionalität', S + '24368/aufgaben-zur-indirekten-proportionalitaet'], indD: ['Dreisatz bei indirekter Proportionalität', S + '215074/dreisatz-bei-indirekter-proportionalitaet'],
     rechP: ['Rechnen mit Proportionalitäten', S + '1837/rechnen-mit-proportionalitaeten'], vglP: ['Direkte und indirekte Proportionalität', S + '196516/direkte-und-indirekte-proportionalitaet'],
     gemP: ['Gemischte Aufgaben zu Proportionalität und Dreisatz', S + '24369/gemischte-aufgaben-zu-proportionalitaet-und-dreisatz'],
+    flF: ['Flächenformeln ebener Figuren', S + '36520/flaechenformeln-ebener-figuren'], flA: ['Aufgaben zu Flächen von Dreiecken und Vierecken', S + '55248/aufgaben-zu-flaechen-von-dreiecken-und-vierecken'],
+    trapA: ['Aufgaben zum Trapez', S + '24394/aufgaben-zum-trapez'], oberA: ['Aufgaben zu Oberfläche und Volumen von Würfel und Quader', S + '50462/aufgaben-zu-oberflaeche-und-volumen-von-wuerfel-und-quader'],
+    volE: ['Einführung in die Raummessung (Volumeneinheiten)', S + '19212/umwandeln-von-volumeneinheiten'], volEA: ['Aufgaben zum Umrechnen von Volumeneinheiten', S + '24386/aufgaben-zum-umrechnen-von-volumeneinheiten'],
+    quaV: ['Rauminhalt von Würfel und Quader (Kurs)', S + '131901/rauminhalt-von-wuerfel-und-quader'], quaA: ['Aufgaben zum Quader', S + '24430/aufgaben-zum-quader'],
     null: ['Nullstellen berechnen', S + '1531/nullstellen-berechnen'], nullA: ['Aufgaben zu Nullstellen und Achsenschnittpunkten', S + '26396/aufgaben-zu-linearen-funktionen-nullstellen-achsenschnittpunkten-ua']
   };
   GW.serloAlle = K;
@@ -86,6 +92,8 @@
     fz: [K.linf, K.linfA], fe: [K.linf, K.steig], fu: [K.gerg, K.gergA],
     e1: [K.laenge, K.masse, K.zeit, K.laengeA], e2: [K.drei, K.dreiA], ef: [K.einh, K.laenge, K.zeit], ee: [K.laenge, K.zeit, K.drei],
     q1: [K.pot, K.negE, K.negEA], qu: [K.negE, K.negEA], q2: [K.potG, K.potGA], qf: [K.potG, K.potGA], qe: [K.potG, K.pot], q3: [K.negE, K.negEA, K.potGA],
-    r1: [K.dirP, K.rechP, K.dirPA], re: [K.dirP, K.dirPG], r2: [K.indP, K.indD, K.indPA], rz: [K.vglP, K.rechP, K.gemP], ru: [K.indP, K.rechP]
+    r1: [K.dirP, K.rechP, K.dirPA], re: [K.dirP, K.dirPG], r2: [K.indP, K.indD, K.indPA], rz: [K.vglP, K.rechP, K.gemP], ru: [K.indP, K.rechP],
+    a1: [K.flF, K.flA], a2: [K.oberA, K.quaA], af: [K.flF, K.flA], ae: [K.flF, K.trapA], au: [K.flF, K.trapA],
+    v1: [K.volE, K.volEA], v2: [K.quaV, K.quaA], ve: [K.volE, K.quaV], vz: [K.volE, K.quaV]
   };
 })(typeof window !== 'undefined' ? window : globalThis);
