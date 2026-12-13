@@ -68,11 +68,56 @@ function overlay(ende){const ov=document.createElement('div');ov.className='ep-o
  document.body.appendChild(ov);const prev=document.activeElement,close=()=>{ov.remove();removeEventListener('keydown',esc);prev&&prev.focus&&prev.focus()},esc=e=>{if(e.key==='Escape')close()};
  ov.querySelector('.ep-x').onclick=close;ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('[data-t="fertig"]'))close()});addEventListener('keydown',esc);
  tour(ov.querySelector('.ep-box'),ov.querySelector('.ep-tb'),ende);ov.querySelector('.ep-x').focus()}
+/* Tasten erklären (Trainer Schritt 8): Was macht diese Taste am Element? [Titel, Text, Achtung?] – Stand Eos-Familie, bei euch nur Grundbedienung */
+const NIX='Brauchst du im normalen Betrieb bei uns nicht. Nur nach Absprache benutzen.';
+const ERK={aussen:['Fader Bühnenbeleuchtung außen','Reihe 1, Fader 1–4: Groß Links, Groß Rechts, Klein Links, Klein Rechts (Kanal 1–4). Hochschieben = heller. Funktioniert nur auf Fader-Seite 1, in LIVE, mit GM oben und ohne Black Out.'],
+ dimmer:['Fader „Dimmer“ (innen)','Reihe 2: Helligkeit eines LED-Paares (Außen Links, Mitte Links, Mitte Rechts, Außen Rechts). Ohne Dimmer bleibt die Lampe dunkel, egal welche Farbe eingestellt ist.'],
+ farbe:['Fader „Farbe“ (innen)','Reihe 2: Farbe des LED-Paares daneben. Schieben ändert den Farbton. Allein gibt er kein Licht – der Dimmer muss mit hoch.'],
+ frei:['Freier Fader','Bei uns nicht belegt. Er steuert einen Kanal, an dem keine Lampe hängt – hier passiert nichts.'],
+ gm:['Grandmaster (GM)','Oben rechts: begrenzt die Helligkeit von allem. Steht er unten, ist die Bühne dunkel, egal was die Fader machen. Normal: ganz oben.','Ist die Bühne komplett dunkel: zuerst GM und Black Out prüfen.'],
+ master:['Master-Fader','Die zwei Fader neben Load gehören zur Cue-Wiedergabe (gespeicherte Lichtstimmungen). Im normalen Betrieb mit den beschrifteten Fadern brauchst du sie nicht.'],
+ bump:['Bump-Taste','Unter jedem Fader. Solange du drückst, geht der Kanal kurz auf voll – praktisch, um eine Lampe zu testen. Loslassen = zurück.'],
+ pg:['Rädchen: Fader-Seite','Schaltet um, was die 60 Fader steuern: Seite 1 = Kanal 1–60, Seite 2 = 61–120 … Eure Etiketten stimmen nur auf Seite 1.','Schiebst du und nichts passiert: Fader-Seite am Monitor prüfen und zurück auf 1–60.'],
+ power:['Einschaltknopf','Blau. Einschalten: kurz drücken. Ausschalten: nochmal drücken und am Monitor „Shutdown“ bestätigen.','Nie einfach den Stecker ziehen – sonst können Einstellungen verloren gehen.'],
+ bo:['Black Out','Schaltet sofort alles dunkel, die rote LED leuchtet. Nochmal drücken: Licht kommt genau so zurück. Praktisch beim Szenenwechsel.','Ist die Bühne dunkel und die LED rot: Black Out ist an.'],
+ live:['Live','Was du machst, sieht man sofort auf der Bühne. Im normalen Betrieb immer LIVE.'],
+ blind:['Blind','Du bereitest nur vor, auf der Bühne ändert sich nichts. Steht am Monitor BLIND, kommt nichts an – dann Live drücken.'],
+ mon:['Monitor','Der Bildschirm neben dem Pult. Zeigt LIVE oder BLIND, BLACKOUT und die Fader-Seite. Bei Problemen schaust du zuerst hierher.'],
+ 'tk:Load':['Load','Lädt einen gespeicherten Cue in den Master-Fader. Für Theater mit vorbereiteten Stimmungen. '+NIX],
+ 'tk:Go':['Go','Startet den nächsten gespeicherten Cue (Lichtstimmung) – z. B. beim Theater. Im normalen Betrieb mit Fadern nicht nötig.'],
+ 'tk:Stop/Back':['Stop/Back','Hält einen laufenden Cue an, zweimal: zurück zum vorigen Cue.'],
+ 'tk:Patch':['Patch','Legt fest, welcher Kanal welche DMX-Adresse (Lampe) steuert.','Nicht verstellen – sonst stimmen die Fader nicht mehr mit den Lampen überein.'],
+ 'tk:Setup':['Setup','Grundeinstellungen des Pults.','Nicht verstellen – nur nach Absprache.'],
+ 'tk:Park':['Park','Hält Kanäle auf einem festen Wert fest. Geparkte Kanäle reagieren nicht mehr auf die Fader.','Reagiert eine Lampe gar nicht: Kann sie geparkt sein? Nachfragen.'],
+ 'tk:Browser':['Browser','Menü am Monitor: Show-Datei öffnen, speichern, Einstellungen.'],
+ 'tk:Record':['Record','Speichert die aktuelle Lichtstimmung als Cue, z. B. „Record 5 Enter“. '+NIX],
+ 'tk:Update':['Update','Überschreibt einen gespeicherten Cue mit den aktuellen Änderungen. '+NIX],
+ 'tk:Cue':['Cue','Wählt einen Cue über die Nummer, z. B. „Cue 3 Enter“.'],
+ 'tk:Thru':['Thru','Bereich von Kanälen: „1 Thru 4“ = Kanal 1, 2, 3 und 4.'],
+ 'tk:At':['At','Weist einen Wert zu: „21 At 50 Enter“ setzt Kanal 21 auf 50 %.'],
+ 'tk:Full':['Full','Setzt die gewählten Kanäle auf 100 %: „21 Full Enter“.'],
+ 'tk:Out':['Out','Setzt die gewählten Kanäle auf 0: „21 Out Enter“.'],
+ 'tk:Enter':['Enter','Schließt einen eingetippten Befehl ab – erst dann passiert etwas.'],
+ 'tk:Clear':['Clear','Löscht die letzte Eingabe in der Befehlszeile. Mehrmals drücken: Zeile leer.'],
+ 'tk:+':['Plus','Fügt Kanäle zur Auswahl hinzu: „1 + 3 Full Enter“.'],'tk:−':['Minus','Nimmt Kanäle aus der Auswahl: „1 Thru 4 − 2 Full Enter“.'],
+ 'tk:Sneak':['Sneak','Holt von Hand gesetzte Werte langsam zurück auf den gespeicherten Stand.'],
+ 'tk:Rem Dim':['Rem Dim','Alle anderen Kanäle gehen auf 0, nur die gewählten bleiben – zum Prüfen einzelner Lampen.'],
+ 'tk:Address':['Address','Spricht eine DMX-Adresse direkt an – zum Testen beim Einrichten. '+NIX],
+ 'tk:Undo':['Undo','Macht den letzten Befehl rückgängig.'],'tk:Delete':['Delete','Löscht Cues oder andere Inhalte.','Vorsicht – nur nach Absprache.'],
+ 'tk:Help':['Help','Help gedrückt halten und eine Taste drücken: Der Monitor erklärt die Taste.'],
+ 'tk:Escape':['Escape','Bricht ab und schließt Menüs am Monitor.'],
+ 'tk:Shift':['Shift','Zweitbelegung: Zusammen mit einer anderen Taste gedrückt ergibt sich eine andere Funktion.']};
+const GRP=[[['Macro','Learn','Effect','Group','Sub','Int Palette','Delay','Time','Part','Q Only','Block','Go To Cue','Copy To','Recall From','Label/ Note','About','Frame','/','.','Last','Next'],'Programmier-Taste','Für das Speichern und Bearbeiten von Cues, Gruppen und Effekten. '+NIX],
+ [['Format','Expand','Data','Swap','Flexi','Scroll Lock','Page ▲','Page ▼','◀ Page','Page ▶','Select'],'Anzeige-Taste','Ändert, was der Monitor zeigt, oder blättert darin. Auf der Bühne ändert sich nichts.'],
+ [['ML Control','S1','S2','S3','S4','S5','S6','More SK'],'Softkey / Moving Lights','Funktion hängt davon ab, was gerade am Monitor steht. Moving Lights steuert ihr nicht über das Element. '+NIX]];
+function erk(k){if(ERK[k])return ERK[k];if(k&&k.startsWith('tk:')){const v=k.slice(3);if(/^\d$/.test(v))return['Zifferntaste '+v,'Kanalnummern und Werte eintippen, z. B. „21 Full Enter“.'];const g=GRP.find(g=>g[0].includes(v));if(g)return[v+' – '+g[1],g[2]]}return null}
+function erkKey(t){if(t.closest('#mon,.ep-mon'))return'mon';const v=t.closest('.vf');if(v&&v.dataset.r){const r=v.dataset.r;return/^(gl|gr|kl|kr)$/.test(r)?'aussen':/^d\d$/.test(r)?'dimmer':/^f\d$/.test(r)?'farbe':r==='gm'?'gm':/^m[12]$/.test(r)?'master':'frei'}
+ const b=t.closest('[data-a]');if(!b||!b.closest('.elx'))return null;const a=b.dataset.a;return a==='tk'?'tk:'+b.dataset.v:a}
 /* Senkrechte Fader (Element): ziehen mit Maus/Finger relativ zur Startposition, Pfeiltasten. Safari: touchmove mit passive:false abfangen. */
 (function(){let d=null;
  const put=(el,v)=>{v=Math.max(0,Math.min(100,Math.round(v/5)*5));if(v===+el.getAttribute('aria-valuenow'))return;el.style.setProperty('--v',v);el.setAttribute('aria-valuenow',v);el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))};
  const grab=(el,y)=>{const r=el.getBoundingClientRect().height,c=el.clientHeight||1;return{el,y0:y,v0:+el.getAttribute('aria-valuenow'),h:Math.max(20,r*(c-24)/c),go:false}};
- const ok=el=>el&&el.dataset.r&&!el.closest('[inert]')&&!el.closest('.ep-view');
+ const ok=el=>el&&el.dataset.r&&!el.closest('[inert]')&&!el.closest('.ep-view')&&!el.closest('.erk-on');
  const mv=(y)=>put(d.el,d.v0+(d.y0-y)/d.h*100);
  document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;const el=e.target.closest('.vf');if(!ok(el))return;d=grab(el,e.clientY);d.go=true;try{el.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
  document.addEventListener('pointermove',e=>{if(d&&d.go&&e.pointerType!=='touch')mv(e.clientY)});
@@ -85,5 +130,13 @@ function overlay(ende){const ov=document.createElement('div');ov.className='ep-o
  document.addEventListener('keydown',e=>{const el=e.target.closest&&e.target.closest('.vf');if(!ok(el))return;const v=+el.getAttribute('aria-valuenow'),st={ArrowUp:5,ArrowRight:5,ArrowDown:-5,ArrowLeft:-5,PageUp:20,PageDown:-20}[e.key];
   if(e.key==='Home')put(el,0);else if(e.key==='End')put(el,100);else if(st!=null)put(el,v+st);else return;e.preventDefault()});
 })();
-window.EP={PATCH,MAX,PAGES,PAIRS,LAB,pult,fit,tour,overlay};
+/* Neu zeichnen nach Knopfdruck ohne Springen: Safari (iPad) hat keine Scroll-Verankerung und kann nach dem Ersetzen des getippten Knopfs nach oben springen.
+   halt(fn,root,skip): ruft fn auf, hält danach die Scrollposition fest und gibt einem per Tastatur fokussierten Knopf den Fokus zurück. skip = Aktionen, die bewusst woanders hinführen. */
+function halt(fn,root,skip){return e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-a]'),a=b&&b.dataset.a;
+ if(!b||!root.contains(b)||(skip||[]).includes(a))return fn(e);
+ const y=scrollY,x=scrollX,f=document.activeElement===b,sel=`[data-a="${a}"]`+(b.dataset.v!=null?`[data-v="${b.dataset.v}"]`:'');
+ fn(e);
+ if(f&&!b.isConnected){const n=root.querySelector(sel);if(n)try{n.focus({preventScroll:true})}catch(_){}}
+ const fix=()=>{if(Math.abs(scrollY-y)>2)scrollTo(x,y)};fix();requestAnimationFrame(fix);setTimeout(fix,80)}}
+window.EP={PATCH,MAX,PAGES,PAIRS,LAB,pult,fit,tour,overlay,halt,erk,erkKey};
 })();
