@@ -17,7 +17,8 @@
       { lb: '1.3', titel: 'Addition und Subtraktion rationaler Zahlen', typen: ['b2', 'bu'] },
       { lb: '1.4', titel: 'Multiplikation und Division rationaler Zahlen', typen: ['b3', 'be'] },
       { lb: '1.5', titel: 'Verbindung der Grundrechenarten', typen: ['b4', 'bf'] },
-      { lb: '2', titel: 'Flächeninhalt und Volumen', typen: [], plan: ['Flächeninhalt Dreieck, Parallelogramm, Trapez', 'Volumeneinheiten'] },
+      { lb: '2.1', titel: 'Flächeninhalt', typen: ['a1', 'a2', 'af', 'ae', 'au'] },
+      { lb: '2.2', titel: 'Volumen', typen: ['v1', 'v2', 've', 'vz'] },
       { lb: '3', titel: 'Prozentrechnung, Daten und Diagramme', typen: ['p1', 'p2', 'p3', 'p4', 'pe', 'pz', 'pu'] } ] },
     { jg: 7, lbs: [
       { lb: '1.1', titel: 'Terme aufstellen und interpretieren', typen: ['tz', 'q1', 'qu'] },
