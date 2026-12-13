@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-14.1
+**Technik-Team: Seite springt beim Fader-Ziehen nicht mehr nach oben (Meldung Luca, iPhone)**
+- M32-Kurs: Beim Loslassen eines Faders oder Reglers zeichnet der Kurs das Pult neu; Safari (iPhone/iPad) sprang dabei an den Seitenanfang. Der Sprung-Schutz, der bisher nur für Knöpfe galt, deckt jetzt auch Schieberegler ab – im M32-Kurs, Trainer und Planer.
+- Geprüft im Safari-Nachbau: vorher sprang die Seite bei 15 von 15 Reglern, jetzt bei keinem; Mathe-Tools mit Reglern springen nicht. Neuer Test `tests/sprung_regler.py`.
+
 ## 2026-12-13.22
 **Technik-Team: Kleine Nachtmusik länger – Hauptthema Takt 1–18 (Wunsch Luca)**
 - Statt 4 Takten (8 s) läuft jetzt das ganze Hauptthema bis zum Schluss in G-Dur (Takt 18, gut 30 s), danach beginnt die Schleife wieder bei der Eröffnung.
