@@ -59,7 +59,7 @@ body.nurref .kicker{display:none}body.nurref h1 span{background:var(--tape)!impo
 <meta name="apple-mobile-web-app-title" content="KHG Technik">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>.appnav{position:sticky;top:0;z-index:30;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px max(4vw,10px);background:#17161b;font:600 15px Barlow,system-ui,sans-serif}.appnav::-webkit-scrollbar{display:none}.appnav a{flex:none;color:#f1eff4;text-decoration:none;padding:8px 12px;border-radius:9px;min-height:28px;display:flex;align-items:center}.appnav a[aria-current=page]{background:#c4006a;color:#fff}.appnav a:focus-visible{outline:3px solid #ff4fa3;outline-offset:1px}@media(max-width:430px){.appnav{gap:0;padding:5px 6px;font-size:14.5px}.appnav a{padding:8px 9px}}.refnav{top:46px!important}.simL,.lgrid.has .lL{top:56px!important}@media print{.appnav{display:none}}</style>
-<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Technik-Trainer Licht &amp; Ton"><meta property="og:description" content="Übungsraum: Licht- und Tonpult üben – mit Sicherheitsregeln"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-13.9">
+<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Technik-Trainer Licht &amp; Ton"><meta property="og:description" content="Übungsraum: Licht- und Tonpult üben – mit Sicherheitsregeln"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-13.12">
 </head>
 <body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
 <nav class="appnav" aria-label="Bereiche"><a href="index.html" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb" aria-current="page">Trainer</a><a href="m32.html" class="ueb">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a><a href="anfrage.html" class="lkr">Anfragen</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
@@ -178,55 +178,13 @@ main.band{padding-top:6px}
 .story{padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--tape) 8%,var(--case));border:1px solid color-mix(in srgb,var(--tape) 35%,var(--line));margin:0 0 10px;max-width:75ch}
 .story b{display:block;font:700 15px "Barlow Condensed",sans-serif;color:var(--tape);margin-bottom:2px}
 .console{container-type:inline-size}@container (min-width:620px){.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}}
-@media(min-width:1200px){.simR .console{grid-column:1/-1}.simgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start}.simL{position:sticky;top:12px}.simR .dev{margin-top:0}.simL .pic svg{max-height:42vh;width:auto;margin:0 auto}}
+@media(min-width:1200px){.simgrid.epfit{grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr)!important}.simR .console{grid-column:1/-1}.simgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start}.simL{position:sticky;top:12px}.simR .dev{margin-top:0}.simL .pic svg{max-height:42vh;width:auto;margin:0 auto}}
 .chip.dmxc{background:#e5007d}.nd.dmxn{border-color:#e5007d;box-shadow:inset 0 -4px 0 #e5007d}.flow .ar.dmx{font-size:0;width:30px;height:7px;padding:0;border-radius:4px;background:#e5007d;box-shadow:0 0 0 1px rgba(0,0,0,.25)}.sk.dmxin{border-color:#e5007d;box-shadow:inset 6px 0 0 #e5007d}
 .el60 .scr.eos{height:auto;display:block;padding:8px 10px;font-size:16px}
-.eos .mh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.eos .mh b{color:#fff}.eos .mh span{color:#8fd3ff}.eos .mh .tog{min-height:36px;padding:2px 10px;font-size:14px;background:#22222a;color:#fff;border-color:#55535e}
+.eos .mh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.eos .mh b{color:#fff}.eos .mh span{color:#8fd3ff}.eos .mh .tog.mx{margin-left:auto}.eos .mh .tog{min-height:36px;padding:2px 10px;font-size:14px;background:#22222a;color:#fff;border-color:#55535e}
 .eos .mcs{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
 .eos .mc{min-width:40px;padding:1px 4px;border-radius:3px;background:#111722;color:#5d6b80;font:600 14px/1.2 "Barlow Condensed",sans-serif;display:flex;align-items:center;gap:3px}
 .eos .mc small{color:#6f8bb0;font-size:11px}.eos .mc.up{color:#ffe36b}.eos .mc i{width:9px;height:9px;border-radius:50%;display:inline-block}
-.elx{margin:10px 5px 6px;border:5px solid #35c94a;box-shadow:0 0 0 5px #e5007d;border-radius:4px;background:#ff5a36;padding:5px;display:grid;gap:5px;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"wing wing" "ctr rgt" "keys keys";color:#e8e6ee}
-.elwing{grid-area:wing;overflow-x:auto;display:grid;gap:5px;scrollbar-width:thin;overscroll-behavior-x:contain}
-.elrow{display:flex;gap:5px;width:max-content}
-.elblk{background:#4d4c52;display:grid;grid-template-columns:repeat(10,28px);grid-template-rows:auto 96px auto auto auto;column-gap:2px;padding:4px 6px 6px}
-.elrow.r3 .elblk{border-bottom:7px solid #e2ee3a}
-.eltape{grid-row:1;grid-column:1/8;margin:0 0 4px;justify-self:start;background:#e5007d;color:#fff;font:600 11px/1.3 Barlow,sans-serif;padding:1px 8px}.eltape.e{background:none;padding:1px 0}
-.vf{position:relative;width:28px;height:96px;grid-row:2;cursor:ns-resize;touch-action:none;-webkit-user-select:none;user-select:none;border-radius:3px}
-.vf::before{content:"";position:absolute;left:12px;width:4px;top:4px;bottom:4px;background:#0c0c0f;border-radius:2px}
-.vf::after{content:"";position:absolute;left:2px;right:2px;top:10px;bottom:10px;background:repeating-linear-gradient(#77767e 0 1px,transparent 1px 20%);-webkit-mask:linear-gradient(90deg,#000 0 6px,transparent 6px 22px,#000 22px);mask:linear-gradient(90deg,#000 0 6px,transparent 6px 22px,#000 22px);opacity:.7}
-.vf.hue::before{background:linear-gradient(0deg,#ffd27a 0 20%,#eef4ff 20% 40%,#ffa21f 40% 60%,#e23ad8 60% 80%,#2f6bff 80%)}
-.vf i{position:absolute;z-index:1;left:3px;width:22px;height:24px;top:calc((100 - var(--v)) * (100% - 24px) / 100);border-radius:3px;background:linear-gradient(#3a393f,#17161a 45%,#2b2a30 55%,#111);box-shadow:0 3px 4px rgba(0,0,0,.6);border:1px solid #000}
-.vf i::after{content:"";position:absolute;left:3px;right:3px;top:11px;height:2px;background:#cfcdd6}
-.vf.nf{opacity:.45;cursor:default}.vf:focus-visible{outline:3px solid #8fd3ff;outline-offset:1px}
-.fl{grid-row:3;margin-top:3px;background:#e5007d;color:#fff;font:600 10px/1.05 "Barlow Condensed",sans-serif;text-align:center;padding:1px 0;min-height:21px;box-sizing:border-box}.fl.e{background:none}
-.fp{grid-row:4;grid-column:span 2;background:#e5007d;color:#fff;font:600 10px/1.2 "Barlow Condensed",sans-serif;text-align:center;border-top:1px solid #ff7cc0}.fp.e{background:none;border:0}
-.bump{grid-row:5;margin-top:4px;height:22px;padding:0;border:1px solid #000;border-radius:2px;background:#19181c;display:grid;place-items:center}
-.bump i{width:7px;height:7px;border-radius:50%;background:#2d2c22}.bump i.y{background:#f7e43c;box-shadow:0 0 6px #f7e43c}.bump i.g{background:#3ee07a;box-shadow:0 0 6px #3ee07a}
-.elctr,.elrgt,.elkeys{background:#4d4c52;padding:8px}
-.elctr{grid-area:ctr;display:flex;flex-direction:column;align-items:center;gap:8px}
-.whl{display:flex;align-items:center;gap:4px}.wb{width:36px;height:40px;border-radius:8px;border:1px solid #000;background:#2b2a30;color:#fff;font-size:22px;line-height:1;padding:0}
-.knob{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#56555c,#141317 70%);border:1px solid #000;position:relative;transform:rotate(var(--a))}.knob::after{content:"";position:absolute;left:15px;top:2px;width:3px;height:10px;background:#ddd;border-radius:2px}
-.pgs{list-style:none;margin:0;padding:0;font:600 11px/1.25 "Barlow Condensed",sans-serif;color:#a9a6b3;text-align:center}.pgs li.on{color:#fff;background:#1f5a3a;border-radius:3px;padding:0 4px}
-.mst{display:flex;gap:10px}.vf.sm{height:84px}
-.tk{width:var(--kw,34px);height:32px;border:1px solid #000;border-radius:3px;background:linear-gradient(#2a292f,#18171b);color:#e8e6ee;font:600 9px/1 "Barlow Condensed",sans-serif;padding:1px;overflow:hidden;box-shadow:0 2px 0 #0b0b0d}
-.tk:active{transform:translateY(1px);box-shadow:none}.tk.lit{box-shadow:inset 0 0 0 2px #3ee07a;color:#b6ffd0}
-.tk.wide{width:64px;height:30px;font-size:11px}.tk.go{height:38px;font-size:13px}
-.elkeys{grid-area:keys;display:flex;flex-wrap:wrap;gap:8px;align-content:start}
-.kg{display:grid;grid-template-columns:repeat(7,var(--kw,34px));gap:3px;align-content:start}.kg.c2{grid-template-columns:repeat(2,var(--kw,34px))}.kg.c3{grid-template-columns:repeat(3,var(--kw,34px))}
-.kg.gr{outline:3px solid #35c94a;outline-offset:3px;margin:3px}
-.gaff{flex:1 1 90px;min-height:110px;border-radius:2px;background:repeating-linear-gradient(80deg,#8d8c90 0 3px,#99989c 3px 7px);display:grid;place-items:center}
-.gaff .ball{width:38px;height:62px;border-radius:12px;background:linear-gradient(#2b2a2f,#0e0e10);border:1px solid #000}
-.elkeys::after{content:"";flex-basis:100%;height:22px;background:repeating-linear-gradient(80deg,#8d8c90 0 3px,#99989c 3px 7px)}
-.elrgt{grid-area:rgt;display:flex;flex-direction:column;align-items:center;gap:10px}
-.pwr{width:44px;height:44px;border-radius:50%;border:3px solid #26314a;background:#16161a;color:#6d7aa0;font-size:18px;padding:0}.pwr.lit{border-color:#3a6cff;color:#9fc0ff;box-shadow:0 0 10px #3a6cff}
-.usb{font:600 9px "Barlow Condensed",sans-serif;color:#aaa;border:1px solid #222;background:#111;padding:3px 5px;border-radius:2px}
-.tk.bo{width:46px;height:42px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px}.tk.bo i{width:8px;height:8px;border-radius:50%;background:#4a1a1d}.tk.bo.lit i{background:#ff3b3b;box-shadow:0 0 8px #ff3b3b}.tk.bo.lit{box-shadow:none}
-.vf.gm{height:120px}.gml{font:700 12px "Barlow Condensed",sans-serif;color:#cfcdd6;margin-top:-6px}
-.elhint{display:none}
-@container (max-width:420px){.elx{--kw:31px}.kg.gr:first-child{grid-template-columns:repeat(5,var(--kw))}.elctr,.elrgt,.elkeys{padding:6px}.elkeys{gap:6px}}
-@container (max-width:600px){.elhint{display:block}}
-@container (min-width:520px){.elx{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"wing wing wing" "ctr keys rgt"}}
-@container (min-width:700px){.elx{--kw:38px}.tk{height:34px;font-size:10px}}
 .hard{padding:14px;border-radius:10px;background:color-mix(in srgb,var(--bad) 16%,var(--case));border:2px solid var(--bad);margin-top:12px}
 .led{display:inline-block;width:12px;height:12px;border-radius:50%;background:#444;vertical-align:-1px;margin-right:4px}
 .led.on{background:#3ee07a;box-shadow:0 0 8px #3ee07a}
@@ -294,6 +252,7 @@ label.t input{width:22px;height:22px;accent-color:var(--tape)}
   </div>
 </section>
 
+<script src="element.js"></script>
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -713,9 +672,8 @@ const hue=v=>HUE[Math.min(4,Math.floor(v/20))];
 const OUTK=['gl','gr','kl','kr','d1','d2','d3','d4','f1','f2','f3','f4'];
 const DIMK=OUTK.filter(k=>k[0]!=='f');
 const PAIRS=['Außen Links','Mitte Links','Mitte Rechts','Außen Rechts'];
-/* ETC Element 60 am KHG: 3 Reihen × 20 Fader, Seite 1 = Kanal 1–60 (Reihe 1: 1–20, Reihe 2: 21–40, Reihe 3: 41–60), 250 Kreise */
-const EL_PATCH={1:'gl',2:'gr',3:'kl',4:'kr',21:'d1',22:'f1',23:'d2',24:'f2',25:'d3',26:'f3',27:'d4',28:'f4'},EL_MAX=250,EL_PAGES=['1–60','61–120','121–180','181–240','241–250'];
-const EL_LAB=Array(60).fill('');['Groß<br>Links','Groß<br>Rechts','Klein<br>Links','Klein<br>Rechts'].forEach((l,i)=>EL_LAB[i]=l);for(let i=0;i<8;i++)EL_LAB[20+i]=i%2?'Farbe':'Dimmer';
+/* ETC Element 60: Zeichnung und Belegung in element.js */
+const EL_PATCH=EP.PATCH,EL_MAX=EP.MAX,EL_PAGES=EP.PAGES;
 const LICHT={
  goal:'Mach die Bühne hell: Groß Links und Groß Rechts an, alle vier LED-Paare innen in Blau. Der Bildschirm am Pult muss laufen.',
  init(on){const s={plug:{bild:true,elem:on,innen:on},sel:null,dmx:on?'D':null,key:on,el:on,live:on,bo:false,gm:on?100:0,pg:0,m1:0,m2:0,ask:false,out:{}};
@@ -742,6 +700,9 @@ const LICHT={
   ['page','Du schiebst die beschrifteten Fader hoch, aber auf der Bühne bleibt es dunkel.',s=>{s.pg=1;for(const k of OUTK){s[k]=0;s.out[k]=0}}]],
  act(s,a,v,phase){
   const off=phase==='off';
+  if(a==='monx'){s.monx=!s.monx;return}
+  if(a==='fit'){EP_FIT=!EP_FIT;try{localStorage.setItem('khg-trainer-ganzespult',EP_FIT?'1':'')}catch(_){}return}
+  if(a==='tour'){EP.overlay('<p>Jetzt bist du dran: Mach die Aufgabe am Pult darunter.</p><div class="row"><button type="button" class="btn" data-t="fertig">Zur Aufgabe</button></div>');return}
   if(a==='plug'||a==='cable'){s.sel=s.sel===v?null:v;return}
   if(a==='sock'){const occ=Object.keys(s.plug).find(k=>s.plug[k]&&k===v);
    if(s.sel&&s.sel!=='dmx'){if(v!==s.sel)return{msg:`Farbcodierung beachten: Der Stecker „${PN[s.sel]}“ gehört in die Buchse „${PN[s.sel]}“.`};s.plug[v]=true;s.sel=null;return}
@@ -763,16 +724,6 @@ const LICHT={
  panel(s){const tgtP=s.sel&&s.sel!=='dmx',tgtD=s.sel==='dmx',on=s.el;
   const sock=(k,lab)=>`<button class="sk${s.plug[k]?' full':''}${tgtP?' tgt':''}" data-a="sock" data-v="${k}"><b>${lab}</b>${s.plug[k]?'Stecker steckt':'leer'}</button>`;
   const loose=Object.keys(s.plug).filter(k=>!s.plug[k]);
-  const vf=(k,lab,v,cls='',tab=0)=>`<div class="vf${cls}"${k?` data-r="${k}"`:''} role="slider" tabindex="${tab}" aria-label="${lab}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${v}" style="--v:${v}"><i></i></div>`;
-  const tk=(t,a='tk',x='')=>`<button type="button" class="tk${x}" data-a="${a}" data-v="${t}">${t}</button>`;
-  const kg=(cls,keys)=>`<div class="kg ${cls}">${keys.map(t=>t==='Live'?tk('Live','live',on&&s.live?' lit':''):t==='Blind'?tk('Blind','blind',on&&!s.live?' lit':''):tk(t)).join('')}</div>`;
-  const blk=(r,b)=>{let h=r===0&&b===0?'<p class="eltape">Bühnenbeleuchtung außen</p>':r===1&&b===0?'<p class="eltape">Bühnenbeleuchtung innen</p>':'<p class="eltape e"></p>';
-   for(let j=0;j<10;j++){const i=b*10+j,ch=s.pg*60+r*20+i+1,k=ch>EL_MAX?'':(EL_PATCH[ch]||'c'+ch),lab=EL_LAB[r*20+i],v=k?(s[k]||0):0;
-    h+=vf(k,`Fader ${r*20+i+1}${lab?' „'+lab.replace('<br>',' ')+'“':''}, ${k?'Kanal '+ch:'kein Kanal'}`,v,(k&&k[0]==='f'?' hue':'')+(k?'':' nf'),lab?0:-1)}
-   for(let j=0;j<10;j++){const lab=EL_LAB[r*20+b*10+j];h+=`<span class="fl${lab?'':' e'}">${lab||''}</span>`}
-   if(r===1&&b===0)h+=PAIRS.map(p=>`<span class="fp">${p}</span>`).join('')+'<span class="fp e"></span>';
-   for(let j=0;j<10;j++){const i=b*10+j,led=!on?'':r<2?' y':r===2&&i<2?' g':'';h+=`<button type="button" class="bump" data-a="bump" aria-label="Bump-Taste Fader ${r*20+i+1}"><i class="${led}"></i></button>`}
-   return`<div class="elblk">${h}</div>`};
   return`<div class="dev">
   <div class="box"><h3>Stromverteiler</h3><div class="socks">${sock('bild','Bildschirm')}${sock('elem','Element')}${sock('innen','Bühne innen')}<button class="sk${tgtP?' tgt':''}" data-a="sock" data-v="frei"><b>ohne Beschriftung</b>leer</button></div>
    <div class="tray">${loose.length?loose.map(k=>`<button class="chip${s.sel===k?' sel':''}" data-a="plug" data-v="${k}">Stecker ${PN[k]}</button>`).join(''):'<em>Alle Stecker stecken. Bildschirm und Element bleiben immer stecken – beim Ausschalten nur „Bühne innen“ ziehen (auf die Buchse tippen).</em>'}</div></div>
@@ -782,24 +733,15 @@ const LICHT={
    <div class="row"><button class="tog${s.key?' on':''}" data-a="key">Schlüsselschalter „Dimmer“: ${s.key?'I':'0'}</button></div></div>
   <div class="box console el60"><h3>Lichtpult ETC Element 60</h3><p class="note" style="margin:0 0 6px">Kein eingebauter Bildschirm – der Monitor hängt am Stromverteiler und bleibt normalerweise eingesteckt.</p>
    <div id="mon">${this.mon(s)}</div>
-   <div class="elx">
-    <div class="elwing">${[0,1,2].map(r=>`<div class="elrow r${r+1}">${blk(r,0)}${blk(r,1)}</div>`).join('')}</div>
-    <div class="elctr"><div class="whl"><button type="button" class="wb" data-a="pg" data-v="-1" aria-label="Rädchen zurück: vorige Fader-Seite">‹</button><span class="knob" style="--a:${s.pg*40-80}deg" aria-hidden="true"></span><button type="button" class="wb" data-a="pg" data-v="1" aria-label="Rädchen weiter: nächste Fader-Seite">›</button></div>
-     <ol class="pgs" aria-label="Fader-Seite">${EL_PAGES.map((p,i)=>`<li${i===s.pg&&on?' class="on"':''}>${p}</li>`).join('')}</ol>
-     ${tk('Load','tk',' wide')}<div class="mst">${vf('m1','Master-Fader links',s.m1||0,' sm',-1)}${vf('m2','Master-Fader rechts',s.m2||0,' sm',-1)}</div>${tk('Stop/Back','tk',' wide')}${tk('Go','tk',' wide go')}</div>
-    <div class="elkeys">${kg('gr',['Live','Blind','Patch','Setup','Park','Browser','ML Control','S1','S2','S3','S4','S5','S6','More SK'])}${kg('gr c3',['Format','Expand','Data','Swap','Flexi','Scroll Lock'])}
-     ${kg('c2',['Macro','Learn','Delete','Help'])}${kg('c3',['About','Copy To','Recall From','Go To Cue','Block','Undo'])}${kg('c2',['Label/ Note','Last','Effect','Next'])}${kg('c3',['Escape','Page ▲','Select','◀ Page','Page ▼','Page ▶'])}
-     ${kg('c2',['Cue','Record','Part','Update','Int Palette','Sub','Delay','Group','Shift','Time'])}${kg('c3 nm',['+','Thru','−','7','8','9','4','5','6','1','2','3','Clear','0','.'])}${kg('c2',['/','Sneak','Rem Dim','Address','Out','Frame','Full','Q Only','At','Enter'])}<div class="gaff" aria-hidden="true"><span class="ball"></span></div></div>
-    <div class="elrgt"><button type="button" class="pwr${on?' lit':''}" data-a="power" aria-label="Einschaltknopf">⏻</button><span class="usb" aria-hidden="true">USB</span>
-     <button type="button" class="tk bo${s.bo?' lit':''}" data-a="bo" aria-pressed="${s.bo}"><i></i>Black Out</button>${vf('gm','Grandmaster GM',s.gm,' gm')}<span class="gml">GM</span></div>
-   </div>
-   <p class="note elhint">Fader 11–20: im Pult seitlich wischen.</p>
+   <div class="row elbar" style="margin:8px 0 0"><button type="button" class="tog" data-a="tour">🔍 Pult erkunden</button><button type="button" class="tog${EP_FIT?' on':''}" data-a="fit" aria-pressed="${EP_FIT}">${EP_FIT?'Normale Größe':'Ganzes Pult'}</button></div>
+   ${EP_FIT?`<div class="ep-fit"><div class="ep-wide">${EP.pult(s)}</div></div>`:EP.pult(s)}
+   ${EP_FIT?'<p class="note">Ganzes Pult: zum Bedienen am Handy besser „Normale Größe“.</p>':'<p class="note elhint">Fader 11–20: im Pult seitlich wischen – oder „Ganzes Pult“.</p>'}
    <p class="note">Farb-Fader vereinfacht: unten Warmweiß → Kaltweiß → Bernstein → Magenta → oben Blau. Das Rädchen in der Mitte schaltet die Fader-Seite um: Seite 1 = Kanal 1–60, Seite 2 = Kanal 61–120 …</p></div></div>`},
  mon(s){if(!s.plug.bild)return'<div class="scr off">Bildschirm ohne Strom</div>';if(!s.el)return'<div class="scr off">aus</div>';
   const a=s.pg*60+1,b=Math.min(EL_MAX,a+59),c=(ch,k)=>{const v=s[k]||0,f=k[0]==='f';return`<span class="mc${v>0?' up':''}"><small>${ch}</small>${f?`<i style="background:${hue(v)[1]}" title="${hue(v)[0]}"></i>`:''}${v}</span>`};
-  return`<div class="scr eos"><div class="mh"><b>${s.live?'LIVE':'BLIND'}</b><span>Fader-Seite ${s.pg+1}: Kanal ${a}–${b}</span>${s.bo?'<span class="bo">BLACKOUT</span>':''}</div>
+  return`<div class="scr eos"><div class="mh"><b>${s.live?'LIVE':'BLIND'}</b><span>Fader-Seite ${s.pg+1}: Kanal ${a}–${b}</span>${s.bo?'<span class="bo">BLACKOUT</span>':''}<button type="button" class="tog mx" data-a="monx" aria-expanded="${!!s.monx}">${s.monx?'Werte ▴':'Werte ▾'}</button></div>
   ${s.ask?'<div class="mh"><span>Herunterfahren?</span><button class="tog" data-a="shut">Shutdown</button><button class="tog" data-a="noshut">Abbrechen</button></div>':''}
-  <div class="mcs">${Object.entries(EL_PATCH).map(([ch,k])=>c(ch,k)).join('')}</div></div>`},
+  ${s.monx?`<div class="mcs">${Object.entries(EL_PATCH).map(([ch,k])=>c(ch,k)).join('')}</div>`:''}</div>`},
  pic(s){const l=this.lamps(s),a=x=>(x/100).toFixed(2);
   return`<svg viewBox="0 0 600 230" role="img" aria-label="Bühne: außen ${l.gl>0||l.gr>0?'hell':'dunkel'}, LEDs ${l.led.map(x=>x.v>0?x.h[0]:'dunkel').join(', ')}"><rect width="600" height="230" fill="#0b0b12"/><rect x="60" y="40" width="480" height="170" fill="#16141d"/><rect x="40" y="18" width="520" height="22" fill="#26232e"/>
   <polygon points="90,40 40,210 260,210" fill="#ffd98a" opacity="${a(l.gl*.55)}"/><polygon points="510,40 340,210 560,210" fill="#ffd98a" opacity="${a(l.gr*.55)}"/>
@@ -809,6 +751,7 @@ const LICHT={
  stat(s){const l=this.lamps(s);return`<span>Groß L/R: ${l.gl>0?'hell':'dunkel'} / ${l.gr>0?'hell':'dunkel'}</span><span>LEDs: ${l.led.map(x=>x.v>0?x.h[0]:'dunkel').join(' · ')}</span><span>Pult: ${s.el?'an':'aus'}</span>`}
 };
 const PN={bild:'Bildschirm',elem:'Element',innen:'Bühne innen'};
+let EP_FIT=false;try{EP_FIT=localStorage.getItem('khg-trainer-ganzespult')==='1'}catch(e){}
 const STORY={licht:{build:'Freitag, 17:45 Uhr. In einer Stunde beginnt die Generalprobe des Musicals. Die Halle ist leer, alles ist aus. Frau Berger von der Regie ruft durch die Tür: „Kannst du schon mal Licht machen? Innen blau, außen hell!“',
  off:'22:10 Uhr. Applaus, Vorhang, alle gehen nach Hause. Der Hausmeister wartet schon mit dem Schlüssel. Du schaltest alles in der richtigen Reihenfolge aus.',
  bo:'Die Pause ist vorbei, das Publikum sitzt. Ein Fünftklässler hat vorhin „nur mal kurz“ am Pult herumgedrückt. Seitdem ist alles dunkel.',
@@ -967,13 +910,13 @@ function simRun(si){
  const goalText=()=>phases[pi]==='build'?S.goal:phases[pi]==='off'?'Die Veranstaltung ist vorbei. Schalte alles in der richtigen Reihenfolge aus.':`Störung ${pi-1} von 3: ${fault[1]} Finde den Fehler und behebe ihn.`;
  const labels=['Aufbauen','Ausschalten','Fehler 1','Fehler 2','Fehler 3'];
  const storyText=()=>{const T=Q?QSTORY:STORY[si===7?'licht':'ton'],ph=phases[pi];return ph==='fault'?T[fault[0]]:T[ph]};
- function draw(){const ow=stage.querySelector('.elwing'),wl=ow?ow.scrollLeft:0;draw0();const nw=stage.querySelector('.elwing');if(nw&&wl)nw.scrollLeft=wl}
+ function draw(){const ow=stage.querySelector('.elwing'),wl=ow?ow.scrollLeft:0;draw0();const nw=stage.querySelector('.elwing');if(nw&&wl)nw.scrollLeft=wl;EP.fit(stage)}
  function draw0(){
   if(pi>=phases.length){stage.innerHTML=`<div class="head"><h2>${si+1} · ${esc(STEPS[si].t)}</h2></div><div class="done-box"><h3>Geschafft!</h3><p>Aufbauen, Ausschalten und drei Fehler – alles erledigt.</p><div class="row" style="justify-content:center">${si<STEPS.length-1?`<button class="btn" data-a="nextstep">Weiter zu Schritt ${si+2}</button>`:''}<button class="btn ghost" data-a="again">Nochmal üben</button></div></div>`;return}
   const ph=phases[pi];
   stage.innerHTML=`<div class="head"><h2>${si+1} · ${esc(STEPS[si].t)}</h2><div class="prog">${labels.map((l,i)=>`<i class="${i<pi?'on':''}" title="${l}"></i>`).join('')} <span>${labels[pi]}</span></div></div>
   <p class="intro">${esc(STEPS[si].intro)}</p>${si===7?`<div class="pultsw" role="group" aria-label="Lichtpult wählen"><span>Pult:</span><button type="button" class="tog${Q?'':' on'}" data-a="pult" data-v="el" aria-pressed="${!Q}">ETC Element</button><button type="button" class="tog${Q?' on':''}" data-a="pult" data-v="qlc" aria-pressed="${Q}">QLC+ am Laptop</button></div>`:''}<details class="dia"><summary>Schaubild</summary>${DIAG[si===7?'licht':'ton']()}${si===8?DIAG.weiche():''}</details>
-  <div class="simgrid"><div class="simL">${storyText()?`<div class="story"><b>Situation</b>${esc(storyText())}</div>`:''}<p class="goal">${esc(goalText())}</p>
+  <div class="simgrid${si===7&&!Q&&EP_FIT?' epfit':''}"><div class="simL">${storyText()?`<div class="story"><b>Situation</b>${esc(storyText())}</div>`:''}<p class="goal">${esc(goalText())}</p>
   <div class="pic" id="pic">${S.pic(st)}</div><div class="stat" id="stat">${S.stat(st)}</div>
   ${hard?`<div class="hard"><strong>Fehler:</strong> ${esc(hard)}<div class="row"><button class="btn" data-a="restart">Diese Runde neu starten</button></div></div>`:''}
   <div class="fb ${mc}" id="fb">${msg}</div>
@@ -1003,7 +946,7 @@ function simRun(si){
 /* Senkrechte Fader (Element): ziehen mit Maus/Finger relativ zur Startposition, Pfeiltasten. Safari: touchmove mit passive:false abfangen. */
 (function(){let d=null;
  const put=(el,v)=>{v=Math.max(0,Math.min(100,Math.round(v/5)*5));if(v===+el.getAttribute('aria-valuenow'))return;el.style.setProperty('--v',v);el.setAttribute('aria-valuenow',v);el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))};
- const grab=(el,y)=>({el,y0:y,v0:+el.getAttribute('aria-valuenow'),h:Math.max(20,el.clientHeight-24),go:false});
+ const grab=(el,y)=>{const r=el.getBoundingClientRect().height,c=el.clientHeight||1;return{el,y0:y,v0:+el.getAttribute('aria-valuenow'),h:Math.max(20,r*(c-24)/c),go:false}};
  const ok=el=>el&&el.dataset.r&&!el.closest('[inert]');
  const mv=(y)=>put(d.el,d.v0+(d.y0-y)/d.h*100);
  document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;const el=e.target.closest('.vf');if(!ok(el))return;d=grab(el,e.clientY);d.go=true;try{el.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
