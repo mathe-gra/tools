@@ -85,5 +85,13 @@ function overlay(ende){const ov=document.createElement('div');ov.className='ep-o
  document.addEventListener('keydown',e=>{const el=e.target.closest&&e.target.closest('.vf');if(!ok(el))return;const v=+el.getAttribute('aria-valuenow'),st={ArrowUp:5,ArrowRight:5,ArrowDown:-5,ArrowLeft:-5,PageUp:20,PageDown:-20}[e.key];
   if(e.key==='Home')put(el,0);else if(e.key==='End')put(el,100);else if(st!=null)put(el,v+st);else return;e.preventDefault()});
 })();
-window.EP={PATCH,MAX,PAGES,PAIRS,LAB,pult,fit,tour,overlay};
+/* Neu zeichnen nach Knopfdruck ohne Springen: Safari (iPad) hat keine Scroll-Verankerung und kann nach dem Ersetzen des getippten Knopfs nach oben springen.
+   halt(fn,root,skip): ruft fn auf, hält danach die Scrollposition fest und gibt einem per Tastatur fokussierten Knopf den Fokus zurück. skip = Aktionen, die bewusst woanders hinführen. */
+function halt(fn,root,skip){return e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-a]'),a=b&&b.dataset.a;
+ if(!b||!root.contains(b)||(skip||[]).includes(a))return fn(e);
+ const y=scrollY,x=scrollX,f=document.activeElement===b,sel=`[data-a="${a}"]`+(b.dataset.v!=null?`[data-v="${b.dataset.v}"]`:'');
+ fn(e);
+ if(f&&!b.isConnected){const n=root.querySelector(sel);if(n)try{n.focus({preventScroll:true})}catch(_){}}
+ const fix=()=>{if(Math.abs(scrollY-y)>2)scrollTo(x,y)};fix();requestAnimationFrame(fix);setTimeout(fix,80)}}
+window.EP={PATCH,MAX,PAGES,PAIRS,LAB,pult,fit,tour,overlay,halt};
 })();

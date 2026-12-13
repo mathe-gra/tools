@@ -131,7 +131,7 @@ button.kab.los span{border:2px dashed #ff4fa3;color:#ff8ac4;padding:6px 6px;line
 .regler label i{grid-column:1/3;font-style:normal;color:#a9a5b3;font-size:13px}.regler label i.warn{color:#ffc46b}
 .dmxstat{margin:10px 0 0;font-weight:600;padding:8px 10px;border-radius:9px;background:var(--case)}.dmxstat.warn{border-left:4px solid #e8a33d}.dmxstat.ok{border-left:4px solid var(--ok)}
 
-</style><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Willkommen im Technik-Team"><meta property="og:description" content="Neu im Technik-Team? In wenigen Minuten: wer wir sind, Orte, das Pult, Ablauf, Regeln und dein Lernweg"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-13.16">
+</style><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Willkommen im Technik-Team"><meta property="og:description" content="Neu im Technik-Team? In wenigen Minuten: wer wir sind, Orte, das Pult, Ablauf, Regeln und dein Lernweg"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-13.18">
 </head>
 <body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
 <nav class="appnav" aria-label="Bereiche"><a href="index.html" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb">Trainer</a><a href="m32.html" class="ueb">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a><a href="anfrage.html" class="lkr">Anfragen</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
@@ -245,14 +245,14 @@ function LUEB(){const P=document.getElementById('lu_pult'),tb=document.getElemen
  function pruef(){let g=false;while(i<A.length&&A[i][2]()){i++;g=true}if(g)hin='';text();buehne()}
  function zeich(){P.innerHTML=EP.pult(S);buehne()}
  P.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.r;if(!k)return;S[k]=+e.target.value;war[k]=1;buehne();pruef()});
- P.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ P.addEventListener('click',EP.halt(e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
   if(a==='bo'){S.bo=!S.bo;if(S.bo)war.bo=1;hin=''}
   else if(a==='pg'){S.pg=Math.max(0,Math.min(4,S.pg+ +b.dataset.v));hin=S.pg?'Achtung: Mit dem Rädchen hast du die Fader-Seite gewechselt – jetzt steuern die Fader andere Kanäle. Dreh zurück auf Seite 1 (1–60).':''}
   else if(a==='live'){S.live=true;hin=''}else if(a==='blind'){S.live=false;hin='BLIND: Du bereitest nur vor, auf der Bühne ändert sich nichts. Drück <b>Live</b>.'}
   else if(a==='power')hin='Das Pult ist schon an. Ausschalten nur über den Einschaltknopf und „Shutdown“.';
   else if(a==='bump')hin='Bump-Taste: Solange man sie gedrückt hält, geht der Kanal kurz auf voll.';
   else hin='Diese Taste brauchst du für die Übung nicht.';
-  zeich();pruef()});
+  zeich();pruef()},P));
  tb.addEventListener('click',e=>{if(e.target.closest('[data-l="neu"]')){Object.keys(S).forEach(k=>{if(!['el','live','bo','gm','pg','m1','m2'].includes(k))delete S[k]});Object.assign(S,{live:true,bo:false,gm:0,pg:0});Object.keys(war).forEach(k=>delete war[k]);i=0;hin='';zeich();text()}});
  zeich();text()}
 function PULT(){

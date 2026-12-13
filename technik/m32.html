@@ -50,7 +50,7 @@ h1 span{white-space:nowrap;display:inline-block;background:#0e8a9a!important;col
 <meta name="apple-mobile-web-app-title" content="KHG Technik">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>.appnav{position:sticky;top:0;z-index:30;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px max(4vw,10px);background:#17161b;font:600 15px Barlow,system-ui,sans-serif}.appnav::-webkit-scrollbar{display:none}.appnav a{flex:none;color:#f1eff4;text-decoration:none;padding:8px 12px;border-radius:9px;min-height:28px;display:flex;align-items:center}.appnav a[aria-current=page]{background:#c4006a;color:#fff}.appnav a:focus-visible{outline:3px solid #ff4fa3;outline-offset:1px}@media(max-width:430px){.appnav{gap:0;padding:5px 6px;font-size:14.5px}.appnav a{padding:8px 9px}}.refnav{top:46px!important}.simL,.lgrid.has .lL{top:56px!important}@media print{.appnav{display:none}}</style>
-<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="M32-Grundkurs"><meta property="og:description" content="Übungsraum: Grundkurs am Mischpult Midas M32 in kurzen Lektionen"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-13.16">
+<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="M32-Grundkurs"><meta property="og:description" content="Übungsraum: Grundkurs am Mischpult Midas M32 in kurzen Lektionen"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-13.18">
 </head>
 <body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
 <nav class="appnav" aria-label="Bereiche"><a href="index.html" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb">Trainer</a><a href="m32.html" class="ueb" aria-current="page">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a><a href="anfrage.html" class="lkr">Anfragen</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
@@ -201,6 +201,7 @@ input.vf{writing-mode:vertical-lr;direction:rtl;width:40px!important;height:100%
 .bsr{display:flex;gap:3px;margin:2px 0 2px}.bsr span{flex:1;text-align:center;font:700 10px Barlow,sans-serif;padding:2px 0;border-radius:3px;background:#34333b;color:#8f8b99}.bsr span.on{background:#cfd85a;color:#17161b}
 /* O-9 Pult erkunden */
 .erkl{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--case);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;min-height:40px}.erkl[aria-current]{background:#0e8a9a;border-color:#0e8a9a;color:#fff}
+.erkcard.orchp{border-left-color:#c4006a}.orchp .oub{margin:6px 0;padding-left:0;list-style:none}.orchp .oub li{margin:3px 0}.orchp .gut{color:var(--ok)}
 .erkbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:4px 0 8px}.erkbar .note{margin:0}
 .erkcard{margin:0 0 12px;padding:14px 16px;border-radius:12px;background:var(--well);border-left:6px solid #0e8a9a;max-width:72ch}
 .erkcard h3{font-size:24px;margin:0 0 4px}.erkcard p{margin:4px 0}.erkcard ol{margin:4px 0;padding-left:1.3em}.erkcard .ach{border-left:4px solid var(--bad);padding-left:8px}.erkcard .lx{display:block;width:fit-content;font:700 13px/1.3 Barlow,system-ui,sans-serif;letter-spacing:.02em;color:#fff;background:#a35f00;border-radius:5px;padding:3px 8px;margin:4px 0 2px}
@@ -254,8 +255,10 @@ const SCN=[null,'Elternabend','Musical HP','Schulkonzert'];
 function base(){const s={screen:'home',util:false,seenM:false,knob:{},scn:{sel:2,cur:2,ask:false,exp:false},rec:{st:'stop',file:false,stick:true},sel:6,layer:'A',right:'dca',bus1:false,sof:false,mg1:false,dca1:UNITY,busm:UNITY,main:UNITY,ch:[null],knack:0};
  for(let i=1;i<=16;i++){const[,t,b]=CH[i];s.ch.push({gain:-12-b,p48:t==='cond',lc:t!=='line'&&i!==12,mute:false,solo:false,f:UNITY,send:0,eq:{l:0,m:0,h:0},comp:false})}return s}
 const lvl=(s,i)=>{const c=s.ch[i],t=CH[i][1];if(t==='cond'&&!c.p48)return-99;return CH[i][2]+c.gain};
-const passes=(s,i)=>lvl(s,i)>-60&&!s.ch[i].mute&&!(s.mg1&&i<=4);
-const inSaal=(s,i)=>passes(s,i)&&s.ch[i].f>0&&(i>4||s.dca1>0)&&s.main>0;
+/* Hörbeispiel Orchester (Tonpult erkunden): Kanäle 1–8 = Orchester, Mute Group 1 und DCA 1 fassen dann 1–8 zusammen */
+let ORCH=false;const GN=()=>ORCH?8:4,GNAME=()=>ORCH?'Orchester':'Headsets';
+const passes=(s,i)=>lvl(s,i)>-60&&!s.ch[i].mute&&!(s.mg1&&i<=GN());
+const inSaal=(s,i)=>passes(s,i)&&s.ch[i].f>0&&(i>GN()||s.dca1>0)&&s.main>0;
 const inMon=(s,i)=>passes(s,i)&&s.ch[i].send>0&&s.busm>0;
 const pct=d=>Math.max(0,Math.min(100,(d+60)/60*100));
 const db=f=>f===0?'−∞':(f-UNITY)/2.5>0?'+'+((f-UNITY)/2.5).toFixed(0)+' dB':((f-UNITY)/2.5).toFixed(0)+' dB';
@@ -271,12 +274,12 @@ const led=(k,n,v)=>`<div class="led${v?' v':''}" data-led="${k}" data-n="${n}" a
 const eqsvg=e=>{const y=v=>30-v*1.8,pts=[[0,y(e.l*.9)],[25,y(e.l)],[60,y(e.m*.6)],[100,y(e.m)],[140,y(e.m*.6)],[175,y(e.h)],[200,y(e.h*.9)]];
  return`<svg viewBox="0 0 200 60" class="deq" role="img" aria-label="EQ: Low ${e.l}, Mid ${e.m}, High ${e.h} dB"><line x1="0" y1="30" x2="200" y2="30" class="z"/><path d="M${pts.map(p=>p.join(',')).join(' L')}"/><text x="4" y="56">LOW</text><text x="88" y="56">MID</text><text x="170" y="56">HIGH</text></svg>`};
 const pegelText=L=>`${L<-90?'kein Signal':L>=0?'ROT – übersteuert!':L>-3?'gelb – sehr laut':L<-24?'zu leise':'Pegel gut'} (${L<-90?'—':L+' dB'})`;
-const postDb=(s,i)=>{const fd=f=>f<=0?-99:(f-UNITY)/2.5;return lvl(s,i)+fd(s.ch[i].f)+(i<=4?fd(s.dca1):0)+fd(s.main)};
+const postDb=(s,i)=>{const fd=f=>f<=0?-99:(f-UNITY)/2.5;return lvl(s,i)+fd(s.ch[i].f)+(i<=GN()?fd(s.dca1):0)+fd(s.main)};
 
 /* ---------- Bildschirm-Seiten (O-7) ---------- */
 function page(s){
  if(s.screen==='meters')return`<div class="ptl">METERS<i>channel</i></div><div class="mgr">${Array.from({length:16},(_,k)=>`<div>${led('k'+(k+1),6,1)}<span>${k+1}</span></div>`).join('')}</div><div class="sm">Alle Eingänge auf einen Blick – egal welche Ebene auf den Fadern liegt.</div>`;
- if(s.screen==='mgrp')return`<div class="ptl">MUTE GRP</div><div class="sli">${[1,2,3,4,5,6].map(g=>`<div${g===1&&s.mg1?' class="cur"':''}><b>${g}</b> ${g===1?'Headsets 1–4':'nicht belegt'}<small>${g===1?(s.mg1?'STUMM':'aus'):''}</small></div>`).join('')}</div><div class="sm">Die Tasten 1–6 liegen unten rechts am Pult.</div>`;
+ if(s.screen==='mgrp')return`<div class="ptl">MUTE GRP</div><div class="sli">${[1,2,3,4,5,6].map(g=>`<div${g===1&&s.mg1?' class="cur"':''}><b>${g}</b> ${g===1?GNAME()+' 1–'+GN():'nicht belegt'}<small>${g===1?(s.mg1?'STUMM':'aus'):''}</small></div>`).join('')}</div><div class="sm">Die Tasten 1–6 liegen unten rechts am Pult.</div>`;
  if(s.screen==='scenes')return`<div class="ptl">SCENES</div><div class="sli">${[1,2,3].map(n=>`<div class="${n===s.scn.cur?'cur ':''}${n===s.scn.sel?'pk':''}"><b>0${n}</b> ${SCN[n]}<small>${n===s.scn.cur?'aktiv':''}</small></div>`).join('')}</div>
   ${s.scn.ask?`<div class="sask">Szene 0${s.scn.sel} „${SCN[s.scn.sel]}“ laden? Alle Einstellungen werden überschrieben.<div class="row"><button class="k" data-a="ldok">Laden</button><button class="k" data-a="ldno">Abbrechen</button></div></div>`:''}
   ${s.util?`<div class="sut">UTILITY · Scenes<div class="row"><button class="k" data-a="exp">Export auf USB</button><button class="k" data-a="imp">Import</button></div>${s.scn.exp?'<div style="margin-top:4px">✓ Szenen auf dem Stick gesichert</div>':''}</div>`:''}
@@ -318,9 +321,9 @@ function con(s,t){const sel=s.sel,c=s.ch[sel],L=lvl(s,sel),off=s.layer==='A'?0:8
  <div class="layL pane"><div class="lbl">Ebenen</div><button class="k lyr${s.layer==='A'?' on':''}" data-a="layer" data-v="A" aria-pressed="${s.layer==='A'}">INPUTS 1–8</button><button class="k lyr${s.layer==='B'?' on':''}" data-a="layer" data-v="B" aria-pressed="${s.layer==='B'}">INPUTS 9–16</button><div class="lbl" style="margin-top:6px;line-height:1.25">Echtes M32: 16 Fader je Ebene – Tasten <b>Inputs 1–16 · 17–32 · Aux In/USB · Bus Master</b></div></div>
  <div class="ins">${showSend?'<div class="sofbar">SENDS ON FADER aktiv: Die Kanalfader regeln gerade Monitor 1, nicht den Saal!</div>':''}<div class="strips">${Array.from({length:8},(_,k)=>strip(k+1+off)).join('')}</div></div>
  <div class="rt pane"><div class="lbl">Ebene rechts</div><div class="lay"><button class="k${s.right==='dca'?' on':''}" data-a="right" data-v="dca">Group DCA</button><button class="k${s.right==='bus'?' on':''}" data-a="right" data-v="bus">Bus 1–8</button></div>
-  ${s.right==='dca'?`<div class="lcd" style="margin-top:8px">DCA 1<br>Headsets</div>${fz(`<input class="vf" id="dca" type="range" min="0" max="100" step="5" value="${s.dca1}" data-r="dca" aria-label="DCA 1">`)}<div class="v" id="dcao">${db(s.dca1)}</div>`:
+  ${s.right==='dca'?`<div class="lcd" style="margin-top:8px">DCA 1<br>${GNAME()}</div>${fz(`<input class="vf" id="dca" type="range" min="0" max="100" step="5" value="${s.dca1}" data-r="dca" aria-label="DCA 1">`)}<div class="v" id="dcao">${db(s.dca1)}</div>`:
   `<div class="lcd" style="margin-top:8px">Bus 1<br>Monitor 1</div><button class="k${s.bus1?' sel':''}" data-a="bus1" style="margin:6px 0">Sel</button>${fz(`<input class="vf" id="busm" type="range" min="0" max="100" step="5" value="${s.busm}" data-r="busm" aria-label="Bus 1 Master">`)}<div class="v" id="busmo">${db(s.busm)}</div>`}</div>
- <div class="mn pane"><div class="lcd">Main<br>LR</div>${fz(`<input class="vf" id="main" type="range" min="0" max="100" step="5" value="${s.main}" data-r="main" aria-label="Main LR">`)}<div class="v" id="maino">${db(s.main)}</div><div class="mgb"><div class="lbl">MUTE GROUPS</div><button class="k red${s.mg1?' on':''}" data-a="mg1" aria-pressed="${s.mg1}" aria-label="Mute Group 1 (Headsets 1–4)">1</button><div class="lbl">Headsets</div></div></div>
+ <div class="mn pane"><div class="lcd">Main<br>LR</div>${fz(`<input class="vf" id="main" type="range" min="0" max="100" step="5" value="${s.main}" data-r="main" aria-label="Main LR">`)}<div class="v" id="maino">${db(s.main)}</div><div class="mgb"><div class="lbl">MUTE GROUPS</div><button class="k red${s.mg1?' on':''}" data-a="mg1" aria-pressed="${s.mg1}" aria-label="Mute Group 1 (${GNAME()} 1–${GN()})">1</button><div class="lbl">${GNAME()}</div></div></div>
  <div class="outs"><div class="pane"><h4>Saal (Main)</h4><div class="mtr big"><i style="width:${saal.length?75:0}%"></i></div><div class="who">${saal.length?'hörbar: '+saal.map(esc).join(', '):'still'}</div></div>
   <div class="pane"><h4>Kopfhörer (Solo)</h4>${(()=>{const so=[];for(let i=1;i<=16;i++)if(s.ch[i].solo&&lvl(s,i)>-60)so.push(CH[i][0]);const any=s.ch.some(c=>c&&c.solo);return `<div class="mtr big"><i style="width:${any?(so.length?70:0):(saal.length?60:0)}%"></i></div><div class="who">${any?(so.length?'nur: '+so.map(esc).join(', '):'still (Solo-Kanal ohne Signal)'):(saal.length?'Saal-Mix (kein Solo aktiv)':'still')}</div>`})()}</div>
   <div class="pane"><h4>Monitor 1 (Bühne)</h4><div class="mtr big"><i style="width:${mon.length?65:0}%"></i></div><div class="who">${mon.length?'hörbar: '+mon.map(esc).join(', '):'still'}</div></div>
@@ -466,7 +469,7 @@ strip.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)re
 
 /* ---------- Lektion ausführen ---------- */
 let RUN=0;
-function run(){if(location.hash==='#erkunden')history.replaceState(null,'',location.pathname+location.search);{const el=document.getElementById('erkLink');el&&el.removeAttribute('aria-current')}drawStrip();const my=++RUN,les=L[cur],li=cur;
+function run(){ORC.aus();if(location.hash==='#erkunden')history.replaceState(null,'',location.pathname+location.search);{const el=document.getElementById('erkLink');el&&el.removeAttribute('aria-current')}drawStrip();const my=++RUN,les=L[cur],li=cur;
  const tasks=les.faults?shuffle(FAULTS).slice(0,3).map(f=>({kind:'con',fault:f,story:f.story,q:`Störung: ${f.q} Finde den Fehler.`,init:f.f,goal:s=>inSaal(s,f.t)&&good(s)(f.t)&&!s.sof,hints:s=>faultHints(s,f.t),info:'Gefunden – dem Signal gefolgt, Stelle für Stelle.'})).concat((les.tasks||[]).map(t=>({...t,opts:shuffle(t.opts.map(({st,...o})=>o))}))):les.tasks.map(t=>t.kind==='mc'?{...t,opts:shuffle(t.opts.map(({st,...o})=>o))}:t);
  let ti=0,st=null,solved=false,fb='',fbc='',hint=0,tries=0;
  window.__m={get task(){return tasks[ti]},get st(){return st},get ti(){return ti},tasks,restart:()=>start()};
@@ -510,7 +513,7 @@ function erkKey(t,st){const b=t.closest('button');
  if(w.matches('.clip'))return'clip';if(w.matches('.pm'))return'ledin';if(w.matches('.smt'))return'ledch';if(w.matches('.smm'))return'mainmeter';if(w.matches('.bsr'))return'bs';if(w.matches('.rbox'))return'usb';
  if(w.matches('.lcd'))return w.closest('.st')?'scribble':w.closest('.rt')?(st.right==='bus'?'busm':'dcaf'):w.closest('.mn')?'main':'display';
  if(w.matches('.scr'))return'display';if(w.matches('.outs .pane'))return'outs';if(w.matches('.layL'))return'layer';if(w.matches('.lay'))return'rdca';return null}
-function erkunden(){const my=++RUN;drawStrip();const el=document.getElementById('erkLink');el&&el.setAttribute('aria-current','page');
+function erkunden(){const my=++RUN;ORC.aus();drawStrip();const el=document.getElementById('erkLink');el&&el.setAttribute('aria-current','page');
  let st=base(),on=true,key=null,fb='',fbc='';const E=window.M32ERK||{},MORE=['routing','setup','library','effects','undo','talk','phones'];
  window.__m={get st(){return st},get key(){return key},get on(){return on}};
  function card(){if(!key)return`<div class="erkcard" data-erkl id="erkc"><h3>So geht’s</h3><p>${on?'Tippe auf eine Taste, einen Regler oder eine Anzeige am Pult. Hier steht dann, was sie macht und wie du vorgehst.':'Erklären ist aus: Das Pult reagiert wie im Kurs. Probier frei aus.'}</p></div>`;
@@ -519,11 +522,11 @@ function erkunden(){const my=++RUN;drawStrip();const el=document.getElementById(
  const lu=()=>{const c=st.ch[st.sel];const l=document.getElementById('sell');if(l)l.textContent=pegelText(lvl(st,st.sel));const g=document.getElementById('dgain');if(g)g.textContent=c.gain+' dB';const q=document.getElementById('deqw');if(q)q.innerHTML=eqsvg(c.eq)};
  function clearHl(){document.querySelectorAll('.erk-hl').forEach(x=>x.classList.remove('erk-hl'))}
  function draw(){stage.innerHTML=`<div class="head"><h2>Tonpult erkunden <small style="font-size:.6em;opacity:.75">Midas M32</small></h2><div class="prog"><span>Freies Üben – nichts wird bewertet</span></div></div>
-  <div class="erkbar"><label class="t"><input type="checkbox" id="erkOn"${on?' checked':''}> ⓘ Tasten erklären</label><button type="button" class="btn ghost" data-x="reset">Pult zurücksetzen</button><a class="erkl" style="margin:0" href="spickzettel.html">🖨 Spickzettel</a></div>
-  <div class="lgrid has"><div class="lL">${card()}<div class="fb ${fbc}">${fb}</div><div class="erkmore"><p class="note">Weitere Tasten am echten Pult (im Kurs nicht nachgebaut):</p><div class="row" style="margin-top:6px">${MORE.map(k=>`<button type="button" class="k erkm" data-m="${k}">${esc((E[k]||{}).t||k)}</button>`).join('')}</div></div></div>
+  <div class="erkbar"><label class="t"><input type="checkbox" id="erkOn"${on?' checked':''}> ⓘ Tasten erklären</label><button type="button" class="btn ghost" data-x="reset">Pult zurücksetzen</button><a class="erkl" style="margin:0" href="spickzettel.html">🖨 Spickzettel</a><button type="button" class="btn${ORCH?'':' ghost'}" data-x="orch" aria-pressed="${ORCH}">🎻 Hörbeispiel Orchester</button></div>
+  <div class="lgrid has"><div class="lL">${ORCH?ORC.panel(st):''}${card()}<div class="fb ${fbc}">${fb}</div><div class="erkmore"><p class="note">Weitere Tasten am echten Pult (im Kurs nicht nachgebaut):</p><div class="row" style="margin-top:6px">${MORE.map(k=>`<button type="button" class="k erkm" data-m="${k}">${esc((E[k]||{}).t||k)}</button>`).join('')}</div></div></div>
   <div id="con" class="lR${on?' erk-on':''}">${con(st,null)}</div></div>`}
  stage.onclick=e=>{if(my!==RUN)return;const x=e.target.closest('[data-x]');
-  if(x){const k=x.dataset.x;if(k==='close'){key=null;document.getElementById('erkc').outerHTML=card();clearHl()}
+  if(x){const k=x.dataset.x;if(k==='orch'){ORC.schalte(!ORCH);key=null;if(ORCH)on=false;draw();return}if(k==='gong'){ORC.gong(st);draw();return}if(k==='ostop'){ORC.schalte(false);draw();return}if(k==='close'){key=null;document.getElementById('erkc').outerHTML=card();clearHl()}
    else if(k==='reset'){st=base();fb='';fbc='';key=null;draw()}
    else if(k==='goto'){cur=+x.dataset.l2;history.replaceState(null,'',location.pathname+location.search);run();stage.scrollIntoView({block:'start'})}return}
   const m=e.target.closest('.erkm');
@@ -534,7 +537,7 @@ function erkunden(){const my=++RUN;drawStrip();const el=document.getElementById(
  stage.onchange=e=>{if(my!==RUN)return;if(e.target.id==='erkOn'){on=e.target.checked;key=null;fb='';fbc='';draw();return}
   if(!on&&e.target.dataset&&e.target.dataset.r){const keep=e.target.id;draw();const n=keep&&document.getElementById(keep);n&&n.focus({preventScroll:true})}};
  stage.oninput=e=>{if(my!==RUN||on)return;const r=e.target;if(r.dataset&&r.dataset.r)INP(st,r,lu)};
- METER.get=()=>my===RUN?{s:st,t:null,solved:false}:null;
+ METER.get=()=>my===RUN?{s:st,t:null,solved:false}:null;ORC.quelle(()=>my===RUN?st:null,()=>{if(my===RUN&&ORCH){const p=document.getElementById('orchp');if(p)p.outerHTML=ORC.panel(st)}});
  draw()}
 
 
@@ -627,6 +630,75 @@ const HO=(function(){let A=null,lastKnack=0,lastT=null,lastS=null;
   document.querySelectorAll('[data-ton]').forEach(x=>{x.setAttribute('aria-pressed',TON.on);x.textContent=TON.on?'🔊 Pfeifton an':'🔇 Pfeifton aus'})});
 })();
 
+/* ---------- Hörbeispiel Orchester + Einspieler (Wunsch Luca 13.12.2026) ----------
+   „Ode an die Freude“ (Beethoven, gemeinfrei) als kleines Orchester, komplett hier im Browser erzeugt (keine Aufnahmen Dritter).
+   Kanäle 1–8: Violine 1, Violine 2, Cello, Flöte, Klarinette, Trompete, Pauke, Becken – jede Stimme läuft über ihren Kanal (Gain, Mute, Fader, DCA 1, Main).
+   Laptop 15/16 = Zuspieler: Gong. Einspieler-Übung: Orchester mit Mute Group 1 stumm, Gong abspielen, Mute Group wieder aus. */
+const ORC=(function(){const NAM=['Violine 1','Violine 2','Cello','Flöte','Klarinette','Trompete','Pauke','Becken'],ALT=[];let A=null,get=null,neu=null,iv=0,gongEnde=0,ueb={mg:false,gong:false,zur:false},lastMg=false;
+ const da=x=>Math.pow(10,x/20);
+ function namen(an){for(let i=1;i<=8;i++){if(ALT[i]==null)ALT[i]=CH[i][0];CH[i][0]=an?NAM[i-1]:ALT[i]}}
+ /* Noten: C-Dur, Viertel = 0,52 s, 8 Takte */
+ const Q=.52,BAR=4*Q,LEN=8*BAR,ST=['C','D','E','F','G','A','B'],FR=(n,o)=>440*Math.pow(2,({C:-9,D:-7,E:-5,F:-4,G:-2,A:0,B:2}[n]+12*(o-4))/12);
+ function melodie(){const T='E E F G G F E D C C D E E. D D: E E F G G F E D C C D E D. C C:'.split(' ');let t=0;return T.map(n=>{const d=n.endsWith(':')?2:n.endsWith('.')?1.5:1,e=[n[0],t,d];t+=d;return e})}
+ const AKK=['C','G','C','G','C','G','C','GC'];
+ function stimmen(){const M=melodie(),P={};
+  P[1]=M.map(([n,t,d])=>[FR(n,4),t,d]);
+  P[2]=M.map(([n,t,d])=>{let i=ST.indexOf(n)-2,o=4;if(i<0){i+=7;o=3}return[FR(ST[i],o),t,d]});
+  P[3]=[];P[5]=[];P[6]=[];P[7]=[];P[8]=[];
+  AKK.forEach((a,b)=>{const t=b*4,h=(c,x,d)=>[c==='C'?x[0]:x[1],d];
+   const teil=a.length>1?[[a[0],0,2],[a[1],2,2]]:[[a,0,2],[a,2,2]];
+   teil.forEach(([c,o,d])=>{P[3].push([c==='C'?FR('C',3):FR('G',2),t+o,d*.95]);P[5].push([c==='C'?FR('G',3):FR('B',3),t+o,d]);P[6].push([c==='C'&&a.length>1?FR('C',5):FR('G',4),t+o,.6]);P[7].push([c==='C'?FR('C',3):FR('G',2),t+o,o?.5:1])});
+   P[8].push([0,t,b===0||b===4?1:.22])});
+  P[4]=M.map(([n,t,d])=>[FR(n,5),t,d]);return P}
+ /* Klangfarben: Obertöne je Instrument (Wellentabelle), Einschwingen, Vibrato */
+ const G=(x,c,w)=>Math.exp(-((x-c)/w)*((x-c)/w));
+ const KL={1:{h:(f,k)=>(.35+G(f*k,290,90)+.8*G(f*k,470,150)+.55*G(f*k,1100,380)+.9*G(f*k,2700,900))/k,a:.09,r:.15,v:.0065,n:24},
+  2:{h:(f,k)=>(.35+G(f*k,290,90)+.8*G(f*k,470,150)+.55*G(f*k,1100,380)+.7*G(f*k,2700,900))/k,a:.1,r:.15,v:.006,n:24},
+  3:{h:(f,k)=>(.4+G(f*k,180,80)+.7*G(f*k,420,160)+.4*G(f*k,1300,500))/k,a:.12,r:.2,v:.005,n:20},
+  4:{h:(f,k)=>[1,.3,.12,.06,.03][k-1]||0,a:.07,r:.12,v:.004,n:5,b:.035},
+  5:{h:(f,k)=>k%2?1/k:.04/k,a:.05,r:.12,v:.0015,n:11},
+  6:{h:(f,k)=>Math.pow(k,-.75)*(1+.6*G(f*k,1300,700)),a:.035,r:.1,v:.002,n:14}};
+ function ton(d,sr,K,f,t0,du,lv){const W=2048,tab=new Float32Array(W+1);for(let k=1;k<=K.n&&f*k<sr/2.2;k++){const a=K.h(f,k);for(let j=0;j<=W;j++)tab[j]+=a*Math.sin(2*Math.PI*k*j/W)}
+  let pk=0;for(let j=0;j<=W;j++)pk=Math.max(pk,Math.abs(tab[j]));const N=d.length,a0=Math.floor(t0*sr),n=Math.floor((du+K.r)*sr);let ph=0;
+  for(let i=0;i<n;i++){const t=i/sr,ve=Math.min(1,Math.max(0,(t-.15)/.25)),vib=1+K.v*ve*Math.sin(2*Math.PI*5.2*t);ph+=f*vib/sr;ph-=Math.floor(ph);
+   const e=(t<K.a?Math.sin(Math.PI/2*t/K.a)**2:1)*(t>du?Math.max(0,1-(t-du)/K.r):1),q=ph*W,j=q|0,x=(tab[j]+(tab[j+1]-tab[j])*(q-j))/(pk||1);
+   d[(a0+i)%N]+=lv*e*(x+(K.b?K.b*(Math.random()*2-1):0))}}
+ function pauke(d,sr,f,t0,lv){const N=d.length,a0=Math.floor(t0*sr),P=[[1,1,1.6],[1.5,.5,1.2],[1.99,.35,1],[2.44,.2,.8]];for(let i=0;i<sr*2.2;i++){const t=i/sr;let x=0;P.forEach(([r,a,dk])=>{x+=a*Math.sin(2*Math.PI*f*r*t*(1+.01*Math.exp(-t*12)))*Math.exp(-t*dk*1.6)});x+=(i<sr*.02?(Math.random()*2-1)*.5*(1-i/(sr*.02)):0);d[(a0+i)%N]+=lv*x*.7}}
+ function becken(d,sr,t0,lv){const N=d.length,a0=Math.floor(t0*sr);let y=0,z=0;const M=[3150,4320,5470,6610,7980].map(f=>[f,Math.random()*6]);for(let i=0;i<sr*(lv>.5?3:1);i++){const t=i/sr,w=Math.random()*2-1;y=w-z;z=w*.6;let m=0;M.forEach(([f,p])=>m+=Math.sin(2*Math.PI*f*t+p));d[(a0+i)%N]+=lv*Math.exp(-t*(lv>.5?1.3:5))*(.55*y+.05*m)}}
+ function gongBuf(c){const sr=c.sampleRate,b=c.createBuffer(1,Math.ceil(sr*7.5),sr),d=b.getChannelData(0),f0=62,P=[[1,1,.45],[1.43,.6,.55],[2.03,.55,.6],[2.71,.4,.8],[3.32,.35,.9],[4.17,.25,1.2],[5.4,.18,1.6],[6.6,.12,2],[8.1,.08,2.6]];
+  for(let i=0;i<d.length;i++){const t=i/sr;let x=0;P.forEach(([r,a,dk],j)=>{x+=a*Math.sin(2*Math.PI*f0*r*t+j)*Math.exp(-t*dk)*(1+.25*Math.sin(2*Math.PI*(.7+j*.3)*t));x+=a*.5*Math.sin(2*Math.PI*f0*r*1.004*t)*Math.exp(-t*dk*1.1)});
+   x*=Math.min(1,t/.012);x+=(t<.05?(Math.random()*2-1)*.4*(1-t/.05):0);d[i]=x*.22}return b}
+ function baue(c){const sr=c.sampleRate,N=Math.round(LEN*sr),P=stimmen(),bufs={};
+  for(let i=1;i<=8;i++){const b=c.createBuffer(1,N,sr),d=b.getChannelData(0);
+   if(i===7)P[7].forEach(([f,t,lv])=>pauke(d,sr,f,t*Q,lv));else if(i===8)P[8].forEach(([,t,lv])=>becken(d,sr,t*Q,lv));
+   else P[i].forEach(([f,t,du])=>ton(d,sr,KL[i],f,t*Q,du*Q*.96,1));
+   /* Lautstärke je Stimme über den Effektivwert angleichen: Melodie vorn, Begleitung etwas zurück */
+   let e=0,pk=0;for(let j=0;j<N;j++){e+=d[j]*d[j];pk=Math.max(pk,Math.abs(d[j]))}const RMS={1:.11,2:.065,3:.075,4:.06,5:.05,6:.05,7:.07,8:.03}[i];let sk=RMS/(Math.sqrt(e/N)||1);if(pk*sk>.6)sk=.6/pk;for(let j=0;j<N;j++)d[j]*=sk;bufs[i]=b}
+  return bufs}
+ function start(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){}
+  /* Kontext sofort im Tipp anlegen (iPad), die Klänge danach erzeugen (dauert 1–2 s) */
+  const c=new C();A={c,laedt:true};setTimeout(()=>{if(!A||A.c!==c)return;fertig(c);update();neu&&neu()},40);return true}
+ function fertig(c){const bufs=baue(c),cmp=c.createDynamicsCompressor(),master=c.createGain();cmp.threshold.value=-10;cmp.ratio.value=6;master.gain.value=.9;cmp.connect(master);master.connect(c.destination);
+  const g={},t0=c.currentTime+.08;for(let i=1;i<=8;i++){const s=c.createBufferSource();s.buffer=bufs[i];s.loop=true;g[i]=c.createGain();g[i].gain.value=0;s.connect(g[i]);g[i].connect(cmp);s.start(t0)}
+  g.lap=c.createGain();g.lap.gain.value=0;g.lap.connect(cmp);A={c,g,cmp,master,gong:gongBuf(c)}}
+ const REF={};function ref(i){if(REF[i]==null){const b=base();REF[i]=postDb(b,i)}return REF[i]}
+ function pegel(s,i){return inSaal(s,i)?Math.min(2.5,da(Math.max(-60,postDb(s,i)-ref(i)))):0}
+ function update(){if(!A||A.laedt||!ORCH)return;const s=get&&get();if(!s){aus();return}const T=A.c.currentTime;
+  for(let i=1;i<=8;i++)A.g[i].gain.setTargetAtTime(pegel(s,i),T,.04);
+  const lap=Math.max(pegel(s,15),pegel(s,16));A.g.lap.gain.setTargetAtTime(lap,T,.04);
+  if(s.mg1&&!lastMg)ueb.mg=true;if(!s.mg1&&lastMg&&ueb.gong)ueb.zur=true;if(s.mg1!==lastMg){lastMg=s.mg1;neu&&neu()}}
+ function schalte(an){if(an){if(!A&&!start())return;if(A.c.state==='suspended')A.c.resume();ORCH=true;namen(true);ueb={mg:false,gong:false,zur:false};lastMg=false;clearInterval(iv);iv=setInterval(update,60);update()}
+  else aus()}
+ function aus(){ORCH=false;namen(false);clearInterval(iv);if(A){try{A.c.close()}catch(_){}A=null}}
+ function gong(s){if(!A||A.laedt)return;if(A.c.state==='suspended')A.c.resume();const b=A.c.createBufferSource();b.buffer=A.gong;b.connect(A.g.lap);b.start();gongEnde=Date.now()+7000;
+  if(s.mg1&&ueb.mg)ueb.gong=true;update()}
+ function panel(s){const ok=x=>x?'✅':'⬜',lap=pegel(s,15)>0||pegel(s,16)>0;
+  if(A&&A.laedt)return`<div class="erkcard orchp" id="orchp"><h3>🎻 Hörbeispiel: kleines Orchester</h3><p>⏳ Das Orchester wird erzeugt …</p></div>`;
+  return`<div class="erkcard orchp" id="orchp"><h3>🎻 Hörbeispiel: kleines Orchester</h3><p>„Ode an die Freude“ (Beethoven) läuft auf den Kanälen 1–8: Violine 1 und 2, Cello, Flöte, Klarinette, Trompete, Pauke, Becken. Mit Fadern und Mute mischst du die Stimmen. „Tasten erklären“ ist dafür aus – schalte es oben wieder ein, wenn du etwas nachlesen willst. Der Klang wird hier im Browser erzeugt.</p>
+  <p><b>Einspieler üben:</b> Gleich soll ein Gong vom Laptop (Kanal 15/16, Ebene 9–16) kommen – ohne Orchester.</p><ol class="oub"><li>${ok(ueb.mg)} Orchester mit <b>Mute Group 1</b> stummschalten (rechts unter Main)</li><li>${ok(ueb.gong)} Gong abspielen</li><li>${ok(ueb.zur)} Mute Group 1 wieder lösen – das Orchester spielt weiter</li></ol>
+  <div class="row"><button type="button" class="btn" data-x="gong">🔔 Gong einspielen</button><button type="button" class="btn ghost" data-x="ostop">⏹ Hörbeispiel aus</button></div>${lap?'':'<p class="note">Laptop-Kanäle 15/16 sind gerade nicht im Saal (Mute, Fader oder Main) – der Gong bleibt stumm.</p>'}${ueb.zur?'<p class="gut"><b>Sauber eingespielt!</b> Genau so bei Veranstaltungen: erst stumm, dann zuspielen, dann zurück.</p>':''}</div>`}
+ return{schalte,aus,gong,panel,quelle(g,n){get=g;neu=n},get an(){return ORCH},get A(){return A},baue,update}})();window.__ORC=ORC;
+
 /* ---------- Footer ---------- */
 const teach=document.getElementById('teach'),dlg=document.getElementById('dlg');teach.checked=P.teacher;
 teach.addEventListener('change',()=>{P.teacher=teach.checked;save();drawStrip()});
@@ -657,6 +729,10 @@ addEventListener('hashchange',()=>{if(location.hash==='#erkunden')erkunden()});
 if(location.hash==='#erkunden')erkunden();else run();
 }
 </script>
+<script>/* Kein Springen beim Antippen: Viele Knöpfe zeichnen ihren Bereich neu. Safari (iPhone/iPad) hat keine Scroll-Verankerung und springt dann nach oben.
+   Wird der angetippte Knopf dabei ersetzt, bleibt die Scrollposition, wo sie war. Ausnahme: Knöpfe, die bewusst woandershin führen. */
+(function(skip){document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,[role=button],[role=slider],label,input,summary');if(!b||b.closest(skip))return;
+ const y=scrollY,x=scrollX,fix=()=>{if(!b.isConnected&&Math.abs(scrollY-y)>2)scrollTo(x,y)};setTimeout(()=>{fix();requestAnimationFrame(fix);setTimeout(fix,120)},0)},true)})('[data-a="nextl"],[data-x="goto"],#toTop,.appnav,#strip,#help,#dlg');</script>
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
 </html>
