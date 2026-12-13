@@ -2,6 +2,39 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-13.3
+**Grundwissen-Trainer: Themen-Ausbau 3 – Proportionalität (Jgst. 8)**
+- Fünf neue Aufgabentypen (nr 45–49), zugeordnet nach LehrplanPLUS (direkte Proportionalität in LB 2 „Lineare Funktionen“, indirekte in LB 3 „Gebrochen-rationale Funktionen“):
+  - **Direkt proportional: Tabelle ergänzen** (LB 2, AFB I): Faktor k und zwei Lücken (ein y- und ein x-Wert), auch k = 0,5 oder 0,75. Gezielte Tipps bei k = x : y, „um gleich viel mehr“ statt „mit gleichem Faktor“, x mit k multipliziert statt geteilt.
+  - **Entscheiden und begründen: direkt proportional?** (LB 2, AFB II): Wertepaare prüfen, Verdoppeln/Verdreifachen, „Jede Gerade ist proportional?“, „Je mehr, desto mehr – also proportional?“.
+  - **Indirekt proportional: Tabelle und Sachaufgabe** (LB 3, AFB I): Produkt x · y und Lücken bzw. umgekehrter Dreisatz (Pumpen, Maler, Futtervorrat, Saft auf Gläser). Tipps, wenn wie direkt proportional gerechnet, der Quotient statt des Produkts gebildet oder nach „1“ aufgehört wurde.
+  - **Zuordnen: Wertetabelle und Vorschrift** (LB 3, AFB II): drei Tabellen zu y = k · x, y = a/x, y = m · x + t; die übrige Vorschrift ist eine typische Verwechslung (z. B. y = 48 · x statt 48/x) und passt zu keiner Tabelle.
+  - **Umkehraufgabe: indirekt proportional mit Bedingung** (LB 3, AFB III): y = a/x angeben, z. B. mit y-Wert zwischen 6 und 8 bei x = 3 oder „bei x = 2 ist y größer als x, bei x = 4 kleiner“ – jede passende Zahl zählt.
+- Wertetabellen mit Lücken A/B, auf dem iPhone SE ohne seitliches Verschieben, am Beamer groß.
+- Lehrkraft-Ansicht: Lehrplanbezug Jgst. 8 LB 2 ergänzt und LB 3 neu (sinngemäß), Grundwissen-Heft 7/8 Kap. II/III, serlo-Links zu direkter/indirekter Proportionalität, Dreisatz bei indirekter Proportionalität und Aufgaben (geprüft).
+- Beamer: Der Klassen-Code steht jetzt in einer Zeile (vorher ab 14 Zeichen zweizeilig; mit allen Typen jetzt bis zu 16 Zeichen; Schrift von 9 auf 6 % der Breite, bei 1280 px rund 77 px). Bisherige Codes bleiben gültig.
+- Geprüft: 49 000 Aufgaben unabhängig nachgerechnet (neue Typen aus der angezeigten Tabelle bzw. dem Text zurückgelesen; Gegenprobe mit absichtlich eingebauten Fehlern – alle erkannt), 136 Fallen, 49 Schreibweisen, alte Klassen-Codes unverändert, Oberflächentest 55/55, serlo-Links 54/54, iPhone SE bis Laptop ohne Fehler und ohne seitliches Verschieben (neue Aufgaben auf iPhone SE, iPad und Beamer angesehen).
+
+## 2026-12-13.2
+**Technik-Team: Ton-Weg – je nach Aufbau (Rückmeldung Luca)**
+- Ergänzung zu Build 2026-12-13.1: Der Rückweg über AES50 zur Stagebox ist der übliche Weg, je nach Aufbau (Standort des AMP-Racks, Kabellänge) geht es auch direkt hinten am Pult. Aktive Boxen (Verstärker eingebaut) bekommen das Signal direkt, ohne AMP-Rack. Steht so im Flug „Der Weg des Tons“ und in der M32-Lektion „Anschlüsse & Stagebox“.
+- M32-Frage „Welcher Ausgang schickt den Ton zu den Saalboxen?“: „OUT 15/16 hinten am Pult“ ist kein falsches Angebot mehr (geht je nach Aufbau), stattdessen „Die USB-Buchse (Recorder)“.
+- Geprüft: Flug Laptop und iPhone, Start und M32-Kurs auf allen Geräteprofilen ohne Fehler.
+
+## 2026-12-13.1
+**Technik-Team: Ton-Weg mit Rückweg über AES50 (Rückmeldung Luca)**
+- AES50 läuft in beide Richtungen: Die Mikros kommen über das Netzwerkkabel zum Pult, der fertige Mix geht über dasselbe Kabel zurück zur Stagebox und von deren Ausgängen ins AMP-Rack (Weiche, Endstufen) und zu den Boxen. Laut der gesicherten Szene hängen die Saalboxen an der Matrix „Buehne L/R“ (OUT 1/2), nicht an OUT 15/16 hinten am Pult; dort steckt kein Kabel.
+- Willkommen, „Der Weg des Tons“: jetzt 8 Stationen – Mikrofon → Stagebox → AES50 hin → Midas M32 → AES50 zurück → Stagebox-Ausgang → AMP-Rack → Boxen. Am Ende als Prüfschritte auch Matrix und das Kabel zum AMP-Rack.
+- M32-Kurs, Lektion „Anschlüsse & Stagebox“: Erklärung und Schaubild mit Rückweg; die Frage heißt jetzt „Welcher Ausgang schickt den Ton zu den Saalboxen?“ (richtig: Matrix „Buehne L/R“). Vorher war „Über AES50“ als falsch markiert. Dazu: Wer hinten zu wenig hört – zusätzliche Boxen über die Matrix „SaalMitte L/R“, wenn sie aufgebaut sind.
+- Technik-Trainer: Schaubild „Signalweg Ton“ und die Reihenfolge-Frage zum Funkmikro mit dem Schritt „Stagebox-Ausgang (über AES50 zurück)“; Hintergrund der KI-Frage in Trainer und M32-Kurs angepasst.
+- Geprüft: Flug am Laptop und iPhone (WebKit) durchgespielt, alle 8 Stationen; Start, M32-Kurs und Trainer auf allen Geräteprofilen ohne Fehler.
+
+## 2026-12-12.55
+**Technik-Trainer: Lichtpult – welche Stecker stecken bleiben (Rückmeldung Luca)**
+- Level „Licht stecken & schalten“: Der Hinweis unter dem Stromverteiler sagt jetzt klar „Bildschirm und Element bleiben immer stecken – beim Ausschalten nur ‚Bühne innen‘ ziehen“. Vorher stand dort „Zum Ziehen auf eine Buchse tippen“, das klang, als müsste man alles ziehen.
+- Beim Ausschalten und in der Reihenfolge-Frage „Bühnenlicht ausschalten“ steht dazu: Bildschirm und Element bleiben stecken, gezogen wird nur „Bühne innen“. Die Prüfung selbst ist unverändert (Fader runter, Element herunterfahren, Schlüsselschalter auf 0, „Bühne innen“ ziehen).
+- Geprüft: Ausschalt-Prüfung verlangt nur Schlüsselschalter und „Bühne innen“; Trainer auf allen Geräteprofilen ohne Fehler.
+
 ## 2026-12-12.54
 **Grundwissen-Trainer: Themen-Ausbau 2 – Potenzen (Jgst. 7 und 8)**
 - Sechs neue Aufgabentypen (nr 39–44), zugeordnet nach LehrplanPLUS:

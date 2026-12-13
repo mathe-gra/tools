@@ -38,7 +38,9 @@
       /* Themen-Ausbau: M5 Größen */
       e1: [5, 'V'], e2: [5, 'V'], ef: [5, 'V'], ee: [5, 'V'],
       /* Themen-Ausbau: Potenzen (M7 LB 1.1/1.2, M8 LB 4) */
-      q1: [7, 'I'], qu: [7, 'I'], q2: [7, 'II'], qf: [7, 'II'], qe: [7, 'II'], q3: [8, 'IV']
+      q1: [7, 'I'], qu: [7, 'I'], q2: [7, 'II'], qf: [7, 'II'], qe: [7, 'II'], q3: [8, 'IV'],
+      /* Themen-Ausbau: Proportionalität (M8 LB 2 direkt, LB 3 indirekt) */
+      r1: [8, 'II'], re: [8, 'II'], r2: [8, 'III'], rz: [8, 'III'], ru: [8, 'III']
     }
   };
   /* Heft-Kapitel eines Lernbereichs: [[Kap., Titel, Seite], …] oder null */

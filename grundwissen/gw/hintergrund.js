@@ -38,8 +38,8 @@
     },
     8: {
       '1': { a: '215560' },
-      '2': { a: '215539', ke: 'Lineare Funktionen y = mx + t deuten (Steigung, y-Achsenabschnitt), Geradengleichungen aufstellen, Nullstellen und Schnittpunkte bestimmen, Sachzusammenhänge beschreiben.' },
-      '3': { a: '215563' },
+      '2': { a: '215539', ke: 'Lineare Funktionen y = mx + t deuten (Steigung, y-Achsenabschnitt), Geradengleichungen aufstellen, Nullstellen und Schnittpunkte bestimmen, Sachzusammenhänge beschreiben; direkte Proportionalität als Spezialfall y = k · x erkennen (Graph: Ursprungsgerade), auch in Sachzusammenhängen.' },
+      '3': { a: '215563', ke: 'Einfache gebrochen-rationale Funktionen untersuchen; indirekte Proportionalität als Spezialfall y = a/x verstehen (Produkt x · y konstant), am Graphen erläutern und in Sachzusammenhängen erkennen.' },
       '4': { a: '215546', ke: 'Bruchterme erweitern, kürzen und mit ihnen rechnen, Bruchgleichungen lösen, Formeln umstellen; Rechengesetze für Potenzen mit ganzzahligen Exponenten plausibel machen und in einfachen Fällen anwenden.' }, '5': { a: '215555' }, '6': { a: '215550' }, '7': { a: '215551' }
     }
   };
@@ -65,6 +65,11 @@
     pot: ['Potenzen', S + '1663/potenzen'], potA: ['Aufgaben zu einfachen Potenzen', S + '23662/aufgaben-zu-einfachen-potenzen'],
     potG: ['Potenzgesetze', S + '1867/potenzgesetze'], potGA: ['Aufgaben zu den Potenzgesetzen', S + '23665/aufgaben-zu-den-potenzgesetzen'],
     negE: ['Negative Exponenten (Kurs)', S + '162011/negative-exponenten'], negEA: ['Aufgaben zu Potenzen mit ganzzahligen Exponenten', S + '23767/aufgaben-zu-potenzen-mit-ganzzahligen-exponenten'],
+    dirP: ['Direkte Proportionalität', S + '1771/direkte-proportionalitaet'], dirPA: ['Aufgaben zur direkten Proportionalität', S + '24367/aufgaben-zur-direkten-proportionalitaet'],
+    dirPG: ['Direkte Proportionalität – graphisch', S + '65044/direkte-proportionalitaet-graphisch'], indP: ['Indirekte Proportionalität', S + '1967/indirekte-proportionalitaet'],
+    indPA: ['Aufgaben zur indirekten Proportionalität', S + '24368/aufgaben-zur-indirekten-proportionalitaet'], indD: ['Dreisatz bei indirekter Proportionalität', S + '215074/dreisatz-bei-indirekter-proportionalitaet'],
+    rechP: ['Rechnen mit Proportionalitäten', S + '1837/rechnen-mit-proportionalitaeten'], vglP: ['Direkte und indirekte Proportionalität', S + '196516/direkte-und-indirekte-proportionalitaet'],
+    gemP: ['Gemischte Aufgaben zu Proportionalität und Dreisatz', S + '24369/gemischte-aufgaben-zu-proportionalitaet-und-dreisatz'],
     null: ['Nullstellen berechnen', S + '1531/nullstellen-berechnen'], nullA: ['Aufgaben zu Nullstellen und Achsenschnittpunkten', S + '26396/aufgaben-zu-linearen-funktionen-nullstellen-achsenschnittpunkten-ua']
   };
   GW.serloAlle = K;
@@ -80,6 +85,7 @@
     gf: [K.aequ, K.linglA], gu: [K.aequ], ge: [K.verm, K.aequ],
     fz: [K.linf, K.linfA], fe: [K.linf, K.steig], fu: [K.gerg, K.gergA],
     e1: [K.laenge, K.masse, K.zeit, K.laengeA], e2: [K.drei, K.dreiA], ef: [K.einh, K.laenge, K.zeit], ee: [K.laenge, K.zeit, K.drei],
-    q1: [K.pot, K.negE, K.negEA], qu: [K.negE, K.negEA], q2: [K.potG, K.potGA], qf: [K.potG, K.potGA], qe: [K.potG, K.pot], q3: [K.negE, K.negEA, K.potGA]
+    q1: [K.pot, K.negE, K.negEA], qu: [K.negE, K.negEA], q2: [K.potG, K.potGA], qf: [K.potG, K.potGA], qe: [K.potG, K.pot], q3: [K.negE, K.negEA, K.potGA],
+    r1: [K.dirP, K.rechP, K.dirPA], re: [K.dirP, K.dirPG], r2: [K.indP, K.indD, K.indPA], rz: [K.vglP, K.rechP, K.gemP], ru: [K.indP, K.rechP]
   };
 })(typeof window !== 'undefined' ? window : globalThis);

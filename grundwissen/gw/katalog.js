@@ -28,8 +28,8 @@
       { lb: '5', titel: 'Kongruenz, besondere Dreiecke, Konstruktionen', typen: [] } ] },
     { jg: 8, lbs: [
       { lb: '1', titel: 'Funktion und Term', typen: [] },
-      { lb: '2', titel: 'Lineare Funktionen', typen: ['f1', 'f2', 'f3', 'f4', 'f5', 'fz', 'fe', 'fu'], plan: ['Proportionalität'] },
-      { lb: '3', titel: 'Gebrochen-rationale Funktionen', typen: [] },
+      { lb: '2', titel: 'Lineare Funktionen', typen: ['f1', 'f2', 'f3', 'f4', 'f5', 'fz', 'fe', 'fu', 'r1', 're'] },
+      { lb: '3', titel: 'Gebrochen-rationale Funktionen', typen: ['r2', 'rz', 'ru'] },
       { lb: '4', titel: 'Bruchterme und Bruchgleichungen', typen: ['q3'], plan: ['Bruchterme kürzen und erweitern'] },
       { lb: '5', titel: 'Laplace-Experimente', typen: [], plan: ['Laplace-Wahrscheinlichkeit'] },
       { lb: '6', titel: 'Lineare Gleichungssysteme', typen: [], plan: ['LGS mit zwei Unbekannten'] },
