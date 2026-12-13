@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-13.15
+**Technik-Team: Willkommen – Lichtpult als eigene Karte, Reihenfolge geprüft (Wunsch Luca)**
+- Neue Karte **„Das Lichtpult kurz erklärt“** (Tour zum Lichtpult, wie beim Tonpult) direkt vor **„Der Weg des Lichts“**. Licht ist damit genauso aufgebaut wie Ton: erst das Pult, dann der Weg.
+- „Der Weg des Lichts“ zeigt jetzt zuerst den Normalbetrieb vom Lichtpult über das Wandfeld (pinkes DMX-Kabel) und die Dimmer zur Lampe, danach den Weg bei großen Veranstaltungen vom Laptop (QLC+).
+- „Sicherheit – das Wichtigste“ steht jetzt vor „Ablauf einer Veranstaltung“, damit man die Regeln kennt, bevor es um den Ablauf geht.
+- Bereits erledigte Karten bleiben beim Umsortieren erhalten.
+
 ## 2026-12-13.14
 **KI-Crawler: Bitte um kein KI-Training (Wunsch Luca)**
 - Jede Seite trägt jetzt zusätzlich `noai, noimageai` im robots-Tag und `tdm-reservation` (maschinenlesbarer Nutzungsvorbehalt für Text- und Data-Mining nach § 44b UrhG). Das ist eine Bitte an die Crawler, keine technische Sperre. Sichtbar ändert sich nichts.
