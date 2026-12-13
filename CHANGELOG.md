@@ -2,6 +2,29 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-13.5
+**Grundwissen-Trainer: Themen-Ausbau 4 – Flächeninhalt und Volumen (Jgst. 6)**
+- Jgst. 6 LB 2 nach LehrplanPLUS geteilt in 2.1 „Flächeninhalt“ und 2.2 „Volumen“ (bisher grau), neun neue Aufgabentypen (nr 50–58):
+  - **Flächeninhalt: Parallelogramm, Dreieck, Trapez** (2.1, AFB I): maßstäbliche Skizze mit Grundseite, gestrichelter Höhe (rechter Winkel) und einer schrägen Seite, die *nicht* gebraucht wird – die passende Strecke erkennen. Gezielte Tipps bei schräger Seite statt Höhe, vergessenem bzw. überflüssigem ½, „(a + c) · h“ ohne Halbieren, Umfang statt Fläche.
+  - **Oberfläche: Quader und Würfel** (2.1, AFB I): Quader im Schrägbild, Würfel, Schachtel ohne Deckel (wie viel Pappe?). Tipps bei nur 3 von 6 Flächen, Volumen oder Kantenlänge statt Oberfläche, falscher Fläche als Deckel.
+  - **Fehler finden: Flächeninhalt** (2.1, AFB II): Rechnung mit genau einem Fehler – falsche Formel (½), schräge Seite statt Höhe, Rechenfehler oder cm statt cm².
+  - **Entscheiden und begründen: Flächeninhalt** (2.1, AFB II): z. B. g und h verdoppelt → doppelte Fläche?, Parallelogramm = Seite mal Seite?, gleicher Umfang → gleiche Fläche?, Dreiecke mit gleichem g und h.
+  - **Umkehraufgabe: Figur zu einem Flächeninhalt** (2.1, AFB III): Dreieck mit gegebenem Flächeninhalt, Trapez mit gegebener Höhe und Fläche (a ≠ c), Dreieck so groß wie ein Rechteck mit anderen Maßen – jede passende Antwort zählt.
+  - **Volumeneinheiten umrechnen** (2.2, AFB I): m³, dm³, cm³, mm³, l, ml, auch 1 l = 1 dm³ und 1 ml = 1 cm³. Tipps bei Umrechnungszahl 100 (Fläche) oder 10 (Länge), falscher Richtung, Komma.
+  - **Volumen eines Quaders** (2.2, AFB I): Volumen aus dem Schrägbild, gemischte Einheiten (dm und cm), Aquarium/Blumenkasten in Liter, Höhe aus Volumen und Grundfläche.
+  - **Entscheiden und begründen: Volumen** (2.2, AFB II): doppelte Würfelkante → doppeltes Volumen?, Umrechnungen wie 2,5 l = 250 cm³?, gleiches Volumen → gleiche Oberfläche?, passen 72 l in das Aquarium?
+  - **Zuordnen: Volumen schätzen** (2.2, AFB II): Teelöffel, Getränkekarton, Badewanne, Klassenzimmer … ↔ 5 ml, 1 l, 150 l, 200 m³; ein Wert bleibt übrig. Werte liegen jeweils mindestens um den Faktor 8 auseinander.
+- Lehrkraft-Ansicht: Lehrplanbezug Jgst. 6 LB 2.1 und 2.2 mit Link und Kompetenzerwartung (sinngemäß), Grundwissen-Heft 5/6, Kl. 6, Kap. IV Flächeninhalt (S. 42) bzw. Kap. V Volumen (S. 44), acht neue serlo-Links (geprüft).
+- Beamer: Klassen-Code mit allen Typen jetzt bis zu 18 Zeichen; Schrift von 6 auf 5,2 % der Breite, damit er in einer Zeile bleibt (bei 1280 px rund 67 px). Bisherige Codes bleiben gültig.
+- Geprüft: 58 000 Aufgaben unabhängig nachgerechnet (Flächen aus der gezeichneten Skizze zurückgelesen und auf Maßstab geprüft, Volumen mit eigener Einheitentafel, Schätzwerte gegen eigene Plausibilitätsbereiche; Gegenprobe mit absichtlich eingebauten Fehlern – alle erkannt), 173 Fallen, 53 Schreibweisen, alte Klassen-Codes unverändert, Oberflächentest 55/55, serlo-Links 62/62, iPhone SE bis Laptop ohne Fehler und ohne seitliches Verschieben (neue Aufgaben auf iPhone SE, iPad und Beamer angesehen).
+
+## 2026-12-13.4
+**Technik-Team: App-Symbol wie das Logo (Wunsch Luca)**
+- App-Symbol (Home-Bildschirm iPhone/iPad/Android): „TECHNIK“ jetzt weiß, nur „TEAM“ im pinken Kasten – wie im großen Logo und auf dem Banner. Vorher stand „TECHNIK TEAM“ in einem durchgehend pinken Balken. Schrift als Pfade, sieht auf allen Geräten gleich aus.
+- Tab-Symbol (Favicon, drei Regler ohne Schrift) bleibt unverändert.
+- Schon installierte Symbole ändern sich erst nach erneutem „Zum Home-Bildschirm“.
+- Geprüft: Vergleich in 120, 60, 32 und 16 px; Startseite auf allen Geräteprofilen ohne Fehler.
+
 ## 2026-12-13.3
 **Grundwissen-Trainer: Themen-Ausbau 3 – Proportionalität (Jgst. 8)**
 - Fünf neue Aufgabentypen (nr 45–49), zugeordnet nach LehrplanPLUS (direkte Proportionalität in LB 2 „Lineare Funktionen“, indirekte in LB 3 „Gebrochen-rationale Funktionen“):
