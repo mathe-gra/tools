@@ -39,7 +39,7 @@ h1 span{white-space:nowrap;display:inline-block;background:#0e8a9a!important;col
 .dsc{display:flex;justify-content:space-between;font-size:11px;color:#6f9ab3;margin:-2px 52px 4px 0}
 .k.ton{margin-top:10px;font-size:14px}
 </style>
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow, noai, noimageai"><meta name="tdm-reservation" content="1">
 <meta name="theme-color" content="#17161b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
@@ -50,7 +50,7 @@ h1 span{white-space:nowrap;display:inline-block;background:#0e8a9a!important;col
 <meta name="apple-mobile-web-app-title" content="KHG Technik">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>.appnav{position:sticky;top:0;z-index:30;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px max(4vw,10px);background:#17161b;font:600 15px Barlow,system-ui,sans-serif}.appnav::-webkit-scrollbar{display:none}.appnav a{flex:none;color:#f1eff4;text-decoration:none;padding:8px 12px;border-radius:9px;min-height:28px;display:flex;align-items:center}.appnav a[aria-current=page]{background:#c4006a;color:#fff}.appnav a:focus-visible{outline:3px solid #ff4fa3;outline-offset:1px}@media(max-width:430px){.appnav{gap:0;padding:5px 6px;font-size:14.5px}.appnav a{padding:8px 9px}}.refnav{top:46px!important}.simL,.lgrid.has .lL{top:56px!important}@media print{.appnav{display:none}}</style>
-<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="M32-Grundkurs"><meta property="og:description" content="Übungsraum: Grundkurs am Mischpult Midas M32 in kurzen Lektionen"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-13.12">
+<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="M32-Grundkurs"><meta property="og:description" content="Übungsraum: Grundkurs am Mischpult Midas M32 in kurzen Lektionen"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-13.14">
 </head>
 <body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
 <nav class="appnav" aria-label="Bereiche"><a href="index.html" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb">Trainer</a><a href="m32.html" class="ueb" aria-current="page">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a><a href="anfrage.html" class="lkr">Anfragen</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
@@ -66,7 +66,7 @@ h1{font-size:clamp(34px,5vw,50px)}h1 span{background:var(--tape);color:var(--tap
  <span class="kicker">Übungsraum</span><h1>M32-Grundkurs <span>Midas</span></h1>
  <p class="sub">Für Neue im Technik-Team: das Mischpult der Mehrzweckhalle Schritt für Schritt – mit einem vereinfachten M32 zum Ausprobieren.</p>
  <div class="stripw" id="stripw"><nav class="strip" id="strip" aria-label="Lektionen"></nav></div>
- <a class="erkl" id="erkLink" href="#erkunden"><span aria-hidden="true">ⓘ</span> Pult erkunden – jede Taste erklärt</a>
+ <a class="erkl" id="erkLink" href="#erkunden"><span aria-hidden="true">ⓘ</span> Tonpult erkunden – jede Taste erklärt</a>
 </div></header>
 
 <style>
@@ -238,7 +238,7 @@ label.t{display:flex;gap:8px;align-items:center;min-height:44px}label.t input{wi
  <form id="helpF"><input id="helpQ" type="text" placeholder="z. B. Was ist ein DCA?" autocomplete="off" aria-label="Frage"><button class="btn" type="submit">Fragen</button></form>
  <div class="qs" id="helpQs"></div><div id="helpOut" aria-live="polite"></div>
  <p class="note" id="aiNote">Antworten kommen aus dem eingebauten M32-Lexikon.</p>
- <p class="note">Was macht eine Taste? <a href="#erkunden">Pult erkunden</a> – antippen und lesen.</p>
+ <p class="note">Was macht eine Taste? <a href="#erkunden">Tonpult erkunden</a> – antippen und lesen.</p>
 </section>
 
 <script>
@@ -518,7 +518,7 @@ function erkunden(){const my=++RUN;drawStrip();const el=document.getElementById(
   return`<div class="erkcard show" data-erkl id="erkc" role="region" aria-label="Erklärung ${esc(e.t)}"><button type="button" class="erkx" data-x="close" aria-label="Erklärung schließen">✕</button><h3>${esc(e.t)}${e.x?'<span class="lx">Nur nach Absprache / wenn du dich auskennst</span>':''}</h3><p>${esc(e.w)}</p>${e.s&&e.s.length?`<p><b>So gehst du vor</b></p><ol>${e.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}${e.a?`<p class="ach"><b>Achtung:</b> ${esc(e.a)}</p>`:''}${Lx?(unlocked(e.l)?`<p><button type="button" class="btn ghost" data-x="goto" data-l2="${e.l}">Üben in Lektion ${e.l+1}: ${esc(Lx.t)}</button></p>`:`<p class="note">Üben in Lektion ${e.l+1}: ${esc(Lx.t)} (noch gesperrt)</p>`):''}</div>`}
  const lu=()=>{const c=st.ch[st.sel];const l=document.getElementById('sell');if(l)l.textContent=pegelText(lvl(st,st.sel));const g=document.getElementById('dgain');if(g)g.textContent=c.gain+' dB';const q=document.getElementById('deqw');if(q)q.innerHTML=eqsvg(c.eq)};
  function clearHl(){document.querySelectorAll('.erk-hl').forEach(x=>x.classList.remove('erk-hl'))}
- function draw(){stage.innerHTML=`<div class="head"><h2>Pult erkunden</h2><div class="prog"><span>Freies Üben – nichts wird bewertet</span></div></div>
+ function draw(){stage.innerHTML=`<div class="head"><h2>Tonpult erkunden <small style="font-size:.6em;opacity:.75">Midas M32</small></h2><div class="prog"><span>Freies Üben – nichts wird bewertet</span></div></div>
   <div class="erkbar"><label class="t"><input type="checkbox" id="erkOn"${on?' checked':''}> ⓘ Tasten erklären</label><button type="button" class="btn ghost" data-x="reset">Pult zurücksetzen</button><a class="erkl" style="margin:0" href="spickzettel.html">🖨 Spickzettel</a></div>
   <div class="lgrid has"><div class="lL">${card()}<div class="fb ${fbc}">${fb}</div><div class="erkmore"><p class="note">Weitere Tasten am echten Pult (im Kurs nicht nachgebaut):</p><div class="row" style="margin-top:6px">${MORE.map(k=>`<button type="button" class="k erkm" data-m="${k}">${esc((E[k]||{}).t||k)}</button>`).join('')}</div></div></div>
   <div id="con" class="lR${on?' erk-on':''}">${con(st,null)}</div></div>`}

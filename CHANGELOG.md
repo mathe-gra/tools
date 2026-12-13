@@ -2,6 +2,16 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-13.14
+**KI-Crawler: Bitte um kein KI-Training (Wunsch Luca)**
+- Jede Seite trägt jetzt zusätzlich `noai, noimageai` im robots-Tag und `tdm-reservation` (maschinenlesbarer Nutzungsvorbehalt für Text- und Data-Mining nach § 44b UrhG). Das ist eine Bitte an die Crawler, keine technische Sperre. Sichtbar ändert sich nichts.
+- Die Prüfung beim Bauen meldet einen Fehler, falls einer Seite der Vermerk fehlt.
+
+## 2026-12-13.13
+**Technik-Team: eindeutige Namen „Tonpult erkunden“ und „Lichtpult erkunden“ (Wunsch Luca)**
+- Bisher hießen die Tasten-Erklärung des Tonpults und die neue Tour zum Lichtpult beide „Pult erkunden“. Jetzt: **Tonpult erkunden** (Untertitel Midas M32, m32.html#erkunden – Kurzlink und QR-Code bleiben gleich) und **Lichtpult erkunden** (Untertitel ETC Element 60; Trainer Schritt 8). Gerätenamen stehen nur noch als Untertitel, falls sich die Geräte einmal ändern.
+- Willkommen im Team: Lernweg und Hinweise verlinken „Tonpult erkunden“; Spickzettel angepasst.
+
 ## 2026-12-13.12
 **Technik-Team: Pult-Tour startet sofort mit dem ganzen Pult**
 - Beim Öffnen der Pult-Tour flog das Bild erst aus der Vergrößerung heraus und war kurz abgeschnitten – jetzt steht sofort das ganze Pult da, erst danach wird geflogen. Test prüft zusätzlich, dass im Überblick das ganze Pult im Bild ist.

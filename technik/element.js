@@ -63,8 +63,8 @@ function tour(box,tb,ende){if(!box||!tb||box.dataset.ep)return;box.dataset.ep=1;
  box.addEventListener('click',e=>{const r=e.target.closest('[data-ep]');if(!r||r===box)return;const j=ST.findIndex(x=>x[0]===r.dataset.ep);if(j>0&&j!==i){i=j;zeig()}else if(j===i&&i>0){i=0;zeig()}});
  addEventListener('resize',()=>{if(box.isConnected){delete w.dataset.cam;cam()}});zeig();return{zeig}}
 /* Tour als Fenster über der Seite (Trainer) */
-function overlay(ende){const ov=document.createElement('div');ov.className='ep-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Pult erkunden: ETC Element 60');
- ov.innerHTML=`<div class="ep-ovin"><button type="button" class="ep-x" aria-label="Schließen">✕</button><h2>Pult erkunden: ETC Element 60</h2><div class="ep-tb" aria-live="polite"></div><div class="ep-box"></div></div>`;
+function overlay(ende){const ov=document.createElement('div');ov.className='ep-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Lichtpult erkunden: ETC Element 60');
+ ov.innerHTML=`<div class="ep-ovin"><button type="button" class="ep-x" aria-label="Schließen">✕</button><h2>Lichtpult erkunden <small style="font-size:.6em;opacity:.75">ETC Element 60</small></h2><div class="ep-tb" aria-live="polite"></div><div class="ep-box"></div></div>`;
  document.body.appendChild(ov);const prev=document.activeElement,close=()=>{ov.remove();removeEventListener('keydown',esc);prev&&prev.focus&&prev.focus()},esc=e=>{if(e.key==='Escape')close()};
  ov.querySelector('.ep-x').onclick=close;ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('[data-t="fertig"]'))close()});addEventListener('keydown',esc);
  tour(ov.querySelector('.ep-box'),ov.querySelector('.ep-tb'),ende);ov.querySelector('.ep-x').focus()}
