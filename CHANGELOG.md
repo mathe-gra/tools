@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-13.8
+**Grundwissen-Trainer: Zuordnen Text ↔ Term mit mehr Formulierungen (L-15, Wunsch Luca)**
+- Zu „das Doppelte einer Zahl x, vermehrt um 3“ usw. kommen drei neue Gruppen: **Quadrat** („das Quadrat der um 7 vermehrten Zahl x“, „das Dreifache des Quadrats einer Zahl x“), **Hälfte** („die Hälfte der um 5 vermehrten Zahl x“, „5, vermindert um die Hälfte einer Zahl x“) und **Differenz** („die Differenz aus 4 und einer Zahl x“, „das Doppelte der Differenz aus einer Zahl x und 4“). Wieder bleibt eine typische Verwechslung übrig, z. B. (3x)² neben 3x² oder x/2 − 5 neben 5 − x/2. Statt 40 jetzt über 200 verschiedene Aufgaben.
+- Terme auf den Karten: Hochzahlen standen bisher etwas abgesetzt („3 x ²“) – jetzt kompakt wie gedruckt.
+- Hinweis: Klassen-Codes, die Text ↔ Term enthalten und vor dieser Lieferung erzeugt wurden, liefern bei dieser Aufgabe eine andere Formulierung (alle anderen Aufgaben unverändert; Kern-Codes Version 1 nicht betroffen).
+- Geprüft: Texte werden unabhängig in Terme übersetzt (eigene Muster je Formulierung) und mit den Karten verglichen – jede Beschreibung passt zu genau einer Karte, die übrige zu keiner; Gegenprobe mit absichtlich falscher Karte erkannt; 58 000 Aufgaben, Oberflächentest 55/55, iPhone SE ohne seitliches Verschieben.
+
 ## 2026-12-13.7
 **Technik-Team: Tab-Symbol bleibt wie bisher (Entscheidung Luca)**
 - Rücknahme aus Build 2026-12-13.6: Das Tab-Symbol (Favicon) zeigt wieder nur die drei Regler ohne K – H – G und ohne pinken Kasten – wie seit Build 2026-12-11.49. Das App-Symbol B (Home-Bildschirm) bleibt.
