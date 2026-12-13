@@ -131,7 +131,7 @@ button.kab.los span{border:2px dashed #ff4fa3;color:#ff8ac4;padding:6px 6px;line
 .regler label i{grid-column:1/3;font-style:normal;color:#a9a5b3;font-size:13px}.regler label i.warn{color:#ffc46b}
 .dmxstat{margin:10px 0 0;font-weight:600;padding:8px 10px;border-radius:9px;background:var(--case)}.dmxstat.warn{border-left:4px solid #e8a33d}.dmxstat.ok{border-left:4px solid var(--ok)}
 
-</style><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Willkommen im Technik-Team"><meta property="og:description" content="Neu im Technik-Team? In wenigen Minuten: wer wir sind, Orte, das Pult, Ablauf, Regeln und dein Lernweg"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-13.16">
+</style><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Willkommen im Technik-Team"><meta property="og:description" content="Neu im Technik-Team? In wenigen Minuten: wer wir sind, Orte, das Pult, Ablauf, Regeln und dein Lernweg"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-13.21">
 </head>
 <body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
 <nav class="appnav" aria-label="Bereiche"><a href="index.html" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb">Trainer</a><a href="m32.html" class="ueb">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a><a href="anfrage.html" class="lkr">Anfragen</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
@@ -146,6 +146,7 @@ button.kab.los span{border:2px dashed #ff4fa3;color:#ff8ac4;padding:6px 6px;line
 <footer>Technik-Team Kurt-Huber-Gymnasium · Stand 13.12.2026 · <a href="../datenschutz.html">Datenschutz</a> · <a href="../lizenz.html">Lizenz</a></footer>
 </div></main>
 <script src="element.js"></script>
+<script src="klang.js"></script>
 <script>
 (function(){
 const K=[
@@ -245,14 +246,14 @@ function LUEB(){const P=document.getElementById('lu_pult'),tb=document.getElemen
  function pruef(){let g=false;while(i<A.length&&A[i][2]()){i++;g=true}if(g)hin='';text();buehne()}
  function zeich(){P.innerHTML=EP.pult(S);buehne()}
  P.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.r;if(!k)return;S[k]=+e.target.value;war[k]=1;buehne();pruef()});
- P.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ P.addEventListener('click',EP.halt(e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
   if(a==='bo'){S.bo=!S.bo;if(S.bo)war.bo=1;hin=''}
   else if(a==='pg'){S.pg=Math.max(0,Math.min(4,S.pg+ +b.dataset.v));hin=S.pg?'Achtung: Mit dem Rädchen hast du die Fader-Seite gewechselt – jetzt steuern die Fader andere Kanäle. Dreh zurück auf Seite 1 (1–60).':''}
   else if(a==='live'){S.live=true;hin=''}else if(a==='blind'){S.live=false;hin='BLIND: Du bereitest nur vor, auf der Bühne ändert sich nichts. Drück <b>Live</b>.'}
   else if(a==='power')hin='Das Pult ist schon an. Ausschalten nur über den Einschaltknopf und „Shutdown“.';
   else if(a==='bump')hin='Bump-Taste: Solange man sie gedrückt hält, geht der Kanal kurz auf voll.';
   else hin='Diese Taste brauchst du für die Übung nicht.';
-  zeich();pruef()});
+  zeich();pruef()},P));
  tb.addEventListener('click',e=>{if(e.target.closest('[data-l="neu"]')){Object.keys(S).forEach(k=>{if(!['el','live','bo','gm','pg','m1','m2'].includes(k))delete S[k]});Object.assign(S,{live:true,bo:false,gm:0,pg:0});Object.keys(war).forEach(k=>delete war[k]);i=0;hin='';zeich();text()}});
  zeich();text()}
 function PULT(){
@@ -295,24 +296,21 @@ function PULT(){
  box.innerHTML=`<div class="pbar"><button type="button" class="sing" id="sing" aria-pressed="false">🎤 Sänger singt</button><button type="button" class="tonk" id="tonk" aria-pressed="true" title="Ton an/aus">🔊</button><span class="hudm" aria-hidden="true"><b>MAIN</b><span id="mbar"><i></i><i></i></span></span><span class="saalp"><span class="saal" id="saal" aria-live="polite">Saal: still</span> <span class="fwert" id="fwert"></span></span><button type="button" class="zoom" id="zoom">⤢ Ganzes Pult</button></div><div class="psvg"><svg id="pultsvg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Midas M32, nachgezeichnet"><style>.lb{font:700 15px Barlow,system-ui,sans-serif;fill:#b9b6c3;letter-spacing:1px}.sm{font:600 13px Barlow,system-ui,sans-serif;fill:#b9b6c3}.bt{font:700 26px Barlow,system-ui,sans-serif;fill:#fff}.scr{font:700 34px Barlow,system-ui,sans-serif;fill:#cfeaff}.ovt{font:700 22px Barlow,system-ui,sans-serif;fill:#fff}.sk{font:600 11px Barlow,system-ui,sans-serif;fill:#8d8a97}.sk.null{fill:#fff;font-weight:700}</style>${g}</svg></div>`;
  const svg=box.querySelector('svg'),$=id=>svg.getElementById?svg.getElementById(id):document.getElementById(id);
  const S={sing:0,sel:0,mute:0,mw:0,g:30,p:.75,f:0,fmin:0,pm:.75,m:0,mmin:0,clipw:0,clipT:-1e9,j:0};
- /* Ton: selbst erzeugte Melodie (Mozart, „Eine kleine Nachtmusik“, gemeinfrei) – läuft durch GAIN (Verzerrung ab CLIP), MUTE, Fader und MAIN */
+ /* Ton: selbst erzeugtes Streichorchester (Mozart, „Eine kleine Nachtmusik“, gemeinfrei) – läuft durch GAIN (Verzerrung ab CLIP), MUTE, Fader und MAIN */
  let AU=null,tonAn=true;try{tonAn=localStorage.getItem('khgTechnikTon')!=='0'}catch(e){}
  const tk=document.getElementById('tonk'),tkz=()=>{tk.setAttribute('aria-pressed',tonAn);tk.textContent=tonAn?'🔊':'🔇';tk.setAttribute('aria-label',tonAn?'Ton ausschalten':'Ton einschalten')};tkz();
  const da=x=>Math.pow(10,x/20);
- function geige(d,sr,f,t0,du,lv){/* Streicher-Klang: Obertöne wie beim Geigenkorpus, weicher Bogenansatz, Vibrato setzt verzögert ein; Wellenform je Ton vorberechnet */
- const G=(x,c,w)=>Math.exp(-((x-c)/w)*((x-c)/w)),body=x=>.35+G(x,290,90)+.8*G(x,470,150)+.55*G(x,1100,380)+.9*G(x,2700,900)+.3*G(x,4500,1400);
- const W=2048,tab=new Float32Array(W+1);let sum=0;for(let k=1;f*k<9000&&k<=24;k++){const a=body(f*k)/k;sum+=a;for(let j=0;j<=W;j++)tab[j]+=a*Math.sin(2*Math.PI*k*j/W)}
- let pk=0;for(let j=0;j<=W;j++)pk=Math.max(pk,Math.abs(tab[j]));for(let j=0;j<=W;j++)tab[j]/=pk||1;
- const a0=Math.floor(t0*sr),n=Math.floor((du+.12)*sr),att=.11,rel=.16;let ph=0;
- for(let i=0;i<n&&a0+i<d.length;i++){const t=i/sr,ve=Math.min(1,Math.max(0,(t-.16)/.25)),vib=1+.0065*ve*Math.sin(2*Math.PI*5.3*t);ph+=f*vib/sr;ph-=Math.floor(ph);
-  const e=(t<att?Math.sin(Math.PI/2*t/att)**2:1)*(t>du?Math.max(0,1-(t-du)/rel):1)*(0.9+0.1*Math.sin(Math.PI*Math.min(1,t/Math.max(du,.01))));
-  const q=ph*W,j=q|0,x=tab[j]+(tab[j+1]-tab[j])*(q-j);d[a0+i]+=lv*e*(.36*x+.004*(Math.random()*2-1))}}
  function auInit(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
   try{const C=window.AudioContext||window.webkitAudioContext,c=new C(),sr=c.sampleRate;
-   const N={D4:293.66,Fs4:369.99,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33},e=.27;
-   const T=[['G4',2],[0,1],['D4',1],['G4',2],[0,1],['D4',1],['G4',1],['D4',1],['G4',1],['B4',1],['D5',2],[0,2],['C5',2],[0,1],['A4',1],['C5',2],[0,1],['A4',1],['C5',1],['A4',1],['Fs4',1],['A4',1],['D4',4],[0,3]];
-   const len=T.reduce((a,x)=>a+x[1],0)*e,b=c.createBuffer(1,Math.ceil(sr*len),sr),d=b.getChannelData(0);let t=0;
-   T.forEach(([n,l])=>{const du=l*e;if(n)geige(d,sr,N[n],t,du*.97,1);t+=du});
+   /* Eröffnung (Takt 1–4) wie in der Partitur: alle Streicher im Unisono über vier Oktaven – Violine 1 und 2, Bratsche, Cello, Kontrabass –
+      kurz und kräftig gestrichen, jede Gruppe mit mehreren Spielern (klang.js). Alle Stimmen auf demselben Achtel-Raster. */
+   const K=window.KLANG,SR=24000,N={D4:293.66,Fs4:369.99,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33},e=.25;
+   const T=[['G4',2],[0,1],['D4',1],['G4',2],[0,1],['D4',1],['G4',1],['D4',1],['G4',1],['B4',1],['D5',2],[0,2],['C5',2],[0,1],['A4',1],['C5',2],[0,1],['A4',1],['C5',1],['A4',1],['Fs4',1],['A4',1],['D4',2],[0,2]];
+   const len=T.reduce((a,x)=>a+x[1],0)*e,b=c.createBuffer(1,Math.round(SR*len),SR),d=b.getChannelData(0);
+   const GR=[[K.KL[1],1,1],[K.KL[2],1,.8],[K.KL.va,.5,.75],[K.KL[3],.25,.9],[K.KL.kb,.125,.7]];
+   const STR={...K.KL[1],a:.03,r:.09},art=l=>l>=4?.9:l>=2?.8:.72;
+   GR.forEach(([KK,o,lv])=>{let t=0;const Kx={...KK,a:Math.min(KK.a,.035),r:Math.min(KK.r,.1),v:KK.v*.6};T.forEach(([n,l])=>{const du=l*e;if(n)K.stimme(d,Kx,N[n]*o,t,du*art(l),lv*(t===0||l>=2?1.1:.9),SR);t+=du})});
+   let pk=0;for(let i=0;i<d.length;i++)pk=Math.max(pk,Math.abs(d[i]));for(let i=0;i<d.length;i++)d[i]*=.8/(pk||1);
    const src=c.createBufferSource();src.buffer=b;src.loop=true;
    const nb=c.createBuffer(1,sr,sr),nd=nb.getChannelData(0);for(let i=0;i<sr;i++)nd[i]=Math.random()<.02?(Math.random()<.5?-1:1)*.7:0;const crk=c.createBufferSource();crk.buffer=nb;crk.loop=true;
    const g=()=>c.createGain(),melG=g(),pre=g(),shp=c.createWaveShaper(),post=g(),crkG=g(),fad=g(),main=g(),mast=g();

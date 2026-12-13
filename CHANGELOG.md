@@ -2,6 +2,37 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-13.21
+**Technik-Team: „Eine kleine Nachtmusik“ als echtes Streichorchester (Wunsch Luca)**
+- Willkommen, Karte „Das Tonpult kurz erklärt“: Die Eröffnung (Takt 1–4) spielen jetzt alle Streicher wie in der Partitur im Unisono über vier Oktaven – Violine 1 und 2, Bratsche, Cello, Kontrabass –, kurz und kräftig gestrichen, jede Gruppe mit mehreren Spielern, mit Saalhall. Läuft weiter durch Gain, Mute, Fader und Main.
+- Die Klangerzeugung teilen sich jetzt Willkommen und M32-Kurs (neue Datei klang.js) – beide klingen gleich gut.
+
+## 2026-12-13.20
+**Technik-Team: Orchester-Hörbeispiel klingt jetzt wie ein Orchester (Rückmeldung Luca)**
+- Die ganze erste Strophe der „Ode an die Freude“ (16 Takte) plus Schluss mit Paukenwirbel und Becken.
+- Alle Stimmen laufen auf einem gemeinsamen Takt-Raster: Violine 2 spielt die Begleitung in Vierteln und hält den Puls, Cello den Bass, Klarinette die Harmonie, Flöte und Trompete kommen mit der Melodie dazu.
+- Aufbau wie im Konzert: erst Streicher (leise), dann Holzbläser, zum Höhepunkt Blech, Pauke und Becken.
+- Streicher klingen als Gruppe (mehrere Spieler), dazu Saalhall und Sitzordnung im Stereobild.
+
+## 2026-12-13.19
+**Technik-Team: „Tasten erklären“ fürs Lichtpult und QLC+ (Wunsch Luca)**
+- Trainer Schritt 8: Neuer Knopf **ⓘ Tasten erklären** neben der Pult-Wahl. Ist er an, schaltet Antippen nichts, sondern erklärt – wie im M32-Kurs. Die Erklärung bleibt beim Scrollen oben sichtbar.
+- Element: jede Taste, jeder Fader, Rädchen, Black Out, GM, Einschaltknopf und Monitor; Programmier- und Anzeige-Tasten mit dem Hinweis, dass ihr sie im normalen Betrieb nicht braucht.
+- QLC+: Laptop, Netzteil, USB-Interface, Splitter-Strom, QLC+ starten, Show-Datei, Betrieb/Bearbeiten, BLACKOUT, Ausgang, Cue-Liste, Dimmer, Washs, Nebel.
+
+## 2026-12-13.18
+**Technik-Team: Tonpult erkunden mit Hörbeispiel „kleines Orchester“ und Gong-Einspieler (Wunsch Luca)**
+- Neuer Knopf **🎻 Hörbeispiel Orchester**: „Ode an die Freude“ (Beethoven, gemeinfrei) läuft auf den Kanälen 1–8 – Violine 1 und 2, Cello, Flöte, Klarinette, Trompete, Pauke, Becken. Jede Stimme hängt am Pult: Gain, Mute, Fader, DCA 1 und Main wirken hörbar. Alle Klänge werden im Browser erzeugt, keine Aufnahmen Dritter.
+- **Einspieler üben:** Orchester mit Mute Group 1 stummschalten, Gong vom Laptop (Kanal 15/16) abspielen, Mute Group wieder lösen – mit Abhak-Liste.
+- Im Hörbeispiel fassen Mute Group 1 und DCA 1 die Orchesterkanäle 1–8 zusammen (sonst wie bisher Headsets 1–4).
+- Enthält auch den Sprung-Fix aus Build .17 (falls noch nicht live).
+
+## 2026-12-13.17
+**Technik-Team: Seite springt beim Antippen nicht mehr nach oben (Meldung Luca, iPad/iPhone)**
+- Trainer: Beim Umschalten Element/QLC+ zog die Schrittleiste die Seite nach oben – behoben. Live, Blind, An/Aus, Black Out und alle anderen Knöpfe der Simulationen halten jetzt die Position.
+- Gleicher Schutz im M32-Kurs (inkl. „Tonpult erkunden“), im Planer und in der Lichtpult-Übung auf „Willkommen“. Ursache: Safari auf iPhone/iPad springt nach oben, wenn der angetippte Knopf beim Neuzeichnen ersetzt wird.
+- Geprüft mit einer Safari-Nachbildung auf iPhone- und iPad-Größe: Vorher sprang z. B. der M32-Kurs bei 28 von 28 Knöpfen, jetzt bei keinem. Alle übrigen Seiten der Website zusätzlich durchgetippt.
+
 ## 2026-12-13.16
 **Technik-Team: Mitmach-Übung am Lichtpult auf „Willkommen“ (Wunsch Luca)**
 - Die Karte „Das Lichtpult kurz erklärt“ hat jetzt wie beim Tonpult eine kurze Übung zum Selbermachen: Grandmaster hochschieben, „Groß Links“ einschalten, Innenlicht mit Dimmer und Farbe, Black Out drücken und wieder lösen. Eine kleine Bühne zeigt sofort, was passiert, und bleibt beim Scrollen oben stehen, mit der aktuellen Aufgabe.
