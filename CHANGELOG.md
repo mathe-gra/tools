@@ -2,6 +2,20 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-13.11
+**Technik-Team: Lichtpult erkunden mit Einfliegen und „Ganzes Pult“ (Wunsch Luca)**
+- Neue Pult-Tour zum ETC Element 60, so wie der Flug „Der Weg des Lichts“: Zuerst siehst du das ganze Pult mit dem Monitor, dann fliegt die Tour in 9 Stationen hinein (Monitor, Fader außen, Fader innen, freie Fader und Bump-Tasten, Rädchen/Fader-Seite, Load/Master/Go, Live/Blind, Zifferntasten, Einschaltknopf/Black Out/GM). Ein Tipp auf einen Bereich fliegt direkt dorthin.
+- Zu finden auf „Willkommen im Team“ (Karte „Der Weg des Lichts“, unten) und im Trainer, Schritt 8, über „🔍 Pult erkunden“.
+- Trainer, Schritt 8: Knopf „Ganzes Pult“ zeigt das Pult verkleinert in voller Breite wie im Original (am PC daneben schmalere Bühne); „Normale Größe“ schaltet zurück. Die Wahl merkt sich der Browser.
+- Monitor in der Simulation zeigt nur noch eine Zeile (LIVE/BLIND, Fader-Seite, BLACKOUT); die Kanalwerte klappt „Werte ▾“ auf.
+- Technisch: Die Pult-Zeichnung liegt in technik/element.js und wird von Trainer und Willkommen gemeinsam genutzt.
+- Geprüft: tests/lichtpult.py (alle 10 Fehler, normale Größe und „Ganzes Pult“, Laptop und 320 px; alle Tour-Stationen ganz im Bild), Finger-Ziehen ohne Seiten-Scrollen, Trainer und Willkommen auf allen Geräteprofilen ohne Fehler.
+
+## 2026-12-13.10
+**Technik-Team: Lichtpult auf großen Bildschirmen ohne orange Fläche (Rückmeldung Luca)**
+- Bei breiten Fenstern bzw. kleinem Zoom war rechts neben den Fadern eine große orange Fläche zu sehen. Dort ist jetzt die graue Pultoberfläche. Orange bleiben nur die Klebestreifen zwischen den Fader-Reihen und -Blöcken wie am echten Pult.
+- Geprüft: Ansicht bei 390, 1366 und 3400 px Breite, Durchlauf aller Fehler (tests/lichtpult.py), Geräteprofile.
+
 ## 2026-12-13.9
 **Technik-Team: Lichtpult im Trainer sieht aus wie euer ETC Element 60 (O-3, Wunsch Luca)**
 - Schritt 8 „Lichtpult“: Das Pult ist jetzt nachgebaut wie in der Mehrzweckhalle – links 3 Reihen × 20 senkrechte Fader mit Bump-Tasten (gelbe LEDs), Reihe 1 „Bühnenbeleuchtung außen“ (Groß/Klein Links/Rechts), Reihe 2 „Bühnenbeleuchtung innen“ (Dimmer + Farbe für Außen Links, Mitte Links, Mitte Rechts, Außen Rechts). In der Mitte Rädchen für die Fader-Seite (1–60, 61–120 …), Load, zwei Master-Fader, Stop/Back, Go. Rechts das Tastenfeld mit Live und Blind; oben rechts Einschaltknopf, „Black Out“ mit roter LED und der Grandmaster „GM“. Klebeband-Rahmen wie am echten Pult.
