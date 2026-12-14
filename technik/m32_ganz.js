@@ -8,7 +8,7 @@
 (function(){
 const W=1600;let EQB='h',led,fz,esc,CH,db,GNAME,scrIn;
 const css=`
-.g32w{width:100%;overflow:hidden;position:relative;border-radius:14px}
+.g32w{width:100%;overflow:hidden;overflow:clip;position:relative;border-radius:14px}
 .g32{width:${W}px;transform-origin:0 0;background:linear-gradient(#26252b,#1a191e);border:2px solid #0b0b0e;border-radius:18px;padding:16px 18px 22px;color:#dcdbe3;font:600 12px Barlow,system-ui,sans-serif;box-shadow:inset 0 1px 0 #3b3a42}
 .g32 *{box-sizing:border-box}
 .g32 .top{display:flex;gap:8px;height:262px}
