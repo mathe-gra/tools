@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-14.4
+**Technik-Team: „Ganzes Pult“ – das komplette Midas M32 wie das Original (Wunsch Luca)**
+- In „Tonpult erkunden“ neuer Schalter „🎛 Ganzes Pult“ (die bisherige Ansicht bleibt Standard, die Wahl wird gemerkt): oberes Feld mit Config/Preamp, Gate, Dynamics, Equaliser, Bus Sends, Recorder, Main Bus, Bildschirm mit den acht Bildschirm-Tasten, Monitor und Talkback; unten Ebenen-Tasten, 16 Kanalzüge (SEL, LEDs, Namensfeld, SOLO, MUTE, Fader), Sends on Fader und Gruppen-Ebenen, 8 Gruppenzüge, Main, Assign, Show Control, Mute Groups 1–6, Clear Solo.
+- Bedienbar ist alles, was im Kurs vorkommt (Kanäle 1–16, Gain, 48V, Low Cut, Comp, EQ mit Bandwahl, Bus 1, DCA 1, Main, Mute Group 1, Bildschirm, Recorder, Show Control); die übrigen Tasten und Regler erklären sich bei „Tasten erklären“ (20 neue Erklärtexte).
+- Die Ansicht wird auf die Bildschirmbreite verkleinert, am Handy mit zwei Fingern aufziehen. Neuer Test `tests/ganzes_pult.py` (Laptop, Tablet, Handy).
+
 ## 2026-12-14.3
 **Technik-Team: Ruhige Seite auf iPhone/iPad, Meters-Anzeige, Lexikon (Rückmeldungen Luca vom Handy-Test)**
 - Neue gemeinsame Scroll-Verankerung `technik/ruhig.js` für M32-Kurs, Trainer, Planer und Willkommen: Beim Antippen und Schieben bleibt das angetippte Element an derselben Stelle auf dem Bildschirm – kein Hochspringen, kein kurzes Hin-und-her-Wackeln, Wischleisten (z. B. Kanalzüge) springen nicht mehr an den Anfang. Bewusstes Weiterblättern scrollt weiter wie gewollt. Ersetzt den bisherigen Sprungschutz.
