@@ -2,6 +2,14 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-14.3
+**Technik-Team: Ruhige Seite auf iPhone/iPad, Meters-Anzeige, Lexikon (Rückmeldungen Luca vom Handy-Test)**
+- Neue gemeinsame Scroll-Verankerung `technik/ruhig.js` für M32-Kurs, Trainer, Planer und Willkommen: Beim Antippen und Schieben bleibt das angetippte Element an derselben Stelle auf dem Bildschirm – kein Hochspringen, kein kurzes Hin-und-her-Wackeln, Wischleisten (z. B. Kanalzüge) springen nicht mehr an den Anfang. Bewusstes Weiterblättern scrollt weiter wie gewollt. Ersetzt den bisherigen Sprungschutz.
+- Geprüft im Safari-Nachbau (`tests/ruhig_scan.py`, alle Lektionen): vorher waren in den Lektionen 57–59 von 60 Bedienelementen unruhig, jetzt 0–1.
+- M32-Kurs, METERS-Seite: Die 16 Pegelbalken waren unsichtbar (0 px breit) – jetzt sichtbar.
+- Einpegeln „Anhören“: Bei zu wenig Gain ist der Gesang leise hörbar und das Rauschen deutlich, aber nicht mehr übermächtig; kurzer Hinweis, worauf man hören soll.
+- Lexikon: 17 neue Begriffe im Trainer (u. a. Low Cut, EQ, Kompressor, DCA, Mute Group, Bus, Scribble Strip, Szene, Einspieler, Hall, Park, Sneak, Rem Dim, Submaster), 6 im M32-Kurs. Findet die Suche nichts, gibt es einen kleinen Link „im Internet suchen“.
+
 ## 2026-12-14.2
 **Technik-Team: Fertige Lektionen im M32-Kurs klar erkennbar (Wunsch Luca)**
 - In der Lektionsleiste leuchtet das Namensfeld einer geschafften Lektion jetzt weiß wie ein beleuchtetes Scribble-Strip, die SEL-Taste wird zum grünen Haken; der Fader steht wie bisher oben. Die aktuelle Lektion bleibt pink umrandet.
