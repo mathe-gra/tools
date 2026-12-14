@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-14.6
+**Ganze Seite: Neuladen ohne Springen; Technik-Team: Regler und „Fehler finden“/„Sicherheit“ ruhig (Rückmeldungen Luca)**
+- Neuladen: Safari zeigte jede Seite kurz von oben (mit Überschrift) und sprang dann an die alte Stelle. Jetzt merkt sich die Seite die Stelle selbst und setzt sie, bevor sie sichtbar wird (wie „ScrollRestoration“ in gängigen Frameworks). Gilt für alle Seiten, wird beim Bauen eingefügt. Im Video mit Safari-Kern geprüft: kein Bild von oben mehr.
+- Waagrechte Regler (z. B. Gain): Wischen auf dem Regler bewegt nur den Regler, nicht die Seite (`touch-action`).
+- „Fehler finden“ und „Sicherheit“: Die Ansicht steht vor dem ersten Zeichnen fest, der Trainer blitzt beim Öffnen nicht mehr kurz auf (Chrome und Safari geprüft).
+- THIRD_PARTY.md: morphdom (MIT) mit Lizenztext ergänzt.
+
 ## 2026-12-14.5
 **Technik-Team: Seite springt am iPhone/iPad nicht mehr – Standardlösung statt Eigenbau (Rückmeldung Luca)**
 - Statt die ganze Ansicht bei jedem Tippen neu aufzubauen, ändert die Seite jetzt nur noch, was sich wirklich ändert (Bibliothek morphdom 2.7.8, MIT, unverändert eingebunden). Damit hat Safari keinen Grund mehr zu springen. Die bisherigen Eigenbau-Korrekturen (`ruhig.js`, Sprungschutz im Lichtpult) sind entfernt.
