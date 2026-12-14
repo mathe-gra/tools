@@ -38,7 +38,7 @@ h1 span{white-space:nowrap;display:inline-block;background:#0e8a9a!important;col
 .dm{display:flex;align-items:center;gap:8px}.dm .led{flex:1}.dm .led b{height:12px}.dm .clip{margin:0}
 .dsc{display:flex;justify-content:space-between;font-size:11px;color:#6f9ab3;margin:-2px 52px 4px 0}
 .k.ton{margin-top:10px;font-size:14px}
-.websuche{font-size:.85em;opacity:.8;white-space:nowrap;color:inherit}</style>
+.websuche{font-size:.85em;opacity:.8;white-space:nowrap;color:inherit}.lgrid.ganzL{grid-template-columns:1fr!important}#con.ganz{margin:10px 0 12px}</style>
 <meta name="robots" content="noindex, nofollow, noai, noimageai"><meta name="tdm-reservation" content="1">
 <meta name="theme-color" content="#17161b">
 <link rel="manifest" href="manifest.webmanifest">
@@ -50,7 +50,7 @@ h1 span{white-space:nowrap;display:inline-block;background:#0e8a9a!important;col
 <meta name="apple-mobile-web-app-title" content="KHG Technik">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>.appnav{position:sticky;top:0;z-index:30;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px max(4vw,10px);background:#17161b;font:600 15px Barlow,system-ui,sans-serif}.appnav::-webkit-scrollbar{display:none}.appnav a{flex:none;color:#f1eff4;text-decoration:none;padding:8px 12px;border-radius:9px;min-height:28px;display:flex;align-items:center}.appnav a[aria-current=page]{background:#c4006a;color:#fff}.appnav a:focus-visible{outline:3px solid #ff4fa3;outline-offset:1px}@media(max-width:430px){.appnav{gap:0;padding:5px 6px;font-size:14.5px}.appnav a{padding:8px 9px}}.refnav{top:46px!important}.simL,.lgrid.has .lL{top:56px!important}@media print{.appnav{display:none}}</style>
-<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="M32-Grundkurs"><meta property="og:description" content="Übungsraum: Grundkurs am Mischpult Midas M32 in kurzen Lektionen"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-14.3">
+<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="M32-Grundkurs"><meta property="og:description" content="Übungsraum: Grundkurs am Mischpult Midas M32 in kurzen Lektionen"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-14.4">
 </head>
 <body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
 <nav class="appnav" aria-label="Bereiche"><a href="index.html" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb">Trainer</a><a href="m32.html" class="ueb" aria-current="page">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a><a href="anfrage.html" class="lkr">Anfragen</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
@@ -229,11 +229,11 @@ label.t{display:flex;gap:8px;align-items:center;min-height:44px}label.t input{wi
 <footer class="band"><div class="wrap">
  <div class="row" style="justify-content:space-between"><label class="t"><input type="checkbox" id="teach"> Lehrkraft: alle Lektionen freischalten</label><button class="btn ghost" id="reset">Fortschritt zurücksetzen</button></div>
  <div id="dlg"></div>
- <p>Vereinfachtes Modell: 8 statt 16 Fader pro Ebene, nur ein Monitor-Bus, ein DCA, eine Mute Group; am Bildschirm nur HOME, METERS, MUTE GRP und UTILITY (ROUTING, SETUP, LIBRARY, EFFECTS fehlen bewusst), Show Control ohne UNDO. Bedienlogik wie am echten M32 (Select, Gain, 48V, Low Cut, Sends on Fader, DCA, Mute Groups). Fortschritt nur in diesem Browser gespeichert.</p>
+ <p>Vereinfachtes Modell: 8 statt 16 Fader pro Ebene, nur ein Monitor-Bus, ein DCA, eine Mute Group; am Bildschirm nur HOME, METERS, MUTE GRP und UTILITY (ROUTING, SETUP, LIBRARY, EFFECTS fehlen bewusst), Show Control ohne UNDO. Unter „Tonpult erkunden“ gibt es mit „🎛 Ganzes Pult“ das komplette M32 so aufgebaut wie das Original. Bedienlogik wie am echten M32 (Select, Gain, 48V, Low Cut, Sends on Fader, DCA, Mute Groups). Fortschritt nur in diesem Browser gespeichert.</p>
 </div></footer>
 
 <script src="m32_erk.js"></script>
-<script src="klang.js"></script>
+<script src="klang.js"></script><script src="m32_ganz.js"></script>
 <button id="helpBtn" aria-expanded="false" aria-controls="help">? Nachfragen</button>
 <section id="help" hidden aria-label="Nachfragen">
  <div class="row" style="margin:0;justify-content:space-between"><h3 style="font-size:22px">Nachfragen</h3><button class="btn ghost" id="helpX" style="min-height:40px;padding:4px 12px">Schließen</button></div>
@@ -257,7 +257,7 @@ function base(){const s={screen:'home',util:false,seenM:false,knob:{},scn:{sel:2
  for(let i=1;i<=16;i++){const[,t,b]=CH[i];s.ch.push({gain:-12-b,p48:t==='cond',lc:t!=='line'&&i!==12,mute:false,solo:false,f:UNITY,send:0,eq:{l:0,m:0,h:0},comp:false})}return s}
 const lvl=(s,i)=>{const c=s.ch[i],t=CH[i][1];if(t==='cond'&&!c.p48)return-99;return CH[i][2]+c.gain};
 /* Hörbeispiel Orchester (Tonpult erkunden): Kanäle 1–8 = Orchester, Mute Group 1 und DCA 1 fassen dann 1–8 zusammen */
-let ORCH=false;const GN=()=>ORCH?8:4,GNAME=()=>ORCH?'Orchester':'Headsets';
+let ORCH=false,GANZ=(()=>{try{return localStorage.getItem('khg-m32-ganz')==='1'}catch(_){return false}})();const GN=()=>ORCH?8:4,GNAME=()=>ORCH?'Orchester':'Headsets';
 const passes=(s,i)=>lvl(s,i)>-60&&!s.ch[i].mute&&!(s.mg1&&i<=GN());
 const inSaal=(s,i)=>passes(s,i)&&s.ch[i].f>0&&(i>GN()||s.dca1>0)&&s.main>0;
 const inMon=(s,i)=>passes(s,i)&&s.ch[i].send>0&&s.busm>0;
@@ -290,6 +290,14 @@ function page(s){
  return''}
 
 /* ---------- Pult-Ansicht ---------- */
+/* Bildschirm (gemeinsam für Kurs-Ansicht und „Ganzes Pult“) */
+const scrIn=(s,t)=>{const sel=s.sel,c=s.ch[sel],L=lvl(s,sel),klang=t&&t.sound?t.sound(s):'';return`<div class="scr"><div class="sbody"><div class="smain">${page(s)}<div class="pgh"${s.screen==='home'?'':' hidden'}><div class="dtop"><span class="dnr">Ch<b>${sel}</b></span><span class="sh">${esc(CH[sel][0])}</span><span class="fbw" id="fbw" hidden>FEEDBACK</span></div>
+  <div class="drow"><span>Gain <b id="dgain">${c.gain} dB</b></span><span class="pill${c.p48?' on':''}">48V</span><span class="pill${c.lc?' on':''}">LC</span><span class="pill${c.comp?' on':''}">DYN</span></div>
+  <div id="deqw">${eqsvg(c.eq)}</div>
+  <div class="dm">${led('sel',12)}<span class="clip" data-clip="sel">CLIP</span></div><div class="dsc" aria-hidden="true"><span>−54</span><span>−30</span><span>−18</span><span>−9</span><span>0</span></div>
+  <div id="sell">${pegelText(L)}</div>
+  ${klang?`<div class="klang" id="klang">Klang: ${esc(klang)}</div>`:''}<div class="sm">Szene: ${SCN[s.scn.cur]} · M32</div></div></div>
+  <div class="smm"><div class="smmh" aria-hidden="true">MAIN</div><div class="smmb">${led('L',12,1)}${led('R',12,1)}</div><div class="mlr" aria-hidden="true"><span>L</span><span>R</span></div><span class="clip" data-clip="main">CLIP</span></div></div></div>`};
 function con(s,t){const sel=s.sel,c=s.ch[sel],L=lvl(s,sel),off=s.layer==='A'?0:8,showSend=s.sof&&s.bus1;
  const strip=i=>{const k=s.ch[i],v=showSend?k.send:k.f;return`<div class="st${showSend?' sof':''}"><button class="k selb${s.sel===i?' lit':''}" data-a="sel" data-v="${i}" aria-pressed="${s.sel===i}">SEL</button><div class="smt">${led('c'+i,6,1)}${mlab(6)}</div><button class="k solo${k.solo?' on':''}" data-a="solo" data-v="${i}" aria-pressed="${k.solo}">SOLO</button><div class="lcd c${CH[i][1]}">Ch${String(i).padStart(2,'0')}<br>${esc(CH[i][0])}</div>
   <button class="k red${k.mute?' on':''}" data-a="mute" data-v="${i}" aria-pressed="${k.mute}">MUTE</button>
@@ -306,13 +314,7 @@ function con(s,t){const sel=s.sel,c=s.ch[sel],L=lvl(s,sel),off=s.layer==='A'?0:8
   <div class="sec">Equalizer</div>${eq('l','Low (Bass)')}${eq('m','Mid')}${eq('h','High (Höhen)')}
   <div class="sec">Bus Sends</div><div class="bsr" aria-hidden="true"><span class="on">1–4</span><span>5–8</span><span>9–12</span><span>13–16</span></div>
   <div class="gr"><label for="bs">Bus 1 (Monitor 1)</label><input id="bs" type="range" min="0" max="100" step="5" value="${c.send}" data-r="bs"><output id="bso">${db(c.send)}</output></div></div>
- <div class="disp"><div class="dw"><div class="scr"><div class="sbody"><div class="smain">${page(s)}<div class="pgh"${s.screen==='home'?'':' hidden'}><div class="dtop"><span class="dnr">Ch<b>${sel}</b></span><span class="sh">${esc(CH[sel][0])}</span><span class="fbw" id="fbw" hidden>FEEDBACK</span></div>
-  <div class="drow"><span>Gain <b id="dgain">${c.gain} dB</b></span><span class="pill${c.p48?' on':''}">48V</span><span class="pill${c.lc?' on':''}">LC</span><span class="pill${c.comp?' on':''}">DYN</span></div>
-  <div id="deqw">${eqsvg(c.eq)}</div>
-  <div class="dm">${led('sel',12)}<span class="clip" data-clip="sel">CLIP</span></div><div class="dsc" aria-hidden="true"><span>−54</span><span>−30</span><span>−18</span><span>−9</span><span>0</span></div>
-  <div id="sell">${pegelText(L)}</div>
-  ${klang?`<div class="klang" id="klang">Klang: ${esc(klang)}</div>`:''}<div class="sm">Szene: ${SCN[s.scn.cur]} · M32</div></div></div>
-  <div class="smm"><div class="smmh" aria-hidden="true">MAIN</div><div class="smmb">${led('L',12,1)}${led('R',12,1)}</div><div class="mlr" aria-hidden="true"><span>L</span><span>R</span></div><span class="clip" data-clip="main">CLIP</span></div></div></div>
+ <div class="disp"><div class="dw">${scrIn(s,t)}
   <div class="sbtn" role="group" aria-label="Bildschirm-Tasten">${[['home','HOME'],['meters','METERS'],['mgrp','MUTE GRP']].map(([k,t])=>`<button class="k scb${s.screen===k?' on':''}" data-a="scr" data-v="${k}" aria-pressed="${s.screen===k}">${t}</button>`).join('')}<button class="k scb${s.util?' on':''}" data-a="util" aria-pressed="${s.util}">UTILITY</button></div></div>
   ${t&&t.hoer?`<div class="row" style="margin-top:6px;gap:8px"><button type="button" class="k ton" data-hoer aria-pressed="${HOER.on}">${HOER.on?'🎧 Hören an':'🎧 Anhören'}</button><span class="lbl">${t.hoer.tip?esc(t.hoer.tip)+' ':''}Am besten mit Kopfhörer – Handy-Lautsprecher spielen kaum Bass.</span></div>`:''}${t&&t.fb?`<div class="row" style="margin-top:6px;gap:8px"><button type="button" class="k ton" data-ton aria-pressed="${TON.on}">${TON.on?'🔊 Pfeifton an':'🔇 Pfeifton aus'}</button><span class="lbl">Ton kommt nur, solange es pfeift.</span></div>`:''}</div>
  <div class="fn pane"><h4>Recorder</h4><div class="rbox"><span class="usb${s.rec.stick?' in':''}" title="USB"></span><span class="acc${s.rec.st==='rec'?' on':''}" title="ACCESS"></span>${s.rec.stick?'Stick':'leer'}</div>
@@ -504,8 +506,8 @@ function run(){ORC.aus();if(location.hash==='#erkunden')history.replaceState(nul
  stage.onclick=onClick;stage.oninput=onInput;stage.onchange=onChange;start()}
 
 /* ---------- Pult erkunden (O-9): jede Taste erklärt, ohne Aufgabe ---------- */
-const ERK_SEL='button,.gr,.fz,.pm,.smt,.smm,.bsr,.rbox,.clip,.lcd,.scr,.outs .pane,.layL,.lay';
-function erkKey(t,st){const b=t.closest('button');
+const ERK_SEL='button,[data-m],.gr,.fz,.pm,.smt,.smm,.bsr,.rbox,.clip,.lcd,.scr,.outs .pane,.layL,.lay';
+function erkKey(t,st){const dm=t.closest('[data-m]');if(dm)return dm.dataset.m;const b=t.closest('button');
  if(b){if(b.dataset.m)return b.dataset.m;if(b.hasAttribute('data-ton'))return'ton';const a=b.dataset.a,v=b.dataset.v;
   if(a==='right')return v==='dca'?'rdca':'rbus';if(a==='scr')return{home:'home',meters:'meters',mgrp:'mgrpscr'}[v]||null;
   return{sel:'sel',solo:'solo',mute:'mute',clrsolo:'clrsolo',layer:'layer',bus1:'bussel',sof:'sof',mg1:'mg',p48:'p48',lc:'lc',comp:'comp',util:'util',recview:'recview',eject:'usb',scview:'scview',scnow:'now',ldok:'now',ldno:'now',sclast:'lastnext',scnext:'lastnext',rec:'rectr',stop:'rectr',exp:'util',imp:'util'}[a]||null}
@@ -523,11 +525,11 @@ function erkunden(){const my=++RUN;ORC.aus();drawStrip();const el=document.getEl
  const lu=()=>{const c=st.ch[st.sel];const l=document.getElementById('sell');if(l)l.textContent=pegelText(lvl(st,st.sel));const g=document.getElementById('dgain');if(g)g.textContent=c.gain+' dB';const q=document.getElementById('deqw');if(q)q.innerHTML=eqsvg(c.eq)};
  function clearHl(){document.querySelectorAll('.erk-hl').forEach(x=>x.classList.remove('erk-hl'))}
  function draw(){stage.innerHTML=`<div class="head"><h2>Tonpult erkunden <small style="font-size:.6em;opacity:.75">Midas M32</small></h2><div class="prog"><span>Freies Üben – nichts wird bewertet</span></div></div>
-  <div class="erkbar"><label class="t"><input type="checkbox" id="erkOn"${on?' checked':''}> ⓘ Tasten erklären</label><button type="button" class="btn ghost" data-x="reset">Pult zurücksetzen</button><a class="erkl" style="margin:0" href="spickzettel.html">🖨 Spickzettel</a><button type="button" class="btn${ORCH?'':' ghost'}" data-x="orch" aria-pressed="${ORCH}">🎻 Hörbeispiel Orchester</button></div>
-  <div class="lgrid has"><div class="lL">${ORCH?ORC.panel(st):''}${card()}<div class="fb ${fbc}">${fb}</div><div class="erkmore"><p class="note">Weitere Tasten am echten Pult (im Kurs nicht nachgebaut):</p><div class="row" style="margin-top:6px">${MORE.map(k=>`<button type="button" class="k erkm" data-m="${k}">${esc((E[k]||{}).t||k)}</button>`).join('')}</div></div></div>
-  <div id="con" class="lR${on?' erk-on':''}">${con(st,null)}</div></div>`}
+  <div class="erkbar"><label class="t"><input type="checkbox" id="erkOn"${on?' checked':''}> ⓘ Tasten erklären</label><button type="button" class="btn ghost" data-x="reset">Pult zurücksetzen</button><a class="erkl" style="margin:0" href="spickzettel.html">🖨 Spickzettel</a><button type="button" class="btn${ORCH?'':' ghost'}" data-x="orch" aria-pressed="${ORCH}">🎻 Hörbeispiel Orchester</button><button type="button" class="btn${GANZ?'':' ghost'}" data-x="ganz" aria-pressed="${GANZ}">🎛 Ganzes Pult</button></div>
+  ${GANZ?`<div id="con" class="ganz${on?' erk-on':''}">${G32.html(st,on,{led,fz,esc,CH,db,GNAME,scrIn})}</div>`:''}<div class="lgrid has${GANZ?' ganzL':''}"><div class="lL">${ORCH?ORC.panel(st):''}${card()}<div class="fb ${fbc}">${fb}</div><div class="erkmore"${GANZ?' hidden':''}><p class="note">Weitere Tasten am echten Pult (im Kurs nicht nachgebaut):</p><div class="row" style="margin-top:6px">${MORE.map(k=>`<button type="button" class="k erkm" data-m="${k}">${esc((E[k]||{}).t||k)}</button>`).join('')}</div></div></div>
+  ${GANZ?'':`<div id="con" class="lR${on?' erk-on':''}">${con(st,null)}</div>`}</div>`;if(GANZ)G32.fit()}
  stage.onclick=e=>{if(my!==RUN)return;const x=e.target.closest('[data-x]');
-  if(x){const k=x.dataset.x;if(k==='orch'){ORC.schalte(!ORCH);key=null;if(ORCH)on=false;draw();return}if(k==='gong'){ORC.gong(st);draw();return}if(k==='ostop'){ORC.schalte(false);draw();return}if(k==='close'){key=null;document.getElementById('erkc').outerHTML=card();clearHl()}
+  if(x){const k=x.dataset.x;if(k==='orch'){ORC.schalte(!ORCH);key=null;if(ORCH)on=false;draw();return}if(k==='ganz'){GANZ=!GANZ;try{localStorage.setItem('khg-m32-ganz',GANZ?'1':'')}catch(_){}key=null;draw();return}if(k==='eqb'){G32.band(x.dataset.v);draw();return}if(k==='gong'){ORC.gong(st);draw();return}if(k==='ostop'){ORC.schalte(false);draw();return}if(k==='close'){key=null;document.getElementById('erkc').outerHTML=card();clearHl()}
    else if(k==='reset'){st=base();fb='';fbc='';key=null;draw()}
    else if(k==='goto'){cur=+x.dataset.l2;history.replaceState(null,'',location.pathname+location.search);run();stage.scrollIntoView({block:'start'})}return}
   const m=e.target.closest('.erkm');
