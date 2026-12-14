@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-14.2
+**Technik-Team: Fertige Lektionen im M32-Kurs klar erkennbar (Wunsch Luca)**
+- In der Lektionsleiste leuchtet das Namensfeld einer geschafften Lektion jetzt weiß wie ein beleuchtetes Scribble-Strip, die SEL-Taste wird zum grünen Haken; der Fader steht wie bisher oben. Die aktuelle Lektion bleibt pink umrandet.
+
 ## 2026-12-14.1
 **Technik-Team: Seite springt beim Fader-Ziehen nicht mehr nach oben (Meldung Luca, iPhone)**
 - M32-Kurs: Beim Loslassen eines Faders oder Reglers zeichnet der Kurs das Pult neu; Safari (iPhone/iPad) sprang dabei an den Seitenanfang. Der Sprung-Schutz, der bisher nur für Knöpfe galt, deckt jetzt auch Schieberegler ab – im M32-Kurs, Trainer und Planer.
