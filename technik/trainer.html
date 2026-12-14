@@ -59,7 +59,8 @@ body.nurref .kicker{display:none}body.nurref h1 span{background:var(--tape)!impo
 <meta name="apple-mobile-web-app-title" content="KHG Technik">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>.appnav{position:sticky;top:0;z-index:30;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px max(4vw,10px);background:#17161b;font:600 15px Barlow,system-ui,sans-serif}.appnav::-webkit-scrollbar{display:none}.appnav a{flex:none;color:#f1eff4;text-decoration:none;padding:8px 12px;border-radius:9px;min-height:28px;display:flex;align-items:center}.appnav a[aria-current=page]{background:#c4006a;color:#fff}.appnav a:focus-visible{outline:3px solid #ff4fa3;outline-offset:1px}@media(max-width:430px){.appnav{gap:0;padding:5px 6px;font-size:14.5px}.appnav a{padding:8px 9px}}.refnav{top:46px!important}.simL,.lgrid.has .lL{top:56px!important}@media print{.appnav{display:none}}</style>
-<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Technik-Trainer Licht &amp; Ton"><meta property="og:description" content="Übungsraum: Licht- und Tonpult üben – mit Sicherheitsregeln"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-14.4">
+<script src="morphdom.min.js"></script><script src="dom.js"></script>
+<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Technik-Trainer Licht &amp; Ton"><meta property="og:description" content="Übungsraum: Licht- und Tonpult üben – mit Sicherheitsregeln"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-14.5">
 </head>
 <body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
 <nav class="appnav" aria-label="Bereiche"><a href="index.html" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb" aria-current="page">Trainer</a><a href="m32.html" class="ueb">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a><a href="anfrage.html" class="lkr">Anfragen</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
@@ -105,6 +106,7 @@ main.band{padding-top:6px}
 .fb{margin:14px 0 0;padding:12px 14px;border-radius:10px;border-left:6px solid var(--line);background:var(--well);max-width:70ch}
 .fb.ok{border-color:var(--ok)}.fb.bad{border-color:var(--bad)}.fb.info{border-color:var(--tape)}
 .fb:empty{display:none}
+/* Rückmeldung im Simulator: auf schmalen Bildschirmen als feste Leiste unten, damit sie das Pult darunter nicht verschiebt */@media(max-width:1199px){.fbbar.an{position:fixed;left:8px;right:8px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:22;max-height:45vh;overflow:auto;background:var(--case);border:1px solid var(--line);border-radius:12px;padding:4px 12px 12px;box-shadow:0 10px 40px rgba(0,0,0,.35)}.fbbar.an .fb{max-width:none;margin-top:8px}.fbx{float:right;margin:4px -4px 0 6px;width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--ink);font-size:26px;line-height:1}.simgrid:has(.fbbar.an){padding-bottom:calc(45vh + 90px)}.fbbar:not(.an){display:none}}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
 .btn{min-height:46px;padding:8px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
@@ -112,10 +114,11 @@ main.band{padding-top:6px}
 .slots{display:flex;flex-direction:column;gap:6px;margin:0 0 12px;padding:0;list-style:none;counter-reset:s}
 .slot{min-height:46px;display:flex;align-items:center;gap:10px;padding:6px 12px;border:2px dashed var(--line);border-radius:10px;counter-increment:s}
 .slot::before{content:counter(s);font:700 18px "Barlow Condensed";color:var(--mute);width:1.4em}
-.slot button{flex:1;text-align:left;border:0;background:none;min-height:40px;padding:0}
+.slot button{flex:1;align-self:stretch;text-align:left;border:0;background:none;min-height:0;padding:0}
 .slot.full{border-style:solid;border-color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:6px 14px;border-radius:8px;border:0;background:var(--tape);color:var(--tapeink);font-weight:600;transform:rotate(-.6deg)}
+.chip.weg{visibility:hidden}
 .chip.sel{outline:3px solid var(--ink);outline-offset:2px}
 .num{font:600 22px Barlow;width:9ch;min-height:50px;padding:6px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
 .strat{margin:0 0 16px;padding:14px 16px;border-radius:12px;background:var(--well)}
@@ -173,6 +176,8 @@ main.band{padding-top:6px}
 .pic{background:#0a0a10;border-radius:12px;overflow:hidden;position:relative}
 .pic svg{display:block;width:100%;height:auto}
 .stat{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:14px}
+/* schmal: eine Zeile je Angabe, damit wechselnde Texte die Höhe nicht ändern */@media(max-width:1199px){.stat{display:grid;grid-template-columns:1fr 1fr;gap:6px}.stat span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stat span.lang{grid-column:1/-1}}
+@media(max-width:600px){.slot{min-height:62px}}
 .stat span{padding:3px 10px;border-radius:20px;background:var(--well)}
 .goal{font-weight:600;margin:0 0 6px}
 .story{padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--tape) 8%,var(--case));border:1px solid color-mix(in srgb,var(--tape) 35%,var(--line));margin:0 0 10px;max-width:75ch}
@@ -236,7 +241,8 @@ label.t input{width:22px;height:22px;accent-color:var(--tape)}
 .lex p{margin:0 0 8px}
 .ai{margin-top:12px;padding:12px;border-radius:10px;border-left:6px solid var(--tape);background:var(--well);white-space:pre-wrap}
 .note{font-size:13px;color:var(--mute);margin:8px 0 0}
-.erklc{position:sticky;top:58px;z-index:6;margin:0 0 10px;padding:10px 14px;border-radius:12px;background:var(--well);border-left:6px solid #0e8a9a;box-shadow:0 4px 12px rgba(0,0,0,.18)}.erklc h3{margin:0 0 4px;font-size:18px}.erklc p{margin:4px 0}.erklc .ach{color:#b3261e}.erk-on .erk-hl{outline:3px solid #ff4fa3;outline-offset:2px}.erk-on input[type=range]{pointer-events:none}.erk-on .vf{cursor:help}
+.erklc{position:sticky;top:58px;z-index:6;margin:0 0 10px;padding:10px 14px;border-radius:12px;background:var(--well);border-left:6px solid #0e8a9a;box-shadow:0 4px 12px rgba(0,0,0,.18)}.erklc h3{margin:0 0 4px;font-size:18px}.erklc p{margin:4px 0}.erklc .ach{color:#b3261e}
+/* schmal: Erklärkarte als feste Karte unten, damit wechselnd lange Texte das Pult nicht verschieben */@media(max-width:1199px){.erklc{position:fixed;top:auto;left:8px;right:8px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:23;margin:0;max-height:40vh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.35)}.simR.erk-on{padding-bottom:calc(40vh + 90px)}}.erk-on .erk-hl{outline:3px solid #ff4fa3;outline-offset:2px}.erk-on input[type=range]{pointer-events:none}.erk-on .vf{cursor:help}
 .pultsw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.pultsw span{font-weight:700}.qio{margin:8px 0;display:flex;flex-direction:column;gap:6px}.qvc.aus{opacity:.45}.cues{margin:4px 0;padding-left:0;list-style:none}.cues li{padding:6px 10px;border-radius:8px;margin:3px 0;background:var(--well);font-size:14px}.cues li.cur{background:color-mix(in srgb,var(--ok) 26%,var(--case));outline:2px solid var(--ok)}
 </style>
 <button id="toTop" type="button" aria-label="Nach oben" title="Nach oben" hidden>↑</button>
@@ -604,7 +610,7 @@ let cur=0;for(let i=0;i<STEPS.length;i++){if(unlocked(i))cur=i;if(!P.done.includ
 
 const strip=document.getElementById('strip'),stage=document.getElementById('stage');
 const ICO=['<circle cx="12" cy="12" r="8"/><circle cx="9" cy="10.5" r="1.1"/><circle cx="15" cy="10.5" r="1.1"/><circle cx="12" cy="15.5" r="1.1"/>','<rect x="1.5" y="4" width="6" height="8" rx="1.5"/><rect x="16.5" y="12" width="6" height="8" rx="1.5"/><path d="M4.5 12v3c0 4 15-6 15-3"/>','<path d="M2 12h4l2.5-6 5 12 2.5-6h6"/>','<rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4.5M9 21.5h6"/>','<rect x="1.5" y="14" width="7" height="6" rx="1.2"/><path d="M8.5 17h4v-9h2"/><path d="M14.5 5.5l5-2v8l-5-2z"/><path d="M19.5 6l3-1.5M19.5 9l3 1.5" opacity=".7"/>','<rect x="1.5" y="8.5" width="5" height="5" rx="1"/><rect x="9.5" y="8.5" width="5" height="5" rx="1"/><rect x="17.5" y="8.5" width="5" height="5" rx="1"/><path d="M6.5 11h3M14.5 11h3"/><path d="M4 13.5v3M12 13.5v3M20 13.5v3" opacity=".6"/><path d="M2.5 19.5h19" opacity=".6"/>','<circle cx="4" cy="5" r="1.6"/><circle cx="4" cy="12" r="1.6"/><circle cx="4" cy="19" r="1.6"/><circle cx="20" cy="5" r="1.6"/><circle cx="20" cy="12" r="1.6"/><circle cx="20" cy="19" r="1.6"/><path d="M5.6 5L18.4 12M5.6 12L18.4 19M5.6 19L18.4 5"/>','<path d="M9 17h6M10 20.5h4"/><path d="M8.5 14a5 5 0 1 1 7 0c-.8.7-1 1.6-1 3h-5c0-1.4-.2-2.3-1-3z"/><path d="M12 1.5v1.5M3.5 9H2M22 9h-1.5M5.5 3.5l1 1M18.5 3.5l-1 1"/>','<path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>','<rect x="8" y="8" width="7" height="13" rx="2.5"/><path d="M11.5 8V3.5M11.5 3.5l3-2" /><path d="M10.5 12h2"/>','<path d="M2 20h20M4 20V8h16v12"/><path d="M4 8l2-4h12l2 4"/><path d="M9 20v-5h6v5"/>','<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l6 6"/>'];
-function drawStrip(){strip.innerHTML=STEPS.map((s,i)=>`<button class="sock${i===cur?' cur':''}${P.done.includes(i)?' done':''}${unlocked(i)?'':' lock'}" data-step="${i}" ${unlocked(i)?'':'aria-disabled="true"'} aria-label="Schritt ${i+1}: ${esc(s.t)}${unlocked(i)?'':' (gesperrt)'}"><span class="key" aria-hidden="true"><i>${i+1}</i><svg viewBox="0 0 24 24">${ICO[i]||ICO[ICO.length-1]}</svg></span><span class="lab">${esc(s.s).replace(/\//g,"/<wbr>")}</span></button>`).join('');
+function drawStrip(){setHTML(strip,STEPS.map((s,i)=>`<button class="sock${i===cur?' cur':''}${P.done.includes(i)?' done':''}${unlocked(i)?'':' lock'}" data-step="${i}" ${unlocked(i)?'':'aria-disabled="true"'} aria-label="Schritt ${i+1}: ${esc(s.t)}${unlocked(i)?'':' (gesperrt)'}"><span class="key" aria-hidden="true"><i>${i+1}</i><svg viewBox="0 0 24 24">${ICO[i]||ICO[ICO.length-1]}</svg></span><span class="lab">${esc(s.s).replace(/\//g,"/<wbr>")}</span></button>`).join(''));
  /* nur die Leiste seitlich verschieben, nie die Seite (scrollIntoView ließ die Seite beim Neuzeichnen nach oben springen) */
  const c=strip.querySelector('.cur');if(c){const r=c.getBoundingClientRect(),sr=strip.getBoundingClientRect();if(r.left<sr.left||r.right>sr.right)strip.scrollLeft+=r.left-sr.left-(sr.width-r.width)/2}}
 strip.addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(!b)return;const i=+b.dataset.step;if(!unlocked(i))return;cur=i;open()});
@@ -641,16 +647,15 @@ function quizRun(si){
   <div class="fad"><label for="aimA">Richtung</label><input type="range" id="aimA" min="-180" max="180" step="5" value="${task.a}" ${solved?'disabled':''}><output id="aimAo">${task.a}°</output></div>
   <div class="fad"><label for="aimD">Abstand</label><input type="range" id="aimD" min="1" max="${task.dmax}" step="1" value="${task.d}" ${solved?'disabled':''}><output id="aimDo">${task.d} cm</output></div>
   <div class="row"><button class="btn" data-a="chkaim" ${solved?'disabled':''}>Prüfen</button></div>`;
-  const left=task.deck.filter(k=>!picked.includes(k));
   return`<ol class="slots">${task.items.map((_,p)=>`<li class="slot${picked[p]!=null?' full':''}">${picked[p]!=null?`<button data-un="${p}" ${solved?'disabled':''}>${esc(task.items[picked[p]])}</button>`:''}</li>`).join('')}</ol>
-  <div class="chips">${left.map(k=>`<button class="chip" data-pk="${k}">${esc(task.items[k])}</button>`).join('')}</div>
+  <div class="chips">${task.deck.map(k=>picked.includes(k)?`<button class="chip weg" tabindex="-1" aria-hidden="true" disabled>${esc(task.items[k])}</button>`:`<button class="chip" data-pk="${k}">${esc(task.items[k])}</button>`).join('')}</div>
   <div class="row"><button class="btn" data-a="chkord" ${picked.length<task.items.length||solved?'disabled':''}>Prüfen</button></div>`}
  let fb='',fbc='';
  function draw(){
-  if(ok>=s.need){stage.innerHTML=`<div class="head"><h2>${esc(s.t)}</h2>${prog()}</div><div class="done-box"><h3>Geschafft!</h3><p>Du hast „${esc(s.t)}“ erledigt.</p>${s.diaDone?`<div class="dia" style="text-align:left"><h4>Merke: Schaubild</h4>${DIAG[s.diaDone]()}</div>`:''}<div class="row" style="justify-content:center">${si<STEPS.length-1?`<button class="btn" data-a="nextstep">Weiter zu Schritt ${si+2}</button>`:'<strong>Alle Schritte erledigt – du bist bereit fürs Technik-Team.</strong>'}<button class="btn ghost" data-a="again">Nochmal üben</button></div></div>`;return}
-  stage.innerHTML=`<div class="head"><h2>${si+1} · ${esc(s.t)}</h2>${prog()}</div><p class="intro">${esc(s.intro)}</p>${s.strat?STRAT:''}${s.dia?`<details class="dia"><summary>Schaubild</summary>${DIAG[s.dia]()}</details>`:''}
+  if(ok>=s.need){setHTML(stage,`<div class="head"><h2>${esc(s.t)}</h2>${prog()}</div><div class="done-box"><h3>Geschafft!</h3><p>Du hast „${esc(s.t)}“ erledigt.</p>${s.diaDone?`<div class="dia" style="text-align:left"><h4>Merke: Schaubild</h4>${DIAG[s.diaDone]()}</div>`:''}<div class="row" style="justify-content:center">${si<STEPS.length-1?`<button class="btn" data-a="nextstep">Weiter zu Schritt ${si+2}</button>`:'<strong>Alle Schritte erledigt – du bist bereit fürs Technik-Team.</strong>'}<button class="btn ghost" data-a="again">Nochmal üben</button></div></div>`);return}
+  setHTML(stage,`<div class="head"><h2>${si+1} · ${esc(s.t)}</h2>${prog()}</div><p class="intro">${esc(s.intro)}</p>${s.strat?STRAT:''}${s.dia?`<details class="dia"><summary>Schaubild</summary>${DIAG[s.dia]()}</details>`:''}
   <p class="q">${esc(task.q)}</p>${task.views?task.views:task.svg?`<div class="face" aria-hidden="true">${task.svg}</div>`:''}${body()}
-  <div class="fb ${fbc}" id="fb">${fb}</div>${solved?`<div class="row"><button class="btn" data-a="next" id="nextBtn">${ok>=s.need?'Fertig':'Nächste Aufgabe'}</button></div>`:''}`;
+  <div class="fb ${fbc}" id="fb">${fb}</div>${solved?`<div class="row"><button class="btn" data-a="next" id="nextBtn">${ok>=s.need?'Fertig':'Nächste Aufgabe'}</button></div>`:''}`);
   if(solved){const n=document.getElementById('nextBtn');n&&n.focus({preventScroll:true})}}
  function win(){solved=true;if(tries===0)ok++;else if(!s.gen)queue.push(task._i);
   if(ok>=s.need)complete(si);
@@ -663,7 +668,7 @@ function quizRun(si){
   if(b.dataset.a==='next'){fb='';fbc='';if(ok>=s.need){complete(si);draw();return}next(true);return}
   if(solved)return;
   if(b.dataset.o!=null){const o=task.opts[+b.dataset.o];if(o.ok){o.st='good';win()}else{o.st='wrong';lose(esc(o.why||'Leider falsch.'))}return}
-  if(b.dataset.pk!=null){picked.push(+b.dataset.pk);fb='';fbc='';draw();const n=stage.querySelector('.chip');(n||stage.querySelector('[data-a=chkord]')).focus({preventScroll:true});return}
+  if(b.dataset.pk!=null){picked.push(+b.dataset.pk);fb='';fbc='';draw();const n=stage.querySelector('.chip:not(.weg)');(n||stage.querySelector('[data-a=chkord]')).focus({preventScroll:true});return}
   if(b.dataset.un!=null){picked.splice(+b.dataset.un,1);draw();return}
   if(b.dataset.a==='chkord'){const bad=picked.findIndex((k,p)=>k!==p&&!(task.eq||[]).some(g=>g.includes(k)&&g.includes(p)));if(bad<0){win();return}
    picked=picked.slice(0,bad);lose(`${bad===0?'Schon der erste Schritt stimmt nicht.':`Die ersten ${bad} Schritte stimmen. Ab Schritt ${bad+1} passt die Reihenfolge nicht.`} ${esc(task.hint)}`);return}
@@ -767,7 +772,7 @@ const LICHT={
   <polygon points="135,40 110,210 230,210" fill="#ffe7b0" opacity="${a(l.kl*.35)}"/><polygon points="465,40 370,210 490,210" fill="#ffe7b0" opacity="${a(l.kr*.35)}"/>
   ${l.led.map((x,i)=>{const cx=195+i*70;return`<polygon points="${cx},44 ${cx-40},210 ${cx+40},210" fill="${x.h[1]}" opacity="${a(x.v*.4)}"/><rect x="${cx-18}" y="34" width="36" height="12" rx="2" fill="${x.v>0?x.h[1]:'#3a3842'}"/>`}).join('')}
   <circle cx="90" cy="30" r="13" fill="${l.gl>0?'#ffe2a0':'#3a3842'}"/><circle cx="510" cy="30" r="13" fill="${l.gr>0?'#ffe2a0':'#3a3842'}"/><circle cx="135" cy="30" r="8" fill="${l.kl>0?'#ffe2a0':'#3a3842'}"/><circle cx="465" cy="30" r="8" fill="${l.kr>0?'#ffe2a0':'#3a3842'}"/><rect x="60" y="200" width="480" height="10" fill="#2b2833"/></svg>`},
- stat(s){const l=this.lamps(s);return`<span>Groß L/R: ${l.gl>0?'hell':'dunkel'} / ${l.gr>0?'hell':'dunkel'}</span><span>LEDs: ${l.led.map(x=>x.v>0?x.h[0]:'dunkel').join(' · ')}</span><span>Pult: ${s.el?'an':'aus'}</span>`}
+ stat(s){const l=this.lamps(s);return`<span>Groß L/R: ${l.gl>0?'hell':'dunkel'} / ${l.gr>0?'hell':'dunkel'}</span><span class="lang">LEDs: ${l.led.map(x=>x.v>0?x.h[0]:'dunkel').join(' · ')}</span><span>Pult: ${s.el?'an':'aus'}</span>`}
 };
 const PN={bild:'Bildschirm',elem:'Element',innen:'Bühne innen'};
 let EP_FIT=false;try{EP_FIT=localStorage.getItem('khg-trainer-ganzespult')==='1'}catch(e){}
@@ -955,16 +960,16 @@ function simRun(si){
  const storyText=()=>{const T=Q?QSTORY:STORY[si===7?'licht':'ton'],ph=phases[pi];return ph==='fault'?T[fault[0]]:T[ph]};
  function draw(){const ow=stage.querySelector('.elwing'),wl=ow?ow.scrollLeft:0;draw0();const nw=stage.querySelector('.elwing');if(nw&&wl)nw.scrollLeft=wl;EP.fit(stage)}
  function draw0(){
-  if(pi>=phases.length){stage.innerHTML=`<div class="head"><h2>${si+1} · ${esc(STEPS[si].t)}</h2></div><div class="done-box"><h3>Geschafft!</h3><p>Aufbauen, Ausschalten und drei Fehler – alles erledigt.</p><div class="row" style="justify-content:center">${si<STEPS.length-1?`<button class="btn" data-a="nextstep">Weiter zu Schritt ${si+2}</button>`:''}<button class="btn ghost" data-a="again">Nochmal üben</button></div></div>`;return}
+  if(pi>=phases.length){setHTML(stage,`<div class="head"><h2>${si+1} · ${esc(STEPS[si].t)}</h2></div><div class="done-box"><h3>Geschafft!</h3><p>Aufbauen, Ausschalten und drei Fehler – alles erledigt.</p><div class="row" style="justify-content:center">${si<STEPS.length-1?`<button class="btn" data-a="nextstep">Weiter zu Schritt ${si+2}</button>`:''}<button class="btn ghost" data-a="again">Nochmal üben</button></div></div>`);return}
   const ph=phases[pi];
-  stage.innerHTML=`<div class="head"><h2>${si+1} · ${esc(STEPS[si].t)}</h2><div class="prog">${labels.map((l,i)=>`<i class="${i<pi?'on':''}" title="${l}"></i>`).join('')} <span>${labels[pi]}</span></div></div>
+  setHTML(stage,`<div class="head"><h2>${si+1} · ${esc(STEPS[si].t)}</h2><div class="prog">${labels.map((l,i)=>`<i class="${i<pi?'on':''}" title="${l}"></i>`).join('')} <span>${labels[pi]}</span></div></div>
   <p class="intro">${esc(STEPS[si].intro)}</p>${si===7?`<div class="pultsw" role="group" aria-label="Lichtpult wählen"><span>Pult:</span><button type="button" class="tog${Q?'':' on'}" data-a="pult" data-v="el" aria-pressed="${!Q}">ETC Element</button><button type="button" class="tog${Q?' on':''}" data-a="pult" data-v="qlc" aria-pressed="${Q}">QLC+ am Laptop</button><button type="button" class="tog${ERKL?' on':''}" data-a="erkl" aria-pressed="${ERKL}" id="tasten-erklaeren-licht">ⓘ Tasten erklären</button></div>`:''}<details class="dia"><summary>Schaubild</summary>${DIAG[si===7?'licht':'ton']()}${si===8?DIAG.weiche():''}</details>
   <div class="simgrid${si===7&&!Q&&EP_FIT?' epfit':''}"><div class="simL">${storyText()?`<div class="story"><b>Situation</b>${esc(storyText())}</div>`:''}<p class="goal">${esc(goalText())}</p>
   <div class="pic" id="pic">${S.pic(st)}</div><div class="stat" id="stat">${S.stat(st)}</div>
   ${hard?`<div class="hard"><strong>Fehler:</strong> ${esc(hard)}<div class="row"><button class="btn" data-a="restart">Diese Runde neu starten</button></div></div>`:''}
-  <div class="fb ${mc}" id="fb">${msg}</div>
-  ${won?`<div class="row"><button class="btn" data-a="nextphase" id="nextBtn">${pi<phases.length-1?'Weiter':'Abschließen'}</button></div>`:`<div class="row"><button class="btn ghost" data-a="hint">Tipp (${Math.min(hint+1,3)}/3)</button><button class="btn ghost" data-a="restart">Runde neu starten</button></div>`}
-  </div><div class="simR${si===7&&ERKL?' erk-on':''}" ${hard||won?'inert style="opacity:.55"':''}>${si===7&&ERKL?erklCard(Q):''}${S.panel(st)}</div></div>`;
+  <div class="row"><button class="btn ghost" data-a="hint"${won?' disabled':''}>Tipp (${Math.min(hint+1,3)}/3)</button><button class="btn ghost" data-a="restart"${won?' disabled':''}>Runde neu starten</button></div>
+  <div class="fbbar${msg||won?' an':''}">${msg&&!won?'<button type="button" class="fbx" data-a="fbx" aria-label="Hinweis schließen">×</button>':''}<div class="fb ${mc}" id="fb">${msg}</div>${won?`<div class="row"><button class="btn" data-a="nextphase" id="nextBtn">${pi<phases.length-1?'Weiter':'Abschließen'}</button></div>`:''}</div>
+  </div><div class="simR${si===7&&ERKL?' erk-on':''}" ${hard||won?'inert style="opacity:.55"':''}>${si===7&&ERKL?erklCard(Q):''}${S.panel(st)}</div></div>`);
   if(won){const n=document.getElementById('nextBtn');n&&n.focus({preventScroll:true})}}
  function evalGoal(){const ph=phases[pi];if(ph==='off'?S.goalOff(st):S.goalOn(st)){won=true;msg=ph==='build'?'<strong>Läuft!</strong> Du hast in der richtigen Reihenfolge aufgebaut.':ph==='off'?'<strong>Sauber ausgeschaltet.</strong> Genau umgekehrt wie beim Einschalten.':'<strong>Fehler gefunden und behoben!</strong> Genau so: dem Signal folgen und Stelle für Stelle prüfen.';mc='ok'}}
  function refresh(){const p=document.getElementById('pic');if(p)p.innerHTML=S.pic(st);const t=document.getElementById('stat');if(t)t.innerHTML=S.stat(st);const m=document.getElementById('mon');if(m&&S.mon)m.innerHTML=S.mon(st)}
@@ -975,6 +980,7 @@ function simRun(si){
   if(a==='restart'){if(phases[pi]==='fault'){const f=fault;st=S.init(true);f[2](st);hint=0;msg='';mc='';hard='';won=false;draw()}else start();return}
   if(a==='hint'){const ph=phases[pi],list=ph==='off'?S.offChecks(st):S.checks(st);hint=Math.min(hint+1,3);
    msg=hint===1?'Folge dem Signal von der Quelle zum Ziel und prüfe zuerst das Einfachste: Strom, Schalter, Mute oder Blackout, Fader.':list.length?(hint===2?`Schau dir diesen Bereich genauer an: <strong>${esc(list[0][1])}</strong>.`:esc(list[0][2])):'Eigentlich müsste alles stimmen.';mc='info';draw();return}
+  if(a==='fbx'){msg='';mc='';draw();return}
   if(a==='erkl'){ERKL=!ERKL;ERKK=null;draw();return}
   if(a==='pult'){PULT=b.dataset.v==='qlc'?'qlc':'el';try{localStorage.setItem('khg-trainer-lichtpult',PULT)}catch(_){}open();return}
   if(hard||won)return;
@@ -983,8 +989,8 @@ function simRun(si){
   evalGoal();draw()}
  function onInput(e){if(my!==RUN)return;const r=e.target.closest('[data-r]');if(!r||hard||won)return;const k=r.dataset.r,v=+r.value;S.slide(st,k,v);const o=document.getElementById('o-'+k);if(o)o.textContent=v;refresh();
   const ph=phases[pi];if(ph==='off'?S.goalOff(st):S.goalOn(st)){evalGoal();draw()}}
- const onTap=EP.halt(onClick,stage,['nextstep']);stage.addEventListener('click',onTap);stage.addEventListener('input',onInput);start();
- return{stop(){stage.removeEventListener('click',onTap);stage.removeEventListener('input',onInput)}}
+ stage.addEventListener('click',onClick);stage.addEventListener('input',onInput);start();
+ return{stop(){stage.removeEventListener('click',onClick);stage.removeEventListener('input',onInput)}}
 }
 
 /* ---------- Footer ---------- */
@@ -1122,7 +1128,6 @@ function fehlerAus(){if(!document.body.classList.contains('nurfehler'))return;do
 function nurAus(){document.body.classList.remove('nurref');var h1=document.querySelector('header h1');if(h1&&h1.dataset.t){h1.innerHTML=h1.dataset.t;delete h1.dataset.t}}
 addEventListener('hashchange',go);document.getElementById('helpX').addEventListener('click',function(){if(location.hash==='#fehler'){history.replaceState(null,'','trainer.html');if(window.__navMark)window.__navMark()}});document.getElementById('fehlerBack').addEventListener('click',function(e){e.preventDefault();history.pushState(null,'','trainer.html');fehlerAus();scrollTo(0,0);if(window.__navMark)window.__navMark()});document.getElementById('refBack').addEventListener('click',function(e){e.preventDefault();history.pushState(null,'','trainer.html');nurAus();document.getElementById('ref').open=false;scrollTo(0,0);if(window.__navMark)window.__navMark()});if(document.readyState!=='loading')setTimeout(go,50);else addEventListener('DOMContentLoaded',()=>setTimeout(go,50));
 document.querySelectorAll('.appnav a').forEach(function(a){a.addEventListener('click',function(){if(a.getAttribute('href')===('trainer.html'+location.hash)&&location.hash)setTimeout(go,0)})});})();</script>
-<script src="ruhig.js"></script><script>RUHIG('[data-a="nextstep"],#toTop,.appnav,#strip,#help,#dlg')</script>
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
 </html>

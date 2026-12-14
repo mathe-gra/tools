@@ -2,6 +2,14 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-14.5
+**Technik-Team: Seite springt am iPhone/iPad nicht mehr – Standardlösung statt Eigenbau (Rückmeldung Luca)**
+- Statt die ganze Ansicht bei jedem Tippen neu aufzubauen, ändert die Seite jetzt nur noch, was sich wirklich ändert (Bibliothek morphdom 2.7.8, MIT, unverändert eingebunden). Damit hat Safari keinen Grund mehr zu springen. Die bisherigen Eigenbau-Korrekturen (`ruhig.js`, Sprungschutz im Lichtpult) sind entfernt.
+- Rückmeldungen („Richtig“, Tipps, Fehler) und die Erklärkarte von „Tasten erklären“ erscheinen auf Handy und Tablet als feste Leiste unten (mit × zum Schließen), statt das Pult darunter zu verschieben. Tipp und Neustart stehen immer an derselben Stelle.
+- Trainer: Reihenfolge-Aufgaben behalten ihre Größe (gewählte Karten lassen ihren Platz frei), Statuszeile im Simulator ändert ihre Höhe nicht mehr.
+- Ganzes Pult: Kann im Tablet nicht mehr intern verrutschen.
+- Geprüft mit echtem Safari-Kern (WebKit) im iPhone- und iPad-Profil, jeder Knopf und jeder Regler aller Technik-Seiten (`tests/webkit_scan.py`): iPhone 842 und iPad 849 Bedienelemente ohne Verrutschen; übrig sind nur gewollte Wechsel (Zurück, Ton/Licht umschalten).
+
 ## 2026-12-14.4
 **Technik-Team: „Ganzes Pult“ – das komplette Midas M32 wie das Original (Wunsch Luca)**
 - In „Tonpult erkunden“ neuer Schalter „🎛 Ganzes Pult“ (die bisherige Ansicht bleibt Standard, die Wahl wird gemerkt): oberes Feld mit Config/Preamp, Gate, Dynamics, Equaliser, Bus Sends, Recorder, Main Bus, Bildschirm mit den acht Bildschirm-Tasten, Monitor und Talkback; unten Ebenen-Tasten, 16 Kanalzüge (SEL, LEDs, Namensfeld, SOLO, MUTE, Fader), Sends on Fader und Gruppen-Ebenen, 8 Gruppenzüge, Main, Assign, Show Control, Mute Groups 1–6, Clear Solo.
