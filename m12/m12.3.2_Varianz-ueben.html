@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta name="robots" content="noindex, noai, noimageai"><meta name="tdm-reservation" content="1"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>(function(){try{if(!('scrollRestoration' in history)||location.hash)return;history.scrollRestoration='manual';var k='khg-pos:'+location.pathname+location.search;addEventListener('pagehide',function(){try{sessionStorage.setItem(k,String(Math.round(scrollY)))}catch(e){}});var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!n||(n.type!=='reload'&&n.type!=='back_forward'))return;var y=+sessionStorage.getItem(k)||0;if(!y)return;var d=document.documentElement;d.style.visibility='hidden';function an(){d.style.visibility=''}setTimeout(an,1500);document.addEventListener('DOMContentLoaded',function(){scrollTo(0,y);an()})}catch(e){}})()</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Erwartungswert und Varianz üben</title>
+<style>
+/* VOICE: Übungstisch neben dem Spieltisch – gleiche Farbwelt wie Chuck-a-Luck, hier sachlich und ruhig.
+   IDEA: eine Karteikarte mit Wahrscheinlichkeitstabelle, daneben die drei Eingabefelder; Rückmeldung wie Randnotizen.
+   COLOUR and TYPE: Elfenbein, Filzgrün als Akzent, Gold für „richtig“, Signalrot für Hinweise; Rye für den Titel, Source Sans 3 sonst.
+   LAYOUT: zwei Reiter; „Üben“: Aufgabe links, Eingabe/Rückmeldung rechts, Hilfe darunter; unter 860px gestapelt. */
+:root{color-scheme:light dark;
+--bg:#f4efe4;--ink:#1d2620;--mut:#5b6359;
+--felt:#1f6b45;--felt2:#185837;--wood:#7a4a24;
+--ivory:#f6efdc;--gold:#e7c35a;--red:#c0392b;--ok:#1f6b45;--card:#fffaf0;--line:#d9cfbb;--soft:#f0e9d8;--okbg:#e4f1e8;--redbg:#fbe9e6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141a16;--ink:#ece6d8;--mut:#a9b0a6;--felt:#2a8a5a;--felt2:#123f29;--wood:#5a361b;--red:#ff6b5b;--ok:#6fcf97;--card:#1d241f;--line:#33402f;--soft:#242d27;--okbg:#1d3326;--redbg:#3a2220}}
+:root[data-theme=dark]{--bg:#141a16;--ink:#ece6d8;--mut:#a9b0a6;--felt:#2a8a5a;--felt2:#123f29;--wood:#5a361b;--red:#ff6b5b;--ok:#6fcf97;--card:#1d241f;--line:#33402f;--soft:#242d27;--okbg:#1d3326;--redbg:#3a2220}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+.band{padding:clamp(16px,3vw,36px) max(4vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font:400 clamp(30px,5vw,46px)/1.05 Rye,serif;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mut);margin:0;max-width:72ch}
+h2{font-size:15px;margin:14px 0 8px;font-weight:700;letter-spacing:.01em}
+p,li{text-wrap:pretty}h1,h2{text-wrap:balance}
+.m{font-family:"STIX Two Math","Cambria Math","Times New Roman",serif;font-style:italic}
+.mr{font-family:"STIX Two Math","Cambria Math","Times New Roman",serif;font-style:normal}
+sub{font-size:.72em;line-height:0}
+/* Reiter */
+.tabs{display:flex;gap:6px;margin:18px 0 0;border-bottom:2px solid var(--line)}
+.tabs button{appearance:none;border:0;background:transparent;color:var(--mut);font:700 17px/1 inherit;padding:12px 18px;min-height:46px;border-radius:12px 12px 0 0;cursor:pointer;position:relative}
+.tabs button[aria-selected=true]{color:var(--ink);background:var(--card);box-shadow:inset 0 -3px 0 var(--felt)}
+.tabs button:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[role=tabpanel][hidden]{display:none}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.felt{background:radial-gradient(ellipse at 50% 30%,var(--felt),var(--felt2));border:10px solid var(--wood);border-radius:22px;padding:16px;color:var(--ivory);box-shadow:inset 0 0 36px #0006,0 8px 24px #0003}
+.felt h2{color:var(--ivory)}
+/* Stufen */
+.seg{display:inline-flex;border:2px solid #f6efdc66;border-radius:10px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:#0002;color:var(--ivory);font:600 14px/1.2 inherit;padding:9px 12px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ivory);color:var(--felt2)}
+.seg button b{font-size:17px;margin-right:4px}
+.top{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between}
+.cnt{font-weight:700;font-size:15px;white-space:nowrap}
+.cnt small{font-weight:400;opacity:.85;margin-left:6px}
+/* Tabelle der Verteilung */
+.vt{margin:14px 0 0;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;background:#fffaf0;color:#1d2620;border-radius:10px;overflow:hidden}
+.vt th,.vt td{padding:8px 10px;text-align:center;border:1px solid #d9cfbb;font-size:clamp(15px,2.4vw,19px);white-space:nowrap}
+.vt th{background:#efe7d3;font-weight:600;text-align:left;white-space:nowrap}
+.vt td.q{color:var(--red);font-weight:700}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.task-note{font-size:14px;opacity:.92;margin:10px 0 0}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--ivory);color:#1d2620;font:700 15px inherit;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.btn.green{background:var(--felt);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+/* Eingabe */
+.inp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 12px;align-items:center}
+.inp label{font-weight:700;white-space:nowrap;font-size:17px}
+.inp input{width:100%;min-height:46px;font:600 18px/1 inherit;padding:0 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.inp input.ok{border-color:var(--ok);background:var(--okbg)}
+.inp input.bad{border-color:var(--red);background:var(--redbg)}
+.fb{grid-column:1/-1;margin:-4px 0 4px;font-size:15px;min-height:0;padding:0 2px}
+.fb:empty{display:none}
+.fb.ok{color:var(--ok);font-weight:600}.fb.bad{color:var(--red)}
+.keys{display:flex;gap:6px;margin-top:8px}.keys button{min-width:44px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:700 18px inherit;cursor:pointer}
+.done{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--okbg);color:var(--ok);font-weight:700;display:none}
+.done.show{display:block}
+.note{font-size:13.5px;color:var(--mut);margin-top:10px}
+.hint{margin-top:10px;font-size:14px;color:var(--mut)}
+/* Hilfe-Tabelle */
+.help{margin-top:18px}
+.ht{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:8px}
+.ht th,.ht td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-size:15px}
+.ht th{font-weight:600;color:var(--mut);background:var(--soft)}
+.ht th:first-child,.ht td:first-child{text-align:left}
+.ht td.hid{color:transparent;background:repeating-linear-gradient(45deg,var(--soft) 0 6px,transparent 6px 12px);border-radius:4px}
+.ht tr.sum td{font-weight:700;border-top:2px solid var(--line)}
+.ht td.mu{color:var(--felt)}
+details.lehr{margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:8px 12px;font-size:14px}
+details.lehr summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}
+/* Entdecken */
+.ent{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-top:18px}
+@media(max-width:860px){.ent{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;width:100%;aspect-ratio:16/9;max-height:360px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;font-family:inherit}
+.bars rect{fill:var(--felt);fill-opacity:.55;stroke:var(--felt);stroke-width:1.2}
+.bars rect.in{fill-opacity:.95}
+.ax{stroke:currentColor;stroke-width:1.4;fill:none}
+.axt{font-size:12px;fill:currentColor}
+.rng{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:12px}
+.rng input[type=range]{width:100%;min-height:44px;accent-color:var(--felt)}
+.rng output{font-weight:700;font-variant-numeric:tabular-nums;min-width:4ch;text-align:right}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:var(--soft);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-size:clamp(20px,3vw,26px);line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat span{font-size:13px;color:var(--mut)}
+.stat.wide{grid-column:1/-1}
+.pt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:10px;font-size:14px}
+.pt th,.pt td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.pt th:first-child,.pt td:first-child{text-align:left;font-weight:600;color:var(--mut)}
+.pre{display:flex;flex-wrap:wrap;gap:8px}
+.pre button[aria-pressed=true]{background:var(--gold);color:#2a1d08}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="stylesheet" href="../fonts/fonts.css"><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Erwartungswert und Varianz üben · Mathe 12"><meta property="og:description" content="μ, Var(X) und σ in drei Stufen berechnen – die Rückmeldung benennt den Fehler, ohne die Lösung zu verraten; dazu Abfüllmaschinen zum Entdecken"><meta property="og:image" content="https://mathe-gra.github.io/tools/logo/og-m.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><link rel="apple-touch-icon" href="../logo/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../logo/favicon-32.png"></head><body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript><div id="mgbar" role="navigation" aria-label="Übersicht und Teilen"><a class="mgb mgf" href="./" aria-label="Zur Übersicht Mathe 12" title="Zur Übersicht Mathe 12"><img src="../logo/fach-m.svg" alt="">Mathe 12</a><button type="button" class="sh mgb" data-u="https://mathe-gra.github.io/tools/k/12evu/" data-q="../k/12evu/qr.svg" data-t="Erwartungswert und Varianz üben" aria-label="Erwartungswert und Varianz üben teilen" title="Teilen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Teilen</button></div><style>#mgbar{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:none;margin:0;padding:6px max(2vw,10px) 0;box-sizing:border-box;position:relative;z-index:5;color:inherit}.mgb{display:inline-flex!important;align-items:center;justify-content:center;width:34px;height:34px;min-height:34px;padding:0!important;font-size:0!important;line-height:0!important;color:inherit!important;background:rgba(127,127,127,.16)!important;border:0!important;border-radius:50%!important;text-decoration:none!important;cursor:pointer;margin:0!important;box-shadow:none!important;opacity:.85}.mgb:hover,.mgb:focus-visible{opacity:1;background:rgba(127,127,127,.28)!important}.mgb:focus-visible{outline:2px solid currentColor;outline-offset:2px}.mgb svg{width:18px!important;height:18px!important}.mgf{background:none!important;opacity:1}.mgf img{width:34px;height:34px;display:block}.mgf:hover,.mgf:focus-visible{background:none!important;filter:brightness(1.12)}@media print{#mgbar{display:none!important}}</style>
+<main class="band"><div class="wrap">
+<h1>Erwartungswert und Varianz</h1>
+<p class="sub">Zu einer Wahrscheinlichkeitsverteilung <span class="m">μ</span> = E(<span class="m">X</span>), Var(<span class="m">X</span>) und <span class="m">σ</span> berechnen – mit Rückmeldung, die den Fehler benennt, aber die Lösung nicht verrät. Eingabe mit Komma, gerundet auf drei Nachkommastellen; exakte Brüche wie 7/12 sind ebenfalls richtig.</p>
+
+<div class="tabs" role="tablist" aria-label="Bereich wählen">
+  <button type="button" role="tab" id="tabU" aria-selected="true" aria-controls="panU">Üben</button>
+  <button type="button" role="tab" id="tabE" aria-selected="false" aria-controls="panE" tabindex="-1">Entdecken</button>
+</div>
+
+<!-- ======================= ÜBEN ======================= -->
+<section id="panU" role="tabpanel" aria-labelledby="tabU">
+<div class="grid">
+<div class="felt" aria-label="Aufgabe">
+  <div class="top">
+    <span class="seg" id="lvl" role="group" aria-label="Schwierigkeit">
+      <button type="button" data-l="1" aria-pressed="true"><b>○</b>ganzzahlig</button>
+      <button type="button" data-l="2" aria-pressed="false"><b>◐</b>Dezimal, negativ</button>
+      <button type="button" data-l="3" aria-pressed="false"><b>●</b>Brüche, fehlende P</button>
+    </span>
+    <span class="cnt" aria-live="polite">Richtig gelöst: <span id="cN">0</span><small id="cH"></small></span>
+  </div>
+  <h2 id="tTitle">Aufgabe</h2>
+  <p id="tText" style="margin:0 0 4px">Die Zufallsgröße <span class="m">X</span> hat die folgende Wahrscheinlichkeitsverteilung.</p>
+  <div class="scroll"><table class="vt" id="vt" aria-label="Wahrscheinlichkeitsverteilung"></table></div>
+  <p class="task-note" id="tNote"></p>
+  <div class="ctrl"><button type="button" class="btn" id="neu">Neue Aufgabe</button></div>
+</div>
+
+<div class="panel" aria-label="Eingabe">
+  <h2 style="margin-top:0">Ihre Werte</h2>
+  <form class="inp" id="form" autocomplete="off" novalidate>
+    <label for="iP" id="lP" hidden>P(<span class="m">X</span> = ?) =</label><input id="iP" type="text" inputmode="decimal" hidden aria-describedby="fP"><div class="fb" id="fP" hidden></div>
+    <label for="iMu"><span class="m">μ</span> = E(<span class="m">X</span>) =</label><input id="iMu" type="text" inputmode="text" aria-describedby="fMu" enterkeyhint="next"><div class="fb" id="fMu" aria-live="polite"></div>
+    <label for="iVar">Var(<span class="m">X</span>) =</label><input id="iVar" type="text" inputmode="text" aria-describedby="fVar" enterkeyhint="next"><div class="fb" id="fVar" aria-live="polite"></div>
+    <label for="iSig"><span class="m">σ</span> =</label><input id="iSig" type="text" inputmode="text" aria-describedby="fSig" enterkeyhint="done"><div class="fb" id="fSig" aria-live="polite"></div>
+  </form>
+  <div class="keys" role="group" aria-label="Sonderzeichen einfügen"><button type="button" data-k="−" aria-label="Minus einfügen">−</button><button type="button" data-k="/" aria-label="Bruchstrich einfügen">/</button><button type="button" data-k="," aria-label="Komma einfügen">,</button></div>
+  <div class="ctrl"><button type="submit" form="form" class="btn green" id="chk">Prüfen</button><button type="button" class="btn ghost" id="clr">Felder leeren</button></div>
+  <div class="done" id="done" role="status"></div>
+  <p class="note">Jedes Feld wird einzeln geprüft. Ein Feld darf leer bleiben, wenn Sie nur einen Wert prüfen möchten.</p>
+</div>
+</div>
+
+<section class="panel help" aria-label="Hilfe">
+  <div class="top"><h2 style="margin:0">Hilfe: Tabellenschema</h2>
+    <span class="ctrl" style="margin:0"><button type="button" class="btn ghost" id="row">Nächste Zeile aufdecken</button><button type="button" class="btn ghost" id="hide">Verbergen</button></span></div>
+  <p class="hint" style="margin-top:6px">Erst <span class="m">μ</span> = Σ <span class="m">x<sub>i</sub></span> · P(<span class="m">X</span> = <span class="m">x<sub>i</sub></span>), dann je Zeile die Abweichung, ihr Quadrat und das gewichtete Quadrat; Var(<span class="m">X</span>) ist die Summe der letzten Spalte, <span class="m">σ</span> = √Var(<span class="m">X</span>).</p>
+  <div class="scroll"><table class="ht" id="ht"></table></div>
+  <details class="lehr"><summary>Hinweis zum Taschenrechner (für Lehrkräfte)</summary>
+    <p style="margin:6px 0 0">Im Statistikmodus (1 Variable, Häufigkeitsspalte eingeschaltet) die Werte <span class="m">x<sub>i</sub></span> eingeben und als Häufigkeit die Wahrscheinlichkeit P(<span class="m">X</span> = <span class="m">x<sub>i</sub></span>) – oder ein Vielfaches davon, z. B. 100 · P. Der Rechner liefert dann <span class="m">x̄</span> = <span class="m">μ</span> und <span class="m">σx</span> = <span class="m">σ</span>. Abgelesen wird <b><span class="m">σx</span></b>, nicht <span class="m">sx</span>: <span class="m">sx</span> ist die Stichproben-Standardabweichung (Teilen durch <span class="m">n</span> − 1) und weicht bei kleinen Häufigkeitssummen deutlich ab. Das Applet erkennt diesen Ablesefehler.</p>
+  </details>
+</section>
+</section>
+
+<!-- ======================= ENTDECKEN ======================= -->
+<section id="panE" role="tabpanel" aria-labelledby="tabE" hidden>
+<div class="ent">
+<div class="panel">
+  <h2 style="margin-top:0">Abfüllmaschinen: Füllmenge <span class="m">X</span> in g</h2>
+  <div class="pre" role="group" aria-label="Verteilung wählen"><button type="button" class="btn" data-p="A" aria-pressed="true">Maschine A</button><button type="button" class="btn" data-p="B" aria-pressed="false">Maschine B</button></div>
+  <div class="fig"><svg id="hist" viewBox="0 0 640 360" role="img" aria-label="Histogramm der Wahrscheinlichkeitsverteilung, Rechteckbreite 1"></svg></div>
+  <div class="rng"><label for="w">Breite der Glocke</label><input type="range" id="w" min="0.35" max="2.6" step="0.01" value="1" aria-describedby="wNote"><output for="w" id="wOut">1,00</output></div>
+  <p class="hint" id="wNote" style="margin-top:4px"><span class="m">μ</span> bleibt 500 g – nur die Streuung ändert sich. Beide Maschinen sind über die Knöpfe wieder erreichbar.</p>
+  <div class="scroll"><table class="pt" id="pt" aria-label="Wahrscheinlichkeiten"></table></div>
+</div>
+<div class="panel">
+  <h2 style="margin-top:0">Live berechnet</h2>
+  <div class="stats">
+    <div class="stat"><b id="eMu">500 g</b><span><span class="m">μ</span> = E(<span class="m">X</span>) = Σ <span class="m">x<sub>i</sub></span> · P(<span class="m">X</span> = <span class="m">x<sub>i</sub></span>)</span></div>
+    <div class="stat"><b id="eDev">0 g</b><span>Σ (<span class="m">x<sub>i</sub></span> − <span class="m">μ</span>) · P(<span class="m">X</span> = <span class="m">x<sub>i</sub></span>)</span></div>
+    <div class="stat"><b id="eVar">1 g²</b><span>Var(<span class="m">X</span>) = Σ (<span class="m">x<sub>i</sub></span> − <span class="m">μ</span>)² · P(<span class="m">X</span> = <span class="m">x<sub>i</sub></span>)</span></div>
+    <div class="stat"><b id="eSig">1 g</b><span><span class="m">σ</span> = √Var(<span class="m">X</span>)</span></div>
+    <div class="stat wide"><b id="eIn">87,5 %</b><span>Anteil der Wahrscheinlichkeit in [<span class="m">μ</span> − <span class="m">σ</span>; <span class="m">μ</span> + <span class="m">σ</span>] = <span id="eInt">[499; 501]</span> – zum Vergleich: etwa 68 % bei der Glockenkurve</span></div>
+  </div>
+  <p class="note">Die gewichteten Abweichungen heben sich immer auf – deshalb werden sie quadriert. Je breiter die Glocke, desto größer Var(<span class="m">X</span>) und <span class="m">σ</span>; der Anteil in [<span class="m">μ</span> − <span class="m">σ</span>; <span class="m">μ</span> + <span class="m">σ</span>] schwankt bei so wenigen Werten noch deutlich um 68 %.</p>
+</div>
+</div>
+</section>
+
+<p class="note" style="margin-top:22px">Bezeichnungen wie im Lambacher Schweizer 12, Kapitel III.2. Läuft vollständig offline, ohne Konto und ohne Datenübertragung.</p>
+</div></main>
+
+<script>
+{
+'use strict';
+const $=id=>document.getElementById(id);
+/* ---------- Brüche (exakt) ---------- */
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
+const Q=(n,d=1)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d);return {n:n/g,d:d/g}};
+const add=(a,b)=>Q(a.n*b.d+b.n*a.d,a.d*b.d),mul=(a,b)=>Q(a.n*b.n,a.d*b.d),sub=(a,b)=>add(a,{n:-b.n,d:b.d});
+const val=q=>q.n/q.d;
+const Z=Q(0),ONE=Q(1);
+/* ---------- Formatierung ---------- */
+const fmt=(x,d=3)=>{const s=(Math.abs(x)<5e-13?0:x).toLocaleString('de-DE',{minimumFractionDigits:0,maximumFractionDigits:d});return s.replace('-','−')};
+const fq=q=>q.d===1?fmt(q.n):(q.n<0?'−':'')+Math.abs(q.n)+'/'+q.d;      /* Bruch */
+const fqd=q=>{const v=val(q);const s=v.toLocaleString('de-DE',{maximumFractionDigits:6});return s.replace('-','−')}; /* Dezimal */
+/* ---------- Eingabe lesen: Komma oder Punkt, Bruch a/b, Minus ---------- */
+function parse(s){s=(s||'').trim().replace(/−/g,'-').replace(/\s+/g,'').replace(/[gG²]+$/,'');if(!s)return null;
+  const m=s.match(/^(-?)(\d+(?:[.,]\d+)?)\/(\d+(?:[.,]\d+)?)$/);
+  if(m){const a=parseFloat(m[2].replace(',','.')),b=parseFloat(m[3].replace(',','.'));if(!b)return null;return (m[1]?-1:1)*a/b}
+  if(!/^-?\d*[.,]?\d+$/.test(s)&&!/^-?\d+[.,]?$/.test(s))return null;
+  const v=parseFloat(s.replace(',','.'));return isFinite(v)?v:null}
+/* ---------- Aufgabengenerator ---------- */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+/* Wahrscheinlichkeiten mit Nenner d, alle >0, Summe d */
+function parts(n,d,minPart){if(d<n*minPart)return null;for(let t=0;t<200;t++){const cuts=new Set();let g=0;while(cuts.size<n-1&&g++<1000)cuts.add(ri(1,d-1));if(cuts.size<n-1)return null;const c=[0,...[...cuts].sort((a,b)=>a-b),d];const p=[];for(let i=0;i<n;i++)p.push(c[i+1]-c[i]);if(p.every(x=>x>=minPart))return p}return null}
+function gen(level){
+  let xs,ps,n,miss=-1,showFrac=false;
+  if(level===1){ n=pick([3,4,4,5]);
+    const d=pick([4,5,8,10,10,20].filter(d=>d>=2*n));const p=parts(n,d,1)||parts(n,20,1);ps=p.map(k=>Q(k,p.reduce((a,b)=>a+b,0)));
+    const kind=ri(0,2);const set=new Set();
+    if(kind===0){while(set.size<n)set.add(ri(0,6))}else if(kind===1){while(set.size<n)set.add(ri(1,10))}else{const f=pick([2,5,10]);while(set.size<n)set.add(ri(0,5)*f)}
+    xs=[...set].sort((a,b)=>a-b).map(v=>Q(v));
+  }else if(level===2){ n=pick([3,4,4,5]);
+    const d=pick([20,20,50,100]);const p=parts(n,d,Math.max(1,Math.round(d*.05)))||parts(n,20,1);ps=p.map(k=>Q(k,p.reduce((a,b)=>a+b,0)));
+    const set=new Set();const kind=ri(0,2);
+    if(kind===0){while(set.size<n)set.add(ri(-12,12))}else if(kind===1){while(set.size<n)set.add(ri(-40,60))}else{while(set.size<n)set.add(ri(-8,12)*5)}
+    const den=kind===0?2:10;
+    xs=[...set].sort((a,b)=>a-b).map(v=>Q(v,den));
+    if(!xs.some(q=>q.n<0)){xs[0]=Q(-Math.abs(xs[0].n)-den,den);xs.sort((a,b)=>val(a)-val(b))}
+  }else{ n=pick([3,4,4,5]);
+    showFrac=Math.random()<.6;
+    const d=showFrac?pick([6,8,12,12,16,24]):pick([10,20,20,50]);
+    const p=parts(n,d,1);ps=p.map(k=>Q(k,d));
+    const set=new Set();const kind=ri(0,2);
+    if(kind===0){while(set.size<n)set.add(ri(-5,8))}else if(kind===1){while(set.size<n)set.add(ri(0,12))}else{while(set.size<n)set.add(ri(-4,4)*pick([1,2,5]))}
+    xs=[...set].sort((a,b)=>a-b).map(v=>Q(v));
+    if(!showFrac||Math.random()<.5)miss=ri(0,n-1);
+  }
+  /* Kennwerte exakt */
+  const mu=xs.reduce((a,x,i)=>add(a,mul(x,ps[i])),Z);
+  const ex2=xs.reduce((a,x,i)=>add(a,mul(mul(x,x),ps[i])),Z);
+  const vr=sub(ex2,mul(mu,mu));
+  return {xs,ps,n,miss,showFrac,mu,ex2,vr,sig:Math.sqrt(val(vr))}
+}
+/* ---------- Zustand ---------- */
+let level=1,T=null,solved=0,solvedNoHelp=0,helpRows=0,helpUsed=false,countedThis=false;
+const okF={};
+function newTask(){T=gen(level);helpRows=0;helpUsed=false;countedThis=false;okF.P=okF.mu=okF.v=okF.s=false;
+  const fr=T.showFrac;
+  let h='<tr><th><span class="m">x<sub>i</sub></span></th>'+T.xs.map(x=>`<td>${fqd(x)}</td>`).join('')+'</tr>';
+  h+='<tr><th>P(<span class="m">X</span> = <span class="m">x<sub>i</sub></span>)</th>'+T.ps.map((p,i)=>i===T.miss?'<td class="q">?</td>':`<td>${fr?fq(p):fqd(p)}</td>`).join('')+'</tr>';
+  $('vt').innerHTML=h;
+  $('tNote').textContent=T.miss>=0?'Bestimmen Sie zuerst die fehlende Wahrscheinlichkeit und berechnen Sie dann μ, Var(X) und σ.':'Berechnen Sie μ, Var(X) und σ.';
+  const hasP=T.miss>=0;
+  $('lP').hidden=$('iP').hidden=$('fP').hidden=!hasP;
+  if(hasP)$('lP').innerHTML=`P(<span class="m">X</span> = ${fqd(T.xs[T.miss])}) =`;
+  for(const id of ['iP','iMu','iVar','iSig']){const e=$(id);e.value='';e.className='';}
+  for(const id of ['fP','fMu','fVar','fSig']){$(id).textContent='';$(id).className='fb'}
+  $('done').className='done';$('done').textContent='';
+  buildHelp();$('neu').textContent='Neue Aufgabe';
+  (hasP?$('iP'):$('iMu')).focus({preventScroll:true});
+}
+/* ---------- Kandidaten für typische Fehler ---------- */
+const near=(a,b,tol=1e-9)=>Math.abs(a-b)<=tol;
+function dens(){ /* mögliche „n“ beim TR: Hauptnenner der P, 100, 1000 */
+  const L=T.ps.reduce((a,p)=>a*p.d/gcd(a,p.d),1);return [...new Set([L,100,1000])]}
+function check(field,s){
+  const mu=val(T.mu),vr=val(T.vr),sg=T.sig,ex2=val(T.ex2);
+  const xs=T.xs.map(val),ps=T.ps.map(val),n=xs.length;
+  const S=f=>xs.reduce((a,x,i)=>a+f(x,ps[i]),0);
+  const muS=parse($('iMu').value),vrS=parse($('iVar').value);
+  const r3=v=>Math.round(v*1000)/1000;
+  let exact,cands=[];
+  if(field==='P'){exact=ps[T.miss];
+    cands=[[1-ps[T.miss],'Das ist die Summe der übrigen Wahrscheinlichkeiten. Alle zusammen müssen 1 ergeben.']];
+    if(s<0)return ['bad','Eine Wahrscheinlichkeit ist nie negativ.'];if(s>1)return ['bad','Eine Wahrscheinlichkeit ist höchstens 1.'];
+  }else if(field==='mu'){exact=mu;
+    cands=[[-mu,'Vorzeichenfehler: Prüfen Sie die Vorzeichen der Produkte xᵢ · P(X = xᵢ).'],
+      [S((x,p)=>Math.abs(x)*p),'Die Vorzeichen der negativen Werte xᵢ sind verloren gegangen.'],
+      [T.miss>=0?S((x,p)=>x*p)-xs[T.miss]*ps[T.miss]:NaN,'Die fehlende Wahrscheinlichkeit wurde beim Erwartungswert nicht berücksichtigt.'],
+      [S((x,p)=>x)/n,'Das ist der ungewichtete Mittelwert der xᵢ. Jeder Wert muss mit seiner Wahrscheinlichkeit gewichtet werden.'],
+      [S((x,p)=>x),'Die Gewichtung mit P(X = xᵢ) fehlt.'],
+      [S((x,p)=>x*p)/n,'Sie haben zusätzlich durch die Anzahl der Werte geteilt – die Gewichtung mit P ersetzt das Teilen.'],
+      [ex2,'Das ist E(X²), also Σ xᵢ² · P. Für μ werden die xᵢ nicht quadriert.'],
+      [vr,'Das ist Var(X), nicht μ.'],[sg,'Das ist σ, nicht μ.'],
+      [S((x,p)=>(x+1)*p),'Prüfen Sie, ob Sie die Werte xᵢ richtig aus der Tabelle übernommen haben.']];
+  }else if(field==='v'){exact=vr;
+    const sxs=dens().map(N=>[vr*N/(N-1),'Das sieht nach sx² aus (Stichprobenvarianz, Teilen durch n − 1). Am Taschenrechner σx verwenden und quadrieren.']);
+    cands=[[sg,'Das ist σ, nicht Var(X). Die Varianz ist das Quadrat der Standardabweichung.'],
+      [0,'Die gewichteten Abweichungen xᵢ − μ summieren sich immer zu 0 – sie müssen vorher quadriert werden.'],
+      [S((x,p)=>Math.abs(x-mu)*p),'Betrag statt Quadrat: Für die Varianz werden die Abweichungen quadriert.'],
+      [S((x,p)=>((x-mu)*p)**2),'Sie haben mit P multipliziert, bevor Sie quadriert haben. Erst (xᵢ − μ)² bilden, dann mit P(X = xᵢ) gewichten.'],
+      [S((x,p)=>(x-mu)**2),'Die Gewichtung mit P(X = xᵢ) fehlt.'],
+      [S((x,p)=>(x-mu)**2)/n,'Sie haben durch die Anzahl der Werte geteilt, statt mit P(X = xᵢ) zu gewichten.'],
+      [S((x,p)=>(x-mu)**2*p)/n,'Sie haben zusätzlich durch die Anzahl der Werte geteilt – die Gewichtung mit P ersetzt das Teilen.'],
+      [ex2,'Das ist E(X²) = Σ xᵢ² · P. Beim Verschiebungssatz muss noch μ² abgezogen werden.'],
+      [ex2+mu*mu,'Vorzeichenfehler im Verschiebungssatz: Var(X) = E(X²) − μ², nicht plus.'],
+      [mu*mu,'Das ist μ². Var(X) = E(X²) − μ².'],[mu,'Das ist μ, nicht Var(X).'],
+      [S((x,p)=>(x-mu)*p*(x-mu)*p),'Sie haben (xᵢ − μ) · P quadriert statt (xᵢ − μ)².'],
+      [S((x,p)=>x*x*p)-S((x,p)=>x*p),'Beim Verschiebungssatz wird μ² abgezogen, nicht μ.'],
+      ...sxs,
+      [muS!=null&&!near(muS,mu,5e-4)?S((x,p)=>(x-muS)**2*p):NaN,'Mit Ihrem Wert für μ gerechnet – prüfen Sie zuerst μ.'],
+      [muS!=null&&!near(muS,mu,5e-4)?ex2-muS*muS:NaN,'Mit Ihrem Wert für μ gerechnet – prüfen Sie zuerst μ.'],
+      [T.miss>=0?S((x,p)=>(x-mu)**2*p)-(xs[T.miss]-mu)**2*ps[T.miss]:NaN,'Die Zeile mit der fehlenden Wahrscheinlichkeit fehlt in der Summe.']];
+    if(s<0)return ['bad','Eine Varianz ist nie negativ – quadrierte Abweichungen sind nie negativ.'];
+  }else{exact=sg;
+    const sxs=dens().map(N=>[sg*Math.sqrt(N/(N-1)),'Das sieht nach sx aus (Stichproben-Standardabweichung). Am Taschenrechner σx ablesen, nicht sx.']);
+    cands=[[vr,'Das ist Var(X). Die Standardabweichung ist σ = √Var(X).'],
+      [vr*vr,'Sie haben Var(X) quadriert statt die Wurzel zu ziehen.'],
+      [S((x,p)=>Math.abs(x-mu)*p),'Das ist die mittlere absolute Abweichung, nicht σ.'],
+      [Math.sqrt(ex2),'Sie haben die Wurzel aus E(X²) gezogen – vorher μ² abziehen.'],
+      [Math.sqrt(S((x,p)=>(x-mu)**2)),'Unter der Wurzel fehlt die Gewichtung mit P(X = xᵢ).'],
+      [Math.sqrt(S((x,p)=>(x-mu)**2)/n),'Unter der Wurzel wurde durch die Anzahl der Werte geteilt statt mit P gewichtet.'],
+      [vr/2,'Halbieren ist nicht Wurzelziehen: σ = √Var(X).'],[mu,'Das ist μ, nicht σ.'],
+      ...sxs,
+      [vrS!=null&&vrS>=0&&!near(vrS,vr,5e-4)?Math.sqrt(vrS):NaN,'Wurzel aus Ihrem Wert für Var(X) – prüfen Sie zuerst die Varianz.']];
+    if(s<0)return ['bad','σ ist nie negativ.'];
+  }
+  if(near(s,exact,5e-4+1e-9)||near(s,r3(exact),1e-9))return ['ok','Richtig.'];
+  /* zu grob gerundet oder abgeschnitten (1–3 Nachkommastellen) */
+  for(const k of [0,1,2,3]){const f=10**k;if(k===0&&Math.abs(exact)<1)continue;if(near(s,Math.round(exact*f)/f,1e-9)||near(s,Math.trunc(exact*f)/f,1e-9))return ['bad','Richtig gerechnet, aber nicht korrekt auf drei Nachkommastellen gerundet.']}
+  for(const [c,msg] of cands){if(isFinite(c)&&msg&&(near(s,c,5e-4+1e-9)||near(s,r3(c),1e-9)||near(s,Math.round(c*100)/100,1e-9)))return ['bad',msg]}
+  if(near(s,exact,5e-3))return ['bad','Richtig gerechnet, aber nicht korrekt auf drei Nachkommastellen gerundet.'];
+  if(near(s,exact,Math.max(.05,Math.abs(exact)*.02)))return ['bad','Knapp daneben – vermutlich ein Rechen- oder Rundungsfehler in einem Zwischenschritt. Rechnen Sie mit exakten Werten weiter und runden Sie erst am Ende.'];
+  return ['bad','Noch nicht richtig. Nutzen Sie das Tabellenschema unten und prüfen Sie jede Spalte.'];
+}
+function runCheck(){
+  const F=[['P','iP','fP'],['mu','iMu','fMu'],['v','iVar','fVar'],['s','iSig','fSig']];
+  let any=false;
+  for(const [f,ii,fi] of F){const inp=$(ii),fb=$(fi);if(inp.hidden)continue;
+    const raw=inp.value.trim();
+    if(!raw){inp.className='';fb.textContent='';fb.className='fb';okF[f]=false;continue}
+    any=true;const s=parse(raw);
+    if(s==null){inp.className='bad';fb.textContent='Eingabe nicht lesbar. Erlaubt sind Dezimalzahlen mit Komma (z. B. 1,375), negative Zahlen und Brüche wie 7/12.';fb.className='fb bad';okF[f]=false;continue}
+    const [st,msg]=check(f,s);inp.className=st;fb.textContent=msg;fb.className='fb '+st;okF[f]=st==='ok'}
+  if(!any){$('fMu').textContent='Bitte zuerst einen Wert eintragen.';$('fMu').className='fb bad';return}
+  const need=['mu','v','s'].concat(T.miss>=0?['P']:[]);
+  if(need.every(f=>okF[f])){
+    if(!countedThis){countedThis=true;solved++;if(!helpUsed)solvedNoHelp++;$('cN').textContent=solved;$('cH').textContent=solvedNoHelp<solved?`(davon ${solvedNoHelp} ohne Hilfe)`:''}
+    $('done').textContent='Alle Werte richtig! Weiter mit „Neue Aufgabe“.';$('done').className='done show';$('neu').textContent='Neue Aufgabe ▸';$('neu').focus({preventScroll:true})}
+}
+/* ---------- Hilfe-Tabelle ---------- */
+function buildHelp(){
+  const mu=T.mu;const fr=T.showFrac;const F=q=>fr?fq(q):fqd(q);const FD=q=>{const v=val(q);return Math.abs(v*1e6-Math.round(v*1e6))<1e-6?fqd(q):fmt(v,4)};
+  const FF=q=>fr?fq(q):FD(q);
+  let h='<tr><th><span class="m">x<sub>i</sub></span></th><th>P(<span class="m">X</span> = <span class="m">x<sub>i</sub></span>)</th><th><span class="m">x<sub>i</sub></span> · P</th><th><span class="m">x<sub>i</sub></span> − <span class="m">μ</span></th><th>(<span class="m">x<sub>i</sub></span> − <span class="m">μ</span>)²</th><th>(<span class="m">x<sub>i</sub></span> − <span class="m">μ</span>)² · P</th></tr>';
+  T.xs.forEach((x,i)=>{const p=T.ps[i],d=sub(x,mu),d2=mul(d,d),d2p=mul(d2,p),xp=mul(x,p);const on=i<helpRows;const c=v=>`<td class="${on?'':'hid'}">${on?v:'····'}</td>`;
+    h+=`<tr><td>${fqd(x)}</td><td>${i===T.miss?(on?F(p):'<span class="m">?</span>'):F(p)}</td>${c(FF(xp))}${c(FF(d))}${c(FF(d2))}${c(FF(d2p))}</tr>`});
+  const on=helpRows>T.n;const c=(v,cls='')=>`<td class="${on?cls:'hid'}">${on?v:'····'}</td>`;
+  const FS=q=>fr&&q.d!==1?fq(q)+' = '+fmt(val(q),3):FF(q);
+  h+=`<tr class="sum"><td>Σ</td><td>${on?'1':'····'}</td>${c('<span class="m">μ</span> = '+FS(mu),'mu')}${c('0')}<td></td>${c('Var(<span class="m">X</span>) = '+FS(T.vr)+'<br><span class="m">σ</span> = √Var(<span class="m">X</span>) ≈ '+fmt(T.sig,3))}</tr>`;
+  $('ht').innerHTML=h;
+  $('row').disabled=helpRows>T.n;$('row').textContent=helpRows>T.n?'Alles aufgedeckt':helpRows===T.n?'Summenzeile aufdecken':'Nächste Zeile aufdecken';
+}
+$('row').addEventListener('click',()=>{if(helpRows<=T.n){helpRows++;helpUsed=true;buildHelp()}});
+$('hide').addEventListener('click',()=>{helpRows=0;buildHelp()});
+/* ---------- Ereignisse ---------- */
+$('form').addEventListener('submit',e=>{e.preventDefault();runCheck()});
+$('clr').addEventListener('click',()=>{for(const id of ['iP','iMu','iVar','iSig']){$(id).value='';$(id).className=''}for(const id of ['fP','fMu','fVar','fSig']){$(id).textContent='';$(id).className='fb'}$('done').className='done';okF.P=okF.mu=okF.v=okF.s=false});
+$('neu').addEventListener('click',newTask);
+let lastInp=null;['iP','iMu','iVar','iSig'].forEach(id=>$(id).addEventListener('focus',()=>lastInp=$(id)));
+document.querySelectorAll('.keys button').forEach(b=>{b.addEventListener('mousedown',e=>e.preventDefault());b.addEventListener('click',()=>{const t=lastInp&&!lastInp.hidden?lastInp:$('iMu');const a=t.selectionStart??t.value.length,z=t.selectionEnd??a;t.value=t.value.slice(0,a)+b.dataset.k+t.value.slice(z);t.focus({preventScroll:true});t.setSelectionRange(a+1,a+1)})});
+$('lvl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;level=+b.dataset.l;document.querySelectorAll('#lvl button').forEach(x=>x.setAttribute('aria-pressed',x===b));newTask()});
+/* Enter springt zum nächsten Feld, im letzten Feld wird geprüft */
+['iP','iMu','iVar','iSig'].forEach((id,i,arr)=>$(id).addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();runCheck();const nxt=arr.slice(i+1).map($).find(x=>!x.hidden);if(nxt)nxt.focus()}));
+/* ---------- Reiter ---------- */
+const tabs=[['tabU','panU'],['tabE','panE']];
+function showTab(id){tabs.forEach(([t,p])=>{const on=t===id;$(t).setAttribute('aria-selected',on);$(t).tabIndex=on?0:-1;$(p).hidden=!on});if(id==='tabE')drawE()}
+tabs.forEach(([t])=>{$(t).addEventListener('click',()=>showTab(t));$(t).addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const o=t==='tabU'?'tabE':'tabU';showTab(o);$(o).focus()}})});
+/* ---------- Entdecken ---------- */
+const PRE={A:{xs:[498,499,500,501,502],ps:[1,4,6,4,1].map(k=>Q(k,16))},B:{xs:[497,498,499,500,501,502,503],ps:[1,2,3,4,3,2,1].map(k=>Q(k,16))}};
+let E={preset:'A',xs:PRE.A.xs,ps:PRE.A.ps,frac:true};
+function fromWidth(w){const xs=[],ws=[];for(let x=494;x<=506;x++){const g=Math.exp(-((x-500)**2)/(2*w*w));if(g>5e-4){xs.push(x);ws.push(g)}}const s=ws.reduce((a,b)=>a+b,0);return {xs,ps:ws.map(g=>Q(Math.round(g/s*1e6),1e6)),frac:false}}
+const f16=q=>Math.round(val(q)*16)+'/16';
+function statsE(){const xs=E.xs,ps=E.ps.map(val),S=ps.reduce((a,b)=>a+b,0);const p=ps.map(v=>v/S);
+  const mu=xs.reduce((a,x,i)=>a+x*p[i],0),dev=xs.reduce((a,x,i)=>a+(x-mu)*p[i],0),vr=xs.reduce((a,x,i)=>a+(x-mu)**2*p[i],0),sg=Math.sqrt(vr);
+  const inn=xs.reduce((a,x,i)=>a+(Math.abs(x-mu)<=sg+1e-9?p[i]:0),0);return {mu,dev,vr,sg,inn,p}}
+function drawE(){const st=statsE();const xs=E.xs,p=st.p;
+  $('eMu').textContent=fmt(st.mu,3)+' g';$('eDev').textContent=fmt(st.dev,3)+' g';$('eVar').textContent=fmt(st.vr,3)+' g²';$('eSig').textContent=fmt(st.sg,3)+' g';
+  $('eIn').textContent=fmt(st.inn*100,1)+' %';const lo=Math.ceil(st.mu-st.sg-1e-9),hi=Math.floor(st.mu+st.sg+1e-9);$('eInt').textContent=`ganzzahlige Werte von ${lo} bis ${hi} g`;
+  /* Histogramm */
+  const W=640,H=360,L=56,R=22,Tt=26,B=64;const x0=493,x1=507;const pm=Math.max(...p);const yMax=Math.ceil(pm*20)/20||.05;
+  const X=x=>L+(x-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-v/yMax*(H-Tt-B);
+  let s=`<g class="bars">`;xs.forEach((x,i)=>{const inn=Math.abs(x-st.mu)<=st.sg+1e-9;s+=`<rect class="${inn?'in':''}" x="${X(x-.5).toFixed(1)}" y="${Y(p[i]).toFixed(1)}" width="${(X(x+.5)-X(x-.5)).toFixed(1)}" height="${(Y(0)-Y(p[i])).toFixed(1)}"><title>P(X = ${x}) = ${E.frac?fq(E.ps[i]):fmt(p[i],3)}</title></rect>`});s+='</g>';
+  /* Achsen mit Pfeilen */
+  s+=`<path class="ax" d="M${L} ${Y(0)}H${W-6}M${W-13} ${Y(0)-5}l7 5-7 5"/><path class="ax" d="M${L} ${Y(0)}V8M${L-5} 15l5-7 5 7"/>`;
+  for(let x=x0+1;x<x1;x++){s+=`<line x1="${X(x)}" x2="${X(x)}" y1="${Y(0)}" y2="${Y(0)+5}" class="ax"/>`;s+=`<text class="axt" x="${X(x)}" y="${Y(0)+19}" text-anchor="middle">${x}</text>`}
+  for(let v=0;v<=yMax+1e-9;v+=yMax>.3?.1:.05){s+=`<line x1="${L-5}" x2="${L}" y1="${Y(v)}" y2="${Y(v)}" class="ax"/><text class="axt" x="${L-8}" y="${Y(v)+4}" text-anchor="end">${fmt(v,2)}</text>`;if(v>0)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" stroke-opacity=".12"/>`}
+  s+=`<text class="axt" x="${W-4}" y="${Y(0)-8}" text-anchor="end" font-style="italic">x in g</text><text class="axt" x="${L+8}" y="12" font-style="italic">P(X = x)</text>`;
+  /* μ und μ ± σ */
+  s+=`<line x1="${X(st.mu)}" x2="${X(st.mu)}" y1="${Y(0)}" y2="${Tt}" stroke="#b8860b" stroke-width="1.6" stroke-dasharray="5 4"/><text class="axt" x="${X(st.mu)}" y="${Tt-8}" text-anchor="middle" fill="#b8860b" font-style="italic">μ</text>`;
+  const a=X(st.mu-st.sg),b=X(st.mu+st.sg),yy=Y(0)+36;s+=`<line x1="${a}" x2="${b}" y1="${yy}" y2="${yy}" stroke="#b8860b" stroke-width="2"/><line x1="${a}" x2="${a}" y1="${yy-5}" y2="${yy+5}" stroke="#b8860b" stroke-width="2"/><line x1="${b}" x2="${b}" y1="${yy-5}" y2="${yy+5}" stroke="#b8860b" stroke-width="2"/><text class="axt" x="${(a+b)/2}" y="${yy+16}" text-anchor="middle" fill="#b8860b" font-style="italic">μ − σ … μ + σ</text>`;
+  $('hist').innerHTML=s;
+  $('pt').innerHTML=`<tr><th><span class="m">x</span> in g</th>${xs.map(x=>`<td>${x}</td>`).join('')}</tr><tr><th>P(<span class="m">X</span> = <span class="m">x</span>)</th>${xs.map((x,i)=>`<td>${E.frac?f16(E.ps[i]):fmt(p[i],3)}</td>`).join('')}</tr>`;
+  document.querySelectorAll('.pre button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===E.preset));
+}
+document.querySelectorAll('.pre button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.p;E={preset:k,xs:PRE[k].xs,ps:PRE[k].ps,frac:true};const st=statsE();$('w').value=st.sg.toFixed(2);$('wOut').textContent=fmt(+$('w').value,2);drawE()}));
+$('w').addEventListener('input',()=>{const w=+$('w').value;$('wOut').textContent=fmt(w,2);const d=fromWidth(w);E={preset:'',xs:d.xs,ps:d.ps,frac:false};drawE()});
+/* Testhaken (ohne Oberfläche): feste Aufgabe setzen, Zustand lesen */
+window.__qs={get T(){return T},get E(){return E},gen,set(xs,ps,miss=-1,frac=false){const xq=xs.map(v=>Array.isArray(v)?Q(v[0],v[1]):Q(Math.round(v*1000),1000)),pq=ps.map(v=>Array.isArray(v)?Q(v[0],v[1]):Q(Math.round(v*1e6),1e6));
+  const mu=xq.reduce((a,x,i)=>add(a,mul(x,pq[i])),Z),ex2=xq.reduce((a,x,i)=>add(a,mul(mul(x,x),pq[i])),Z),vr=sub(ex2,mul(mu,mu));
+  const keep=gen;T=null;const tmp=level;newTask();T={xs:xq,ps:pq,n:xq.length,miss,showFrac:frac,mu,ex2,vr,sig:Math.sqrt(val(vr))};helpRows=0;helpUsed=false;countedThis=false;okF.P=okF.mu=okF.v=okF.s=false;
+  $('lP').hidden=$('iP').hidden=$('fP').hidden=!(miss>=0);if(miss>=0)$('lP').innerHTML=`P(X = ${fqd(T.xs[miss])}) =`;
+  $('vt').innerHTML='<tr><th>x</th>'+T.xs.map(x=>`<td>${fqd(x)}</td>`).join('')+'</tr><tr><th>P</th>'+T.ps.map((p,i)=>i===miss?'<td class="q">?</td>':`<td>${frac?fq(p):fqd(p)}</td>`).join('')+'</tr>';buildHelp()}};
+/* Start */
+newTask();drawE();
+}
+</script>
+<div id="shbox" role="dialog" aria-modal="true" aria-labelledby="shT" hidden><div class="shc"><button type="button" class="shx" aria-label="Schließen">✕</button><h2 id="shT"></h2><p class="shs">Diesen Link oder QR-Code weitergeben.</p><img id="shQ" alt="QR-Code" width="220" height="220"><p class="shl" id="shL"></p><div class="shb"><button type="button" id="shC">Link kopieren</button><button type="button" id="shN" hidden>Teilen …</button></div><p class="shm" id="shM" role="status"></p></div></div>
+<style>.sh{position:relative;z-index:2;display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:11.5px;font-weight:700;color:#4f5664;border:1px solid #d9d3c7;border-radius:6px;padding:0 8px;min-height:26px;background:#faf8f4;cursor:pointer}.sh svg{width:13px;height:13px}.shi{padding:0 7px;min-width:30px;justify-content:center}.shi svg{width:15px;height:15px}.sh:hover{border-color:var(--c,#174C86);color:var(--c,#174C86)}.shp{font-size:14px;min-height:40px;padding:0 14px;border-radius:999px}.shp svg{width:16px;height:16px}.pshare{display:flex;justify-content:flex-end;margin:14px 0 -6px}
+#shbox{font:16px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;position:fixed;inset:0;background:rgba(20,24,34,.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}#shbox[hidden]{display:none}.shc{position:relative;background:#fff;color:#1f2430;max-width:420px;width:100%;border-radius:18px;padding:22px 22px 18px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.3)}.shc h2{font-size:19px;margin:0 30px 2px;display:block}.shs{margin:0 0 12px;color:#5a6270;font-size:14px}#shQ{width:min(220px,60vw);height:auto;display:block;margin:0 auto}.shl{font-family:ui-monospace,Menlo,monospace;font-size:15px;word-break:break-all;margin:10px 0}.shb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.shb button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid var(--c,#174C86);background:var(--c,#174C86);color:#fff;cursor:pointer}.shb #shN{background:#fff;color:var(--c,#174C86)}.shx{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;background:none;font-size:20px;cursor:pointer;color:#5a6270}.shm{min-height:20px;margin:8px 0 0;font-size:14px;color:#1d7a3e;font-weight:600}</style>
+<script>(function(){var box=document.getElementById('shbox'),cur=null,last=null;function $(i){return document.getElementById(i)}
+document.addEventListener('click',function(e){var b=e.target.closest('.sh');if(!b)return;e.preventDefault();e.stopPropagation();last=b;cur={u:b.dataset.u,t:b.dataset.t};$('shT').textContent=cur.t;$('shQ').src=b.dataset.q;$('shQ').alt='QR-Code: '+cur.t;$('shL').textContent=cur.u.replace(/^https:\/\//,'').replace(/\/$/,'');$('shM').textContent='';$('shN').hidden=!navigator.share;box.hidden=false;$('shC').focus()},true);
+function zu(){box.hidden=true;if(last)last.focus()}box.addEventListener('click',function(e){if(e.target===box||e.target.closest('.shx'))zu()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!box.hidden)zu()});
+$('shC').addEventListener('click',function(){var u=cur.u;function ok(){$('shM').textContent='Link kopiert.'}function no(){$('shM').textContent='Kopieren nicht möglich – Link oben markieren.'}try{navigator.clipboard.writeText(u).then(ok,no)}catch(x){no()}});
+$('shN').addEventListener('click',function(){try{navigator.share({title:cur.t,url:cur.u}).catch(function(){})}catch(x){}});})();</script></body></html>

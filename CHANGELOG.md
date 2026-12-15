@@ -2,6 +2,22 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-15.12
+**Mathe 12 – neu: „Erwartungswert und Varianz üben“ (III.2, verlinkt auf dem T-Blatt „Endlos üben“)**
+- Reiter „Üben“: Zufallsaufgaben in drei Stufen (○ ganzzahlig · ◐ Dezimalzahlen und negative Werte · ● Brüche oder eine fehlende Wahrscheinlichkeit). Gesucht μ = E(X), Var(X) und σ; Eingabe mit Komma, auf drei Nachkommastellen gerundet oder als exakter Bruch.
+- Jedes Feld wird einzeln geprüft. Die Rückmeldung benennt den Fehler, ohne die Lösung zu verraten: σ statt Var, Abweichungen nicht quadriert, Betrag statt Quadrat, erst mit P multipliziert und dann quadriert, Gewichtung vergessen, Verschiebungssatz ohne μ², Vorzeichen, Folgefehler aus dem eigenen μ, sx statt σx am Taschenrechner, falsch gerundet.
+- Hilfe: Tabellenschema (xᵢ · P, xᵢ − μ, (xᵢ − μ)², (xᵢ − μ)² · P) Zeile für Zeile aufdecken; Zähler „richtig gelöst“ (davon ohne Hilfe); Tastenleiste − / , für die Bildschirmtastatur; Lehrerhinweis zum Taschenrechner (σx, nicht sx).
+- Reiter „Entdecken“: Abfüllmaschinen A und B als Histogramm (Rechteckbreite 1), Regler für die Breite der Glocke (μ bleibt 500 g), live μ, Σ(x − μ)·P = 0, Var(X), σ und der Anteil in [μ − σ; μ + σ] im Vergleich zu „etwa 68 %“.
+- Geprüft: 69 Testfälle (Fallenliste: richtige Varianten, alle Diagnosen, fehlende P, Zufallsaufgaben je Stufe, Entdecken-Werte), Geräte iPhone SE bis Laptop, Dunkelmodus.
+
+## 2026-12-15.11
+**Mathe 10 – Zufalls-Simulator: Lostrommel räumlich (Wunsch Luca „mehr 3D-Effekt“)**
+- Die Lostrommel ist jetzt schräg von vorn gezeichnet: Glaskugel auf zwei A-Böcken mit durchgehender Achse, Kurbel vorn, Bodenrahmen in die Tiefe, Schatten auf dem Tisch.
+- Die Messingbänder der Kugel laufen als Ellipsen um die Kugel (hinten blass, vorn kräftig) und kippen beim Drehen sichtbar mit.
+- Kugeln liegen in der Tiefe gestaffelt: hintere kleiner und dunkler, vordere größer, mit Schatten untereinander; beim Mischen kommen sie nach vorn und verschwinden nach hinten.
+- Glas mit Randverdunklung und Spiegelungen, Rinne als Mulde, Becher als Zylinder, Stäbe mit Glanzkante.
+- Am Ablauf und an der Rechnung ändert sich nichts.
+
 ## 2026-12-15.10
 **Technik-Team: Fehlersuche mit echtem Ton und reparierte Hörbeispiele (Wunsch Luca)**
 - Fehlersuche im Tonpult: Mit „🎧 Anhören“ läuft jetzt eine ganze Veranstaltung auf den Kanälen – zwei echte Sprecher auf Headset 1/2 und am Funkmikro (Goethes „Erlkönig“, LibriVox, gemeinfrei), dazu Gesang (von einer Geige gespielt) und Chor (Bläser) mit der „Ode an die Freude“. Jede Störung ist wirklich zu hören, und jeder Regler wirkt: Mute, Mute Group, Fader, DCA, Main, 48V, Gain.
