@@ -25,14 +25,14 @@
       { lb: '1.2', titel: 'Terme umformen', typen: ['t1', 't2', 't3', 't4', 'tf', 'q2', 'qf', 'qe'] },
       { lb: '2', titel: 'Symmetrie und Winkel', typen: [] },
       { lb: '3', titel: 'Lineare Gleichungen, Vertiefung Prozentrechnung', typen: ['g1', 'g2', 'p5', 'gf', 'gu', 'ge'] },
-      { lb: '4', titel: 'Kenngrößen von Daten', typen: [], plan: ['Median, Mittelwert, Quartile'] },
+      { lb: '4', titel: 'Kenngrößen von Daten', typen: ['d1', 'd2', 'df', 'de', 'dz', 'du'] },
       { lb: '5', titel: 'Kongruenz, besondere Dreiecke, Konstruktionen', typen: [] } ] },
     { jg: 8, lbs: [
       { lb: '1', titel: 'Funktion und Term', typen: [] },
       { lb: '2', titel: 'Lineare Funktionen', typen: ['f1', 'f2', 'f3', 'f4', 'f5', 'fz', 'fe', 'fu', 'r1', 're'] },
       { lb: '3', titel: 'Gebrochen-rationale Funktionen', typen: ['r2', 'rz', 'ru'] },
       { lb: '4', titel: 'Bruchterme und Bruchgleichungen', typen: ['q3'], plan: ['Bruchterme kürzen und erweitern'] },
-      { lb: '5', titel: 'Laplace-Experimente', typen: [], plan: ['Laplace-Wahrscheinlichkeit'] },
+      { lb: '5', titel: 'Laplace-Experimente', typen: ['w1', 'w2', 'wf', 'we', 'wz', 'wu'] },
       { lb: '6', titel: 'Lineare Gleichungssysteme', typen: [], plan: ['LGS mit zwei Unbekannten'] },
       { lb: '7', titel: 'Kreis und Zylinder', typen: [] } ] },
     { jg: 9, lbs: [
