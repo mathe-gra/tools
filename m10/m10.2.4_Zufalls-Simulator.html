@@ -27,6 +27,7 @@ label{font-size:.95rem;color:var(--muted);font-weight:600;display:flex;flex-dire
 .inl{flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap}
 input,select{font:inherit;font-size:1rem;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);min-width:0;max-width:100%}
 #ev,#dev,#preset{width:100%}
+label[for=preset],label[for=ev],label[for=dev]{overflow:hidden}
 label[for=ev]{overflow:hidden;padding:2px;margin:-2px}
 input[type=number]{width:5.2em}
 input[type=checkbox],input[type=radio]{width:auto}
@@ -405,7 +406,75 @@ button.b:disabled{opacity:.45;cursor:default}
   function chipCol(v){ const c = colorOf(v); return c === '#fff' ? '#dfe6f2' : c; }
   function poly(n, r, rot0){ const p = []; for (let i = 0; i < n; i++){ const a = (rot0 + i * 360 / n) * Math.PI / 180; p.push([Math.cos(a) * r, Math.sin(a) * r]); } return p; }
   function path(p){ sg.beginPath(); p.forEach(([x, y], i) => i ? sg.lineTo(x, y) : sg.moveTo(x, y)); sg.closePath(); }
-  function urnPos(i){ const j = V.jig || 0, t = V.tj || 0; return [CX - 215 + (i % 10) * 48 + j * 7 * Math.sin(t * 13 + i * 1.7), CY + 112 - Math.floor(i / 10) * 46 - j * 9 * Math.abs(Math.sin(t * 11 + i * 2.3))]; }
+  // Lostrommel (Urne): Kugeln liegen unten als Haufen; beim Drehen wirbeln sie durcheinander und liegen danach neu gemischt.
+  // Bei mehr als DCAP Kugeln zeigt das Bild eine Auswahl mit denselben Anteilen.
+  const DR = {x: CX, y: CY - 25, R: 165}, DCAP = 120, DOUT = [DR.x + DR.R * Math.sin(0.6), DR.y + DR.R * Math.cos(0.6)], DCH = [DR.x + DR.R + 120, DR.y + DR.R + 2];
+  let DS = null, ROWX = 470;
+  function hsh(i, k){ const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); }
+  function lattice(n, r){ const Ri = DR.R - 12, d = 2 * r + 2, pts = [];
+    for (let row = 0; pts.length < n; row++){ const y = Ri - r - row * d * 0.866; if (y < r - Ri) break; const half = Math.sqrt(Math.max(0, (Ri - r) ** 2 - y * y)), off = row % 2 ? d / 2 : 0, xs = [];
+      for (let x = off - Math.ceil((half + off) / d) * d; x <= half + 0.01; x += d) if (Math.abs(x) <= half + 0.01) xs.push(x);
+      xs.sort((a, b) => Math.abs(a) - Math.abs(b)); xs.forEach(x => pts.push([x, y])); }
+    return pts; }
+  function drumSlots(D){
+    if (DS && DS.D === D) return DS;
+    const n = D.bag.length, sc = Math.min(1, DCAP / n), cnt = {}; D.bag.forEach(v => cnt[v] = (cnt[v] || 0) + 1);
+    let sl; if (sc === 1) sl = D.bag.map(v => ({v})); else { sl = []; D.vals.forEach(v => { const m = Math.max(1, Math.round(cnt[v] * sc)); for (let j = 0; j < m; j++) sl.push({v}); }); }
+    let r = Math.min(26, Math.sqrt(7000 / sl.length)), lat = lattice(sl.length, r); while (lat.length < sl.length){ r *= 0.94; lat = lattice(sl.length, r); }
+    DS = {D, sl, sc, cnt, r, lat}; V.lay = null; return DS; }
+  function drumLayout(ds, seed){ const vis = ds.sl.map((s, k) => k).filter(k => !V.gone[k]); vis.sort((a, b) => hsh(a, seed + 1) - hsh(b, seed + 1)); const pos = {}; vis.forEach((k, j) => pos[k] = ds.lat[j]); return pos; }
+  function drumPos(ds, k){
+    const b = V.lay[k] || [0, DR.R - 12 - ds.r], a = (V.lay0 && V.lay0[k]) || b, u = V.mix == null ? 1 : V.mix, s = V.whirl || 0;
+    let x = a[0] + (b[0] - a[0]) * u, y = a[1] + (b[1] - a[1]) * u;
+    if (s){ const rho = (DR.R - 14 - ds.r) * (0.3 + 0.7 * hsh(k, 7)), ang = 6.283 * hsh(k, 3) + (2 + 3 * hsh(k, 5)) * (V.tw || 0); x += (rho * Math.cos(ang) - x) * s; y += (rho * Math.sin(ang) - y) * s; }
+    return [DR.x + x, DR.y + y]; }
+  function drumPick(ds, d){ if (ds.sc === 1) return d.i; const c = ds.sl.map((s, k) => k).filter(k => ds.sl[k].v === d.v && !V.gone[k]); return c.length ? c[rnd(c.length)] : null; }
+  function drumTake(ds, k, v){ // ohne Zurücklegen: Kugel bleibt draußen (bei einer Auswahl: Anteil der Farbe nachführen)
+    if (ds.sc === 1){ V.gone[k] = true; return; }
+    V.out = V.out || {}; V.out[v] = (V.out[v] || 0) + 1; const tgt = Math.round((ds.cnt[v] - V.out[v]) * ds.sc);
+    const vis = ds.sl.map((s, i) => i).filter(i => ds.sl[i].v === v && !V.gone[i]); if (k != null && vis.includes(k)){ vis.splice(vis.indexOf(k), 1); vis.unshift(k); }
+    while (vis.length > tgt) V.gone[vis.shift()] = true; }
+  function drawDrum(D){ // Drahtkäfig (Bingo-Trommel) mit Kurbel, A-Gestell und Rinne in eine Ablage
+    const ds = drumSlots(D), R = DR.R, a = V.drum || 0, mv = V.moving, GOLD = '#c39a35', GL = '#ecd283';
+    if (!V.lay || ds.sl.some((s, k) => !V.gone[k] && !V.lay[k] && !(mv && mv.i === k))) V.lay = drumLayout(ds, V.seed || 0);
+    const wire = (w, c) => { sg.lineWidth = w; sg.strokeStyle = c; sg.stroke(); };
+    const fy = DR.y + R + 30; sg.lineCap = 'round'; sg.lineJoin = 'round';
+    // Gestell hinten (Bodenrahmen) und Rückseite des Käfigs
+    sg.beginPath(); sg.moveTo(DR.x - 175, fy - 14); sg.lineTo(DR.x + 175, fy - 14); sg.moveTo(DR.x - 120, fy - 14); sg.lineTo(DR.x, DR.y); sg.lineTo(DR.x + 120, fy - 14); wire(4, 'rgba(195,154,53,.55)');
+    const gb = sg.createRadialGradient(DR.x + 40, DR.y + 50, 10, DR.x, DR.y, R); gb.addColorStop(0, 'rgba(240,246,252,.55)'); gb.addColorStop(0.8, 'rgba(205,222,238,.6)'); gb.addColorStop(1, 'rgba(160,185,210,.75)');
+    sg.beginPath(); sg.arc(DR.x, DR.y, R, 0, 7); sg.fillStyle = gb; sg.fill();
+    // Kugeln
+    const small = ds.r < 15;
+    ds.sl.forEach((s, k) => { if (V.gone[k] || (mv && mv.i === k)) return; const [x, y] = drumPos(ds, k); ball(x, y, ds.r, chipCol(s.v));
+      if (!small && String(s.v).length <= 2){ sg.fillStyle = '#1d2330'; sg.font = 'bold ' + Math.round(ds.r * 0.95) + 'px ' + FONT; sg.fillText(String(s.v), x, y + 1); } });
+    // Glaskugel vorne: Spiegelungen, Rand; Klappe und zwei Messingbänder drehen sich mit
+    sg.save(); sg.beginPath(); sg.arc(DR.x, DR.y, R, 0, 7); sg.clip();
+    [0, Math.PI / 2].forEach(o => { const w = a + o; sg.beginPath(); sg.moveTo(DR.x + Math.cos(w) * R, DR.y + Math.sin(w) * R); sg.lineTo(DR.x - Math.cos(w) * R, DR.y - Math.sin(w) * R); wire(2, 'rgba(195,154,53,.45)'); });
+    const gf = sg.createRadialGradient(DR.x - R * 0.45, DR.y - R * 0.5, 4, DR.x - R * 0.3, DR.y - R * 0.35, R * 1.25); gf.addColorStop(0, 'rgba(255,255,255,.55)'); gf.addColorStop(0.25, 'rgba(255,255,255,.12)'); gf.addColorStop(0.85, 'rgba(255,255,255,0)'); gf.addColorStop(1, 'rgba(120,150,185,.35)');
+    sg.fillStyle = gf; sg.fillRect(DR.x - R, DR.y - R, 2 * R, 2 * R); sg.restore();
+    sg.beginPath(); sg.arc(DR.x, DR.y, R - 10, Math.PI * 1.08, Math.PI * 1.42); wire(9, 'rgba(255,255,255,.7)');
+    sg.beginPath(); sg.ellipse(DR.x - R * 0.42, DR.y - R * 0.55, 20, 9, -0.7, 0, 7); sg.fillStyle = 'rgba(255,255,255,.85)'; sg.fill();
+    sg.beginPath(); sg.arc(DR.x, DR.y, R - 6, Math.PI * 0.1, Math.PI * 0.55); wire(4, 'rgba(255,255,255,.35)');
+    sg.beginPath(); sg.arc(DR.x, DR.y, R, 0, 7); wire(4, 'rgba(90,115,145,.75)');
+    sg.beginPath(); sg.arc(DR.x, DR.y, 30, 0, 7); wire(7, GOLD);
+    sg.save(); sg.translate(DR.x, DR.y); sg.rotate(a); sg.beginPath(); sg.rect(-26, -R - 7, 52, 20); sg.fillStyle = 'rgba(236,210,131,.55)'; sg.fill(); wire(4, GOLD); sg.beginPath(); sg.moveTo(-26, -R + 3); sg.lineTo(26, -R + 3); wire(2, GOLD); sg.restore();
+    // Rinne mit Ablage, Auslass mit Klappe
+    const ux = DCH[0] - DOUT[0], uy = DCH[1] - DOUT[1], ul = Math.hypot(ux, uy), nx = -uy / ul, ny = ux / ul, off = ds.r + 4;
+    [1, -1].forEach(sd => { sg.beginPath(); sg.moveTo(DOUT[0] + nx * off * sd, DOUT[1] + ny * off * sd); sg.lineTo(DCH[0] + nx * 28 * sd, DCH[1] + ny * 28 * sd); wire(3, GOLD); });
+    for (let t = 0.15; t < 1; t += 0.2){ const cx = DOUT[0] + ux * t, cy = DOUT[1] + uy * t, o = off + (28 - off) * t; sg.beginPath(); sg.moveTo(cx + nx * o, cy + ny * o); sg.lineTo(cx - nx * o, cy - ny * o); wire(2, GOLD); }
+    sg.beginPath(); sg.ellipse(DCH[0], DCH[1] + 6, 34, 14, 0, 0, Math.PI); sg.moveTo(DCH[0] - 34, DCH[1] + 6); sg.lineTo(DCH[0] - 34, DCH[1] - 22); sg.moveTo(DCH[0] + 34, DCH[1] + 6); sg.lineTo(DCH[0] + 34, DCH[1] - 22); wire(3, GOLD);
+    sg.beginPath(); sg.ellipse(DCH[0], DCH[1] - 22, 34, 10, 0, 0, 7); wire(3, GOLD);
+    const fl = (V.flap || 0) * 1.3, hx = DOUT[0] + 20, hy = DOUT[1] - 16; sg.beginPath(); sg.moveTo(hx, hy); sg.lineTo(hx + Math.cos(Math.PI - 0.6 + fl) * 36, hy + Math.sin(Math.PI - 0.6 + fl) * 36); wire(5, '#a47d22');
+    // Gestell vorne: A-Bein durch die Achse, Bodenrahmen
+    sg.beginPath(); sg.moveTo(DR.x - 150, fy); sg.lineTo(DR.x, DR.y - 18); sg.lineTo(DR.x + 150, fy); sg.moveTo(DR.x - 200, fy); sg.lineTo(DR.x + 200, fy); sg.moveTo(DR.x - 200, fy); sg.lineTo(DR.x - 175, fy - 14); sg.moveTo(DR.x + 200, fy); sg.lineTo(DR.x + 175, fy - 14);
+    sg.moveTo(DR.x - 96, fy - 70); sg.lineTo(DR.x + 96, fy - 70); wire(5, GOLD);
+    // Achse und Kurbel mit Holzgriff
+    sg.beginPath(); sg.arc(DR.x, DR.y, 11, 0, 7); sg.fillStyle = GOLD; sg.fill();
+    const kw = a - 2.4, kx = DR.x + Math.cos(kw) * 78, ky = DR.y + Math.sin(kw) * 78; sg.beginPath(); sg.moveTo(DR.x, DR.y); sg.lineTo(kx, ky); wire(6, GOLD);
+    sg.save(); sg.translate(kx, ky); sg.rotate(0.35); const hg = sg.createLinearGradient(-9, 0, 9, 0); hg.addColorStop(0, '#c99a5b'); hg.addColorStop(0.5, '#ecc890'); hg.addColorStop(1, '#a77840');
+    sg.beginPath(); sg.roundRect ? sg.roundRect(-9, 0, 18, 46, 8) : sg.rect(-9, 0, 18, 46); sg.fillStyle = hg; sg.fill(); sg.lineWidth = 1.5; sg.strokeStyle = '#7d5526'; sg.stroke(); sg.restore();
+    sg.lineCap = 'butt'; sg.lineJoin = 'miter';
+    return ds; }
   function shade(hex, f){ const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex.length === 4 ? '#' + [...hex.slice(1)].map(c => c + c).join('') : hex); if (!m) return hex; const c = [1, 2, 3].map(k => parseInt(m[k], 16)); const t = f > 0 ? 255 : 0, a = Math.abs(f); return 'rgb(' + c.map(v => Math.round(v + (t - v) * a)).join(',') + ')'; }
   function ball(x, y, r, col){ const g = sg.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r); g.addColorStop(0, shade(col, 0.75)); g.addColorStop(0.45, col); g.addColorStop(1, shade(col, -0.45));
     sg.beginPath(); sg.arc(x, y, r, 0, 7); sg.fillStyle = g; sg.fill(); sg.lineWidth = 1.2; sg.strokeStyle = 'rgba(0,0,0,.35)'; sg.stroke();
@@ -670,28 +739,20 @@ const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
       MC.draw(sg, deg, CX, y0 - h, k);
       sg.fillStyle = '#5d6675'; sg.font = '28px ' + FONT; sg.fillText('W = Wappen,  Z = Zahl', CX, CY + 165);
     } else if (dev === 'urn'){
-      // Glasgefäß: Rückwand, Kugeln, Vorderglas mit Glanz
-      const gx0 = CX - 255, gx1 = CX + 255, gy0 = CY - 150, gy1 = CY + 145, rr = 46;
-      const glass = () => { sg.beginPath(); sg.moveTo(gx0, gy0); sg.lineTo(gx0, gy1 - rr); sg.quadraticCurveTo(gx0, gy1, gx0 + rr, gy1); sg.lineTo(gx1 - rr, gy1); sg.quadraticCurveTo(gx1, gy1, gx1, gy1 - rr); sg.lineTo(gx1, gy0); };
-      glass(); sg.closePath(); const bg = sg.createLinearGradient(gx0, 0, gx1, 0); bg.addColorStop(0, 'rgba(190,210,230,.35)'); bg.addColorStop(0.5, 'rgba(235,242,250,.25)'); bg.addColorStop(1, 'rgba(170,190,215,.4)'); sg.fillStyle = bg; sg.fill();
-      sg.beginPath(); sg.ellipse(CX, gy1 - 6, 240, 14, 0, 0, 7); sg.fillStyle = 'rgba(0,0,0,.08)'; sg.fill();
-      D.bag.forEach((v, i) => { if (V.gone[i] || (V.moving && V.moving.i === i)) return; const [x, y] = urnPos(i); ball(x, y, 21, chipCol(v)); });
-      glass(); sg.lineWidth = 7; sg.strokeStyle = 'rgba(95,110,130,.85)'; sg.lineJoin = 'round'; sg.stroke();
-      sg.beginPath(); sg.ellipse(CX, gy0, 255, 16, 0, 0, 7); sg.lineWidth = 5; sg.strokeStyle = 'rgba(95,110,130,.7)'; sg.stroke();
-      sg.fillStyle = 'rgba(255,255,255,.45)'; sg.fillRect(gx0 + 18, gy0 + 22, 12, gy1 - gy0 - 70); sg.fillStyle = 'rgba(255,255,255,.25)'; sg.fillRect(gx0 + 38, gy0 + 22, 5, gy1 - gy0 - 90);
-      sg.fillStyle = '#5d6675'; sg.font = '28px ' + FONT; sg.fillText(D.repl ? 'mit Zurücklegen' : 'ohne Zurücklegen', CX, CY + 195);
+      const ds = drawDrum(D);
+      sg.fillStyle = '#5d6675'; sg.font = '28px ' + FONT; sg.fillText((D.repl ? 'mit Zurücklegen' : 'ohne Zurücklegen') + (ds.sc < 1 ? ` · Bild: Auswahl von ${ds.sl.length} der ${D.bag.length} Kugeln` : ''), CX, CY + 195);
     } else {
       const n = flapWidth(D), st = (V.fl && V.fl.length === n) ? V.fl : flapState(V.num === '?' ? '' : V.num, n);
       FL.draw(sg, st, CX, CY - 10, Math.min(0.8, 1100 / ((n * 160 + 32))));
       sg.fillStyle = '#5d6675'; sg.font = '28px ' + FONT; sg.fillText('Zufallszahl von ' + D.a + ' bis ' + D.b, CX, CY + 160);
     }
-    if (V.moving) ball(V.moving.x, V.moving.y, 24, chipCol(V.moving.v));
+    if (V.moving) ball(V.moving.x, V.moving.y, V.moving.r || 24, chipCol(V.moving.v));
     // Ergebnisreihe
-    sg.textAlign = 'left'; sg.fillStyle = '#5d6675'; sg.font = '30px ' + FONT; sg.fillText('Ergebnisse dieses Durchgangs:', 40, 470);
-    const show = V.chips.slice(0, 21);
-    show.forEach((v, i) => { const x = 470 + i * 52; sg.beginPath(); sg.arc(x, 470, 23, 0, 7); sg.fillStyle = chipCol(v); sg.fill(); sg.lineWidth = 1.5; sg.strokeStyle = '#555'; sg.stroke();
+    sg.textAlign = 'left'; sg.fillStyle = '#5d6675'; sg.font = '30px ' + FONT; sg.fillText('Ergebnisse dieses Durchgangs:', 40, 470); ROWX = Math.max(470, Math.ceil(40 + sg.measureText('Ergebnisse dieses Durchgangs:').width + 34));
+    const show = V.chips.slice(0, V.chips.length > 21 ? 18 : 21);
+    show.forEach((v, i) => { const x = ROWX + i * 52; sg.beginPath(); sg.arc(x, 470, 23, 0, 7); sg.fillStyle = chipCol(v); sg.fill(); sg.lineWidth = 1.5; sg.strokeStyle = '#555'; sg.stroke();
       sg.fillStyle = '#1d2330'; sg.textAlign = 'center'; sg.font = 'bold ' + (String(v).length > 2 ? 18 : 24) + 'px ' + FONT; sg.fillText(String(v).slice(0, 3), x, 471); sg.textAlign = 'left'; });
-    if (V.chips.length > 21){ sg.fillStyle = '#5d6675'; sg.font = '28px ' + FONT; sg.fillText('… ' + V.chips.length + ' Züge', 470 + 21 * 52, 470); }
+    if (V.chips.length > 21){ sg.fillStyle = '#5d6675'; sg.font = '28px ' + FONT; sg.fillText('… ' + V.chips.length + ' Züge', ROWX + 18 * 52 - 12, 470); }
     if (V.result){ sg.textAlign = 'left'; sg.font = 'bold 38px ' + FONT; sg.fillStyle = V.result.c; sg.fillText(V.result.t, 40, 528); }
   }
   function wheelRotFor(v){ const D = cfg.D; let s = 0; for (let i = 0; i < D.vals.length; i++){ if (D.vals[i] === v) return -(s + D.w[i] * 360 * (0.15 + 0.7 * Math.random())); s += D.w[i] * 360; } return 0; }
@@ -699,7 +760,7 @@ const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   function showLast(){
     if (!S.log.length){ resetStage(); return; }
     const [r, t] = S.log[S.log.length - 1], dev = $('dev').value, last = r[r.length - 1];
-    V.chips = r.slice(); V.moving = null; V.gone = {};
+    V.chips = r.slice(); V.moving = null; V.gone = {}; V.out = {}; V.lay = null;
     if (dev === 'die'){ V.face = last; V.dRot = 0; V.R = cfg.D.vals.length !== 6 ? restFor(cfg.D.vals.length, last) : null; V.hl = last; } if (dev === 'coin'){ V.face = last; V.coinDeg = last === 'Z' ? 180 : 0; V.coinH = 0; } if (dev === 'num'){ V.num = last; V.fl = null; }
     if (dev === 'wheel') V.rot = ((wheelRotFor(last) % 360) + 360) % 360;
     V.result = resultLine(r, t); drawStage();
@@ -718,7 +779,7 @@ const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
     else for (let i = 0; i < cfg.k; i++) draws.push(pick());
     if (draws.length > 60){ simulate(1); return; }
     busy = true; document.querySelectorAll('#one, button[data-n], #reset').forEach(b => b.disabled = true);
-    V.chips = []; V.gone = {}; V.result = null; V.moving = null;
+    V.chips = []; V.gone = {}; V.out = {}; V.lay = null; V.result = null; V.moving = null;
     const f = Math.max(0.15, Math.min(1, 5 / draws.length));
     if (dev === 'die' && D.vals.length === 6){
       const n = diceCount(); buildDice(n);
@@ -739,11 +800,18 @@ const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
         V.coinDeg = d.v === 'Z' ? 180 : 0; V.coinH = 0; V.face = d.v; }
       else if (dev === 'die'){ const n = D.vals.length, R1 = restFor(n, d.v), ax = vnorm([Math.random()-0.5, Math.random()-0.5, Math.random()-0.5]), spins = (2 + Math.round(2 * f)) * 2 * Math.PI; V.face = d.v; V.hl = null; await tween(1300 * f + 300, t => { V.R = mmul(axisRot(ax, spins * (1 - ease(t))), R1); }); V.R = R1; V.hl = d.v; }
       else if (dev === 'coin'){ await tween(900 * f + 200, t => { const c = Math.cos(t * Math.PI * 6); V.coinS = c; V.face = c > 0 ? 'W' : 'Z'; V.coinH = Math.sin(t * Math.PI) * 60; if (t >= 1){ V.coinS = 1; V.coinH = 0; V.face = d.v; } }); }
-      else if (dev === 'urn'){ await tween(500 * f + 120, t => { V.jig = Math.sin(t * Math.PI); V.tj = t * 6; }); V.jig = 0;
-        const [x0, y0] = urnPos(d.i), x1 = 470 + Math.min(V.chips.length, 20) * 52, y1 = 470, yt = CY - 190; V.moving = {i: d.i, v: d.v, x: x0, y: y0};
-        await tween(380 * f + 100, t => { const e = ease(t); V.moving.x = x0 + (CX - x0) * e; V.moving.y = y0 + (yt - y0) * e; });
-        await tween(520 * f + 120, t => { const e = ease(t); V.moving.x = CX + (x1 - CX) * e; V.moving.y = yt + (y1 - yt) * e - Math.sin(t * Math.PI) * 30; });
-        V.moving = null; if (!D.repl) V.gone[d.i] = true; }
+      else if (dev === 'urn'){ const ds = drumSlots(D), a0 = V.drum || 0, turn = Math.PI * 2 * (1 + f);
+        // Kurbel drehen: Kugeln wirbeln und liegen danach neu gemischt
+        V.seed = (V.seed || 0) + 1; V.lay0 = V.lay; V.lay = drumLayout(ds, V.seed); V.mix = 0;
+        await tween(1000 * f + 300, t => { V.drum = a0 + turn * (1 - Math.pow(1 - t, 2)); V.mix = ease(t); V.whirl = Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.15)), 0.7); V.tw = t * 4; });
+        V.whirl = 0; V.mix = 1; V.lay0 = null;
+        // Klappe auf, eine Kugel rollt durch die Rinne in die Ergebnisreihe
+        const k = drumPick(ds, d), [x0, y0] = k == null ? [DR.x, DR.y + DR.R - 12 - ds.r] : drumPos(ds, k), x1 = ROWX + Math.min(V.chips.length, 20) * 52, y1 = 470;
+        V.moving = {i: k, v: d.v, x: x0, y: y0, r: ds.r};
+        await tween(320 * f + 100, t => { const e = ease(t); V.flap = Math.min(1, t * 2); V.moving.x = x0 + (DOUT[0] - x0) * e; V.moving.y = y0 + (DOUT[1] - y0) * e; });
+        await tween(280 * f + 90, t => { const e = t * t; V.moving.x = DOUT[0] + (DCH[0] - DOUT[0]) * e; V.moving.y = DOUT[1] + (DCH[1] - DOUT[1]) * e; V.flap = 1 - t; });
+        await tween(420 * f + 120, t => { const e = ease(t); V.moving.x = DCH[0] + (x1 - DCH[0]) * e; V.moving.y = DCH[1] + (y1 - DCH[1]) * e - Math.sin(t * Math.PI) * 45; V.moving.r = ds.r + (24 - ds.r) * e; });
+        V.flap = 0; V.moving = null; if (!D.repl) drumTake(ds, k, d.v); }
       else { const n = flapWidth(D), A = V.fl && V.fl.length === n ? V.fl.map(x => x[0]) : flapState(V.num === '?' ? '' : V.num, n).map(x => x[0]), B = flapState(d.v, n).map(x => x[0]);
         const steps = A.map((a, j) => ((B[j] - a + 12) % 12) + (f > 0.5 ? 12 : 0)), lag = 2, tot = Math.max(...steps.map((s, j) => s * 3 + j * lag)) || 1;
         await tween(Math.max(250, tot * (22 * f + 6)), t => { const p = t * tot; V.fl = A.map((a, j) => { const q = Math.max(0, Math.min(steps[j] * 3, Math.floor(p - j * lag))); return [(a + Math.floor(q / 3)) % 12, q % 3]; }); });

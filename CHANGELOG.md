@@ -2,6 +2,15 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-15.8
+**Mathe 10 – Zufalls-Simulator: Urne als Lostrommel (Wunsch Luca)**
+- Die Urne ist jetzt eine gläserne Lostrommel mit Kurbel, Gestell, Rinne und Ablage (statt des Glasgefäßes). Bei jedem Zug dreht sich die Trommel, die Kugeln wirbeln sichtbar durcheinander und liegen danach neu gemischt; dann öffnet sich die Klappe und eine Kugel rollt über die Rinne in die Ergebnisreihe.
+- Ohne Zurücklegen bleibt die gezogene Kugel draußen, mit Zurücklegen liegt sie beim nächsten Zug wieder in der Trommel.
+- Die Kugelgröße passt sich der Anzahl an; kurze Namen (z. B. A, B, C beim Wichteln, Nummern) stehen auf den Kugeln. Ab 120 Kugeln zeigt das Bild eine Auswahl mit denselben Anteilen (Hinweis unter der Trommel), die Simulation rechnet weiter mit allen Kugeln.
+- iPhone SE: Die Seite ließ sich wegen der langen Beispiel-Auswahl seitlich verschieben, jetzt nicht mehr.
+- Ergebnisreihe beginnt erst hinter der Beschriftung „Ergebnisse dieses Durchgangs:“ (überlappte vorher je nach Schrift).
+- Eigene Zeichnung, keine fremden Bilder. Geprüft auf WebKit (iPhone, iPhone SE, iPad hoch/quer), Android und Laptop ohne Fehler.
+
 ## 2026-12-15.7
 **Grundwissen-Trainer: Boxplot interaktiv – zeichnen, Daten legen, knobeln (Paket 7, Wunsch Luca)**
 - Drei neue Aufgabentypen zu Jgst. 7 LB 4 (nr 79–81), Quartile wie im Lambacher (Median gehört zu keinem Block):
