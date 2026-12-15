@@ -2,6 +2,14 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-15.11
+**Mathe 10 – Zufalls-Simulator: Lostrommel räumlich (Wunsch Luca „mehr 3D-Effekt“)**
+- Die Lostrommel ist jetzt schräg von vorn gezeichnet: Glaskugel auf zwei A-Böcken mit durchgehender Achse, Kurbel vorn, Bodenrahmen in die Tiefe, Schatten auf dem Tisch.
+- Die Messingbänder der Kugel laufen als Ellipsen um die Kugel (hinten blass, vorn kräftig) und kippen beim Drehen sichtbar mit.
+- Kugeln liegen in der Tiefe gestaffelt: hintere kleiner und dunkler, vordere größer, mit Schatten untereinander; beim Mischen kommen sie nach vorn und verschwinden nach hinten.
+- Glas mit Randverdunklung und Spiegelungen, Rinne als Mulde, Becher als Zylinder, Stäbe mit Glanzkante.
+- Am Ablauf und an der Rechnung ändert sich nichts.
+
 ## 2026-12-15.10
 **Technik-Team: Fehlersuche mit echtem Ton und reparierte Hörbeispiele (Wunsch Luca)**
 - Fehlersuche im Tonpult: Mit „🎧 Anhören“ läuft jetzt eine ganze Veranstaltung auf den Kanälen – zwei echte Sprecher auf Headset 1/2 und am Funkmikro (Goethes „Erlkönig“, LibriVox, gemeinfrei), dazu Gesang (von einer Geige gespielt) und Chor (Bläser) mit der „Ode an die Freude“. Jede Störung ist wirklich zu hören, und jeder Regler wirkt: Mute, Mute Group, Fader, DCA, Main, 48V, Gain.
