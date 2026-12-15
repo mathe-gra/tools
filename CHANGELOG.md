@@ -2,6 +2,16 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-15.4
+**Technik-Team: Ganzes Pult komplett bedienbar, Pegel nur wo Klang ist (Wünsche Luca)**
+- Ganzes Pult: Alle Drehregler und Tasten lassen sich bedienen, auch Gate, Dynamics-Threshold, EQ-Frequenz und -Breite, Lo Mid, Bus Sends mit Bänken, Main Bus, Monitor, Talkback, Encoder, Assign, Mute Groups 2–6. Die Ebenen Inputs 17–32, Aux In/USB und Bus Master sowie Bus 9–16 und Matrix sind umschaltbar und zeigen dort unbelegte Kanäle (Fader, Solo und Mute gehen, keine Pegel).
+- Wirkt auch im Klang: Main-Mute, DCA-Mute, „Main Stereo“ je Kanal; Pan/Bal verschiebt das Instrument im Stereobild.
+- Tonpult erkunden: Die Pegel-LEDs kommen jetzt aus dem Klang selbst. Sie bewegen sich nur auf Kanälen, auf denen gerade etwas spielt (Hörbeispiel Orchester auf 1–8, Gong auf 15/16), ohne Hörbeispiel bleiben sie dunkel. Hinweis dazu in der Anleitung.
+- SEL: Ein zweiter Druck auf den gewählten Kanal erklärt, dass am M32 immer genau ein Kanal gewählt ist.
+- Recorder: Ein gesteckter USB-Stick ist deutlich zu sehen (Stick im Port und Schrift „Stick“).
+- Bildschirm: Routing, Setup, Library und Effects öffnen eine kurze Erklärseite.
+- Test `tests/ganzes_pult.py` erweitert: jeder Regler und jede Taste, Ebenen, Main-Mute, USB-Stick.
+
 ## 2026-12-15.3
 **Grundwissen-Trainer: Themen-Ausbau 6 – Lineare Gleichungssysteme (Jgst. 8)**
 - Jgst. 8 LB 6 „Lineare Gleichungssysteme“ (bisher grau) mit acht neuen Aufgabentypen (nr 71–78):
