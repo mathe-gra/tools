@@ -60,21 +60,24 @@
   await Promise.all([...new Set(ids.map(sid))].filter(i=>S[i]).map(async i=>{const D=S[i];
    try{let roh=CACHE.get(D.d);if(!roh){roh=await (await fetch(D.d)).arrayBuffer();CACHE.set(D.d,roh)}
     const b=await dekodiere(c,roh.slice(0)),x=b.getChannelData(0),sr=b.sampleRate,schritt=D.l+D.s;
-    const t=D.t.map(([k,lo,hi,tune,vol],j)=>{const nom=Math.round(j*schritt*sr),von=Math.max(0,nom-Math.round(.06*sr)),bis=Math.min(x.length,nom+Math.round(.4*sr));
+    const t=D.t.map(([k,lo,hi,tune,vol,vor=0],j)=>{const nom=Math.round(j*schritt*sr),von=Math.max(0,nom-Math.round(.06*sr)),bis=Math.min(x.length,nom+Math.round(.4*sr));
      let pk=0;for(let q=nom;q<Math.min(x.length,nom+Math.round(D.l*sr));q++)pk=Math.max(pk,Math.abs(x[q]));let a=von;while(a<bis&&Math.abs(x[a])<pk*.004)a++;a=Math.max(von,a-Math.round(.002*sr));
-     return{k:k+tune/100,lo,hi,a,n:Math.min(x.length-a,Math.round((D.l-.02)*sr)-(a-nom)),g:Math.pow(10,vol/20)}});
+     return{k:k+tune/100,lo,hi,a,vor,n:Math.min(x.length-a,Math.round((D.l-.02)*sr)-(a-nom)),g:Math.pow(10,vol/20)}});
     I[i]={x,sr,t,rel:D.rel,loop:D.loop}}catch(_){}}));
   return I}
  /* einen Ton aus der Aufnahme in d schreiben: Tonhöhe über die Abspielgeschwindigkeit, lange Töne mit Schleife (überblendet), Ausklingen beim Loslassen */
  function ton(d,I,m,t0,du,lv,SR,gl=1,gr=null,dR=null){const T=I.t.find(z=>m>=z.lo&&m<=z.hi)||I.t.reduce((a,z)=>Math.abs(z.k-m)<Math.abs(a.k-m)?z:a);
-  const step=Math.pow(2,(m-T.k)/12)*I.sr/SR,x=I.x,a=T.a,L=T.n,N=d.length,rel=I.rel,an=Math.round(du*SR),ende=an+Math.round(rel*SR),A=L*.45,B=L-I.sr*.12,X=I.sr*.1,g=lv*T.g;
-  let p=0,i0=Math.round(t0*SR);
+  /* Langsames Anstreichen der Aufnahme überspringen (wie „offset“ in Samplern): Wiedergabe beginnt kurz vor der Stelle, an der der Ton voll da ist,
+     so liegt jeder Ton hörbar auf seiner Notenzeit, egal wie lange der Musiker in der Aufnahme zum Einschwingen gebraucht hat */
+  const tempo=Math.pow(2,(m-T.k)/12),step=tempo*I.sr/SR,x=I.x,a=T.a,L=T.n,N=d.length,rel=I.rel,rest=Math.min(T.vor,.05),p0=(T.vor-rest)*I.sr,
+   vorn=Math.round(rest/tempo*SR),an=vorn+Math.round(du*SR),ende=an+Math.round(rel*SR),A=Math.max(Math.min(I.sr*1.2,L*.4),p0+I.sr*.2),B=L-I.sr*.15,X=Math.min(I.sr*.25,(B-A)*.3),g=lv*T.g,ein=Math.round(.012*SR);
+  let p=p0;const i0=Math.round(t0*SR)-vorn;
   for(let i=0;i<ende;i++){if(p>=L-1){if(!I.loop)break;p-=B-A}
    if(I.loop&&p>=B){p-=B-A}
    const j=p|0,f=p-j;let v=x[a+j]+(x[a+j+1]-x[a+j])*f;
    if(I.loop&&p>B-X&&p<B){const q=p-(B-A),jq=q|0,w=(p-(B-X))/X;v=v*(1-w)+(x[a+jq]+(x[a+jq+1]-x[a+jq])*(q-jq))*w}
-   let e=i<64?i/64:1;if(i>an)e*=Math.exp(-4.6*(i-an)/(rel*SR));
-   const idx=i0+i;if(idx>=0){const o=idx%N;d[o]+=g*gl*e*v;if(dR)dR[o]+=g*gr*e*v}
+   let e=i<ein?i/ein:1;if(i>an)e*=Math.exp(-4.6*(i-an)/(rel*SR));
+   const o=((i0+i)%N+N)%N;d[o]+=g*gl*e*v;if(dR)dR[o]+=g*gr*e*v
    p+=step}}
  /* Klassiker-Hörbeispiele (klassik.js): Noten entpacken und je Pultkanal einen Puffer erzeugen */
  const hz=m=>440*Math.pow(2,(m-69)/12),LV={vl:1,vl2:.85,va:.85,vc:.95,kb:.8,solo:1.1,tp:.8,pos:.75,hr:.8,eh:1,ob:1,kla:.85,fg:.85,fl:.9,pk:1,sopran:1,alt:.9,tenor:.9,bass:.95,klavier:1,orgel:.8,orgelped:.8,becken:.7,becken2:.7};
@@ -83,17 +86,21 @@
  const stereo=(m,lo,br)=>{const p=Math.max(0,Math.min(1,(m-lo)/br));return[Math.cos(p*Math.PI/2),Math.sin(p*Math.PI/2)]};
  /* Liefert eine Liste von Arbeitsschritten (je Stimme einer), damit das Erzeugen in Häppchen laufen kann (iPad bleibt bedienbar).
     I: geladene Instrumententöne (lade); wo keine Aufnahme da ist (Chor, Ladefehler), wird der Klang selbst erzeugt. */
+ /* Artikulation wie beim Abspielen in Notensatzprogrammen: Gehaltene Instrumente setzen vor dem nächsten Ton kurz ab
+    (Bogenwechsel/Atem), bei gleicher Tonhöhe deutlicher – sonst verschwimmen Tonwiederholungen wie „E E F G G“ zu einem langen Ton */
+ function artik(n,halt){if(!halt)return n;return n.map(([t,du,m,g],i)=>{let k=null;for(let j=i+1;j<n.length&&n[j][0]<t+du+.03;j++)if(n[j][0]>t+.01){k=n[j];break}
+  if(!k)return[t,du,m,g];const luft=k[2]===m?Math.min(.12,du*.22):Math.min(.05,du*.1);return[t,Math.max(.06,Math.min(du,k[0]-t)-luft),m,g]})}
  function stueck(S,SR,I={}){const N=Math.round(S.len*SR),B={};for(const k in S.kan)B[k]=new Float32Array(N);
   const schritte=S.st.map(v=>()=>{const n=entpacke(v.n),lv=LV[v.i]||1,R=I[sid(v.i)],RK=I[sid(v.i)+'_k'],wahl=du=>RK&&du<KURZ?RK:R;
    if(Array.isArray(v.k)){const[bl,br]=[B[v.k[0]],B[v.k[1]]],lo=v.i==='klavier'?36:30,brt=v.i==='klavier'?52:60;
     if(R)n.forEach(([t,du,m,g])=>{const[a,b]=stereo(m,lo,brt);ton(bl,R,m,t,du,g*lv,SR,a,b,br)});
     else if(v.i==='klavier')n.forEach(([t,du,m,g])=>klavier(bl,br,hz(m),t,du,g*lv,SR,Math.max(-.85,Math.min(.85,(m-60)/30))));
     else n.forEach(([t,du,m,g])=>{const[a,b]=stereo(m,lo,brt);stimme(bl,KL.orgel,hz(m),t,du*.98,g*lv*a,SR);stimme(br,KL.orgel,hz(m),t,du*.98,g*lv*b,SR)})}
-   else if(R)n.forEach(([t,du,m,g])=>ton(B[v.k],wahl(du),m,t,du,g*lv,SR));
+   else if(R)artik(n,R.loop).forEach(([t,du,m,g])=>ton(B[v.k],wahl(du),m,t,du,g*lv,SR));
    else if(v.i==='pk')n.forEach(([t,du,m,g])=>pauke(B[v.k],hz(m),t,g*lv,SR));
    else{const K=KLG[v.i]||KL[v.i];if(K)n.forEach(([t,du,m,g])=>stimme(B[v.k],K,hz(m),t,du*.96,g*lv,SR))}});
   return{B,N,schritte}}
  /* welche Instrumente ein Stück braucht (mit kurzer Spielweise, wo es kurze Noten gibt) */
- const KURZ=.28,braucht=S=>[...new Set(S.st.flatMap(v=>{const i=sid(v.i),k=(window.KLANG_SAMPLES||{})[i+'_k']&&entpacke(v.n).some(n=>n[1]<KURZ);return k?[i,i+'_k']:[i]}))];
+ const KURZ=.4,braucht=S=>[...new Set(S.st.flatMap(v=>{const i=sid(v.i),k=(window.KLANG_SAMPLES||{})[i+'_k']&&entpacke(v.n).some(n=>n[1]<KURZ);return k?[i,i+'_k']:[i]}))];
  window.KLANG={stimme,KL,hall,Gs,klavier,pauke,stueck,entpacke,hz,lade,ton,braucht};
 })();

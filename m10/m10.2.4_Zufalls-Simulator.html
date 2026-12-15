@@ -355,7 +355,10 @@ button.b:disabled{opacity:.45;cursor:default}
     }
     show();
   }
-  const colorOf = v => { const vals = cfg && cfg.D.vals; const i = vals ? vals.indexOf(v) : -1; return i >= 0 ? PAL[i % PAL.length] : '#fff'; };
+  // Farbnamen (rot, blau, …) bekommen ihre echte Farbe, alle anderen Ergebnisse die blassen Tabellenfarben
+  const NAMED = {rot:'#d32f2f', blau:'#1f63c6', 'grün':'#2a7d38', gruen:'#2a7d38', gelb:'#f4cc1c', 'weiß':'#fafafa', weiss:'#fafafa', schwarz:'#262626', orange:'#f07f12', lila:'#7e45c2', violett:'#7e45c2', rosa:'#f48fb8', pink:'#d6307f', braun:'#86562a', grau:'#8d949b', 'türkis':'#14a9a3', tuerkis:'#14a9a3'};
+  const colorOf = v => { const n = NAMED[String(v).trim().toLowerCase()]; if (n) return n; const vals = cfg && cfg.D.vals; const i = vals ? vals.indexOf(v) : -1; return i >= 0 ? PAL[i % PAL.length] : '#fff'; };
+  const inkOn = c => { const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(c); if (!m) return '#1d2330'; const [r, g, b] = [1, 2, 3].map(k => { const x = parseInt(m[k], 16) / 255; return x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.25 ? '#fff' : '#1d2330'; };
   function show(){
     const ua = cfg && cfg.untilAll;
     $('kn').textContent = S.n; $('kkl').textContent = ua ? 'Züge insgesamt' : 'Treffer k'; $('kk').textContent = ua ? S.sum : S.k;
@@ -366,7 +369,7 @@ button.b:disabled{opacity:.45;cursor:default}
     S.log.slice().reverse().forEach(([r, t], i) => {
       const tr = document.createElement('tr'); const nr = S.n - i;
       const shown = r.length > 40 ? r.slice(0, 40).concat(['…']) : r;
-      tr.innerHTML = `<td>${nr}</td><td>${shown.map(v => `<span class="chip" style="background:${colorOf(v)}">${v}</span>`).join('')}</td><td>${ua ? t : (t ? '<span class="ok">ja ✓</span>' : '<span class="no">nein</span>')}</td>`;
+      tr.innerHTML = `<td>${nr}</td><td>${shown.map(v => `<span class="chip" style="background:${colorOf(v)};color:${inkOn(colorOf(v))}">${v}</span>`).join('')}</td><td>${ua ? t : (t ? '<span class="ok">ja ✓</span>' : '<span class="no">nein</span>')}</td>`;
       tb.appendChild(tr);
     });
     draw();
@@ -446,7 +449,7 @@ button.b:disabled{opacity:.45;cursor:default}
     // Kugeln
     const small = ds.r < 15;
     ds.sl.forEach((s, k) => { if (V.gone[k] || (mv && mv.i === k)) return; const [x, y] = drumPos(ds, k); ball(x, y, ds.r, chipCol(s.v));
-      if (!small && String(s.v).length <= 2){ sg.fillStyle = '#1d2330'; sg.font = 'bold ' + Math.round(ds.r * 0.95) + 'px ' + FONT; sg.fillText(String(s.v), x, y + 1); } });
+      if (!small && String(s.v).length <= 2){ sg.fillStyle = inkOn(chipCol(s.v)); sg.font = 'bold ' + Math.round(ds.r * 0.95) + 'px ' + FONT; sg.fillText(String(s.v), x, y + 1); } });
     // Glaskugel vorne: Spiegelungen, Rand; Klappe und zwei Messingbänder drehen sich mit
     sg.save(); sg.beginPath(); sg.arc(DR.x, DR.y, R, 0, 7); sg.clip();
     [0, Math.PI / 2].forEach(o => { const w = a + o; sg.beginPath(); sg.moveTo(DR.x + Math.cos(w) * R, DR.y + Math.sin(w) * R); sg.lineTo(DR.x - Math.cos(w) * R, DR.y - Math.sin(w) * R); wire(2, 'rgba(195,154,53,.45)'); });
@@ -716,7 +719,7 @@ const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
       D.vals.forEach((v, i) => {
         const w = D.w[i] * 360; sg.beginPath(); sg.moveTo(CX, CY); sg.arc(CX, CY, R, a * Math.PI / 180, (a + w) * Math.PI / 180); sg.closePath();
         sg.fillStyle = chipCol(v); sg.fill(); sg.lineWidth = 3; sg.strokeStyle = '#fff'; sg.stroke();
-        if (w > 18){ const m = (a + w / 2) * Math.PI / 180; sg.fillStyle = '#1d2330'; sg.font = 'bold 34px ' + FONT; sg.fillText(v, CX + Math.cos(m) * R * 0.62, CY + Math.sin(m) * R * 0.62); }
+        if (w > 18){ const m = (a + w / 2) * Math.PI / 180; sg.fillStyle = inkOn(chipCol(v)); sg.font = 'bold 34px ' + FONT; sg.fillText(v, CX + Math.cos(m) * R * 0.62, CY + Math.sin(m) * R * 0.62); }
         a += w;
       });
       sg.beginPath(); sg.arc(CX, CY, R, 0, 7); sg.lineWidth = 6; sg.strokeStyle = '#3b4150'; sg.stroke();
@@ -751,7 +754,7 @@ const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
     sg.textAlign = 'left'; sg.fillStyle = '#5d6675'; sg.font = '30px ' + FONT; sg.fillText('Ergebnisse dieses Durchgangs:', 40, 470); ROWX = Math.max(470, Math.ceil(40 + sg.measureText('Ergebnisse dieses Durchgangs:').width + 34));
     const show = V.chips.slice(0, V.chips.length > 21 ? 18 : 21);
     show.forEach((v, i) => { const x = ROWX + i * 52; sg.beginPath(); sg.arc(x, 470, 23, 0, 7); sg.fillStyle = chipCol(v); sg.fill(); sg.lineWidth = 1.5; sg.strokeStyle = '#555'; sg.stroke();
-      sg.fillStyle = '#1d2330'; sg.textAlign = 'center'; sg.font = 'bold ' + (String(v).length > 2 ? 18 : 24) + 'px ' + FONT; sg.fillText(String(v).slice(0, 3), x, 471); sg.textAlign = 'left'; });
+      sg.fillStyle = inkOn(chipCol(v)); sg.textAlign = 'center'; sg.font = 'bold ' + (String(v).length > 2 ? 18 : 24) + 'px ' + FONT; sg.fillText(String(v).slice(0, 3), x, 471); sg.textAlign = 'left'; });
     if (V.chips.length > 21){ sg.fillStyle = '#5d6675'; sg.font = '28px ' + FONT; sg.fillText('… ' + V.chips.length + ' Züge', ROWX + 18 * 52 - 12, 470); }
     if (V.result){ sg.textAlign = 'left'; sg.font = 'bold 38px ' + FONT; sg.fillStyle = V.result.c; sg.fillText(V.result.t, 40, 528); }
   }

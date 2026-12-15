@@ -2,6 +2,20 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-15.10
+**Technik-Team: Fehlersuche mit echtem Ton und reparierte Hörbeispiele (Wunsch Luca)**
+- Fehlersuche im Tonpult: Mit „🎧 Anhören“ läuft jetzt eine ganze Veranstaltung auf den Kanälen – zwei echte Sprecher auf Headset 1/2 und am Funkmikro (Goethes „Erlkönig“, LibriVox, gemeinfrei), dazu Gesang (von einer Geige gespielt) und Chor (Bläser) mit der „Ode an die Freude“. Jede Störung ist wirklich zu hören, und jeder Regler wirkt: Mute, Mute Group, Fader, DCA, Main, 48V, Gain.
+- Jede Störung beginnt mit einer Hörfrage („Was stimmt im Saal nicht?“), dann wird der Fehler am Pult gesucht, zum Schluss kommt eine Nachbesprechung: Ursache, woran man es erkennt, wie man vorbeugt.
+- Zwei neue Störungen: übersteuerter Gesang (Gain zu hoch – klingt jetzt hörbar verzerrt, auch in den Hörbeispielen) und ein heruntergezogener Kanalfader.
+- Hörbeispiele: Das Stocken in Ode, Air und Frühling ist behoben. Ursachen (gemessen): Die Streicher-Aufnahmen brauchen bis zu 0,9 s zum Einschwingen, die Töne waren je Tonhöhe bis 14-mal verschieden laut, und Tonwiederholungen liefen ineinander. Jetzt beginnt jeder Ton auf seiner Notenzeit (Median 5–30 ms), die Lautstärken sind angeglichen, und jede Stimme setzt vor Tonwiederholungen kurz ab. Geprüft auf Einsätze, Aussetzer und Knackser.
+- Halleluja: Die Chorstimmen spielen jetzt Bläser (Oboe, Klarinette, Horn, Posaune) statt eines künstlichen Chors – freie Chor-Aufnahmen gibt es nicht. Etwas mehr Reserve im Summenpegel.
+- Geprüft: neuer Test `tests/fallbeispiele.py` (alle 9 Störungen: gestörter Kanal still, leise bzw. übersteuert, nach dem Beheben wieder da; Hörfrage und Nachbesprechung), Klassiker, Orchester und ganzes Pult.
+
+## 2026-12-15.9
+**Mathe 10 – Zufalls-Simulator: kräftige Farben bei Farbnamen (Wunsch Luca)**
+- Heißen Kugeln oder Glücksrad-Felder wie eine Farbe (rot, blau, grün, gelb, weiß, schwarz, orange, lila/violett, rosa, pink, braun, grau, türkis), erscheinen sie jetzt in dieser Farbe statt in den blassen Tabellenfarben – in der Lostrommel, auf dem Glücksrad, in der Ergebnisreihe und in der Tabelle. Andere Namen (A, B, M, J …) behalten die blassen Farben.
+- Schrift auf dunklen Farben ist weiß, auf hellen dunkel (Kontrast mindestens 4,5 : 1).
+
 ## 2026-12-15.8
 **Mathe 10 – Zufalls-Simulator: Urne als Lostrommel (Wunsch Luca)**
 - Die Urne ist jetzt eine gläserne Lostrommel mit Kurbel, Gestell, Rinne und Ablage (statt des Glasgefäßes). Bei jedem Zug dreht sich die Trommel, die Kugeln wirbeln sichtbar durcheinander und liegen danach neu gemischt; dann öffnet sich die Klappe und eine Kugel rollt über die Rinne in die Ergebnisreihe.
