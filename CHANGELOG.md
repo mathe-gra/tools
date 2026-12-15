@@ -2,6 +2,21 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-15.3
+**Grundwissen-Trainer: Themen-Ausbau 6 – Lineare Gleichungssysteme (Jgst. 8)**
+- Jgst. 8 LB 6 „Lineare Gleichungssysteme“ (bisher grau) mit acht neuen Aufgabentypen (nr 71–78):
+  - **LGS rechnerisch lösen** (AFB I): Einsetzungs-, Gleichsetzungs- und Additionsverfahren, Lösung als Zahlenpaar. Tipps bei vertauschtem x und y, wenn nur eine Gleichung erfüllt ist, oder wenn nur x stimmt.
+  - **LGS graphisch lösen** (AFB I): zwei Geraden im Koordinatensystem (zweite gestrichelt und orange), Schnittpunkt ablesen. Tipp, wenn ein Schnittpunkt mit der y-Achse abgelesen wurde.
+  - **Sachaufgabe mit LGS** (AFB II): Hühner und Kaninchen (Köpfe/Beine), Kinokarten (Anzahl/Einnahmen), zwei Zahlen aus Summe und Differenz.
+  - **Anzahl der Lösungen** (AFB II): genau eine, keine oder unendlich viele – Gleichungen auch als Vielfache, damit man nach y auflösen muss.
+  - **Fehler finden: Einsetzungsverfahren** (AFB II): Klammer falsch aufgelöst, falsch zusammengefasst, Vorzeichenfehler beim Seitenwechsel, y falsch berechnet.
+  - **Entscheiden und begründen** (AFB II): Ist das Zahlenpaar die Lösung?, hat jedes LGS genau eine Lösung?, ändert Multiplizieren einer Gleichung die Lösung?, gleiche Steigung → keine Lösung?
+  - **Zuordnen: Gleichungssystem und Geradenpaar** (AFB II): drei Systeme, vier Bilder; im übrigen Bild ist eine Gerade gleich, die andere nicht.
+  - **Umkehraufgabe: LGS zu einer Lösungsmenge** (AFB III): selbst ein LGS mit genau der Lösung (a | b), ohne Lösung oder mit unendlich vielen Lösungen angeben – jede passende Antwort zählt.
+- Lehrkraft-Ansicht: Lehrplanbezug 8 LB 6 mit Link und Kompetenzerwartung (sinngemäß), Grundwissen-Heft 7/8 Kap. VI Lineare Gleichungssysteme (S. 56), sechs neue serlo-Links (geprüft).
+- Beamer: Klassen-Code mit allen 78 Typen bis 22 Zeichen, Schrift passt sich an und bleibt einzeilig.
+- Geprüft: 78 000 Aufgaben unabhängig nachgerechnet (Gleichungen aus dem Aufgabentext mit SymPy gelöst, Geraden aus der Zeichnung zurückgelesen), 247 Fallen, 68 Schreibweisen, Gegenprobe mit 12 eingebauten Fehlern (alle erkannt), alte Klassen-Codes unverändert, Bedientest 55/55, serlo 78/78; Safari-Kern (WebKit) auf iPhone SE, iPhone, iPad hoch/quer ohne Fehler, Beamer 1280 px: alle neuen Aufgaben auf einer Seite.
+
 ## 2026-12-15.2
 **Grundwissen-Trainer: Quartile wie im Lambacher, Wahrscheinlichkeiten kürzen (Entscheidungen Luca)**
 - Quartile jetzt fest wie im Lambacher Schweizer Bayern 7 (Kap. VI „Spannweite und Quartile“): Der Median zerlegt die geordnete Liste in einen unteren und einen oberen Block und gehört zu keinem der beiden; unteres Quartil = Median des unteren Blocks, oberes Quartil = Median des oberen Blocks. Damit kommen auch Listen vor, bei denen andere Festlegungen etwas anderes ergäben – wer den Median zu einem Block zählt, bekommt dazu einen gezielten Tipp. Lösungsweg mit „unterer Block“/„oberer Block“ wie im Buch.
