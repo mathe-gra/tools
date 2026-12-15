@@ -33,7 +33,7 @@
       { lb: '3', titel: 'Gebrochen-rationale Funktionen', typen: ['r2', 'rz', 'ru'] },
       { lb: '4', titel: 'Bruchterme und Bruchgleichungen', typen: ['q3'], plan: ['Bruchterme kürzen und erweitern'] },
       { lb: '5', titel: 'Laplace-Experimente', typen: ['w1', 'w2', 'wf', 'we', 'wz', 'wu'] },
-      { lb: '6', titel: 'Lineare Gleichungssysteme', typen: [], plan: ['LGS mit zwei Unbekannten'] },
+      { lb: '6', titel: 'Lineare Gleichungssysteme', typen: ['l1', 'lg', 'ls', 'l2', 'lf', 'le', 'lz', 'lu'] },
       { lb: '7', titel: 'Kreis und Zylinder', typen: [] } ] },
     { jg: 9, lbs: [
       { lb: '1', titel: 'Quadratwurzeln', typen: [], plan: ['Wurzeln vereinfachen, Nenner rational machen'] },
