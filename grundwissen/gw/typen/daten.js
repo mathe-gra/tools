@@ -3,8 +3,9 @@
    M8 LB 5 Laplace-Experimente (Laplace-Wahrscheinlichkeit, Zählprinzip, Abgrenzung von Nicht-Laplace-Experimenten).
    Typen nr 59–64 (M7 LB 4): d1 Kenngrößen, d2 Quartile/Boxplot, df Fehler finden, de Entscheiden, dz Zuordnen Liste ↔ Boxplot, du Umkehraufgabe.
    Typen nr 65–70 (M8 LB 5): w1 Laplace-Wahrscheinlichkeit, w2 Zählprinzip, wf Fehler finden, we Entscheiden, wz Zuordnen, wu Umkehraufgabe.
-   Quartile: Es gibt in Schulbüchern verschiedene Festlegungen (Median der Hälften mit oder ohne Median, „mindestens 25 %“-Regel).
-   Die Generatoren wählen nur Datenlisten, bei denen alle diese Festlegungen dasselbe Ergebnis liefern (quartilEindeutig).
+   Quartile wie im Lambacher Schweizer Bayern 7 (Kap. VI, Entscheidung Luca 15.12.2026): Der Median zerlegt die geordnete Liste in einen
+   unteren und einen oberen Block und gehört zu keinem der beiden; q₁ = Median des unteren, q₃ = Median des oberen Blocks.
+   Andere Festlegungen (Median zu beiden Blöcken, „mindestens 25 %“-Regel) erscheinen nur als typischer Fehler mit Tipp.
    Code: MIT · mathe-gra (GRA) */
 (function (G) {
   var GW = G.GW, Q = GW.Q, z = GW.zahl;
@@ -26,7 +27,6 @@
     out.push(Q(s[Math.ceil(np) - 1]));                              // „mindestens 25 % ≤ q“
     return out;
   }
-  function quartilEindeutig(s) { return [false, true].every(function (o) { var q = quartilAlle(s, o); return q.every(function (x) { return x.eq(q[0]); }); }); }
   function kenn(a) { var s = sortiert(a); return { min: s[0], q1: quartilAlle(s, false)[0], med: medianS(s), q3: quartilAlle(s, true)[0], max: s[s.length - 1] }; }
   function val(v) { return GW.istQ(v) ? v.val() : v; }
 
@@ -123,20 +123,23 @@
       var a = p.a, s = sortiert(a), n = s.length, K = kenn(a), h = Math.floor(n / 2), c = Math.ceil(n / 2);
       var un = s.slice(0, h), ob = s.slice(c);
       var uq1 = medianS(a.slice(0, h)), uq3 = medianS(a.slice(c)), vq1 = median(a.slice(0, h)), vq3 = median(a.slice(c));
-      var L1 = [[K.q3, 'Vertauscht: q₁ ist das untere Quartil – es liegt unter dem Median.'], [uq1, 'Erst die ganze Liste der Größe nach ordnen, dann die untere Hälfte betrachten.'], [vq1, 'Erst die ganze Liste der Größe nach ordnen, dann die untere Hälfte betrachten.'], [Q(s[0]), 'q₁ ist nicht der kleinste Wert, sondern der Median der unteren Hälfte.']];
-      var L3 = [[K.q1, 'Vertauscht: q₃ ist das obere Quartil – es liegt über dem Median.'], [uq3, 'Erst die ganze Liste der Größe nach ordnen, dann die obere Hälfte betrachten.'], [vq3, 'Erst die ganze Liste der Größe nach ordnen, dann die obere Hälfte betrachten.'], [Q(s[n - 1]), 'q₃ ist nicht der größte Wert, sondern der Median der oberen Hälfte.']];
+      var L1 = [[K.q3, 'Vertauscht: q₁ ist das untere Quartil – es liegt unter dem Median.'], [uq1, 'Erst die ganze Liste der Größe nach ordnen, dann den unteren Block betrachten.'], [vq1, 'Erst die ganze Liste der Größe nach ordnen, dann den unteren Block betrachten.'], [Q(s[0]), 'q₁ ist nicht der kleinste Wert, sondern der Median des unteren Blocks.']];
+      var L3 = [[K.q1, 'Vertauscht: q₃ ist das obere Quartil – es liegt über dem Median.'], [uq3, 'Erst die ganze Liste der Größe nach ordnen, dann den oberen Block betrachten.'], [vq3, 'Erst die ganze Liste der Größe nach ordnen, dann den oberen Block betrachten.'], [Q(s[n - 1]), 'q₃ ist nicht der größte Wert, sondern der Median des oberen Blocks.']];
+      var ohneMed = 'Der Median gehört zu keinem der beiden Blöcke: Der untere Block sind nur die Werte links vom Median, der obere nur die rechts davon.';
+      quartilAlle(s, false).slice(1).forEach(function (q) { if (!q.eq(K.q1)) L1.push([q, ohneMed]); });
+      quartilAlle(s, true).slice(1).forEach(function (q) { if (!q.eq(K.q3)) L3.push([q, ohneMed]); });
       var LZ = [[medianS(a), 'Erst die Werte der Größe nach ordnen, dann den mittleren Wert nehmen.'], [mittel(a), 'Das ist der Mittelwert. Gesucht ist der Median (Wert in der Mitte der geordneten Liste).']];
       return {
         frage: 'Datenliste: unteres Quartil q₁, Median und oberes Quartil q₃ bestimmen:', term: liste(a),
         felder: [{ id: 'a', art: 'zahl', vor: 'q₁ =' }, { id: 'z', art: 'zahl', vor: 'Median:' }, { id: 'b', art: 'zahl', vor: 'q₃ =' }],
-        tipp: 'Liste ordnen und am Median teilen. q₁ = Median der unteren Hälfte, q₃ = Median der oberen Hälfte.',
+        tipp: 'Liste ordnen. Der Median zerlegt sie in einen unteren und einen oberen Block (er selbst gehört zu keinem). q₁ = Median des unteren Blocks, q₃ = Median des oberen Blocks.',
         pruefe: function (w) {
-          return mehrere(w, [{ id: 'a', soll: K.q1, tipp: 'q₁ = Median der unteren Hälfte der geordneten Liste.', fallen: falle(L1) },
+          return mehrere(w, [{ id: 'a', soll: K.q1, tipp: 'q₁ = Median des unteren Blocks der geordneten Liste.', fallen: falle(L1) },
             { id: 'z', soll: K.med, tipp: 'Median = Wert in der Mitte der geordneten Liste.', fallen: falle(LZ) },
-            { id: 'b', soll: K.q3, tipp: 'q₃ = Median der oberen Hälfte der geordneten Liste.', fallen: falle(L3) }]);
+            { id: 'b', soll: K.q3, tipp: 'q₃ = Median des oberen Blocks der geordneten Liste.', fallen: falle(L3) }]);
         },
         loesung: 'q₁ = ' + z(K.q1) + ', Median ' + z(K.med) + ', q₃ = ' + z(K.q3),
-        weg: ['Geordnet: ' + liste(s) + '  (n = ' + n + ')', 'Median = ' + z(K.med), 'untere Hälfte (links vom Median): ' + liste(un) + ' ⇒ q₁ = ' + z(K.q1), 'obere Hälfte (rechts vom Median): ' + liste(ob) + ' ⇒ q₃ = ' + z(K.q3)],
+        weg: ['Geordnet: ' + liste(s) + '  (n = ' + n + ')', 'Median = ' + z(K.med), 'unterer Block (links vom Median, ohne ihn): ' + liste(un) + ' ⇒ q₁ = ' + z(K.q1), 'oberer Block (rechts vom Median, ohne ihn): ' + liste(ob) + ' ⇒ q₃ = ' + z(K.q3)],
         muster: { a: z(K.q1), z: z(K.med), b: z(K.q3) }, sig: 'd2|' + JSON.stringify(p), daten: p,
         koll: kollidiert(K.q1, L1) || kollidiert(K.q3, L3) || kollidiert(K.med, LZ)
       };
@@ -171,7 +174,6 @@
     for (;;) {
       var a = []; for (var i = 0; i < n; i++) a.push(r.int(lo, hi));
       var s = sortiert(a);
-      if (!quartilEindeutig(s)) continue;
       var K = kenn(a);
       if (K.q1.cmp(K.med) < 0 && K.med.cmp(K.q3) < 0 && K.min < K.q1.val() && K.q3.val() < K.max) return a;
     }
@@ -437,6 +439,8 @@
   function pruefP(e, soll) {
     var s = GW.norm(e), pr = /%\s*$/.test(s), r = GW.pruefZahl(s, pr ? soll.mul(Q(100)) : soll);
     if (pr && r.z) r = { ok: r.ok, z: { q: r.z.q.div(Q(100)), art: r.z.art } };
+    else if (r.ok && r.z.art === 'bruch' && GW.ggt(r.z.z, r.z.n) !== 1)   // Entscheidung Luca 15.12.: volle Punktzahl erst gekürzt
+      return { ok: false, form: true, z: r.z, tipp: 'Richtiger Wert – für die volle Punktzahl noch vollständig kürzen: ' + r.z.z + ' und ' + r.z.n + ' haben den gemeinsamen Teiler ' + GW.ggt(r.z.z, r.z.n) + '.' };
     return r;
   }
   function pTxt(q) { return GW.q(q); }
@@ -460,7 +464,7 @@
       felder: [{ id: 'a', art: 'zahl', vor: 'P =' }],
       tipp: 'Laplace-Experiment: P(E) = Anzahl günstige Ergebnisse : Anzahl mögliche Ergebnisse. Als Bruch, Dezimalzahl oder in % eingeben.',
       pruefe: function (w) {
-        var r = pruefP(w.a, P); if (r.ungueltig || r.ok) return r; var u = r.z.q;
+        var r = pruefP(w.a, P); if (r.ungueltig || r.ok || r.form) return r; var u = r.z.q;
         for (var i = 0; i < L.length; i++) if (u.eq(L[i][0])) return { ok: false, tipp: L[i][1] };
         if (u.cmp(Q(1)) > 0) return { ok: false, tipp: 'Eine Wahrscheinlichkeit liegt zwischen 0 und 1 (bzw. 0 % und 100 %). Prozent mit %-Zeichen eingeben.' };
         return { ok: false, tipp: 'Günstige Ergebnisse genau zählen: ' + g + ' von ' + m + '?' };
@@ -529,7 +533,7 @@
       frage: frage, term: '', felder: [feld],
       tipp: prob ? 'Erst alle gleich wahrscheinlichen Ergebnisse zählen (Zählprinzip), dann die günstigen. P = günstig : möglich.' : 'Zählprinzip: Die Anzahlen der Möglichkeiten auf den einzelnen Stufen werden multipliziert.',
       pruefe: function (w) {
-        var r = (prob ? pruefP : GW.pruefZahl)(w.a, soll); if (r.ungueltig || r.ok) return r; var u = r.z.q;
+        var r = (prob ? pruefP : GW.pruefZahl)(w.a, soll); if (r.ungueltig || r.ok || r.form) return r; var u = r.z.q;
         for (var i = 0; i < L.length; i++) if (u.eq(L[i][0])) return { ok: false, tipp: L[i][1] };
         if (prob && u.cmp(Q(1)) > 0) return { ok: false, tipp: 'Eine Wahrscheinlichkeit liegt zwischen 0 und 1. Prozent mit %-Zeichen eingeben.' };
         return { ok: false, tipp: prob ? 'Alle Ergebnisse systematisch aufschreiben (z. B. als Paare), dann die günstigen zählen.' : 'Zählprinzip: multiplizieren, z. B. mit einem Baumdiagramm überlegen.' };
