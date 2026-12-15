@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-15.2
+**Grundwissen-Trainer: Quartile wie im Lambacher, Wahrscheinlichkeiten kürzen (Entscheidungen Luca)**
+- Quartile jetzt fest wie im Lambacher Schweizer Bayern 7 (Kap. VI „Spannweite und Quartile“): Der Median zerlegt die geordnete Liste in einen unteren und einen oberen Block und gehört zu keinem der beiden; unteres Quartil = Median des unteren Blocks, oberes Quartil = Median des oberen Blocks. Damit kommen auch Listen vor, bei denen andere Festlegungen etwas anderes ergäben – wer den Median zu einem Block zählt, bekommt dazu einen gezielten Tipp. Lösungsweg mit „unterer Block“/„oberer Block“ wie im Buch.
+- Wahrscheinlichkeiten: Ein richtiger, aber nicht gekürzter Bruch (z. B. 2/6) zählt erst nach dem Kürzen voll – mit Hinweis auf den gemeinsamen Teiler. Dezimalzahl und Prozent bleiben richtig.
+- Boxplot-Karten beim Zuordnen auf dem iPad breiter (zwei statt vier nebeneinander).
+- Geprüft: 70 000 Aufgaben nachgerechnet, Quartil-Prüfer gegen die drei Beispiele aus dem Buch geprüft, 224 Fallen; Gerätetest jetzt mit Safari-Kern (WebKit) auf iPhone SE, iPhone, iPad hoch/quer – ohne Fehler, ohne seitliches Verschieben.
+
 ## 2026-12-15.1
 **Grundwissen-Trainer: Themen-Ausbau 5 – Daten (Jgst. 7) und Laplace-Experimente (Jgst. 8)**
 - Jgst. 7 LB 4 „Kenngrößen von Daten“ und Jgst. 8 LB 5 „Laplace-Experimente“ (bisher grau) mit je sechs neuen Aufgabentypen (nr 59–70):
