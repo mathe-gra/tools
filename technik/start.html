@@ -133,7 +133,7 @@ button.kab.los span{border:2px dashed #ff4fa3;color:#ff8ac4;padding:6px 6px;line
 .dmxstat{margin:10px 0 0;font-weight:600;padding:8px 10px;border-radius:9px;background:var(--case)}.dmxstat.warn{border-left:4px solid #e8a33d}.dmxstat.ok{border-left:4px solid var(--ok)}
 
 </style><script src="morphdom.min.js"></script><script src="dom.js"></script>
-<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Willkommen im Technik-Team"><meta property="og:description" content="Neu im Technik-Team? In wenigen Minuten: wer wir sind, Orte, das Pult, Ablauf, Regeln und dein Lernweg"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-15.5">
+<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Willkommen im Technik-Team"><meta property="og:description" content="Neu im Technik-Team? In wenigen Minuten: wer wir sind, Orte, das Pult, Ablauf, Regeln und dein Lernweg"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-15.7">
 </head>
 <body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
 <nav class="appnav" aria-label="Bereiche"><a href="index.html" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb">Trainer</a><a href="m32.html" class="ueb">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a><a href="anfrage.html" class="lkr">Anfragen</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
@@ -148,7 +148,7 @@ button.kab.los span{border:2px dashed #ff4fa3;color:#ff8ac4;padding:6px 6px;line
 <footer>Technik-Team Kurt-Huber-Gymnasium · Stand 15.12.2026 · <a href="../datenschutz.html">Datenschutz</a> · <a href="../lizenz.html">Lizenz</a></footer>
 </div></main>
 <script src="element.js"></script>
-<script src="klang.js"></script><script src="klassik.js"></script>
+<script src="klang.js"></script><script src="klassik.js"></script><script src="samples.js"></script>
 <script>
 (function(){
 const K=[
@@ -306,17 +306,19 @@ function PULT(){
   try{const C=window.AudioContext||window.webkitAudioContext,c=new C(),sr=c.sampleRate;
    /* „Eine kleine Nachtmusik“, 1. Satz, Takt 1–18 (Hauptthema bis zum Schluss in G-Dur, danach beginnt die Schleife wieder vorn).
       Alle vier Stimmen notengetreu aus der gemeinfreien Vorlage des Mutopia Project (klassik.js), Klang aus klang.js; hier zu einer Spur gemischt. */
-   const K=window.KLANG,SR=24000,NM=window.KLASSIK.find(x=>x.id==='nachtmusik'),r=K.stueck(NM,SR);r.schritte.forEach(f=>f());
-   const b=c.createBuffer(1,r.N,SR),d=b.getChannelData(0);for(const k in r.B){const q=r.B[k];for(let i=0;i<r.N;i++)d[i]+=q[i]}
-   let pk=0;for(let i=0;i<d.length;i++)pk=Math.max(pk,Math.abs(d[i]));for(let i=0;i<d.length;i++)d[i]*=.8/(pk||1);
-   const src=c.createBufferSource();src.buffer=b;src.loop=true;
+   /* Klang aus Aufnahmen echter Streicher (VSCO 2, gemeinfrei); sie werden nach dem Tipp geladen, die Kette steht sofort */
+   const K=window.KLANG,SR=32000,NM=window.KLASSIK.find(x=>x.id==='nachtmusik');
+   K.lade(c,K.braucht(NM)).then(I=>{if(!AU||AU.c!==c)return;const r=K.stueck(NM,SR,I);r.schritte.forEach(f=>f());
+    const b=c.createBuffer(1,r.N,SR),d=b.getChannelData(0);for(const k in r.B){const q=r.B[k];for(let i=0;i<r.N;i++)d[i]+=q[i]}
+    let pk=0;for(let i=0;i<d.length;i++)pk=Math.max(pk,Math.abs(d[i]));for(let i=0;i<d.length;i++)d[i]*=.8/(pk||1);
+    const src=c.createBufferSource();src.buffer=b;src.loop=true;src.connect(AU.melG);src.start();AU.buf=b});
    const nb=c.createBuffer(1,sr,sr),nd=nb.getChannelData(0);for(let i=0;i<sr;i++)nd[i]=Math.random()<.02?(Math.random()<.5?-1:1)*.7:0;const crk=c.createBufferSource();crk.buffer=nb;crk.loop=true;
    const g=()=>c.createGain(),melG=g(),pre=g(),shp=c.createWaveShaper(),post=g(),crkG=g(),fad=g(),main=g(),mast=g();
    const cv=new Float32Array(2049);for(let i=0;i<2049;i++){const x=i/1024-1,ax=Math.abs(x);cv[i]=Math.sign(x)*(ax<.45?ax:Math.min(.6,.45+(ax-.45)*.3))}shp.curve=cv;
    [melG,crkG,mast].forEach(x=>x.gain.value=0);
-   src.connect(melG);melG.connect(pre);pre.connect(shp);shp.connect(post);post.connect(fad);crk.connect(crkG);crkG.connect(fad);fad.connect(main);main.connect(mast);mast.connect(c.destination);
+   melG.connect(pre);pre.connect(shp);shp.connect(post);post.connect(fad);crk.connect(crkG);crkG.connect(fad);fad.connect(main);main.connect(mast);mast.connect(c.destination);
    const hall=c.createConvolver(),hl=Math.floor(sr*2.2),ir=c.createBuffer(2,hl,sr);for(let ch=0;ch<2;ch++){const x=ir.getChannelData(ch);for(let i=0;i<hl;i++)x[i]=(Math.random()*2-1)*Math.exp(-i/sr*2.6)*(i<sr*.01?i/(sr*.01):1)}hall.buffer=ir;const nass=g();nass.gain.value=.22;main.connect(hall);hall.connect(nass);nass.connect(mast);
-   src.start();crk.start();AU={c,melG,pre,post,crkG,fad,main,mast,buf:b}}catch(e){AU=null}}
+   crk.start();AU={c,melG,pre,post,crkG,fad,main,mast,buf:null};auUpdate()}catch(e){AU=null}}
  function auUpdate(){if(!AU)return;const c=AU.c,T=c.currentTime,set=(p,v)=>p.setTargetAtTime(v,T,.04),an=tonAn&&S.sing&&document.contains(svg);
   set(AU.mast.gain,an?.9:0);set(AU.melG.gain,S.sing?1:0);
   const pr=.5*da(S.g-30);set(AU.pre.gain,pr);set(AU.post.gain,pr>2?.75:1);set(AU.crkG.gain,S.sing&&S.g>=48?.9:0);

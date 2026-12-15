@@ -780,4 +780,268 @@
       var P = [[[1, 2], [1, 3]], [[1, 2], [1, 4]], [[1, 3], [1, 4]], [[1, 3], [1, 2]], [[1, 4], [1, 2]], [[2, 5], [1, 4]], [[1, 4], [1, 3]], [[1, 5], [1, 2]], [[1, 6], [1, 3]], [[1, 3], [1, 6]], [[3, 8], [1, 4]], [[1, 2], [1, 5]]][r.int(0, 11)];
       return wu({ v: 'drei', a1: P[0][0], b1: P[0][1], a2: P[1][0], b2: P[1][1] });
     } });
+
+  /* ===================== Paket 7: Boxplot interaktiv (OFFEN O-12, Wunsch Luca 15.12.2026) =====================
+     Eigene Eingabearten (art 'eigen', app.js ruft GW.eingaben[w].html/init auf; Wert landet als Text in WA):
+     bpZiehen – fünf Griffe (Min, q₁, Median, q₃, Max) auf der Zahlengeraden ziehen, Wert "min;q1;med;q3;max";
+     stapeln  – Punkte über ganzen Zahlen stapeln (Mengendarstellung), Wert "2;3;3;5" (sortiert), optional Boxplot live.
+     Ziehen am iPhone/iPad: touchstart/touchmove mit passive:false, preventDefault nur auf der Zeichenfläche (ANLEITUNG). */
+  var NS = 'http://www.w3.org/2000/svg', BW = 360, BL = 16, BR = 16;
+  function achsenTeil(ax, yA) {
+    var k = (BW - BL - BR) / (ax.hi - ax.lo), g = '<line class="ax" x1="' + BL + '" y1="' + yA + '" x2="' + (BW - BR) + '" y2="' + yA + '"/>';
+    for (var v = ax.lo; v <= ax.hi; v++) {
+      var gr = v % ax.lab === 0, x = r1(BL + (v - ax.lo) * k);
+      g += '<line class="tk" x1="' + x + '" y1="' + yA + '" x2="' + x + '" y2="' + (yA + (gr ? 8 : 4)) + '"/>';
+      if (gr) g += '<text class="nb" x="' + x + '" y="' + (yA + 25) + '" text-anchor="middle">' + v + '</text>';
+    }
+    return g;
+  }
+  function kastenTeil(f, X, y0) {   // Boxplot-Zeichnung (Kasten y0 … y0+36); f mit Zahlen
+    var m = y0 + 18;
+    return '<line class="wh" x1="' + X(f[0]) + '" y1="' + m + '" x2="' + X(f[1]) + '" y2="' + m + '"/><line class="wh" x1="' + X(f[3]) + '" y1="' + m + '" x2="' + X(f[4]) + '" y2="' + m + '"/>' +
+      '<line class="wh" x1="' + X(f[0]) + '" y1="' + (m - 10) + '" x2="' + X(f[0]) + '" y2="' + (m + 10) + '"/><line class="wh" x1="' + X(f[4]) + '" y1="' + (m - 10) + '" x2="' + X(f[4]) + '" y2="' + (m + 10) + '"/>' +
+      '<rect class="bx" x="' + X(f[1]) + '" y="' + y0 + '" width="' + r1(Math.max(0, X(f[3]) - X(f[1]))) + '" height="36"/><line class="md" x1="' + X(f[2]) + '" y1="' + y0 + '" x2="' + X(f[2]) + '" y2="' + (y0 + 36) + '"/>';
+  }
+  function fuenf(a) { var K = kenn(a); return [K.min, K.q1.val(), K.med.val(), K.q3.val(), K.max]; }
+  function zahlTxt(v) { return z(v); }
+  function liesListe(t) {   // "2;3;3,5" → Zahlen oder null
+    if (!t) return null;
+    var out = String(t).split(';').map(function (x) { return parseFloat(x.replace(',', '.')); });
+    return out.some(function (x) { return !isFinite(x); }) ? null : out;
+  }
+  /* Datensatz als Punktestapel über der Zahlengeraden (Mengendarstellung) */
+  function punkteSVG(a, ax) {
+    var k = (BW - BL - BR) / (ax.hi - ax.lo), yA = 128, anz = {}, g = achsenTeil(ax, yA), hoch = 0;
+    sortiert(a).forEach(function (v) { var i = anz[v] = (anz[v] || 0) + 1; hoch = Math.max(hoch, i); g += '<circle class="pt" cx="' + r1(BL + (v - ax.lo) * k) + '" cy="' + (yA - 10 - 15 * (i - 1)) + '" r="6.5"/>'; });
+    var top = r1(yA - 10 - 15 * (hoch - 1) - 14);   // nur so hoch wie der höchste Stapel
+    return '<svg class="bp" viewBox="0 ' + top + ' ' + BW + ' ' + (160 - top) + '" role="img" aria-label="Punktestapel: ' + a.length + ' Werte über einer Zahlengeraden von ' + ax.lo + ' bis ' + ax.hi + '">' + g + '</svg>';
+  }
+  function svgPunkt(svg, e) { var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); }
+  function sperreTouch(svg, aktiv) {   // Safari: Seite darf beim Ziehen auf der Zeichenfläche nicht scrollen
+    svg.addEventListener('touchstart', function (e) { if (aktiv(e)) e.preventDefault(); }, { passive: false });
+    svg.addEventListener('touchmove', function (e) { if (aktiv(e)) e.preventDefault(); }, { passive: false });
+  }
+  GW.eingaben = GW.eingaben || {};
+  var KURZ = ['min', 'q₁', 'Me', 'q₃', 'max'], LANG = ['Minimum', 'unteres Quartil', 'Median', 'oberes Quartil', 'Maximum'];
+  GW.eingaben.bpZiehen = {
+    html: function (f) {
+      return '<div class="bpw"><svg class="bp bpz" viewBox="0 0 ' + BW + ' 160" role="group" aria-label="Boxplot zeichnen: fünf Griffe auf der Zahlengeraden">' + achsenTeil(f.ax, 128) + '<g class="bild"></g><g class="griffe"></g></svg>' +
+        '<div class="bpk"><button type="button" class="kn bpL" aria-label="Griff nach links">◀</button><span class="bpSel" aria-live="polite"></span><button type="button" class="kn bpR" aria-label="Griff nach rechts">▶</button></div>' +
+        '<p class="bph">Die fünf Griffe ziehen – oder einen Griff antippen und mit ◀ ▶ verschieben.</p></div>';
+    },
+    init: function (el, f, set) {
+      var svg = el.querySelector('svg'), ax = f.ax, k = (BW - BL - BR) / (ax.hi - ax.lo), v = f.start.slice(), sel = 2, zieht = false;
+      var X = function (x) { return r1(BL + (x - ax.lo) * k); }, Y = [104, 86, 104, 86, 104];
+      function zeichne() {
+        el.querySelector('.bild').innerHTML = kastenTeil(v, X, 24);
+        el.querySelector('.griffe').innerHTML = v.map(function (x, i) {
+          return '<g class="gr' + (i === sel ? ' sel' : '') + '" data-i="' + i + '" tabindex="0" role="slider" aria-label="' + LANG[i] + '" aria-valuemin="' + ax.lo + '" aria-valuemax="' + ax.hi + '" aria-valuenow="' + x + '">' +
+            '<line class="fu" x1="' + X(x) + '" y1="62" x2="' + X(x) + '" y2="' + (Y[i] - 11) + '"/><circle class="hit" cx="' + X(x) + '" cy="' + Y[i] + '" r="20"/><circle class="knopf" cx="' + X(x) + '" cy="' + Y[i] + '" r="12"/>' +
+            '<text class="gl" x="' + X(x) + '" y="' + (Y[i] + 3.5) + '" text-anchor="middle">' + KURZ[i] + '</text></g>';
+        }).join('');
+        el.querySelector('.bpSel').textContent = LANG[sel] + ': ' + zahlTxt(v[sel]);
+      }
+      function setze(i, t) {
+        t = Math.round(t * 2) / 2;
+        var lo = i ? v[i - 1] : ax.lo, hi = i < 4 ? v[i + 1] : ax.hi;
+        t = Math.max(lo, Math.min(hi, t));
+        if (t === v[i] && !zieht) return;
+        if (el.classList.contains('aus')) return;
+        v[i] = t; zeichne(); set(v.join(';'));
+      }
+      function nimm(e) {
+        if (el.classList.contains('aus')) return;
+        var p = svgPunkt(svg, e), wert = ax.lo + (p.x - BL) / k, best = -1, bd = 1e9;
+        v.forEach(function (x, i) { var d = Math.pow(X(x) - p.x, 2) + Math.pow(Y[i] - p.y, 2); if (d < bd) { bd = d; best = i; } });
+        zieht = true; try { svg.setPointerCapture(e.pointerId); } catch (x) {}
+        if (bd <= 24 * 24) { sel = best; zeichne(); }   // Griff angetippt: nur auswählen (bei eng liegenden Griffen gewinnt der nächste), bewegt wird erst beim Ziehen
+        else {   // Tipp auf die Fläche: Griff mit dem nächsten Wert dorthin setzen
+          best = 0; v.forEach(function (x, i) { if (Math.abs(x - wert) < Math.abs(v[best] - wert)) best = i; }); sel = best; setze(sel, wert); zeichne();
+        }
+        e.preventDefault();
+      }
+      svg.addEventListener('pointerdown', nimm);
+      svg.addEventListener('pointermove', function (e) { if (zieht) { var p = svgPunkt(svg, e); setze(sel, ax.lo + (p.x - BL) / k); } });
+      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { svg.addEventListener(n, function () { zieht = false; }); });
+      sperreTouch(svg, function () { return !el.classList.contains('aus'); });
+      svg.addEventListener('focusin', function (e) { var g = e.target.closest('.gr'); if (g) { sel = +g.dataset.i; el.querySelector('.bpSel').textContent = LANG[sel] + ': ' + zahlTxt(v[sel]); } });
+      svg.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { setze(sel, v[sel] - 0.5); e.preventDefault(); refocus(); }
+        else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { setze(sel, v[sel] + 0.5); e.preventDefault(); refocus(); }
+        else if (e.key === 'Enter') e.stopPropagation();
+      });
+      function refocus() { var g = el.querySelector('.gr[data-i="' + sel + '"]'); if (g) g.focus(); }
+      el.querySelector('.bpL').addEventListener('click', function () { setze(sel, v[sel] - 0.5); });
+      el.querySelector('.bpR').addEventListener('click', function () { setze(sel, v[sel] + 0.5); });
+      zeichne();
+    }
+  };
+  GW.eingaben.stapeln = {
+    html: function (f) {
+      var H = f.live ? 230 : 170;
+      return '<div class="bpw"><svg class="bp stk" viewBox="0 0 ' + BW + ' ' + H + '" role="group" aria-label="Punkte stapeln: auf eine Zahl tippen legt einen Punkt dorthin">' + achsenTeil(f.ax, H - 32) + '<g class="bild"></g><g class="spalten"></g></svg>' +
+        '<div class="bpk"><span class="stN" aria-live="polite"></span><button type="button" class="kn stMinus" aria-pressed="false">Punkte entfernen</button><button type="button" class="kn stLeer">Alle löschen</button></div>' +
+        '<p class="bph">Auf eine Zahl tippen legt dort einen Punkt ab' + (f.live ? '; der Boxplot oben zeigt sofort, was herauskommt' : '') + '.</p></div>';
+    },
+    init: function (el, f, set) {
+      var svg = el.querySelector('svg'), ax = f.ax, k = (BW - BL - BR) / (ax.hi - ax.lo), H = f.live ? 230 : 170, yA = H - 32, anz = {}, weg = false;
+      var X = function (x) { return r1(BL + (x - ax.lo) * k); }, werte = [];
+      for (var x = Math.max(ax.lo, f.min); x <= Math.min(ax.hi, f.max); x++) werte.push(x);
+      function liste() { var a = []; werte.forEach(function (x) { for (var i = 0; i < (anz[x] || 0); i++) a.push(x); }); return a; }
+      function zeichne() {
+        var a = liste();
+        el.querySelector('.spalten').innerHTML = werte.map(function (x) {
+          var n = anz[x] || 0, g = '<g class="sp" data-v="' + x + '" tabindex="0" role="button" aria-label="Wert ' + x + ': ' + n + (n === 1 ? ' Punkt' : ' Punkte') + '"><rect class="hit" x="' + r1(X(x) - k / 2) + '" y="' + (f.live ? 70 : 8) + '" width="' + r1(k) + '" height="' + (yA - (f.live ? 70 : 8) + 14) + '"/>';
+          for (var i = 0; i < n; i++) g += '<circle class="pt" cx="' + X(x) + '" cy="' + (yA - 10 - 15 * i) + '" r="6.5"/>';
+          return g + '</g>';
+        }).join('');
+        el.querySelector('.bild').innerHTML = f.live && a.length >= 4 ? kastenTeil(fuenf(a), X, 14) : f.live ? '<text class="bph" x="' + BW / 2 + '" y="38" text-anchor="middle">Boxplot erscheint ab 4 Punkten</text>' : '';
+        el.querySelector('.stN').textContent = a.length + (f.n ? ' von ' + f.n : '') + ' Punkten';
+      }
+      function tippe(x, minus) {
+        if (el.classList.contains('aus')) return;
+        var n = anz[x] || 0;
+        if (minus || weg) { if (!n) return; anz[x] = n - 1; } else { if (n >= 8) return; anz[x] = n + 1; }
+        zeichne(); var a = liste(); set(a.length ? a.join(';') : '');
+      }
+      svg.addEventListener('pointerdown', function (e) {
+        var g = e.target.closest && e.target.closest('.sp');
+        if (!g) { var p = svgPunkt(svg, e), wert = Math.round(ax.lo + (p.x - BL) / k); if (werte.indexOf(wert) < 0 || p.y < (f.live ? 60 : 0)) return; tippe(wert); }
+        else tippe(+g.dataset.v);
+        e.preventDefault();
+      });
+      sperreTouch(svg, function (e) { return !el.classList.contains('aus') && e.target.closest && !!e.target.closest('.sp'); });
+      svg.addEventListener('keydown', function (e) {
+        var g = e.target.closest('.sp'); if (!g) return;
+        if (e.key === 'Enter' || e.key === ' ' || e.key === '+') { tippe(+g.dataset.v); e.preventDefault(); e.stopPropagation(); fokus(g.dataset.v); }
+        else if (e.key === '-' || e.key === 'Backspace' || e.key === 'Delete') { tippe(+g.dataset.v, true); e.preventDefault(); fokus(g.dataset.v); }
+      });
+      function fokus(v) { var g = el.querySelector('.sp[data-v="' + v + '"]'); if (g) g.focus(); }
+      el.querySelector('.stMinus').addEventListener('click', function () { weg = !weg; this.setAttribute('aria-pressed', weg ? 'true' : 'false'); svg.classList.toggle('weg', weg); });
+      el.querySelector('.stLeer').addEventListener('click', function () { if (el.classList.contains('aus')) return; anz = {}; zeichne(); set(''); });
+      zeichne();
+    }
+  };
+
+  /* Vergleich eines Boxplots mit dem Ziel → Tipp für die erste Abweichung */
+  function bpTipp(ist, soll, a, istListe) {
+    var ohne = 'Der Median gehört zu keinem der beiden Blöcke: q₁ ist der Median des unteren Blocks, q₃ der des oberen.';
+    if (ist[0] !== soll[0] || ist[4] !== soll[4]) return 'Minimum und Maximum stimmen nicht – die Antennen reichen vom kleinsten bis zum größten Wert.';
+    if (ist[2] !== soll[2]) return 'Der Median stimmt nicht – Wert in der Mitte der geordneten Liste (bei gerader Anzahl: Mittelwert der beiden mittleren).';
+    if (a) { var s = sortiert(a), q1a = quartilAlle(s, false).map(function (q) { return q.val(); }), q3a = quartilAlle(s, true).map(function (q) { return q.val(); });
+      if ((ist[1] !== soll[1] && q1a.indexOf(ist[1]) > 0) || (ist[3] !== soll[3] && q3a.indexOf(ist[3]) > 0)) return ohne; }
+    return 'Die Quartile stimmen noch nicht. ' + ohne;
+  }
+  function fuenfTxt(f) { return 'Min ' + z(f[0]) + ', q₁ ' + z(f[1]) + ', Median ' + z(f[2]) + ', q₃ ' + z(f[3]) + ', Max ' + z(f[4]); }
+  function startGriffe(ax, soll) {
+    var s = [0.1, 0.3, 0.5, 0.7, 0.9].map(function (t) { return Math.round((ax.lo + t * (ax.hi - ax.lo)) * 2) / 2; });
+    if (s.every(function (x, i) { return x === soll[i]; })) s[2] += 0.5;
+    return s;
+  }
+
+  /* ===== bz – Boxplot zeichnen: Daten → Boxplot (Level 1, M7 LB 4) ===== */
+  function bz(p) {
+    var a = p.a, K = fuenf(a), ax = achse(Math.min.apply(null, a), Math.max.apply(null, a)), s = sortiert(a), n = a.length;
+    var un = s.slice(0, Math.floor(n / 2)), ob = s.slice(Math.ceil(n / 2));
+    var feld = { id: 'b', art: 'eigen', w: 'bpZiehen', ax: ax, start: startGriffe(ax, K) };
+    return {
+      frage: p.v === 'stapel' ? 'Zum Datensatz (Punktestapel) den Boxplot zeichnen: die fünf Griffe auf Minimum, q₁, Median, q₃ und Maximum ziehen.' : 'Zur Datenliste den Boxplot zeichnen: die fünf Griffe auf Minimum, q₁, Median, q₃ und Maximum ziehen.',
+      term: p.v === 'stapel' ? '' : liste(a), bild: p.v === 'stapel' ? punkteSVG(a, ax) : '', felder: [feld],
+      tipp: 'Erst ordnen (beim Punktestapel: von links nach rechts zählen). Median in der Mitte; der Median zerlegt die Liste in einen unteren und oberen Block – deren Mediane sind q₁ und q₃.',
+      pruefe: function (w) {
+        var ist = liesListe(w.b);
+        if (!ist) return { ungueltig: true, leer: true, tipp: 'Die fünf Griffe auf die richtigen Werte ziehen.' };
+        if (ist.every(function (x, i) { return x === K[i]; })) return { ok: true };
+        var t = bpTipp(ist, K, a);
+        if (p.v === 'liste' && ist[2] !== K[2] && ist[2] === medianS(a).val()) t = 'Erst die Liste der Größe nach ordnen, dann den Wert in der Mitte nehmen.';
+        return { ok: false, falsch: ['b'], tipp: t };
+      },
+      loesung: fuenfTxt(K) + boxplot({ min: K[0], q1: K[1], med: K[2], q3: K[3], max: K[4] }, ax),
+      weg: ['Geordnet: ' + liste(s) + '  (n = ' + n + ')', 'Minimum ' + z(K[0]) + ', Maximum ' + z(K[4]) + ', Median ' + z(K[2]),
+        'unterer Block ' + liste(un) + ' ⇒ q₁ = ' + z(K[1]) + '; oberer Block ' + liste(ob) + ' ⇒ q₃ = ' + z(K[3])],
+      muster: { b: K.join(';') }, stoer: { b: feld.start.join(';') }, sig: 'bz|' + JSON.stringify(p), daten: p
+    };
+  }
+  GW.typ({ id: 'bz', op: 'Boxplot erstellen', afb: 'I', k: ['K4', 'K5'], fehler: ['Median aus der ungeordneten Liste', 'Median zu einem Block gezählt (Quartile falsch)', 'Antennen nicht bis zum kleinsten bzw. größten Wert'],
+    nr: 79, titel: 'Boxplot zeichnen (Daten → Boxplot)', jg: 7, lb: '4', thema: 'Daten', make: bz,
+    gen: function (r) {
+      for (;;) {
+        var n = r.pick([7, 8, 9, 10, 11]), a = genQListe(r, n, 1, 12), anz = {};
+        if (a.some(function (x) { anz[x] = (anz[x] || 0) + 1; return anz[x] > 5; })) continue;
+        return bz({ v: r.chance(0.6) ? 'stapel' : 'liste', a: a });
+      }
+    } });
+
+  /* ===== bd – Daten zum Boxplot legen: Boxplot → Daten (Level 2, M7 LB 4) ===== */
+  var AX12 = { lo: 0, hi: 14, lab: 2 };
+  function bd(p) {
+    var a = p.a, n = a.length, K = fuenf(a), ax = AX12;
+    var feld = { id: 'b', art: 'eigen', w: 'stapeln', ax: ax, n: n, min: 1, max: 13, live: false };
+    return {
+      frage: 'Zu diesem Boxplot einen Datensatz aus <b>genau ' + n + ' ganzen Zahlen</b> legen: Punkte über die Zahlen tippen.', term: '',
+      bild: boxplot({ min: K[0], q1: K[1], med: K[2], q3: K[3], max: K[4] }, ax), felder: [feld],
+      tipp: 'Kleinster und größter Wert sind die Enden der Antennen. Bei ' + n + ' Werten steht der Median ' + (n % 2 ? 'an Stelle ' + (n + 1) / 2 : 'zwischen Stelle ' + n / 2 + ' und ' + (n / 2 + 1)) + '; q₁ und q₃ sind die Mediane des unteren und oberen Blocks.',
+      pruefe: function (w) {
+        var ist = liesListe(w.b);
+        if (!ist) return { ungueltig: true, leer: true, tipp: 'Noch keine Punkte gelegt.' };
+        if (ist.length !== n) return { ungueltig: true, tipp: 'Es liegen ' + ist.length + ' Punkte – gesucht sind genau ' + n + '.' };
+        var F2 = fuenf(ist);
+        if (F2.every(function (x, i) { return x === K[i]; })) return { ok: true };
+        return { ok: false, falsch: ['b'], tipp: 'Dein Datensatz ergibt: ' + fuenfTxt(F2) + '. ' + bpTipp(F2, K, ist) };
+      },
+      loesung: 'z. B. ' + liste(sortiert(a)) + ' (jeder Datensatz mit genau diesem Boxplot zählt)',
+      weg: ['Am Boxplot ablesen: ' + fuenfTxt(K) + '.', 'z. B. ' + liste(sortiert(a)) + ': unterer Block ' + liste(sortiert(a).slice(0, Math.floor(n / 2))) + ', oberer Block ' + liste(sortiert(a).slice(Math.ceil(n / 2))) + ' ✓'],
+      muster: { b: sortiert(a).join(';') }, stoer: { b: Array(n + 1).join(K[0] + ';').slice(0, -1) }, sig: 'bd|' + JSON.stringify(p), daten: p
+    };
+  }
+  GW.typ({ id: 'bd', op: 'Datensatz zum Boxplot angeben', afb: 'II', k: ['K4', 'K1'], fehler: ['Median an der falschen Stelle (Anzahl nicht beachtet)', 'Quartile mit dem Median im Block bestimmt', 'Anzahl der Werte nicht eingehalten'],
+    nr: 80, titel: 'Daten zum Boxplot legen (Boxplot → Daten)', jg: 7, lb: '4', thema: 'Daten', make: bd,
+    gen: function (r) {
+      for (;;) {
+        var a = genQListe(r, r.pick([7, 8, 9, 10]), 1, 13), anz = {};
+        if (a.some(function (x) { anz[x] = (anz[x] || 0) + 1; return anz[x] > 4; })) continue;
+        return bd({ a: a });
+      }
+    } });
+
+  /* ===== bk – Knobeln: Punkte so legen, dass der Boxplot eine Bedingung erfüllt (Level 3, M7 LB 4) ===== */
+  var BED = {
+    sym: { t: 'der Boxplot <b>symmetrisch</b> ist: Median genau in der Mitte des Kastens, beide Antennen gleich lang. Kasten und Antennen sollen sichtbar sein (keine Länge 0).',
+      gilt: function (f) { return f[0] < f[1] && f[1] < f[2] && f[2] < f[3] && f[3] < f[4] && f[2] - f[1] === f[3] - f[2] && f[1] - f[0] === f[4] - f[3]; },
+      warum: function (f) { return f[2] - f[1] !== f[3] - f[2] ? 'Der Median liegt nicht in der Mitte des Kastens (' + z(f[2] - f[1]) + ' links, ' + z(f[3] - f[2]) + ' rechts).' : f[1] - f[0] !== f[4] - f[3] ? 'Die Antennen sind verschieden lang (' + z(f[1] - f[0]) + ' und ' + z(f[4] - f[3]) + ').' : 'Kasten und Antennen müssen sichtbar sein – keine Länge 0.'; } },
+    medq3: { t: '<b>Median und oberes Quartil zusammenfallen</b>. Beide Antennen und der linke Teil des Kastens sollen sichtbar sein.',
+      gilt: function (f) { return f[2] === f[3] && f[0] < f[1] && f[1] < f[2] && f[3] < f[4]; },
+      warum: function (f) { return f[2] !== f[3] ? 'Median (' + z(f[2]) + ') und q₃ (' + z(f[3]) + ') sind verschieden. Tipp: Im oberen Block müssen die mittleren Werte gleich dem Median sein.' : 'Median = q₃ stimmt – aber eine Antenne oder der linke Kastenteil hat die Länge 0.'; } },
+    antenne: { t: 'die <b>linke Antenne verschwindet</b> (Minimum = unteres Quartil), der Kasten (q₁ < Median < q₃) und die rechte Antenne aber sichtbar sind.',
+      gilt: function (f) { return f[0] === f[1] && f[1] < f[2] && f[2] < f[3] && f[3] < f[4]; },
+      warum: function (f) { return f[0] !== f[1] ? 'Minimum (' + z(f[0]) + ') und q₁ (' + z(f[1]) + ') sind verschieden – die linke Antenne ist noch da. Tipp: Im unteren Block müssen die kleinsten Werte gleich sein.' : 'Die linke Antenne ist weg – aber der Kasten oder die rechte Antenne hat die Länge 0.'; } }
+  };
+  function bk(p) {
+    var B = BED[p.c], n = p.n;
+    var feld = { id: 'b', art: 'eigen', w: 'stapeln', ax: AX12, n: n, min: 1, max: 13, live: true };
+    return {
+      frage: 'Genau <b>' + n + ' ganze Zahlen</b> als Punkte so legen, dass ' + B.t, term: '', felder: [feld],
+      tipp: 'Punkte legen und am Boxplot oben beobachten, was sich ändert. Überlegen: Welche Werte bestimmen Median, q₁ und q₃?',
+      pruefe: function (w) {
+        var ist = liesListe(w.b);
+        if (!ist) return { ungueltig: true, leer: true, tipp: 'Noch keine Punkte gelegt.' };
+        if (ist.length !== n) return { ungueltig: true, tipp: 'Es liegen ' + ist.length + ' Punkte – gesucht sind genau ' + n + '.' };
+        var f = fuenf(ist);
+        return B.gilt(f) ? { ok: true } : { ok: false, falsch: ['b'], tipp: 'Dein Boxplot: ' + fuenfTxt(f) + '. ' + B.warum(f) };
+      },
+      loesung: 'z. B. ' + liste(p.mu) + ' (' + fuenfTxt(fuenf(p.mu)) + ')',
+      weg: ['z. B. ' + liste(p.mu) + ': ' + fuenfTxt(fuenf(p.mu)) + ' ✓'],
+      muster: { b: p.mu.join(';') }, stoer: { b: Array(n + 1).join('5;').slice(0, -1) }, sig: 'bk|' + p.c + '|' + n, daten: p
+    };
+  }
+  GW.typ({ id: 'bk', op: 'Datensatz mit Bedingung angeben (Umkehraufgabe)', afb: 'III', k: ['K2', 'K4'], fehler: ['Lage von Median und Quartilen nicht aus der Anzahl der Werte überlegt', 'Gleiche Werte als Hilfe (Länge 0) nicht genutzt'],
+    nr: 81, titel: 'Knobeln: Boxplot mit Bedingung', jg: 7, lb: '4', thema: 'Daten', make: bk,
+    gen: function (r) {
+      var c = r.pick(['sym', 'medq3', 'antenne']), n = r.int(7, 10);
+      for (var v = 0; ; v++) {
+        var a = []; for (var i = 0; i < n; i++) a.push(r.int(1, 10));
+        a = sortiert(a);
+        if (BED[c].gilt(fuenf(a))) return bk({ c: c, n: n, mu: a });
+      }
+    } });
 })(typeof window !== 'undefined' ? window : globalThis);

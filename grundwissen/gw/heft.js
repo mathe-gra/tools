@@ -44,7 +44,7 @@
       /* Themen-Ausbau: Flächeninhalt und Volumen (M6 LB 2.1/2.2) */
       a1: [6, 'IV'], a2: [6, 'IV'], af: [6, 'IV'], ae: [6, 'IV'], au: [6, 'IV'], v1: [6, 'V'], v2: [6, 'V'], ve: [6, 'V'], vz: [6, 'V'],
       /* Themen-Ausbau: Daten (M7 LB 4) und Laplace-Experimente (M8 LB 5) */
-      d1: [7, 'VI'], d2: [7, 'VI'], df: [7, 'VI'], de: [7, 'VI'], dz: [7, 'VI'], du: [7, 'VI'],
+      d1: [7, 'VI'], d2: [7, 'VI'], df: [7, 'VI'], de: [7, 'VI'], dz: [7, 'VI'], du: [7, 'VI'], bz: [7, 'VI'], bd: [7, 'VI'], bk: [7, 'VI'],
       w1: [8, 'V'], w2: [8, 'V'], wf: [8, 'V'], we: [8, 'V'], wz: [8, 'V'], wu: [8, 'V'],
       /* Themen-Ausbau: Lineare Gleichungssysteme (M8 LB 6) */
       l1: [8, 'VI'], lg: [8, 'VI'], ls: [8, 'VI'], l2: [8, 'VI'], lf: [8, 'VI'], le: [8, 'VI'], lz: [8, 'VI'], lu: [8, 'VI']
