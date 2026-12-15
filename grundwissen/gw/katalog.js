@@ -25,7 +25,7 @@
       { lb: '1.2', titel: 'Terme umformen', typen: ['t1', 't2', 't3', 't4', 'tf', 'q2', 'qf', 'qe'] },
       { lb: '2', titel: 'Symmetrie und Winkel', typen: [] },
       { lb: '3', titel: 'Lineare Gleichungen, Vertiefung Prozentrechnung', typen: ['g1', 'g2', 'p5', 'gf', 'gu', 'ge'] },
-      { lb: '4', titel: 'Kenngrößen von Daten', typen: ['d1', 'd2', 'df', 'de', 'dz', 'du'] },
+      { lb: '4', titel: 'Kenngrößen von Daten', typen: ['d1', 'd2', 'df', 'de', 'dz', 'du', 'bz', 'bd', 'bk'] },
       { lb: '5', titel: 'Kongruenz, besondere Dreiecke, Konstruktionen', typen: [] } ] },
     { jg: 8, lbs: [
       { lb: '1', titel: 'Funktion und Term', typen: [] },

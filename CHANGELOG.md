@@ -2,6 +2,24 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-15.7
+**Grundwissen-Trainer: Boxplot interaktiv – zeichnen, Daten legen, knobeln (Paket 7, Wunsch Luca)**
+- Drei neue Aufgabentypen zu Jgst. 7 LB 4 (nr 79–81), Quartile wie im Lambacher (Median gehört zu keinem Block):
+  - **Boxplot zeichnen – Daten → Boxplot** (AFB I): Der Datensatz steht als Punktestapel über der Zahlengeraden oder als Liste; fünf Griffe (min, q₁, Me, q₃, max) auf die richtigen Werte ziehen. Der Boxplot wandert beim Ziehen mit. Ziehen mit Finger oder Maus, alternativ Griff antippen und mit ◀ ▶ in halben Schritten verschieben, auch per Tastatur. Antippen wählt einen Griff nur aus (bei eng liegenden Griffen den nächstgelegenen) – bewegt wird erst beim Ziehen.
+  - **Daten zum Boxplot legen – Boxplot → Daten** (AFB II): Zu einem vorgegebenen Boxplot genau n Werte als Punkte über die Zahlen tippen (Mengendarstellung). Jeder passende Datensatz zählt; nach dem Prüfen sieht man, welchen Boxplot der eigene Datensatz ergibt.
+  - **Knobeln: Boxplot mit Bedingung** (AFB III): Punkte so legen, dass der Boxplot symmetrisch ist, Median und oberes Quartil zusammenfallen oder die linke Antenne verschwindet – der Boxplot zeigt sich dabei sofort.
+- Eigene Umsetzung, angeregt von GeoGebra-Materialien, die Luca geschickt hat (nichts übernommen). Die Seite scrollt beim Ziehen auf iPhone/iPad nicht mit.
+- Geprüft: 81 000 Aufgaben nachgerechnet (Punktestapel und Ziel-Boxplot aus der Zeichnung zurückgelesen, Bedingungen unabhängig geprüft), Gegenprobe mit 8 eingebauten Fehlern (alle erkannt), neuer Bedientest `tests/boxplot_interaktiv.py` (Griffe ziehen mit Maus und Finger bis „Richtig“, Punkte legen/entfernen, Seite scrollt nicht) auf WebKit iPhone SE und iPad sowie Chromium Touch und Laptop.
+
+## 2026-12-15.6
+**Technik-Team: Hörbeispiele mit echten Instrumententönen (Wunsch Luca)**
+- Alle Hörbeispiele im Tonpult und die Kleine Nachtmusik auf der Startseite klingen jetzt nach echten Instrumenten: Die Noten werden mit Aufnahmen einzelner Töne gespielt (Streichergruppen, Solovioline, Flöte, Oboe, Klarinette, Fagott, Horn, Trompete, Posaune, Pauke, Klavier, Orgel). Quelle: VSCO 2 Community Edition, CC0 (gemeinfrei). Schnelle Noten nutzen kurz gespielte Töne (Spiccato/Staccato), lange Töne laufen nahtlos weiter.
+- Gong vom Laptop (Einspieler-Übung) ist jetzt ein echter Gong.
+- Ode an die Freude: statt eines selbst gesetzten Satzes jetzt der vierstimmige Satz aus der gemeinfreien Mutopia-Vorlage, verteilt auf Streicher, Kontrabass, Flöte, Klarinette und Horn (Kanäle 1–8).
+- Chor (Halleluja) noch selbst erzeugt, da es keine gemeinfreien Chor-Aufnahmen in der Sammlung gibt.
+- Töne werden erst geladen, wenn man ein Stück startet (je Stück etwa 0,5–2 MB); neues Werkzeug `werkzeuge/samples_bauen.py`.
+- Tests laufen jetzt über einen kleinen Webserver (`tests/_server.py`), da Töne unter file:// nicht geladen werden können.
+
 ## 2026-12-15.5
 **Technik-Team: Klassiker-Hörbeispiele am Tonpult (Wunsch Luca, Paket 1)**
 - Tonpult erkunden: „🎻 Hörbeispiele“ mit Stückauswahl – Ode an die Freude, Für Elise, Rondo alla turca, In der Halle des Bergkönigs, Donauwalzer, Toccata d-Moll, Air, Der Frühling, Eine kleine Nachtmusik, Halleluja, Largo aus „Aus der Neuen Welt“. Zu jedem Stück ein Satz zur Einordnung (Komponist, Jahr, warum bekannt).

@@ -103,7 +103,7 @@
     r1: [K.dirP, K.rechP, K.dirPA], re: [K.dirP, K.dirPG], r2: [K.indP, K.indD, K.indPA], rz: [K.vglP, K.rechP, K.gemP], ru: [K.indP, K.rechP],
     a1: [K.flF, K.flA], a2: [K.oberA, K.quaA], af: [K.flF, K.flA], ae: [K.flF, K.trapA], au: [K.flF, K.trapA],
     v1: [K.volE, K.volEA], v2: [K.quaV, K.quaA], ve: [K.volE, K.quaV], vz: [K.volE, K.quaV],
-    d1: [K.med, K.mitA, K.medA], d2: [K.med, K.kenn], df: [K.med, K.medA, K.mitA], de: [K.med, K.kenn], dz: [K.med, K.kenn], du: [K.med, K.mitA],
+    d1: [K.med, K.mitA, K.medA], d2: [K.med, K.kenn], df: [K.med, K.medA, K.mitA], de: [K.med, K.kenn], dz: [K.med, K.kenn], du: [K.med, K.mitA], bz: [K.med, K.kenn], bd: [K.med, K.kenn], bk: [K.med, K.kenn],
     w1: [K.lap, K.lapA, K.lapB], w2: [K.zaehl, K.lapB], wf: [K.lap, K.lapB], we: [K.lap, K.relH, K.lapE], wz: [K.lap, K.lapA], wu: [K.lap, K.lapA],
     l1: [K.lgsK2, K.lgsA], lg: [K.lgsK1, K.lgsT], ls: [K.lgsS, K.lgsK1], l2: [K.lgsL, K.lgsK2], lf: [K.lgsK2, K.lgsA], le: [K.lgsL, K.lgsK2], lz: [K.lgsK1, K.lgsL], lu: [K.lgsL, K.lgsT]
   };

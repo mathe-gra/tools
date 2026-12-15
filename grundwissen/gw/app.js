@@ -222,6 +222,10 @@
     $('bild').innerHTML = a.bild || ''; $('bild').hidden = !a.bild;
     $('felder').innerHTML = a.felder.map(feldHTML).join('');
     $('felder').classList.toggle('mitWahl', a.felder.some(function (f) { return f.art === 'wahl'; }));
+    alle('#felder .eigen').forEach(function (el) {
+      var f = a.felder.filter(function (x) { return x.id === el.dataset.id; })[0];
+      GW.eingaben[f.w].init(el, f, function (v) { if (fertig) return false; WA[f.id] = v; el.classList.remove('falsch'); return true; });
+    });
     $('rueck').innerHTML = ''; $('rueck').className = 'rueck'; $('weg').hidden = true; $('weg').innerHTML = '';
     $('pruefen').hidden = false; $('weiter').hidden = true; $('aufgeben').hidden = true; $('wegZeigen').hidden = true;
     $('vorschau').innerHTML = '';
@@ -231,6 +235,9 @@
     tastatur();
   }
   function feldHTML(f) {
+    if (f.art === 'eigen') {   // eigene Zeichenfläche des Aufgabentyps (Paket 7: Boxplot ziehen, Punkte stapeln); Wert in WA
+      return '<div class="feld eigen" data-id="' + f.id + '" data-w="' + f.w + '">' + (f.vor ? '<span class="vor">' + f.vor + '</span>' : '') + GW.eingaben[f.w].html(f) + '</div>';
+    }
     if (f.art === 'wahl') {
       return '<div class="feld wahl' + (f.klein ? ' klein' : '') + '" role="radiogroup" data-gruppe="' + f.id + '" aria-label="' + GW.esc(txt(f.vor)) + '">' + (f.vor ? '<span class="vor">' + f.vor + '</span>' : '') +
         '<div class="opts">' + f.opt.map(function (o, i) {
@@ -269,7 +276,7 @@
   function werte() {
     var w = {};
     akt.felder.forEach(function (f) {
-      if (f.art === 'wahl') { w[f.id] = WA[f.id] || ''; return; }
+      if (f.art === 'wahl' || f.art === 'eigen') { w[f.id] = WA[f.id] || ''; return; }
       var v = $('f_' + f.id).value; w[f.id] = f.art === 'menge' && mengeWahl ? mengeWahl : v;
     });
     return w;
@@ -331,7 +338,7 @@
     var box = $('rueck');
     if (r.ungueltig) { box.className = 'rueck info'; box.innerHTML = '<b>ⓘ</b> ' + r.tipp; return; }
     versuch++;
-    var felder = alle('#felder input, #felder .wahl');
+    var felder = alle('#felder input, #felder .wahl, #felder .eigen');
     if (r.ok) {
       felder.forEach(function (i) { i.classList.add('richtig'); });
       box.className = 'rueck ok'; box.innerHTML = '<b>✓ Richtig!</b>' + (versuch > 1 ? ' – im zweiten Versuch.' : '');
@@ -353,6 +360,7 @@
   function abschluss(e) {
     fertig = true; R.erg[R.i] = e; R.det[R.i] = R.det[R.i] || {};
     alle('#felder input, #felder button').forEach(function (i) { i.disabled = true; });
+    alle('#felder .eigen').forEach(function (el) { el.classList.add('aus'); });
     $('pruefen').hidden = true; $('aufgeben').hidden = true; $('weiter').hidden = false; $('weiter').textContent = R.i + 1 < R.auf.length ? 'Weiter ▸' : 'Auswertung ▸';
     $('vorschau').innerHTML = ''; tastatur();
     var f = FP[akt.typ] || { n: 0, r1: 0 }; f.n++; if (e === 1) f.r1++; FP[akt.typ] = f; SP.schreib('fortschritt', FP);

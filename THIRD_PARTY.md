@@ -4,7 +4,8 @@
 |---|---|
 | Schriften Rye, Source Sans 3, Source Serif 4, JetBrains Mono, Inter, STIX Two Math, Atkinson Hyperlegible, Space Grotesk, Sora, Barlow, Barlow Condensed (Ordner `fonts/`) | SIL Open Font License 1.1 (Lizenztexte in `fonts/licenses/`). Die Schriften werden lokal geladen, ohne Verbindung zu Google oder anderen Fremdservern. |
 | morphdom 2.7.8 (Patrick Steele-Idem, `technik/morphdom.min.js`) | MIT-Lizenz, unverändert übernommen, Lizenztext unten. Wird lokal geladen. |
-| Noten der Klassiker-Hörbeispiele (`technik/klassik.js`) | Aus Notenvorlagen des [Mutopia Project](https://www.mutopiaproject.org), gemeinfrei bzw. unter CC BY 3.0 / CC BY-SA 3.0 / 4.0 (je Stück unten). Übernommen sind nur die Noten der gewählten Ausschnitte; der Klang wird im Browser erzeugt. Die Notendaten stehen unter derselben Lizenz wie ihre Vorlage. |
+| Noten der Klassiker-Hörbeispiele (`technik/klassik.js`) | Aus Notenvorlagen des [Mutopia Project](https://www.mutopiaproject.org), gemeinfrei bzw. unter CC BY 3.0 / CC BY-SA 3.0 / 4.0 (je Stück unten). Übernommen sind nur die Noten der gewählten Ausschnitte; der Klang wird im Browser aus den Instrumententönen (siehe unten) zusammengesetzt. Die Notendaten stehen unter derselben Lizenz wie ihre Vorlage. |
+| Instrumententöne der Hörbeispiele (`technik/klang/*.m4a`) | Aus „VSCO 2: Community Edition“ von Versilian Studios (Sam Gossner, Simon Dalzell), Lizenz [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.de) (gemeinfrei). Ausgewählt, gekürzt und neu kodiert mit `werkzeuge/samples_bauen.py`. |
 | GeoGebra (Software) | Nicht Teil dieses Angebots. Wird erst nach Klick auf „GeoGebra laden“ von geogebra.org geladen und unterliegt den Bedingungen der GeoGebra GmbH. Die .ggb-Dateien selbst sind eigene Materialien. |
 
 KI-generiert und vom Autor erstellt sind: Logo, Banner, die Illustrationen im Ziegenproblem (Ziege, Auto) und die Illustrationen von Würfelkäfig und Spielbrett in Chuck-a-Luck.
@@ -28,6 +29,7 @@ Das Foto der Mehrzweckhalle im Bereich Technik-Team ist eine eigene Aufnahme (oh
 | BachJS | Toccata and Fugue in D Minor | Public Domain | Anonymous | Mutopia-2011/09/11-1780 |
 | MozartWA | Sonate Opus KV 331 - Rondo Alla Turca | Public Domain | Rune Zedeler and Chris Sawer | Mutopia-2015/08/13-108 |
 | MozartWA | Eine kleine Nachtmusik (1st movement) | Public Domain | Anonymous | Mutopia-2007/01/01-900 |
+| BeethovenLv | Ode to Joy (Satz für vier Stimmen) | Public Domain | Peter Chubb | Mutopia-2009/08/05-528 |
 
 Lizenzen: [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/deed.de), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.de), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de).
 

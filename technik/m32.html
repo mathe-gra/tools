@@ -51,7 +51,7 @@ h1 span{white-space:nowrap;display:inline-block;background:#0e8a9a!important;col
 <meta name="apple-mobile-web-app-title" content="KHG Technik">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>.appnav{position:sticky;top:0;z-index:30;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px max(4vw,10px);background:#17161b;font:600 15px Barlow,system-ui,sans-serif}.appnav::-webkit-scrollbar{display:none}.appnav a{flex:none;color:#f1eff4;text-decoration:none;padding:8px 12px;border-radius:9px;min-height:28px;display:flex;align-items:center}.appnav a[aria-current=page]{background:#c4006a;color:#fff}.appnav a:focus-visible{outline:3px solid #ff4fa3;outline-offset:1px}@media(max-width:430px){.appnav{gap:0;padding:5px 6px;font-size:14.5px}.appnav a{padding:8px 9px}}.refnav{top:46px!important}.simL,.lgrid.has .lL{top:56px!important}@media print{.appnav{display:none}}</style>
-<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="M32-Grundkurs"><meta property="og:description" content="Übungsraum: Grundkurs am Mischpult Midas M32 in kurzen Lektionen"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-15.5">
+<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="M32-Grundkurs"><meta property="og:description" content="Übungsraum: Grundkurs am Mischpult Midas M32 in kurzen Lektionen"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-15.7">
 </head>
 <body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
 <nav class="appnav" aria-label="Bereiche"><a href="index.html" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb">Trainer</a><a href="m32.html" class="ueb" aria-current="page">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a><a href="anfrage.html" class="lkr">Anfragen</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
@@ -234,7 +234,7 @@ label.t{display:flex;gap:8px;align-items:center;min-height:44px}label.t input{wi
 </div></footer>
 
 <script src="m32_erk.js"></script>
-<script src="morphdom.min.js"></script><script src="dom.js"></script><script src="klang.js"></script><script src="klassik.js"></script><script src="m32_ganz.js"></script>
+<script src="morphdom.min.js"></script><script src="dom.js"></script><script src="klang.js"></script><script src="klassik.js"></script><script src="samples.js"></script><script src="m32_ganz.js"></script>
 <button id="helpBtn" aria-expanded="false" aria-controls="help">? Nachfragen</button>
 <section id="help" hidden aria-label="Nachfragen">
  <div class="row" style="margin:0;justify-content:space-between"><h3 style="font-size:22px">Nachfragen</h3><button class="btn ghost" id="helpX" style="min-height:40px;padding:4px 12px">Schließen</button></div>
@@ -646,76 +646,27 @@ const HO=(function(){let A=null,lastKnack=0,lastT=null,lastS=null;
 })();
 
 /* ---------- Hörbeispiele + Einspieler (Wunsch Luca 13.12./15.12.2026) ----------
-   „Ode an die Freude“ (Beethoven, gemeinfrei) als kleines Orchester, komplett hier im Browser erzeugt (keine Aufnahmen Dritter).
-   Kanäle 1–8: Violine 1, Violine 2, Cello, Flöte, Klarinette, Trompete, Pauke, Becken – jede Stimme läuft über ihren Kanal (Gain, Mute, Fader, DCA 1, Main).
-   Laptop 15/16 = Zuspieler: Gong. Einspieler-Übung: Orchester mit Mute Group 1 stumm, Gong abspielen, Mute Group wieder aus. */
+   Klassiker aus klassik.js (Noten aus gemeinfreien/CC-Vorlagen des Mutopia Project), Klang aus Aufnahmen echter Instrumente
+   (samples.js, VSCO 2 Community Edition, CC0). Jedes Stück liegt auf seinen Kanälen (Gain, Mute, Fader, DCA 1, Main wirken).
+   Laptop 15/16 = Zuspieler: Gong. Einspieler-Übung: Musik mit Mute Group 1 stumm, Gong abspielen, Mute Group wieder aus. */
 const ORC=(function(){const ALT=[];let A=null,get=null,neu=null,iv=0,gongEnde=0,ueb={mg:false,gong:false,zur:false},lastMg=false;
  const da=x=>Math.pow(10,x/20);
- /* Stücke: „Ode an die Freude“ (hier gesetzt) und die Klassiker aus klassik.js (Noten aus gemeinfreien/CC-Vorlagen) */
- const ODE={id:'ode',t:'Ode an die Freude',kurz:'Ode an die Freude',k:'Ludwig van Beethoven',j:'1824',g:'Orchester',aus:'Erste Strophe mit Schluss',info:'Das Thema aus dem letzten Satz der 9. Sinfonie. Heute ist es die Hymne der Europäischen Union.',q:'Melodie: Beethoven (gemeinfrei), Orchestersatz für dieses Hörbeispiel. Klang im Browser erzeugt.',
-  kan:{1:['Violine 1',-.45],2:['Violine 2',-.15],3:['Cello',.35],4:['Flöte',-.05],5:['Klarinette',.12],6:['Trompete',.25],7:['Pauke',.15],8:['Becken',-.25]}};
- const LISTE=[ODE].concat(window.KLASSIK||[]);let WAHL=(()=>{try{const w=localStorage.getItem('khg-m32-stueck');return LISTE.find(x=>x.id===w)||ODE}catch(_){return ODE}})();
+ /* Stücke aus klassik.js; das erste (Ode an die Freude) ist voreingestellt */
+ const LISTE=window.KLASSIK||[],ODE=LISTE[0];let WAHL=(()=>{try{const w=localStorage.getItem('khg-m32-stueck');return LISTE.find(x=>x.id===w)||ODE}catch(_){return ODE}})();
+ const SR=32000;
  const KAN=()=>Object.keys(WAHL.kan).map(Number);
  function namen(an){for(let i=1;i<=16;i++){if(ALT[i]==null)ALT[i]=CH[i][0];CH[i][0]=an&&WAHL.kan[i]?WAHL.kan[i][0]:ALT[i]}}
  /* Kanäle, die Mute Group 1 und DCA 1 umfassen, als Text (z. B. „1–8“ oder „10–11“) */
  function lab(){const k=KAN();return k.length>1?k[0]+'–'+k[k.length-1]:String(k[0])}
- /* Partitur: „Ode an die Freude“ (Beethoven, gemeinfrei), komplette erste Strophe A–A'–B–A'' plus 2 Takte Schluss, C-Dur, Viertel = 0,5 s.
-    Alle Stimmen stehen auf demselben Viertel-Raster und werden in einem Durchgang erzeugt, laufen also exakt im Takt. */
- const Q=.5,TAKTE=18,LEN=TAKTE*4*Q,SR=24000;
- const NT={C:0,D:2,E:4,F:5,G:7,A:9,B:11},FR=(n,o)=>440*Math.pow(2,(NT[n]+12*(o-4)-9)/12),DU={'.':1.5,'_':.5,':':2,'~':4,'=':8};
- /* Notenschrift: Ton+Oktave, Dauer: ohne = Viertel, _ Achtel, . punktiert, : Halbe, ~ Ganze, = zwei Takte */
- const MEL='E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4. D4_ D4: E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4. C4_ C4: D4 D4 E4 C4 D4 E4_ F4_ E4 C4 D4 E4_ F4_ E4 D4 C4 D4 G3: E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4. C4_ C4: C4=';
- function noten(s){let t=0;return s.split(' ').map(x=>{const d=DU[x[2]]||1,e=[x[0],+x[1],t,d];t+=d;return e})}
- /* Harmonien je halben Takt */
- const HAR=('CCGGCCGG'+'CCGGCCGC'+'GCGCGGCG'+'CCGGCCGC'+'CCCC').split('');
- const DYN=b=>b<4?.55:b<8?.72:b<12?.8:b<16?1:1;     /* p – mf – mf – f */
- function stimmen(){const P={1:[],2:[],3:[],4:[],5:[],6:[],7:[],8:[]},M=noten(MEL);
-  M.forEach(([n,o,t,d])=>{const b=Math.floor(t/4),v=DYN(b);
-   P[1].push([FR(n,o+1),t,d,v]);                                   /* Violine 1: Melodie eine Oktave höher */
-   if(b>=4)P[4].push([FR(n,o+1),t,d,v]);                           /* Flöte ab Takt 5 mit der Melodie */
-   if(b>=12)P[6].push([FR(n,o),t,d,v])});                          /* Trompete: Höhepunkt, letzte Zeile */
-  HAR.forEach((h,i)=>{const t=i*2,b=Math.floor(t/4),v=DYN(b),C=h==='C',ende=b>=16;
-   /* Violine 2: Begleitung in Vierteln (Doppelgriff Terz+Quinte) – hält den Puls */
-   if(!ende)for(const x of[0,1])for(const [n,o] of C?[['E',4],['G',4]]:[['D',4],['B',3]])P[2].push([FR(n,o),t+x,.78,v*.8]);
-   else if(i===32)for(const [n,o] of[['E',4],['G',4]])P[2].push([FR(n,o),t,8,1]);
-   /* Cello: Grundton in Halben */
-   if(!ende)P[3].push([C?FR('C',3):FR('G',2),t,1.95,v]);else if(i===32){P[3].push([FR('C',3),t,8,1]);P[3].push([FR('C',2),t,8,.8])}
-   /* Klarinette ab Takt 5: liegende Harmonie */
-   if(b>=4&&!ende)P[5].push([C?FR('E',4):FR('D',4),t,1.98,v*.9]);else if(i===32)P[5].push([FR('E',4),t,8,1]);
-   /* Trompete ab Takt 5: kurze Stöße auf 1 und 3 (bis Takt 12), Schlusston */
-   if(b>=4&&b<12)P[6].push([FR('G',4),t,.45,v*.8]);if(i===32)P[6].push([FR('C',5),t,8,1]);
-   /* Pauke ab Takt 5 auf 1 und 3, Wirbel im vorletzten Takt, Schlag auf den Schluss */
-   if(b>=4&&!ende)P[7].push(['s',C?FR('C',3):FR('G',2),t,(i%2?.55:1)*v]);
-  });
-  P[7].push(['s',FR('C',3),16*4,1.2]);P[7].push(['w',FR('C',3),16*4+.5,6]);
-  /* Becken: leiser Schlag Takt 5 und 9, Crash zum Höhepunkt Takt 13 und am Schluss */
-  P[8].push([4*4,.35],[8*4,.45],[12*4,1],[16*4,1.1]);P[8].push(['swell',15*4]);
-  P[2].sort((a,b)=>a[1]-b[1]);return P}
- /* Klangfarben. h: Obertöne, a/r: Ein-/Ausschwingen, v: Vibrato, e: Anzahl Spieler (Gruppe), d: Verstimmung in Cent, n: Hauch */
- /* Klangfarben und Stimmen: klang.js */
- const {KL,hall}=KLANG,stimme=(d,K,f,t0,du,lv)=>KLANG.stimme(d,K,f,t0,du,lv,SR);
- const pauke=(d,f,t0,lv)=>KLANG.pauke(d,f,t0,lv,SR);
- function becken(d,t0,lv,swell){const N=d.length,a0=Math.round(t0*SR),L=swell?4*Q:3.2;let z=0,y=0;const M=[[3150,0],[4320,1],[5470,2],[6610,3],[7980,4],[9370,5]];
-  for(let i=0;i<SR*L;i++){const t=i/SR,w=Math.random()*2-1;y=w-z+.3*y;z=w;let m=0;for(const[f,p]of M)m+=Math.sin(6.283*f*t+p);
-   const e=swell?Math.pow(t/L,2.2)*.5:Math.exp(-t*1.4)*(t<.004?t/.004:1);d[(a0+i)%N]+=lv*e*(.5*y+.03*m)}}
- function baue(c){const N=Math.round(LEN*SR),P=stimmen(),bufs={};
-  for(let i=1;i<=8;i++){const b=c.createBuffer(1,N,SR),d=b.getChannelData(0);
-   if(i===7)P[7].forEach(x=>{if(x[0]==='s')pauke(d,x[1],x[2]*Q,x[3]);else for(let k=0;k<x[3]*6;k++)pauke(d,x[1],(x[2]+k/6)*Q,.1+.45*k/(x[3]*6))});
-   else if(i===8)P[8].forEach(x=>x[0]==='swell'?becken(d,x[1]*Q,1,true):becken(d,x[0]*Q,x[1],false));
-   else P[i].forEach(([f,t,du,lv])=>stimme(d,KL[i],f,t*Q,du*Q*.97,lv));
-   /* Pegel je Stimme: Effektivwert der lauten Stellen angleichen */
-   const w=Math.round(SR*.2);let s2=0,nw=0,pk=0;for(let a=0;a+w<=N;a+=w){let e=0;for(let j=a;j<a+w;j++){e+=d[j]*d[j];pk=Math.max(pk,Math.abs(d[j]))}e=Math.sqrt(e/w);if(e>1e-4){s2+=e*e;nw++}}
-   const rms=Math.sqrt(s2/Math.max(1,nw)),Z=ZODE[i];let sk=Z/(rms||1);if(pk*sk>.7)sk=.7/pk;for(let j=0;j<N;j++)d[j]*=sk;bufs[i]=b}
-  return bufs}
- const ZODE={1:.13,2:.06,3:.09,4:.06,5:.045,6:.07,7:.08,8:.035};
+ const {hall}=KLANG;
  /* Lautheit der lauten Stellen (Effektivwert über 0,2-s-Fenster, Stille zählt nicht) */
  function laut(d,SR){const w=Math.round(SR*.2);let s2=0,nw=0,pk=0;for(let a=0;a+w<=d.length;a+=w){let e=0;for(let j=a;j<a+w;j++){e+=d[j]*d[j];pk=Math.max(pk,Math.abs(d[j]))}e=Math.sqrt(e/w);if(e>1e-4){s2+=e*e;nw++}}return{rms:Math.sqrt(s2/Math.max(1,nw)),pk}}
  /* Klassiker in Häppchen erzeugen (je Stimme ein Schritt), damit Seite und Pult bedienbar bleiben. Ein gemeinsamer Faktor hält das Verhältnis der Stimmen wie in der Partitur. */
- function baueK(c,S,fort,fertig,lebt=()=>A&&A.c===c){const r=KLANG.stueck(S,SR);let i=0;
+ function baueK(c,S,fort,fertig,lebt=()=>A&&A.c===c){KLANG.lade(c,KLANG.braucht(S).concat('gong')).then(I=>{if(!lebt())return;if(A&&A.c===c)A.I=I;const r=KLANG.stueck(S,SR,I);let i=0;
   (function weiter(){if(!lebt())return;const t=Date.now();while(i<r.schritte.length&&Date.now()-t<40)r.schritte[i++]();fort(i/r.schritte.length);if(i<r.schritte.length){setTimeout(weiter,0);return}
    const L={};let mx=0,mp=0;for(const k in r.B){L[k]=laut(r.B[k],SR);mx=Math.max(mx,L[k].rms);mp=Math.max(mp,L[k].pk)}const n=Object.keys(r.B).length;let sk=.13*Math.min(1,Math.sqrt(5/n))/(mx||1);if(mp*sk>.8)sk=.8/mp;
    const bufs={},bez={};for(const k in r.B){const b=c.createBuffer(1,r.N,SR),d=b.getChannelData(0),q=r.B[k];for(let j=0;j<r.N;j++)d[j]=q[j]*sk;bufs[k]=b;bez[k]=Math.max(1e-3,L[k].rms*sk)}
-   fertig(bufs,bez)})()}
+   fertig(bufs,bez)})()})}
  /* Raumhall: künstliche Impulsantwort eines Saals (2,2 s), Sitzordnung im Stereobild */
  function netz(c,bufs,ziel,t0,an,S=WAHL){const bus=c.createGain(),dry=c.createGain(),wet=c.createGain(),cv=c.createConvolver(),cmp=c.createDynamicsCompressor(),master=c.createGain();
   cv.buffer=hall(c);dry.gain.value=.85;wet.gain.value=.32;cmp.threshold.value=-12;cmp.ratio.value=4;master.gain.value=.95;
@@ -724,22 +675,22 @@ const ORC=(function(){const ALT=[];let A=null,get=null,neu=null,iv=0,gongEnde=0,
   for(const i of Object.keys(S.kan).map(Number)){const s=c.createBufferSource();s.buffer=bufs[i];s.loop=true;g[i]=c.createGain();g[i].gain.value=an?1:0;const p=c.createStereoPanner?c.createStereoPanner():null;
    s.connect(g[i]);mess[i]=ana();s.connect(mess[i]);if(p){p.pan.value=S.kan[i][1];pan[i]=p;g[i].connect(p);p.connect(bus)}else g[i].connect(bus);s.start(t0)}
   g.lap=c.createGain();g.lap.gain.value=0;g.lap.connect(bus);mess.lap=ana();return{g,cmp,master,mess,pan}}
- function gongBuf(c){const sr=c.sampleRate,b=c.createBuffer(1,Math.ceil(sr*7.5),sr),d=b.getChannelData(0),f0=62,P=[[1,1,.45],[1.43,.6,.55],[2.03,.55,.6],[2.71,.4,.8],[3.32,.35,.9],[4.17,.25,1.2],[5.4,.18,1.6],[6.6,.12,2],[8.1,.08,2.6]];
+ function gongBuf(c){const G=A&&A.I&&A.I.gong;if(G){const T=G.t[0],b=c.createBuffer(1,T.n,G.sr);b.getChannelData(0).set(G.x.subarray(T.a,T.a+T.n));return b}
+  const sr=c.sampleRate,b=c.createBuffer(1,Math.ceil(sr*7.5),sr),d=b.getChannelData(0),f0=62,P=[[1,1,.45],[1.43,.6,.55],[2.03,.55,.6],[2.71,.4,.8],[3.32,.35,.9],[4.17,.25,1.2],[5.4,.18,1.6],[6.6,.12,2],[8.1,.08,2.6]];
   for(let i=0;i<d.length;i++){const t=i/sr;let x=0;P.forEach(([r,a,dk],j)=>{x+=a*Math.sin(2*Math.PI*f0*r*t+j)*Math.exp(-t*dk)*(1+.25*Math.sin(2*Math.PI*(.7+j*.3)*t));x+=a*.5*Math.sin(2*Math.PI*f0*r*1.004*t)*Math.exp(-t*dk*1.1)});
    x*=Math.min(1,t/.012);x+=(t<.05?(Math.random()*2-1)*.4*(1-t/.05):0);d[i]=x*.22}return b}
  function start(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){}
   /* Kontext sofort im Tipp anlegen (iPad), die Klänge danach erzeugen (dauert 1–2 s) */
   const c=new C();A={c,laedt:true,fort:0};
-  if(WAHL===ODE)setTimeout(()=>{if(!A||A.c!==c)return;const b=baue(c);fertig(c,b,{...ZODE});update();neu&&neu()},40);
-  else{let zuletzt=0;setTimeout(()=>baueK(c,WAHL,f=>{if(A&&A.laedt){A.fort=f;if(Date.now()-zuletzt>250){zuletzt=Date.now();neu&&neu()}}},(b,z)=>{fertig(c,b,z);update();neu&&neu()}),40)}
+  let zuletzt=0;setTimeout(()=>baueK(c,WAHL,f=>{if(A&&A.laedt){A.fort=f;if(Date.now()-zuletzt>250){zuletzt=Date.now();neu&&neu()}}},(b,z)=>{fertig(c,b,z);update();neu&&neu()}),40)
   return true}
- function fertig(c,bufs,bez){const n=netz(c,bufs,c.destination,c.currentTime+.08,false);bez.lap=.08;A={c,g:n.g,cmp:n.cmp,master:n.master,mess:n.mess,pan:n.pan,gong:gongBuf(c),buf:new Float32Array(2048),bez}}
+ function fertig(c,bufs,bez){const n=netz(c,bufs,c.destination,c.currentTime+.08,false);bez.lap=.08;A={...A,laedt:false,c,g:n.g,cmp:n.cmp,master:n.master,mess:n.mess,pan:n.pan,gong:gongBuf(c),buf:new Float32Array(2048),bez}}
  /* Eingangspegel eines Kanals in dB, bezogen auf seine lauten Stellen (0 = so laut wie beim Einpegeln gedacht); null = dort spielt nichts */
  function roh(i){if(!A||A.laedt||!ORCH)return null;const k=WAHL.kan[i]?i:(i===15||i===16)?'lap':null;if(!k||!A.mess||!A.mess[k])return null;
   const d=A.buf;A.mess[k].getFloatTimeDomainData(d);let e=0;for(let j=0;j<d.length;j++)e+=d[j]*d[j];e=Math.sqrt(e/d.length);if(e<1e-4)return null;return 20*Math.log10(e/A.bez[k])}
  /* Hörprobe offline (für Tests/Vorschau): alle Stimmen voll, Stereo mit Hall */
- async function probe(sr,id){const S=LISTE.find(x=>x.id===id)||ODE,O=window.OfflineAudioContext||window.webkitOfflineAudioContext,oc=new O(2,Math.round(sr*(S===ODE?LEN:S.len)),sr);
-  const b=S===ODE?baue(oc):await new Promise(ok=>baueK(oc,S,()=>{},ok,()=>true));netz(oc,b,oc.destination,0,true,S);const r=await oc.startRendering();return[r.getChannelData(0),r.getChannelData(1)]}
+ async function probe(sr,id){const S=LISTE.find(x=>x.id===id)||ODE,O=window.OfflineAudioContext||window.webkitOfflineAudioContext,oc=new O(2,Math.round(sr*S.len),sr);
+  const b=await new Promise(ok=>baueK(oc,S,()=>{},ok,()=>true));netz(oc,b,oc.destination,0,true,S);const r=await oc.startRendering();return[r.getChannelData(0),r.getChannelData(1)]}
  let REF={};const REF0=()=>{REF={}};function ref(i){if(REF[i]==null){const b=base();REF[i]=postDb(b,i)}return REF[i]}
  function pegel(s,i){return inSaal(s,i)?Math.min(2.5,da(Math.max(-60,postDb(s,i)-ref(i)))):0}
  function update(){if(!A||A.laedt||!ORCH)return;const s=get&&get();if(!s){aus();return}const T=A.c.currentTime;
@@ -756,12 +707,12 @@ const ORC=(function(){const ALT=[];let A=null,get=null,neu=null,iv=0,gongEnde=0,
  function panel(s){const ok=x=>x?'✅':'⬜',lap=pegel(s,15)>0||pegel(s,16)>0,K=KAN(),hinten=K.some(i=>i>8);
   const wahl=`<div class="stw" role="group" aria-label="Stück wählen">${LISTE.map(x=>`<button type="button" class="btn stck${x===WAHL?'':' ghost'}" data-x="stk" data-v="${x.id}" aria-pressed="${x===WAHL}">${esc(x.kurz||x.t)}</button>`).join('')}</div>`;
   const kopf=`<h3>🎻 Hörbeispiel: ${esc(WAHL.t)}</h3>${wahl}<p><b>${esc(WAHL.k)}</b> (${esc(WAHL.j)}). ${esc(WAHL.info)}</p>`;
-  if(A&&A.laedt)return`<div class="erkcard orchp" id="orchp">${kopf}<p>⏳ Das Stück wird erzeugt … ${WAHL===ODE?'':Math.round((A.fort||0)*100)+' %'}</p></div>`;
+  if(A&&A.laedt)return`<div class="erkcard orchp" id="orchp">${kopf}<p>⏳ ${A.fort?'Das Stück wird zusammengesetzt … '+Math.round(A.fort*100)+' %':'Die Instrumente werden geladen …'}</p></div>`;
   return`<div class="erkcard orchp" id="orchp">${kopf}<p class="kanl">Ausschnitt: ${esc(WAHL.aus)}. Belegt: ${kanText()}${hinten?' – liegt auf der Ebene „Inputs 9–16“.':'.'}</p>
-  <p>Mit Fadern, Pan und Mute mischst du die Stimmen, die Pegel-LEDs zeigen, wer gerade spielt. „Tasten erklären“ ist dafür aus – schalte es oben wieder ein, wenn du etwas nachlesen willst. Der Klang wird hier im Browser erzeugt.</p>
+  <p>Mit Fadern, Pan und Mute mischst du die Stimmen, die Pegel-LEDs zeigen, wer gerade spielt. „Tasten erklären“ ist dafür aus – schalte es oben wieder ein, wenn du etwas nachlesen willst. Die Instrumente sind Aufnahmen echter Einzeltöne (VSCO 2, gemeinfrei), zusammengesetzt nach den Noten.</p>
   <p><b>Einspieler üben:</b> Gleich soll ein Gong vom Laptop (Kanal 15/16, Ebene 9–16) kommen – ohne Musik.</p><ol class="oub"><li>${ok(ueb.mg)} Hörbeispiel mit <b>Mute Group 1</b> stummschalten (rechts unter Main)</li><li>${ok(ueb.gong)} Gong abspielen</li><li>${ok(ueb.zur)} Mute Group 1 wieder lösen – die Musik spielt weiter</li></ol>
   <div class="row"><button type="button" class="btn" data-x="gong">🔔 Gong einspielen</button><button type="button" class="btn ghost" data-x="ostop">⏹ Hörbeispiel aus</button></div>${lap?'':'<p class="note">Laptop-Kanäle 15/16 sind gerade nicht im Saal (Mute, Fader oder Main) – der Gong bleibt stumm.</p>'}${ueb.zur?'<p class="gut"><b>Sauber eingespielt!</b> Genau so bei Veranstaltungen: erst stumm, dann zuspielen, dann zurück.</p>':''}${WAHL.q?`<p class="note quelle">${esc(WAHL.q)}</p>`:''}</div>`}
- return{schalte,aus,gong,panel,roh,waehle,lab,kan:KAN,quelle(g,n){get=g;neu=n},get an(){return ORCH},get A(){return A},get wahl(){return WAHL},liste:LISTE,baue,update,probe}})();window.__ORC=ORC;
+ return{schalte,aus,gong,panel,roh,waehle,lab,kan:KAN,quelle(g,n){get=g;neu=n},get an(){return ORCH},get A(){return A},get wahl(){return WAHL},liste:LISTE,update,probe}})();window.__ORC=ORC;
 
 /* ---------- Footer ---------- */
 const teach=document.getElementById('teach'),dlg=document.getElementById('dlg');teach.checked=P.teacher;
