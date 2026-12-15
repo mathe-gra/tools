@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-15.9
+**Mathe 10 – Zufalls-Simulator: kräftige Farben bei Farbnamen (Wunsch Luca)**
+- Heißen Kugeln oder Glücksrad-Felder wie eine Farbe (rot, blau, grün, gelb, weiß, schwarz, orange, lila/violett, rosa, pink, braun, grau, türkis), erscheinen sie jetzt in dieser Farbe statt in den blassen Tabellenfarben – in der Lostrommel, auf dem Glücksrad, in der Ergebnisreihe und in der Tabelle. Andere Namen (A, B, M, J …) behalten die blassen Farben.
+- Schrift auf dunklen Farben ist weiß, auf hellen dunkel (Kontrast mindestens 4,5 : 1).
+
 ## 2026-12-15.8
 **Mathe 10 – Zufalls-Simulator: Urne als Lostrommel (Wunsch Luca)**
 - Die Urne ist jetzt eine gläserne Lostrommel mit Kurbel, Gestell, Rinne und Ablage (statt des Glasgefäßes). Bei jedem Zug dreht sich die Trommel, die Kugeln wirbeln sichtbar durcheinander und liegen danach neu gemischt; dann öffnet sich die Klappe und eine Kugel rollt über die Rinne in die Ergebnisreihe.
