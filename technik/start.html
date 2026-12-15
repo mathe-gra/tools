@@ -133,7 +133,7 @@ button.kab.los span{border:2px dashed #ff4fa3;color:#ff8ac4;padding:6px 6px;line
 .dmxstat{margin:10px 0 0;font-weight:600;padding:8px 10px;border-radius:9px;background:var(--case)}.dmxstat.warn{border-left:4px solid #e8a33d}.dmxstat.ok{border-left:4px solid var(--ok)}
 
 </style><script src="morphdom.min.js"></script><script src="dom.js"></script>
-<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Willkommen im Technik-Team"><meta property="og:description" content="Neu im Technik-Team? In wenigen Minuten: wer wir sind, Orte, das Pult, Ablauf, Regeln und dein Lernweg"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-15.3">
+<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Willkommen im Technik-Team"><meta property="og:description" content="Neu im Technik-Team? In wenigen Minuten: wer wir sind, Orte, das Pult, Ablauf, Regeln und dein Lernweg"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-15.5">
 </head>
 <body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
 <nav class="appnav" aria-label="Bereiche"><a href="index.html" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb">Trainer</a><a href="m32.html" class="ueb">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a><a href="anfrage.html" class="lkr">Anfragen</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
@@ -148,7 +148,7 @@ button.kab.los span{border:2px dashed #ff4fa3;color:#ff8ac4;padding:6px 6px;line
 <footer>Technik-Team Kurt-Huber-Gymnasium · Stand 15.12.2026 · <a href="../datenschutz.html">Datenschutz</a> · <a href="../lizenz.html">Lizenz</a></footer>
 </div></main>
 <script src="element.js"></script>
-<script src="klang.js"></script>
+<script src="klang.js"></script><script src="klassik.js"></script>
 <script>
 (function(){
 const K=[
@@ -305,22 +305,9 @@ function PULT(){
  function auInit(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
   try{const C=window.AudioContext||window.webkitAudioContext,c=new C(),sr=c.sampleRate;
    /* „Eine kleine Nachtmusik“, 1. Satz, Takt 1–18 (Hauptthema bis zum Schluss in G-Dur, danach beginnt die Schleife wieder vorn).
-      Melodie notengetreu (gemeinfreie Vorlage), Takt 1–4 wie bei Mozart alle Streicher im Unisono über vier Oktaven,
-      ab Takt 5 Begleitung in Achteln (Violine 2, Bratsche) und Bass in Vierteln (Cello, Kontrabass). Klang aus klang.js. */
-   const K=window.KLANG,SR=24000,Q=.44,TK=18,len=TK*4*Q,b=c.createBuffer(1,Math.round(SR*len),SR),d=b.getChannelData(0),hz=m=>440*Math.pow(2,(m-69)/12);
-   const M='0:67:1 1.5:62:0.25 2:67:1 3.5:62:0.25 4:67:0.25 4.5:62:0.25 5:67:0.25 5.5:71:0.25 6:74:1 8:72:1 9.5:69:0.25 10:72:1 11.5:69:0.25 12:72:0.25 12.5:69:0.25 13:66:0.25 13.5:69:0.25 14:62:1 16:67:0.25 17:67:1.5 18.5:71:0.5 19:69:0.5 19.5:67:0.25 20:69:0.125 20.125:67:0.125 20.25:69:0.125 20.375:67:0.125 20.5:66:0.5 21:66:1.5 22.5:69:0.5 23:72:0.5 23.5:66:0.25 24:69:0.5 24.5:67:0.5 25:67:1.5 26.5:71:0.5 27:69:0.5 27.5:67:0.25 28:69:0.125 28.125:67:0.125 28.25:69:0.125 28.375:67:0.125 28.5:66:0.5 29:66:1.5 30.5:69:0.5 31:72:0.5 31.5:66:0.25 32:67:0.25 32.5:67:0.25 33:67:0.25 33.25:66:0.25 33.5:64:0.25 33.75:66:0.25 34:67:0.25 34.5:67:0.25 35:71:0.25 35.25:69:0.25 35.5:67:0.25 35.75:69:0.25 36:71:0.25 36.5:71:0.25 37:74:0.25 37.25:72:0.25 37.5:71:0.25 37.75:72:0.25 38:74:1 40:62:2 42:64:2 44:62:0.5 44.5:60:0.5 45:60:1 46:60:0.5 46.5:59:0.5 47:59:1 48:59:0.5 48.5:57:0.5 49:57:1 50:55:0.5 50.5:54:0.5 51:52:0.25 51.5:54:0.25 52:55:0.5 53:57:0.5 54:59:0.5 56:62:2 58:64:2 60:62:0.5 60.5:60:0.5 61:60:0.25 61.5:60:0.25 62:60:0.5 62.5:59:0.5 63:59:0.25 63.5:59:0.25 64:59:0.5 64.5:57:0.5 65:57:0.25 65.5:57:0.25 66:55:0.5 66.5:54:0.5 67:52:0.5 67.5:54:0.5 68:55:2.5'.split(' ').map(x=>x.split(':').map(Number)).map(([t,n,du])=>[t,t<40?n:n+12,du]);
-   const DYN=t=>t<16?1:t<40?.8:t<68?.55:.9;
-   const HB={4:'GG',5:'77',6:'GG',7:'77',8:'GG',9:'GD',10:'GC',11:'7G',12:'A7',13:'GG',14:'GC',15:'7G',16:'A7'};
-   const AK={G:[[59,62],55,43],7:[[57,60],54,38],D:[[57,62],54,38],C:[[60,64],55,36],A:[[60,64],57,45]};
-   const kurz={...K.KL[1],a:.025,r:.08,v:K.KL[1].v*.5},GR=[[kurz,0,1],[{...K.KL[2],a:.025,r:.08},0,.8],[{...K.KL.va,a:.03,r:.08},-12,.75],[{...K.KL[3],a:.03,r:.1},-24,.9],[{...K.KL.kb,a:.04,r:.12},-36,.7]];
-   M.forEach(([t,n,du],i)=>{const nx=i+1<M.length?M[i+1][0]:t+2,sp=(t<16?.85:.92)*Math.min(nx-t,Math.max(du,.45));
-    if(t<16)GR.forEach(([KK,o,lv])=>K.stimme(d,KK,hz(n+o),t*Q,sp*Q,lv*DYN(t),SR));   /* Takt 1–4: alle im Unisono */
-    else K.stimme(d,{...K.KL[1],a:.04,r:.12},hz(n),t*Q,sp*Q,1.05*DYN(t),SR)});        /* ab Takt 5: Violine 1 mit der Melodie */
-   for(let tk=4;tk<17;tk++)for(let h=0;h<2;h++){const A=AK[HB[tk][h]],t0=tk*4+h*2,v=DYN(t0);
-    for(let e=0;e<4;e++){const t=t0+e*.5;A[0].forEach(m=>K.stimme(d,GR[1][0],hz(m),t*Q,.36*Q,.42*v,SR));K.stimme(d,GR[2][0],hz(A[1]),t*Q,.36*Q,.5*v,SR)}
-    for(let e=0;e<2;e++){const t=t0+e;K.stimme(d,GR[3][0],hz(A[2]),t*Q,.7*Q,.85*v,SR);K.stimme(d,GR[4][0],hz(A[2]-12),t*Q,.7*Q,.6*v,SR)}}
-   /* Schlussakkord G-Dur (Takt 18), danach kurze Pause bis zum Neubeginn */
-   [[GR[1][0],[59,62],.6],[GR[2][0],[55],.6],[GR[3][0],[43],.8],[GR[4][0],[31],.6]].forEach(([KK,ms,lv])=>ms.forEach(m=>K.stimme(d,KK,hz(m),68*Q,2*Q,lv,SR)));
+      Alle vier Stimmen notengetreu aus der gemeinfreien Vorlage des Mutopia Project (klassik.js), Klang aus klang.js; hier zu einer Spur gemischt. */
+   const K=window.KLANG,SR=24000,NM=window.KLASSIK.find(x=>x.id==='nachtmusik'),r=K.stueck(NM,SR);r.schritte.forEach(f=>f());
+   const b=c.createBuffer(1,r.N,SR),d=b.getChannelData(0);for(const k in r.B){const q=r.B[k];for(let i=0;i<r.N;i++)d[i]+=q[i]}
    let pk=0;for(let i=0;i<d.length;i++)pk=Math.max(pk,Math.abs(d[i]));for(let i=0;i<d.length;i++)d[i]*=.8/(pk||1);
    const src=c.createBufferSource();src.buffer=b;src.loop=true;
    const nb=c.createBuffer(1,sr,sr),nd=nb.getChannelData(0);for(let i=0;i<sr;i++)nd[i]=Math.random()<.02?(Math.random()<.5?-1:1)*.7:0;const crk=c.createBufferSource();crk.buffer=nb;crk.loop=true;

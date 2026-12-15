@@ -2,6 +2,26 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-15.5
+**Technik-Team: Klassiker-Hörbeispiele am Tonpult (Wunsch Luca, Paket 1)**
+- Tonpult erkunden: „🎻 Hörbeispiele“ mit Stückauswahl – Ode an die Freude, Für Elise, Rondo alla turca, In der Halle des Bergkönigs, Donauwalzer, Toccata d-Moll, Air, Der Frühling, Eine kleine Nachtmusik, Halleluja, Largo aus „Aus der Neuen Welt“. Zu jedem Stück ein Satz zur Einordnung (Komponist, Jahr, warum bekannt).
+- Jedes Stück liegt auf den Kanälen, auf denen man es echt abnehmen würde: Klavier und Orgel als Stereopaar auf Keys L/R (10/11, Ebene 9–16), Streicher und Bläser auf 1–8, beim Halleluja der Chor auf Chor L/R (7/8). Mute Group 1 und DCA 1 fassen genau diese Kanäle zusammen; die Pegel-LEDs zeigen, wer gerade spielt.
+- Jeder Ausschnitt endet an einem musikalischen Schluss (Kadenz), dann beginnt die Schleife von vorn (z. B. Für Elise: A-Teil, Mittelteil, zurück bis a-Moll; Rondo mit Wiederholung).
+- Noten notengetreu aus den Vorlagen des Mutopia Project (gemeinfrei bzw. CC BY/BY-SA, Quellenangabe im Hörbeispiel und in THIRD_PARTY.md); neues Werkzeug `werkzeuge/klassik_bauen.py` übernimmt die Ausschnitte.
+- Neue Klangfarben in `klang.js`: Klavier (Teiltöne mit Ausklingen, Pedal), Orgel-Plenum, Chor (Vokal „a“), Solovioline, Oboe/Englischhorn, Fagott, Horn, Posaune; Pauke jetzt gemeinsam genutzt. Längere Stücke werden in Häppchen erzeugt, das Pult bleibt bedienbar (mit Fortschrittsanzeige).
+- Startseite „Das Tonpult kurz erklärt“: Eine kleine Nachtmusik jetzt mit allen vier Originalstimmen aus der gemeinfreien Vorlage (statt Melodie plus selbst gesetzter Begleitung).
+- Neuer Test `tests/klassiker.py`: jedes Stück wählen, Kanäle, Mute Group, Pegel nur auf belegten Kanälen, Quellenangabe, Hörprobe ohne Übersteuern.
+
+## 2026-12-15.4
+**Technik-Team: Ganzes Pult komplett bedienbar, Pegel nur wo Klang ist (Wünsche Luca)**
+- Ganzes Pult: Alle Drehregler und Tasten lassen sich bedienen, auch Gate, Dynamics-Threshold, EQ-Frequenz und -Breite, Lo Mid, Bus Sends mit Bänken, Main Bus, Monitor, Talkback, Encoder, Assign, Mute Groups 2–6. Die Ebenen Inputs 17–32, Aux In/USB und Bus Master sowie Bus 9–16 und Matrix sind umschaltbar und zeigen dort unbelegte Kanäle (Fader, Solo und Mute gehen, keine Pegel).
+- Wirkt auch im Klang: Main-Mute, DCA-Mute, „Main Stereo“ je Kanal; Pan/Bal verschiebt das Instrument im Stereobild.
+- Tonpult erkunden: Die Pegel-LEDs kommen jetzt aus dem Klang selbst. Sie bewegen sich nur auf Kanälen, auf denen gerade etwas spielt (Hörbeispiel Orchester auf 1–8, Gong auf 15/16), ohne Hörbeispiel bleiben sie dunkel. Hinweis dazu in der Anleitung.
+- SEL: Ein zweiter Druck auf den gewählten Kanal erklärt, dass am M32 immer genau ein Kanal gewählt ist.
+- Recorder: Ein gesteckter USB-Stick ist deutlich zu sehen (Stick im Port und Schrift „Stick“).
+- Bildschirm: Routing, Setup, Library und Effects öffnen eine kurze Erklärseite.
+- Test `tests/ganzes_pult.py` erweitert: jeder Regler und jede Taste, Ebenen, Main-Mute, USB-Stick.
+
 ## 2026-12-15.3
 **Grundwissen-Trainer: Themen-Ausbau 6 – Lineare Gleichungssysteme (Jgst. 8)**
 - Jgst. 8 LB 6 „Lineare Gleichungssysteme“ (bisher grau) mit acht neuen Aufgabentypen (nr 71–78):
