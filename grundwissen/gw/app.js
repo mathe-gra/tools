@@ -575,6 +575,8 @@
     var seed = GW.zufallsStart(15), nrs = ids.map(function (t) { return TYP[t].nr; }), code = GW.code.enc({ n: A.n, st: A.st, seed: seed, nrs: nrs });
     B = { auf: GW.runde(ids, A.n, seed, A.st), i: -1, code: code, offen: false };
     zeige('sBeamer'); $('bCode').textContent = code; $('bCodeKlein').textContent = 'Code ' + code;
+    // Code-Schrift nach Länge: bis 22 Zeichen (mit Bindestrichen) 5,2vw, längere Codes kleiner – bleibt einzeilig (Paket 5)
+    $('bCode').style.fontSize = code.length > 22 ? 'max(' + (5.2 * 22 / code.length).toFixed(2) + 'vw, 22px)' : '';
     beamerZeig();
     try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (w) { wake = w; }, function () {}); } catch (e) {}
   });

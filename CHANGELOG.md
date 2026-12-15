@@ -2,6 +2,25 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-15.1
+**Grundwissen-Trainer: Themen-Ausbau 5 – Daten (Jgst. 7) und Laplace-Experimente (Jgst. 8)**
+- Jgst. 7 LB 4 „Kenngrößen von Daten“ und Jgst. 8 LB 5 „Laplace-Experimente“ (bisher grau) mit je sechs neuen Aufgabentypen (nr 59–70):
+  - **Mittelwert, Median und Spannweite** (7 LB 4, AFB I): ungeordnete Datenliste mit Sachbezug (Tore, Schulweg, Temperatur …). Tipps bei Median aus der ungeordneten Liste, nur einem der beiden mittleren Werte, Summe statt Mittelwert, falscher Anzahl, Spannweite = größter Wert oder letzter − erster Wert.
+  - **Quartile und Boxplot** (7 LB 4, AFB I): q₁, Median, q₃ aus einer Liste bestimmen oder Median, Quartil und Spannweite an einem Boxplot ablesen. Es kommen nur Listen vor, bei denen alle in Schulbüchern üblichen Quartil-Festlegungen dasselbe ergeben. Tipps bei vertauschten Quartilen, Median als Kastenmitte, Kastenbreite statt Spannweite.
+  - **Fehler finden: Median und Mittelwert** (7 LB 4, AFB II): Lösung mit genau einem Fehler – falsch geordnet, falscher mittlerer Wert, Rechenfehler oder durch die falsche Anzahl geteilt.
+  - **Entscheiden und begründen: Kenngrößen und Boxplot** (7 LB 4, AFB II): Ausreißer und Median/Mittelwert, „Median = Mittelwert?“, Aussagen über Anteile am Boxplot (Hälfte zwischen q₁ und q₃, längerer Kastenteil = mehr Werte?).
+  - **Zuordnen: Datenliste und Boxplot** (7 LB 4, AFB II): drei Listen, vier Boxplots auf gleicher Achse; der übrige hat dieselben Enden wie eine Liste, aber einen anderen Kasten.
+  - **Umkehraufgabe: Datenliste zu Median und Mittelwert** (7 LB 4, AFB III): fünf ganze Zahlen mit vorgegebenem Median und Mittelwert (teils auch Spannweite) – jede passende Liste zählt.
+  - **Laplace-Wahrscheinlichkeit berechnen** (8 LB 5, AFB I): Würfel, Glücksrad, Urne, Skatblatt. Eingabe als Bruch, Dezimalzahl oder in %. Tipps bei günstig : ungünstig, Kehrwert, Gegenereignis, „durch Anzahl der Farben“.
+  - **Zählprinzip und zweistufige Zufallsexperimente** (8 LB 5, AFB I): Kombinationen (Kleidung, Menü), Zahlenschloss, Münzfolgen, Pasch, Augensumme, „genau einmal Kopf“. Tipps bei Addieren statt Multiplizieren, Augensummen als gleich wahrscheinlich, vergessener Reihenfolge.
+  - **Fehler finden: Laplace-Wahrscheinlichkeit** (8 LB 5, AFB II): 11 Augensummen als Ergebnismenge, vergessenes Paar, günstig : ungünstig, falsch gekürzt.
+  - **Entscheiden und begründen: Laplace-Experiment?** (8 LB 5, AFB II): Reißnagel, Kronkorken, Legostein vs. Glücksrad mit gleich großen Feldern, Augensummen vergleichen, „die Sechs muss aufholen“, Urnen mit mehr roten Kugeln.
+  - **Zuordnen: Ereignis und Wahrscheinlichkeit** (8 LB 5, AFB II): drei Ereignisse beim Würfel oder Glücksrad, vier gekürzte Wahrscheinlichkeiten.
+  - **Umkehraufgabe: Urne zu einer Wahrscheinlichkeit** (8 LB 5, AFB III): Urne mit P(rot) = a/b und mehr als n Kugeln bzw. dreifarbig mit P(rot) und P(blau).
+- Boxplots als eigene, maßstäbliche Zeichnung (keine fremden Bilder); der Prüfer liest alle Werte aus der Zeichnung zurück.
+- Lehrkraft-Ansicht: Lehrplanbezug 7 LB 4 und 8 LB 5 mit Link und Kompetenzerwartung (sinngemäß), Grundwissen-Heft 7/8 Kap. VI Kenngrößen von Daten (S. 14) bzw. Kap. V Laplace-Experimente (S. 54), zehn neue serlo-Links (geprüft).
+- Beamer: Der Klassen-Code wird mit 70 Typen bis zu 20 Zeichen lang; die Schrift passt sich jetzt der Länge an und bleibt in einer Zeile. Bisherige Codes bleiben gültig.
+
 ## 2026-12-14.6
 **Ganze Seite: Neuladen ohne Springen; Technik-Team: Regler und „Fehler finden“/„Sicherheit“ ruhig (Rückmeldungen Luca)**
 - Neuladen: Safari zeigte jede Seite kurz von oben (mit Überschrift) und sprang dann an die alte Stelle. Jetzt merkt sich die Seite die Stelle selbst und setzt sie, bevor sie sichtbar wird (wie „ScrollRestoration“ in gängigen Frameworks). Gilt für alle Seiten, wird beim Bauen eingefügt. Im Video mit Safari-Kern geprüft: kein Bild von oben mehr.

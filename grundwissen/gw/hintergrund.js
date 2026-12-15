@@ -36,13 +36,13 @@
       '1.2': { a: '214349', ke: 'Terme vereinfachen und Äquivalenz begründen; Produkte von Potenzen (gleiche Basis oder gleicher Exponent) und Potenzen von Potenzen mit natürlichen Exponenten zu einer Potenz zusammenfassen; ausmultiplizieren, ausklammern; binomische Formeln begründen und anwenden.' },
       '2': { a: '214351' },
       '3': { a: '214348', ke: 'Lineare Gleichungen aufstellen und mit Äquivalenzumformungen lösen, Lösungsmenge angeben, Probe; auch komplexere Prozentaufgaben.' },
-      '4': { a: '214355' }, '5': { a: '214346' }
+      '4': { a: '214355', ke: 'Neben dem arithmetischen Mittel den Median als weiteren Mittelwert verwenden und die Aussagekraft beider im Sachzusammenhang kritisch vergleichen; Spannweite und Quartile bestimmen, Boxplots erstellen und aus Kenngrößen und Boxplots Informationen über Datensätze gewinnen, auch vergleichend.' }, '5': { a: '214346' }
     },
     8: {
       '1': { a: '215560' },
       '2': { a: '215539', ke: 'Lineare Funktionen y = mx + t deuten (Steigung, y-Achsenabschnitt), Geradengleichungen aufstellen, Nullstellen und Schnittpunkte bestimmen, Sachzusammenhänge beschreiben; direkte Proportionalität als Spezialfall y = k · x erkennen (Graph: Ursprungsgerade), auch in Sachzusammenhängen.' },
       '3': { a: '215563', ke: 'Einfache gebrochen-rationale Funktionen untersuchen; indirekte Proportionalität als Spezialfall y = a/x verstehen (Produkt x · y konstant), am Graphen erläutern und in Sachzusammenhängen erkennen.' },
-      '4': { a: '215546', ke: 'Bruchterme erweitern, kürzen und mit ihnen rechnen, Bruchgleichungen lösen, Formeln umstellen; Rechengesetze für Potenzen mit ganzzahligen Exponenten plausibel machen und in einfachen Fällen anwenden.' }, '5': { a: '215555' }, '6': { a: '215550' }, '7': { a: '215551' }
+      '4': { a: '215546', ke: 'Bruchterme erweitern, kürzen und mit ihnen rechnen, Bruchgleichungen lösen, Formeln umstellen; Rechengesetze für Potenzen mit ganzzahligen Exponenten plausibel machen und in einfachen Fällen anwenden.' }, '5': { a: '215555', ke: 'Zufallsexperimente mit Fachbegriffen (Ergebnis, Ergebnismenge, Ereignis, Gegenereignis) beschreiben; relative Häufigkeiten als Schätzwerte für Wahrscheinlichkeiten nutzen (Gesetz der großen Zahlen); Laplace-Experimente von Experimenten ohne gleich wahrscheinliche Ergebnisse abgrenzen; Laplace-Wahrscheinlichkeiten berechnen, auch mit Zählprinzip und Baumdiagramm.' }, '6': { a: '215550' }, '7': { a: '215551' }
     }
   };
   var S = 'https://de.serlo.org/mathe/';
@@ -76,6 +76,11 @@
     trapA: ['Aufgaben zum Trapez', S + '24394/aufgaben-zum-trapez'], oberA: ['Aufgaben zu Oberfläche und Volumen von Würfel und Quader', S + '50462/aufgaben-zu-oberflaeche-und-volumen-von-wuerfel-und-quader'],
     volE: ['Einführung in die Raummessung (Volumeneinheiten)', S + '19212/umwandeln-von-volumeneinheiten'], volEA: ['Aufgaben zum Umrechnen von Volumeneinheiten', S + '24386/aufgaben-zum-umrechnen-von-volumeneinheiten'],
     quaV: ['Rauminhalt von Würfel und Quader (Kurs)', S + '131901/rauminhalt-von-wuerfel-und-quader'], quaA: ['Aufgaben zum Quader', S + '24430/aufgaben-zum-quader'],
+    med: ['Median', S + '2105/median'], medA: ['Aufgaben zum Median', S + '55372/aufgaben-zum-median'], mitA: ['Aufgaben zum arithmetischen Mittel', S + '55373/aufgaben-zum-arithmetischen-mittel'],
+    kenn: ['Daten und Kenngrößen (Themenbereich)', S + '22834/daten-und-kenngroessen'],
+    lap: ['Laplace-Experimente', S + '16098/laplace-experimente'], lapA: ['Aufgaben zu Laplace-Wahrscheinlichkeiten', S + '63369/aufgaben-zum-thema-laplace-wahrscheinlichkeiten'],
+    lapB: ['Aufgaben zur Berechnung von Laplace-Wahrscheinlichkeiten', S + '78913/aufgaben-zur-berechnung-von-laplace-wahrscheinlichkeiten'], zaehl: ['Zählprinzip', S + '29910/zaehlprinzip'],
+    relH: ['Relative Häufigkeit und Wahrscheinlichkeit', S + '22779/relative-haeufigkeit-und-wahrscheinlichkeit'], lapE: ['Aufgaben zum Thema Laplace-Experiment', S + '25627/aufgaben-zum-thema-laplace-experiment'],
     null: ['Nullstellen berechnen', S + '1531/nullstellen-berechnen'], nullA: ['Aufgaben zu Nullstellen und Achsenschnittpunkten', S + '26396/aufgaben-zu-linearen-funktionen-nullstellen-achsenschnittpunkten-ua']
   };
   GW.serloAlle = K;
@@ -94,6 +99,8 @@
     q1: [K.pot, K.negE, K.negEA], qu: [K.negE, K.negEA], q2: [K.potG, K.potGA], qf: [K.potG, K.potGA], qe: [K.potG, K.pot], q3: [K.negE, K.negEA, K.potGA],
     r1: [K.dirP, K.rechP, K.dirPA], re: [K.dirP, K.dirPG], r2: [K.indP, K.indD, K.indPA], rz: [K.vglP, K.rechP, K.gemP], ru: [K.indP, K.rechP],
     a1: [K.flF, K.flA], a2: [K.oberA, K.quaA], af: [K.flF, K.flA], ae: [K.flF, K.trapA], au: [K.flF, K.trapA],
-    v1: [K.volE, K.volEA], v2: [K.quaV, K.quaA], ve: [K.volE, K.quaV], vz: [K.volE, K.quaV]
+    v1: [K.volE, K.volEA], v2: [K.quaV, K.quaA], ve: [K.volE, K.quaV], vz: [K.volE, K.quaV],
+    d1: [K.med, K.mitA, K.medA], d2: [K.med, K.kenn], df: [K.med, K.medA, K.mitA], de: [K.med, K.kenn], dz: [K.med, K.kenn], du: [K.med, K.mitA],
+    w1: [K.lap, K.lapA, K.lapB], w2: [K.zaehl, K.lapB], wf: [K.lap, K.lapB], we: [K.lap, K.relH, K.lapE], wz: [K.lap, K.lapA], wu: [K.lap, K.lapA]
   };
 })(typeof window !== 'undefined' ? window : globalThis);
