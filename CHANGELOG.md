@@ -2,6 +2,15 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-15.6
+**Technik-Team: Hörbeispiele mit echten Instrumententönen (Wunsch Luca)**
+- Alle Hörbeispiele im Tonpult und die Kleine Nachtmusik auf der Startseite klingen jetzt nach echten Instrumenten: Die Noten werden mit Aufnahmen einzelner Töne gespielt (Streichergruppen, Solovioline, Flöte, Oboe, Klarinette, Fagott, Horn, Trompete, Posaune, Pauke, Klavier, Orgel). Quelle: VSCO 2 Community Edition, CC0 (gemeinfrei). Schnelle Noten nutzen kurz gespielte Töne (Spiccato/Staccato), lange Töne laufen nahtlos weiter.
+- Gong vom Laptop (Einspieler-Übung) ist jetzt ein echter Gong.
+- Ode an die Freude: statt eines selbst gesetzten Satzes jetzt der vierstimmige Satz aus der gemeinfreien Mutopia-Vorlage, verteilt auf Streicher, Kontrabass, Flöte, Klarinette und Horn (Kanäle 1–8).
+- Chor (Halleluja) noch selbst erzeugt, da es keine gemeinfreien Chor-Aufnahmen in der Sammlung gibt.
+- Töne werden erst geladen, wenn man ein Stück startet (je Stück etwa 0,5–2 MB); neues Werkzeug `werkzeuge/samples_bauen.py`.
+- Tests laufen jetzt über einen kleinen Webserver (`tests/_server.py`), da Töne unter file:// nicht geladen werden können.
+
 ## 2026-12-15.5
 **Technik-Team: Klassiker-Hörbeispiele am Tonpult (Wunsch Luca, Paket 1)**
 - Tonpult erkunden: „🎻 Hörbeispiele“ mit Stückauswahl – Ode an die Freude, Für Elise, Rondo alla turca, In der Halle des Bergkönigs, Donauwalzer, Toccata d-Moll, Air, Der Frühling, Eine kleine Nachtmusik, Halleluja, Largo aus „Aus der Neuen Welt“. Zu jedem Stück ein Satz zur Einordnung (Komponist, Jahr, warum bekannt).
