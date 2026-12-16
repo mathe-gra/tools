@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-16.15
+**Technik-Team – Anleitung auch beim Tasten-Erklären, Stufen einheitlich (Wunsch Luca)**
+- „Tonpult erkunden“: Unter jeder Tasten-Erklärung steht die passende Seite der offiziellen M32-Anleitung (englisch) mit Link, z. B. ROUTING → S. 25.
+- Willkommen, Karte „Das Tonpult kurz erklärt“: Link zur Anleitung.
+- „Bronze-/Silber-Niveau“ (war nirgends erklärt) durch die Abzeichen ersetzt: Trainer 1–4 = Stagehand, Trainer komplett = Operator, mit M32-Kurs = FOH.
+
 ## 2026-12-16.14
 **Abitur-Katalog – Paket 1: Fehler und Aufräumen (Auswahl Luca aus der Schwächen-Prüfung)**
 - „Alle Einschätzungen löschen“ löscht jetzt auch die Einschätzungen einzelner Teilaufgaben; neu unter „Mein Fortschritt“: Kasten „Was speichert diese Seite?“ mit Übersicht und Knopf „Alle gespeicherten Daten löschen“.
