@@ -2,6 +2,39 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-16.14
+**Abitur-Katalog – Paket 1: Fehler und Aufräumen (Auswahl Luca aus der Schwächen-Prüfung)**
+- „Alle Einschätzungen löschen“ löscht jetzt auch die Einschätzungen einzelner Teilaufgaben; neu unter „Mein Fortschritt“: Kasten „Was speichert diese Seite?“ mit Übersicht und Knopf „Alle gespeicherten Daten löschen“.
+- Hinweis beim Verlassen nur noch für abiturloesung.de und serlo.org (ISB-PDF öffnet direkt); „Öffnen“ geht sofort, „nicht mehr fragen“ ist freiwillig; Dialog auch im Dunkelmodus dunkel.
+- Handy: Unterzeile und Quer-Tipp weg, Schnellstart als Wischleiste, Sachgebiet hinter einem Knopf, Kursstand bleibt sichtbar (iPad/Laptop wie bisher).
+- Neue Auswahl „Art der Aufgabe“ passend zum Sachgebiet (Analysis: Funktionstyp, Stochastik: Werkzeug, Geometrie: Objekt); Schlagwort „Sachkontext Geometrie“.
+- Weitere Filter aufgeräumt: Jahrgänge als Knöpfe (ab 2026 / ab 2020 / alle), Filter Aufgabengruppe, Kategorie und Funktionstyp entfernt (Gruppe bleibt als Info an der Aufgabe), Operatoren ohne K-Kürzel.
+- Aufklappbare Legende „So lesen Sie die Liste“ über der Liste; Lösungslinks optisch leiser; Schnellknopf „kurz (bis 3 BE)“.
+- Zahlen korrigiert: 917 verschiedene Teilaufgaben (gleiche Teil-A-Aufgaben beider Gruppen nur einmal, auch in der Themenmatrix), „über 300“ Teil-A-Aufgaben, Legende der Corona-Jahre, Newton-Verfahren nicht mehr als Corona-Thema markiert, zwei Kurzbeschreibungen/LS-Zuordnungen berichtigt.
+- Für Lehrkräfte: Kästen „Offizielle Musterprüfung G9“ (Links zum ISB) und „Mündliche Prüfung (Kolloquium)“ mit Zusatzprüfung, je mit „Angaben ohne Gewähr · Quelle · Stand“; Abschnitt Abitur 2027/2028 vorsichtiger formuliert („mögliche Lücke“) mit Verweis auf den Grundwissen-Trainer.
+
+## 2026-12-16.13
+**M32-Grundkurs – Link zur offiziellen Bedienungsanleitung mit Seitenangaben (Wunsch Luca)**
+- Jede der 12 Lektionen nennt die passende Seite der offiziellen M32-Anleitung von Midas (PDF, englisch) und springt per Link dorthin, z. B. Einpegeln → S. 8, Monitormix → S. 10, Szenen → S. 16.
+- „Tonpult erkunden“: Knopf „📖 Anleitung“; Überblick: Abschnitt „Zum Nachlesen“.
+- Modell geprüft: Die Anleitung „M32 Digital Console User Manual“ gilt für das normale M32 (bei uns), sie liegt auch auf der Produktseite des M32 LIVE (0603-AEO). Seitenzahl im PDF = gedruckte Seitenzahl.
+
+## 2026-12-16.12
+**Technik-Team – Abzeichen, Beamer-Ansicht, Fehler melden (Ideen aus der Schwächen-Prüfung, Auswahl Luca)**
+- Startseite: Box „Deine Abzeichen“ mit Crew-Stufen Roadie (Willkommen), Stagehand (Trainer 1–4), Operator (Trainer komplett), FOH (Trainer und M32-Kurs). Nur aus dem gespeicherten Fortschritt auf dem Gerät, erscheint erst nach dem Anfangen.
+- Trainer und M32-Kurs: Schalter „🔍 Groß“ für Beamer und Einweisungen (alles ca. 35 % größer, Wahl bleibt gespeichert, am Handy ausgeblendet).
+- Fußzeilen der Technik-Seiten: „Fehler gefunden? Bitte bei GRA oder der Team-Leitung melden.“
+
+## 2026-12-16.11
+**Technik-Team – Verbesserungen aus der Schwächen-Prüfung (Auswahl Luca je Punkt)**
+- Sicherheitsregeln: Gehörschutz-Regel ehrlich gefasst (Pausen, Abstand zu den Boxen, eigene Ohrstöpsel) und Kopfhörer-Hinweis fürs Vorhören; Fluchtwege nach BayVStättV § 7 Abs. 4 genauer (1,20 m je 200 Personen).
+- Stecker: DMX-Kabel 3- und 5-polig richtig erklärt (bei uns mobil 3-polig, fest 5-polig).
+- Startseite: „weiter bei Karte … von 10“ statt „von 9“ (zählt jetzt mit), Dauer des Einstiegs überall „etwa 8 Minuten“.
+- Menü oben: am Handy zeigt ein Pfeil rechts, dass weitere Punkte (Sicherheit, Anfragen) folgen.
+- Spickzettel am Bildschirm dunkel, wenn das Gerät dunkel eingestellt ist (Druck bleibt hell).
+- Größere Tippflächen bei gleicher Optik: Pfeile und ✕ im Planer (✕ mit Abstand), i-Knöpfe auf „Anfragen“, „‹ Zum Trainer“.
+- Lizenz-Seite: Absatz zum Technik-Team (Klänge CC0, Notenvorlagen, Sprecher, Markenhinweis) mit Link zur vollständigen Liste; Datenschutz nennt den gespeicherten Stand von „Willkommen im Team“.
+
 ## 2026-12-16.10
 **Alle Seiten + Grundwissen-Trainer – QR-Codes mit schmalerem Rand (Rückmeldung Luca)**
 - Die QR-Codes als PNG (Teilen-Fenster, „QR als PNG“ auf der Seite „Links & QR-Codes“) hatten 4 Module weißen Rand – in GoodNotes/Arbeitsblättern viel zu viel Platz. Jetzt 2 Module wie bei den SVG-Dateien. Geprüft: Codes werden auf hellem und dunklem Hintergrund weiter sicher erkannt. Die Inhalte der Codes bleiben gleich (gedruckte Codes bleiben gültig).
