@@ -11,7 +11,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="KHG Technik">
 <link rel="stylesheet" href="../fonts/fonts.css">
-<style>.appnav{position:sticky;top:0;z-index:30;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px max(4vw,10px);background:#17161b;font:600 15px Barlow,system-ui,sans-serif}.appnav::-webkit-scrollbar{display:none}.appnav a{flex:none;color:#f1eff4;text-decoration:none;padding:8px 12px;border-radius:9px;min-height:28px;display:flex;align-items:center}.appnav a[aria-current=page]{background:#c4006a;color:#fff}.appnav a:focus-visible{outline:3px solid #ff4fa3;outline-offset:1px}@media(max-width:430px){.appnav{gap:0;padding:5px 6px;font-size:14.5px}.appnav a{padding:8px 9px}}.refnav{top:46px!important}.simL,.lgrid.has .lL{top:56px!important}@media print{.appnav{display:none}}.appnav a.navlogo{padding:3px 8px 3px 2px!important}.appnav a.navlogo img{display:block;width:36px;height:36px;border-radius:8px}.appnav a.navlogo[aria-current]{background:none!important}
+<style>.appnav{position:sticky;top:0;z-index:30;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px max(4vw,10px);background:#17161b;font:600 15px Barlow,system-ui,sans-serif}.appnav::-webkit-scrollbar{display:none}
+.appnav.mehr::after{content:'›';position:sticky;right:-6px;margin-left:auto;flex:none;display:flex;align-items:center;padding:0 8px 0 22px;margin-right:-6px;background:linear-gradient(to right,rgba(23,22,27,0),#17161b 55%);color:#ff4fa3;font-size:22px;font-weight:700;pointer-events:none}.appnav a{flex:none;color:#f1eff4;text-decoration:none;padding:8px 12px;border-radius:9px;min-height:28px;display:flex;align-items:center}.appnav a[aria-current=page]{background:#c4006a;color:#fff}.appnav a:focus-visible{outline:3px solid #ff4fa3;outline-offset:1px}@media(max-width:430px){.appnav{gap:0;padding:5px 6px;font-size:14.5px}.appnav a{padding:8px 9px}}.refnav{top:46px!important}.simL,.lgrid.has .lL{top:56px!important}@media print{.appnav{display:none}}.appnav a.navlogo{padding:3px 8px 3px 2px!important}.appnav a.navlogo img{display:block;width:36px;height:36px;border-radius:8px}.appnav a.navlogo[aria-current]{background:none!important}
 h1 span{white-space:nowrap;display:inline-block}
 .appnav a.ueb{color:#46d3e3}.appnav a.lkr{color:#e8a33d}.appnav a.lkr[aria-current]{background:#a35f00;color:#fff}.appnav a.ueb[aria-current]{background:#0e8a9a;color:#fff}.kicker{display:inline-block;font:700 13px/1 Barlow,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:#0e8a9a;padding:5px 9px;border-radius:6px;margin:0 0 8px}
 .tile .ub{display:inline-block;margin:6px 0 0;font:700 12px/1 Barlow,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:#0e8a9a;padding:4px 8px;border-radius:5px}.tile .ub.lk{background:#a35f00}.tile:has(.ub){border-color:#0e8a9a}.tile:has(.lk){border-color:#a35f00}
@@ -36,6 +37,12 @@ body.hero main{padding-top:14px;min-height:calc(100vh - 40px);min-height:calc(10
 .banner img.on{opacity:1}
 @media(max-width:560px){}
 @media(prefers-reduced-motion:reduce){.banner img{transition:none}}
+.abz{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.abz li{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;font-size:14px;line-height:1.25;color:var(--mute)}
+.abz li i{font-style:normal;font-size:28px;filter:grayscale(1);opacity:.35}
+.abz li b{display:block;color:var(--ink);font-size:15px}
+.abz li.ja{border:2px solid var(--tape);color:var(--ink)}.abz li.ja i{filter:none;opacity:1}
+.abzh{margin:10px 0 0;font-size:14px;color:var(--mute)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
 .tile{display:block;text-decoration:none;color:inherit;background:var(--case);border:1px solid var(--line);border-radius:14px;padding:18px;min-height:130px}
 .tile:hover,.tile:focus-visible{border-color:var(--tape);outline:none}.tile b{display:block;font:700 24px 'Barlow Condensed',sans-serif;margin-bottom:4px}
@@ -43,7 +50,7 @@ body.hero main{padding-top:14px;min-height:calc(100vh - 40px);min-height:calc(10
 .box{background:var(--case);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:18px}.box h2{font:700 22px 'Barlow Condensed',sans-serif;margin:0 0 6px}
 .box ol{margin:6px 0;padding-left:22px}#off{font-weight:600}#off.ok{color:var(--ok)}
 footer{color:var(--mute);font-size:13px;margin-top:26px}footer a{color:inherit}
-</style><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="KHG Technik-Team"><meta property="og:description" content="Licht, Ton und Bühne in der Mehrzweckhalle: planen, üben, Fehler finden"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-16.10">
+</style><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="KHG Technik-Team"><meta property="og:description" content="Licht, Ton und Bühne in der Mehrzweckhalle: planen, üben, Fehler finden"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-16.13">
 <style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style></head><body class="hero">
 <h1 class="vh">Technik-Team KHG</h1>
 <div class="banner" id="banner" role="img" aria-label="Technik-Team KHG – Licht, Ton, Bühne: Konzerte, Theater, Musical, Schulveranstaltungen"><div class="bi">
@@ -51,29 +58,44 @@ footer{color:var(--mute);font-size:13px;margin-top:26px}footer a{color:inherit}
 <noscript><img class="on" src="banner/banner1_1000.webp" alt="" width="1600" height="686"></noscript>
 <img data-src="banner/banner2_1000.webp" data-srcset="banner/banner2_1000.webp 1000w, banner/banner2_1600.webp 1600w" sizes="(max-width:1400px) 100vw, 1400px" alt="" width="1600" height="686">
 </div></div>
-<nav class="appnav" aria-label="Bereiche"><a href="index.html" aria-current="page" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb">Trainer</a><a href="m32.html" class="ueb">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a><a href="anfrage.html" class="lkr">Anfragen</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
+<nav class="appnav" aria-label="Bereiche"><a href="index.html" aria-current="page" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb">Trainer</a><a href="m32.html" class="ueb">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a><a href="anfrage.html" class="lkr">Anfragen</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;function f(){n.classList.toggle('mehr',n.scrollLeft+n.clientWidth<n.scrollWidth-24)}f();n.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);addEventListener('load',f);addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
 <main>
 
 <p class="lead">Licht, Ton und Bild in Mehrzweckhalle und Pausenhalle – üben, nachschlagen, Fehler finden.</p>
 <div class="sos"><a class="sosF" href="trainer.html#fehler"><i>🔧</i><span>Es geht was nicht?<b>Fehler finden →</b></span></a><a class="sosS" href="trainer.html#regeln"><i>⚠️</i><span>Vor dem Aufbau<b>Sicherheitsregeln</b></span></a></div>
 <div class="tiles">
-<a class="tile neu" href="start.html" id="willk"><i>👋</i><b>Willkommen im Team</b><span class="ub nt">Neu im Team? Hier starten</span><p>Kurzer Einstieg in 5–6 Minuten: wer wir sind, wo was steht, das Pult zum Ausprobieren, Ablauf, Regeln und dein Lernweg.</p></a>
+<a class="tile neu" href="start.html" id="willk"><i>👋</i><b>Willkommen im Team</b><span class="ub nt">Neu im Team? Hier starten</span><p>Kurzer Einstieg in etwa 8 Minuten: wer wir sind, wo was steht, das Pult zum Ausprobieren, Ablauf, Regeln und dein Lernweg.</p></a>
 <a class="tile" href="trainer.html"><i>💡</i><b>Technik-Trainer</b><span class="ub">Übungsraum</span><p>Stecker, Kabel, Signalwege, DMX, Bühnenlicht und Ton selbst schalten. 12 Schritte zum Bronze-Niveau.</p></a>
 <a class="tile" href="m32.html"><i>🎚️</i><b>M32-Grundkurs</b><span class="ub">Übungsraum</span><p>Das Mischpult Midas M32: Einpegeln, Mischen, Monitore, Szenen, Fehlersuche.</p></a>
 <a class="tile" href="anfrage.html"><i>✉️</i><b>Technik anfragen</b><span class="ub lk">Für Lehrkräfte</span><p>Veranstaltung beschreiben, daraus entsteht eine fertige Anfrage an das Technik-Team.</p></a>
 <a class="tile" href="planer.html"><i>📋</i><b>Veranstaltung planen</b><p>Fragebogen ausfüllen, im digitalen M32 ansehen, Szene fürs Pult und Kanalliste herunterladen.</p></a>
 </div>
+<div class="box" id="abz" hidden><h2>Deine Abzeichen</h2>
+<ul class="abz" id="abzL"></ul>
+<p class="abzh">Nur auf diesem Gerät gespeichert: Die Abzeichen zeigen, was du hier schon geübt hast.</p></div>
 <div class="box"><h2>Als App aufs Gerät</h2>
 <ol><li><b>iPad/iPhone:</b> in Safari öffnen → Teilen-Symbol → „Zum Home-Bildschirm“.</li><li><b>Android/Chrome:</b> Menü ⋮ → „App installieren“ bzw. „Zum Startbildschirm“.</li></ol>
 <p id="off">Offline-Speicher wird vorbereitet …</p></div>
 <div class="box"><h2>Im Notfall</h2><p style="margin:0">Bei Strom-, Brand- oder Verletzungsgefahr: <b>Stopp sagen, nichts anfassen, Lehrkraft holen.</b> Wichtige Nummern stehen auf dem Aushang am Rack.</p></div>
-<footer>Technik-Team Kurt-Huber-Gymnasium · Alle Angaben ohne Gewähr · keine Cookies, kein Tracking · Stand 16.12.2026<br>
+<footer>Technik-Team Kurt-Huber-Gymnasium · Alle Angaben ohne Gewähr · keine Cookies, kein Tracking · Stand 16.12.2026<br>Fehler gefunden? Bitte bei GRA oder der Team-Leitung melden.<br>
 <a href="../datenschutz.html">Datenschutz</a> · <a href="../lizenz.html">Lizenz</a> · <a href="../">Übersicht GRA</a></footer>
 </main>
 <script>(function(){var o=document.getElementById('off');
 if(!('serviceWorker' in navigator)||!location.protocol.startsWith('http')){o.textContent='Offline-Speicher nur über die Website verfügbar.';return}
 navigator.serviceWorker.ready.then(function(){o.textContent='✓ Offline bereit – läuft auch ohne Internet.';o.className='ok'});})();</script>
-<script>(function(){var w=document.getElementById('willk');if(!w)return;var f=0;try{var s=JSON.parse(localStorage.getItem('khgTechnikWillkommen')||'null');f=s&&s.fertig}catch(e){}if(!f){w.classList.add('hl');var kk=s&&s.k|0;if(kk>0){w.querySelector('.nt').textContent='Angefangen: weiter bei Karte '+(kk+1)+' von 9'}}else{w.querySelector('b').textContent='Willkommen im Team';w.querySelector('p').textContent='Nochmal ansehen: wer wir sind, Ablauf, Regeln und dein Lernweg.';w.parentNode.appendChild(w)}})();</script>
+<script>(function(){var w=document.getElementById('willk');if(!w)return;var f=0;try{var s=JSON.parse(localStorage.getItem('khgTechnikWillkommen')||'null');f=s&&s.fertig}catch(e){}if(!f){w.classList.add('hl');var kk=s&&s.k|0;if(kk>0){w.querySelector('.nt').textContent='Angefangen: weiter bei Karte '+(kk+1)+' von '+(s.n||10)}}else{w.querySelector('b').textContent='Willkommen im Team';w.querySelector('p').textContent='Nochmal ansehen: wer wir sind, Ablauf, Regeln und dein Lernweg.';w.parentNode.appendChild(w)}})();</script>
+<script>/* Abzeichen: inoffiziell, nur aus dem gespeicherten Fortschritt auf diesem Gerät (nichts wird übertragen) */
+(function(){function j(k){try{return JSON.parse(localStorage.getItem(k)||'null')||{}}catch(e){return {}}}
+var w=j('khgTechnikWillkommen'),t=j('khg-technik-trainer-v1'),m=j('khg-m32-kurs-v1'),td=(t.done||[]),md=(m.done||[]),tn=t.n||12,mn=m.n||12;
+function bis(d,n){for(var i=0;i<n;i++)if(d.indexOf(i)<0)return false;return true}function zahl(d,n){return d.filter(function(i){return i<n}).length}
+var A=[['🎒','Roadie','„Willkommen im Team“ durchgeklickt',!!w.fertig,''],
+['🔌','Stagehand','Trainer Schritte 1–4: Stecker, Kabel, Signalwege',bis(td,4),zahl(td,4)+' von 4'],
+['💡','Operator','Alle '+tn+' Schritte im Trainer: Licht und Ton selbst schalten',bis(td,tn),zahl(td,tn)+' von '+tn],
+['🎚️','FOH','Front of House – wer am Abend mischt: Trainer und alle '+mn+' Lektionen im M32-Kurs',bis(td,tn)&&bis(md,mn),'M32-Kurs '+zahl(md,mn)+' von '+mn]];
+if(!(w.k>0||w.fertig||td.length||md.length))return;
+var e=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+document.getElementById('abzL').innerHTML=A.map(function(a){return '<li class="'+(a[3]?'ja':'')+'"><i aria-hidden="true">'+a[0]+'</i><span><b>'+e(a[1])+'</b>'+e(a[2])+(a[3]?' ✓':a[4]?' · '+e(a[4]):'')+'</span></li>'}).join('');
+document.getElementById('abz').hidden=false})();</script>
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>(function(){var b=document.getElementById('banner');if(!b)return;var im=[].slice.call(b.querySelectorAll('img[data-src]')),i=Math.floor(Math.random()*im.length);
 /* Nur das gezeigte Bild sofort laden, das zweite erst nach dem Laden der Seite (spart beim Öffnen bis zu 180 KB) */
