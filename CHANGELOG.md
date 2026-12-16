@@ -2,6 +2,17 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-16.17
+**Abitur-Katalog – Paket 2: Werkzeuge (Auswahl Luca aus der Schwächen-Prüfung)**
+- Schüler- und Lehrkraft-Ansicht: Standard „leicht / mittel / anspruchsvoll (geschätzt)“; Schalter „Lehrkraft-Ansicht“ (unter „So geht’s“ und „Für Lehrkräfte“) zeigt AFB I–III, den Operatoren-Filter und die Themenmatrix.
+- Merkliste als Link + QR-Code teilen; wer ihn öffnet, sieht genau diese Aufgaben und kann sie übernehmen. Neu: „Aufgabenblatt drucken“ mit QR-Code je Angabe.
+- „Stand sichern (Link + QR)“ unter „Mein Fortschritt“: Einschätzungen und Merkliste auf ein anderes Gerät mitnehmen, ohne Server.
+- „Meine Themen“: Themenampel aus den eigenen Einschätzungen, Knopf „🙁-Aufgaben wiederholen“ und „üben“ je Thema.
+- „🎲 3 zufällige“ aus der aktuellen Auswahl; „⛶ groß“ je Aufgabe für den Beamer (große Schrift, QR-Code zur Angabe, vor/zurück).
+- Drucken aus „Aufgaben finden“ liefert wieder die Liste statt leerer Seiten.
+- Bei Normalverteilung und Integral-Themen Hinweis auf freies Übungsmaterial (serlo, ISB-Musterprüfung); Links auch im G9-Abschnitt.
+- Technik: eigener QR-Erzeuger (Grundwissen-Trainer) kann jetzt längere Links (Versionen 1–40, gegen ZXing geprüft).
+
 ## 2026-12-16.16
 **Technik-Team – Abzeichen als Medaillen (Rückmeldung Luca)**
 - Startseite, „Deine Abzeichen“: jedes Abzeichen als runde Medaille mit Band und Symbol, eigene Farbe je Stufe (Roadie türkis, Stagehand blau, Operator gold, FOH pink); noch offene grau mit Fortschritt („noch offen · 2 von 4“), erreichte mit „✓ geschafft“.
