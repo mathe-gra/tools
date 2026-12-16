@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-16.10
+**Alle Seiten + Grundwissen-Trainer – QR-Codes mit schmalerem Rand (Rückmeldung Luca)**
+- Die QR-Codes als PNG (Teilen-Fenster, „QR als PNG“ auf der Seite „Links & QR-Codes“) hatten 4 Module weißen Rand – in GoodNotes/Arbeitsblättern viel zu viel Platz. Jetzt 2 Module wie bei den SVG-Dateien. Geprüft: Codes werden auf hellem und dunklem Hintergrund weiter sicher erkannt. Die Inhalte der Codes bleiben gleich (gedruckte Codes bleiben gültig).
+- Grundwissen-Trainer: Ticket-QR („An der Tür zeigen“) ebenfalls mit 2 statt 4 Modulen Rand, dadurch bei gleicher Breite größere Kästchen.
+
 ## 2026-12-16.9
 **Alle Seiten – QR-Code im Teilen-Fenster lässt sich am iPad sichern und kopieren (Rückmeldung Luca)**
 - Bisher zeigte das Teilen-Fenster den QR-Code als SVG mit durchsichtigem Hintergrund: „In Fotos sichern“ ging am iPad nicht, kopiert kam er in anderen Apps nicht oder schwarz auf schwarz an. Jetzt gibt es zu jedem Kurzlink zusätzlich `qr.png` (weißer Rand), und das Teilen-Fenster zeigt diese – gedrückt halten → „In Fotos sichern“ oder „Kopieren“. Kurzer Hinweis dazu erscheint nur auf Touch-Geräten.
