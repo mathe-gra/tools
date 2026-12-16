@@ -24,7 +24,7 @@ Das Foto der Mehrzweckhalle im Bereich Technik-Team ist eine eigene Aufnahme (oh
 | GriegE | In the Hall of the Mountain King | Public Domain | Coyau | Mutopia-2013/12/07-1888 |
 | StraussJJ | The Blue Danube Waltz (main theme) | Creative Commons Attribution-ShareAlike 4.0 | Nikos Kouremenos | Mutopia-2014/03/24-519 |
 | BeethovenLv | Für Elise | Public Domain | Stelios Samelis | Mutopia-2015/08/18-931 |
-| VivaldiA | La Primavera  /  Spring | Creative Commons Attribution-ShareAlike 3.0 |  | Mutopia-2010/02/08-301 |
+| VivaldiA | La Primavera  /  Spring | Creative Commons Attribution-ShareAlike 3.0 | Mutopia Project (Setzer in der Vorlage nicht angegeben) | Mutopia-2010/02/08-301 |
 | HandelGF | Messiah | Creative Commons Attribution 3.0 | Nicolas Sceaux | Mutopia-2009/12/15-1732 |
 | DvorakA | Symphony No. 9 in E minor | Creative Commons Attribution-ShareAlike 3.0 | Keith OHara | Mutopia-2011/10/03-1793 |
 | BachJS | Toccata and Fugue in D Minor | Public Domain | Anonymous | Mutopia-2011/09/11-1780 |
