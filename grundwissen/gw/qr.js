@@ -1,11 +1,11 @@
-/* Grundwissen-Trainer – QR-Code als SVG (Byte-Modus, Fehlerkorrektur M, Versionen 1–10), eigene Umsetzung nach ISO/IEC 18004.
+/* Grundwissen-Trainer – QR-Code als SVG (Byte-Modus, Fehlerkorrektur M, Versionen 1–40), eigene Umsetzung nach ISO/IEC 18004.
    Für die Tickets („QR an der Tür“): keine Bibliothek, keine Verbindung nach außen. Code: MIT · mathe-gra (GRA)
    Geprüft gegen segno (gleiche Matrix bei gleicher Version und Maske) in tests/grundwissen_qr.py. */
 (function (G) {
   'use strict';
   var GW = G.GW = G.GW || {};
-  var ECC_M = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26];      // Fehlerkorrektur-Codewörter je Block (Stufe M)
-  var BLOCKS_M = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5];             // Anzahl Blöcke (Stufe M)
+  var ECC_M = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24, 28, 28, 26, 26, 26, 26, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28];   // Fehlerkorrektur-Codewörter je Block (Stufe M)
+  var BLOCKS_M = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16, 17, 17, 18, 20, 21, 23, 25, 26, 28, 29, 31, 33, 35, 37, 38, 40, 43, 45, 47, 49];   // Anzahl Blöcke (Stufe M)
   function rawModules(v) { var r = (16 * v + 128) * v + 64; if (v >= 2) { var n = Math.floor(v / 7) + 2; r -= (25 * n - 10) * n - 55; if (v >= 7) r -= 36; } return r; }
   function dataCodewords(v) { return Math.floor(rawModules(v) / 8) - ECC_M[v] * BLOCKS_M[v]; }
   function gfMul(x, y) { var z = 0; for (var i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z & 0xFF; }
@@ -22,7 +22,7 @@
   }
   function alignPos(v) {
     if (v === 1) return [];
-    var n = Math.floor(v / 7) + 2, size = v * 4 + 17, step = Math.ceil((v * 4 + 4) / (n * 2 - 2)) * 2, out = [6];
+    var n = Math.floor(v / 7) + 2, size = v * 4 + 17, step = Math.floor((v * 8 + n * 3 + 5) / (n * 4 - 4)) * 2, out = [6];
     for (var pos = size - 7; out.length < n; pos -= step) out.splice(1, 0, pos);
     return out;
   }
@@ -34,8 +34,8 @@
     var bytes = [], i, j;
     var u = unescape(encodeURIComponent(text)); for (i = 0; i < u.length; i++) bytes.push(u.charCodeAt(i));
     var v = opt.version || 1;
-    while (v <= 10 && 4 + (v < 10 ? 8 : 16) + bytes.length * 8 > dataCodewords(v) * 8) { if (opt.version) throw new Error('zu lang'); v++; }
-    if (v > 10) throw new Error('QR: Text zu lang');
+    while (v <= 40 && 4 + (v < 10 ? 8 : 16) + bytes.length * 8 > dataCodewords(v) * 8) { if (opt.version) throw new Error('zu lang'); v++; }
+    if (v > 40) throw new Error('QR: Text zu lang');
     var bits = [];
     function put(val, len) { for (var k = len - 1; k >= 0; k--) bits.push((val >>> k) & 1); }
     put(4, 4); put(bytes.length, v < 10 ? 8 : 16); bytes.forEach(function (b) { put(b, 8); });
