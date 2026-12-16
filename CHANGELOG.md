@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-16.3
+**Mathe 10 – Zufalls-Simulator: Umschalter „ohne / mit Zurücklegen“ unter der Lostrommel (Wunsch Luca)**
+- Direkt unter der Lostrommel steht jetzt ein Umschalter „ohne Zurücklegen | mit Zurücklegen“ zum Antippen. Er ist mit dem Haken in den Einstellungen gekoppelt (beide zeigen immer dasselbe) und erscheint nur bei „Urne / Karten“.
+- Umschalten setzt wie jede andere Änderung der Einstellungen die Zählung zurück; während ein Durchgang läuft, ist der Umschalter gesperrt.
+
 ## 2026-12-16.2
 **Mathe 12 – „Erwartungswert und Varianz üben“: neuer Reiter „Histogramm“ (Wunsch Luca)**
 - „Histogramm zeichnen“: Zu einer zufälligen Verteilung (3–6 Werte, Wahrscheinlichkeiten in 0,05-Schritten) ziehen Sie jedes Rechteck auf die richtige Höhe – mit Finger oder Maus, angewählt auch mit den Pfeiltasten. „Prüfen“ markiert falsche Rechtecke rot, sagt „zu hoch/zu niedrig“ und meldet, wenn die Flächen zusammen nicht 1 ergeben. Zähler „Richtig gezeichnet“.
