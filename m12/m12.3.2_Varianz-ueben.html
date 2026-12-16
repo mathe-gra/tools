@@ -2,14 +2,10 @@
 <html lang="de"><head><meta name="robots" content="noindex, noai, noimageai"><meta name="tdm-reservation" content="1"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>(function(){try{if(!('scrollRestoration' in history)||location.hash)return;history.scrollRestoration='manual';var k='khg-pos:'+location.pathname+location.search;addEventListener('pagehide',function(){try{sessionStorage.setItem(k,String(Math.round(scrollY)))}catch(e){}});var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!n||(n.type!=='reload'&&n.type!=='back_forward'))return;var y=+sessionStorage.getItem(k)||0;if(!y)return;var d=document.documentElement;d.style.visibility='hidden';function an(){d.style.visibility=''}setTimeout(an,1500);document.addEventListener('DOMContentLoaded',function(){scrollTo(0,y);an()})}catch(e){}})()</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Erwartungswert und Varianz üben</title>
 <style>
-/* VOICE: Übungstisch neben dem Spieltisch – gleiche Farbwelt wie Chuck-a-Luck, hier sachlich und ruhig.
-   IDEA: eine Karteikarte mit Wahrscheinlichkeitstabelle, daneben die drei Eingabefelder; Rückmeldung wie Randnotizen.
-   COLOUR and TYPE: Elfenbein, Filzgrün als Akzent, Gold für „richtig“, Signalrot für Hinweise; Rye für den Titel, Source Sans 3 sonst.
-   LAYOUT: zwei Reiter; „Üben“: Aufgabe links, Eingabe/Rückmeldung rechts, Hilfe darunter; unter 860px gestapelt. */
 :root{color-scheme:light dark;
---bg:#f4efe4;--ink:#1d2620;--mut:#5b6359;
+--bg:#f6f5f1;--ink:#1d2620;--mut:#5b6359;
 --felt:#1f6b45;--felt2:#185837;--wood:#7a4a24;
---ivory:#f6efdc;--gold:#e7c35a;--red:#c0392b;--ok:#1f6b45;--card:#fffaf0;--line:#d9cfbb;--soft:#f0e9d8;--okbg:#e4f1e8;--redbg:#fbe9e6}
+--ivory:#f6efdc;--gold:#e7c35a;--red:#c0392b;--ok:#1f6b45;--card:#ffffff;--line:#d8dad3;--soft:#eef0ea;--okbg:#e4f1e8;--redbg:#fbe9e6}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141a16;--ink:#ece6d8;--mut:#a9b0a6;--felt:#2a8a5a;--felt2:#123f29;--wood:#5a361b;--red:#ff6b5b;--ok:#6fcf97;--card:#1d241f;--line:#33402f;--soft:#242d27;--okbg:#1d3326;--redbg:#3a2220}}
 :root[data-theme=dark]{--bg:#141a16;--ink:#ece6d8;--mut:#a9b0a6;--felt:#2a8a5a;--felt2:#123f29;--wood:#5a361b;--red:#ff6b5b;--ok:#6fcf97;--card:#1d241f;--line:#33402f;--soft:#242d27;--okbg:#1d3326;--redbg:#3a2220}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -17,7 +13,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 .band{padding:clamp(16px,3vw,36px) max(4vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
-h1{font:400 clamp(30px,5vw,46px)/1.05 Rye,serif;margin:0 0 6px;text-wrap:balance}
+h1{font:700 clamp(24px,3.6vw,32px)/1.15 "Source Sans 3",system-ui,sans-serif;margin:0 0 6px;text-wrap:balance}
 .sub{color:var(--mut);margin:0;max-width:72ch}
 h2{font-size:15px;margin:14px 0 8px;font-weight:700;letter-spacing:.01em}
 p,li{text-wrap:pretty}h1,h2{text-wrap:balance}
@@ -26,50 +22,49 @@ p,li{text-wrap:pretty}h1,h2{text-wrap:balance}
 sub{font-size:.72em;line-height:0}
 /* Reiter */
 .tabs{display:flex;gap:6px;margin:18px 0 0;border-bottom:2px solid var(--line)}
-.tabs button{appearance:none;border:0;background:transparent;color:var(--mut);font:700 17px/1 inherit;padding:12px 18px;min-height:46px;border-radius:12px 12px 0 0;cursor:pointer;position:relative}
+.tabs button{appearance:none;border:0;background:transparent;color:var(--mut);font:700 17px/1 "Source Sans 3",system-ui,sans-serif;padding:12px 18px;min-height:46px;border-radius:12px 12px 0 0;cursor:pointer;position:relative}
 .tabs button[aria-selected=true]{color:var(--ink);background:var(--card);box-shadow:inset 0 -3px 0 var(--felt)}
 .tabs button:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 [role=tabpanel][hidden]{display:none}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.felt{background:radial-gradient(ellipse at 50% 30%,var(--felt),var(--felt2));border:10px solid var(--wood);border-radius:22px;padding:16px;color:var(--ivory);box-shadow:inset 0 0 36px #0006,0 8px 24px #0003}
-.felt h2{color:var(--ivory)}
+.felt{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--felt);border-radius:16px;padding:16px;color:var(--ink)}
 /* Stufen */
-.seg{display:inline-flex;border:2px solid #f6efdc66;border-radius:10px;overflow:hidden;flex-wrap:wrap}
-.seg button{border:0;background:#0002;color:var(--ivory);font:600 14px/1.2 inherit;padding:9px 12px;min-height:44px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--ivory);color:var(--felt2)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:var(--soft);color:var(--ink);font:600 15px/1.2 "Source Sans 3",system-ui,sans-serif;padding:9px 12px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--felt);color:#fff}
 .seg button b{font-size:17px;margin-right:4px}
 .top{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between}
 .cnt{font-weight:700;font-size:15px;white-space:nowrap}
 .cnt small{font-weight:400;opacity:.85;margin-left:6px}
 /* Tabelle der Verteilung */
-.vt{margin:14px 0 0;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;background:#fffaf0;color:#1d2620;border-radius:10px;overflow:hidden}
-.vt th,.vt td{padding:8px 10px;text-align:center;border:1px solid #d9cfbb;font-size:clamp(15px,2.4vw,19px);white-space:nowrap}
-.vt th{background:#efe7d3;font-weight:600;text-align:left;white-space:nowrap}
+.vt{margin:14px 0 0;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;background:var(--card);color:var(--ink)}
+.vt th,.vt td{padding:8px 10px;text-align:center;border:1px solid var(--line);font-size:clamp(15px,2.4vw,19px);white-space:nowrap}
+.vt th{background:var(--soft);font-weight:600;text-align:left;white-space:nowrap}
 .vt td.q{color:var(--red);font-weight:700}
-.hbox{margin-top:14px;background:#fffaf0;color:#1d2620;border-radius:10px;padding:8px 8px 4px}
+.hbox{margin-top:14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 8px 4px}
 .hbox svg{display:block;width:100%;height:auto;font-family:"Source Sans 3",system-ui,sans-serif}
-.hbox .hb{fill:#1f6b45;fill-opacity:.8;stroke:#185837;stroke-width:1.2}
+.hbox .hb{fill:var(--felt);fill-opacity:.75;stroke:var(--felt);stroke-width:1.2}
 .hbox .hq{fill:none;stroke:#c0392b;stroke-width:1.5;stroke-dasharray:5 4}
-.hnote{margin:2px 4px 4px;font-size:13px;color:#5b6359}
+.hnote{margin:2px 4px 4px;font-size:13px;color:var(--mut)}
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.task-note{font-size:14px;opacity:.92;margin:10px 0 0}
+.task-note{font-size:14px;color:var(--mut);margin:10px 0 0}
 .ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.btn{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--ivory);color:#1d2620;font:700 15px inherit;cursor:pointer}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:700 16px/1 "Source Sans 3",system-ui,sans-serif;cursor:pointer}
 .btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
-.btn.green{background:var(--felt);color:#fff}
+.btn.green{background:var(--felt);border-color:var(--felt);color:#fff}
 .btn:disabled{opacity:.5;cursor:default}
 /* Eingabe */
 .inp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 12px;align-items:center}
 .inp label{font-weight:700;white-space:nowrap;font-size:17px}
-.inp input{width:100%;min-height:46px;font:600 18px/1 inherit;padding:0 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.inp input{width:100%;min-height:46px;font:600 18px/1 "Source Sans 3",system-ui,sans-serif;padding:0 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
 .inp input.ok{border-color:var(--ok);background:var(--okbg)}
 .inp input.bad{border-color:var(--red);background:var(--redbg)}
 .fb{grid-column:1/-1;margin:-4px 0 4px;font-size:15px;min-height:0;padding:0 2px}
 .fb:empty{display:none}
 .fb.ok{color:var(--ok);font-weight:600}.fb.bad{color:var(--red)}
-.keys{display:flex;gap:6px;margin-top:8px}.keys button{min-width:44px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:700 18px inherit;cursor:pointer}
+.keys{display:flex;gap:6px;margin-top:8px}.keys button{min-width:44px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:700 18px/1 "Source Sans 3",system-ui,sans-serif;cursor:pointer}
 .done{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--okbg);color:var(--ok);font-weight:700;display:none}
 .done.show{display:block}
 .note{font-size:13.5px;color:var(--mut);margin-top:10px}
@@ -106,7 +101,7 @@ details.lehr summary{cursor:pointer;font-weight:700;min-height:32px;display:flex
 .pt th,.pt td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
 .pt th:first-child,.pt td:first-child{text-align:left;font-weight:600;color:var(--mut)}
 .pre{display:flex;flex-wrap:wrap;gap:8px}
-.pre button[aria-pressed=true]{background:var(--gold);color:#2a1d08}
+.pre button[aria-pressed=true]{background:var(--felt);border-color:var(--felt);color:#fff}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <link rel="stylesheet" href="../fonts/fonts.css"><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Erwartungswert und Varianz üben · Mathe 12"><meta property="og:description" content="μ, Var(X) und σ in drei Stufen berechnen – die Rückmeldung benennt den Fehler, ohne die Lösung zu verraten; dazu Abfüllmaschinen zum Entdecken"><meta property="og:image" content="https://mathe-gra.github.io/tools/logo/og-m.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><link rel="apple-touch-icon" href="../logo/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../logo/favicon-32.png"></head><body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript><div id="mgbar" role="navigation" aria-label="Übersicht und Teilen"><a class="mgb mgf" href="./" aria-label="Zur Übersicht Mathe 12" title="Zur Übersicht Mathe 12"><img src="../logo/fach-m.svg" alt="">Mathe 12</a><button type="button" class="sh mgb" data-u="https://mathe-gra.github.io/tools/k/12evu/" data-q="../k/12evu/qr.svg" data-t="Erwartungswert und Varianz üben" aria-label="Erwartungswert und Varianz üben teilen" title="Teilen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Teilen</button></div><style>#mgbar{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:none;margin:0;padding:6px max(2vw,10px) 0;box-sizing:border-box;position:relative;z-index:5;color:inherit}.mgb{display:inline-flex!important;align-items:center;justify-content:center;width:34px;height:34px;min-height:34px;padding:0!important;font-size:0!important;line-height:0!important;color:inherit!important;background:rgba(127,127,127,.16)!important;border:0!important;border-radius:50%!important;text-decoration:none!important;cursor:pointer;margin:0!important;box-shadow:none!important;opacity:.85}.mgb:hover,.mgb:focus-visible{opacity:1;background:rgba(127,127,127,.28)!important}.mgb:focus-visible{outline:2px solid currentColor;outline-offset:2px}.mgb svg{width:18px!important;height:18px!important}.mgf{background:none!important;opacity:1}.mgf img{width:34px;height:34px;display:block}.mgf:hover,.mgf:focus-visible{background:none!important;filter:brightness(1.12)}@media print{#mgbar{display:none!important}}</style>
@@ -371,14 +366,14 @@ function drawU(){if($('histBox').hidden||!T)return;
   const st=pm>.25?.1:.05,yMax=Math.ceil(pm/st+1e-9)*st;
   const X=x=>L+(x-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-v/yMax*(H-Tt-B);
   let s='';
-  for(let v=st;v<=yMax+1e-9;v+=st)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1d2620" stroke-opacity=".12"/><text x="${L-6}" y="${Y(v)+4}" font-size="12" text-anchor="end">${fmt(v,2)}</text>`;
+  for(let v=st;v<=yMax+1e-9;v+=st)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" stroke-opacity=".12"/><text x="${L-6}" y="${Y(v)+4}" font-size="12" text-anchor="end">${fmt(v,2)}</text>`;
   xs.forEach((x,i)=>{const a=X(x-w/2),b=X(x+w/2);
     if(i===T.miss)s+=`<rect class="hq" x="${a}" y="${Tt+6}" width="${b-a}" height="${Y(0)-Tt-6}"/><text x="${(a+b)/2}" y="${(Y(0)+Tt)/2+6}" font-size="18" font-weight="700" fill="#c0392b" text-anchor="middle">?</text>`;
     else s+=`<rect class="hb" x="${a}" y="${Y(ps[i])}" width="${b-a}" height="${Y(0)-Y(ps[i])}"><title>P(X = ${fqd(T.xs[i])}) = ${T.showFrac?fq(T.ps[i]):fqd(T.ps[i])}</title></rect>`;
-    s+=`<line x1="${X(x)}" x2="${X(x)}" y1="${Y(0)}" y2="${Y(0)+5}" stroke="#1d2620" stroke-width="1.2"/><text x="${X(x)}" y="${Y(0)+19}" font-size="12.5" text-anchor="middle">${fqd(T.xs[i])}</text>`});
+    s+=`<line x1="${X(x)}" x2="${X(x)}" y1="${Y(0)}" y2="${Y(0)+5}" stroke="currentColor" stroke-width="1.2"/><text x="${X(x)}" y="${Y(0)+19}" font-size="12.5" text-anchor="middle">${fqd(T.xs[i])}</text>`});
   const y0=Y(0),xa=x0<=0&&0<=x1?X(0):L;
-  s+=`<path d="M${L} ${y0}H${W-6}M${W-13} ${y0-5}l7 5-7 5" fill="none" stroke="#1d2620" stroke-width="1.4"/>`;
-  s+=`<path d="M${xa} ${y0}V6M${xa-5} 13l5-7 5 7" fill="none" stroke="#1d2620" stroke-width="1.4"/>`;
+  s+=`<path d="M${L} ${y0}H${W-6}M${W-13} ${y0-5}l7 5-7 5" fill="none" stroke="currentColor" stroke-width="1.4"/>`;
+  s+=`<path d="M${xa} ${y0}V6M${xa-5} 13l5-7 5 7" fill="none" stroke="currentColor" stroke-width="1.4"/>`;
   if(xa!==L)s+=`<text x="${xa-4}" y="${y0+19}" font-size="12.5" text-anchor="end"></text>`;
   s+=`<text x="${W-4}" y="${y0-8}" font-size="12.5" text-anchor="end" font-style="italic">x</text><text x="${xa+8}" y="14" font-size="12.5" font-style="italic">P(X = x)</text>`;
   $('uhist').innerHTML=s;

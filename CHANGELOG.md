@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-16.1
+**Mathe 12 – „Erwartungswert und Varianz üben“: ruhigeres Design (Wunsch Luca)**
+- Spieltisch-Optik (Westernschrift, Holzrahmen, Filzgrün) ersetzt durch ein helles Trainer-Design: weiße Karten mit grauem Rand, Grün nur als Akzent (Stufenwahl, Prüfen-Knopf, Histogramm), Titel in Source Sans 3 und deutlich kleiner – auf dem iPad mehr Platz für Aufgabe und Eingabe.
+- Knöpfe jetzt in der Seitenschrift; Histogramm und Tabelle passen sich dem Dunkelmodus an.
+- Inhalt und Prüflogik unverändert; alle 69 Testfälle bestanden.
+
 ## 2026-12-15.13
 **Mathe 12 – „Erwartungswert und Varianz üben“: Histogramm zur Aufgabe (Wunsch Luca)**
 - Neuer Knopf „Histogramm einblenden“ im Reiter „Üben“: zeigt die Verteilung der aktuellen Aufgabe als Histogramm mit Achsenpfeilen (Rechteckbreite 1; bei Dezimalwerten mit kleinerem Abstand entsprechend schmaler, mit Hinweis). Eine fehlende Wahrscheinlichkeit erscheint gestrichelt mit „?“.
