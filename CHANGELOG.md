@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-16.4
+**Technik-Team – Offline-Speicher lädt Hörbeispiele nicht mehr bei jeder Lieferung neu (Code-Prüfung Nr. 1)**
+- Der Offline-Speicher ist jetzt zweigeteilt: Seiten, Skripte und Schriften werden wie bisher bei jeder neuen Version geholt; Hörbeispiele, Fotos, Banner und App-Symbole (8,6 MB) liegen in einem eigenen Speicher, der nur neu geladen wird, wenn sich diese Dateien selbst ändern.
+- Gemessen (neue Version bei vollem Offline-Speicher): Hat der Browser seinen Zwischenspeicher geleert, wurden bisher 9,3 MB neu geladen, jetzt 1,4 MB. Mit Zwischenspeicher sinken die Nachfragen beim Server von 76 auf 33. Offline laufen alle Seiten und Hörbeispiele weiter.
+
 ## 2026-12-16.3
 **Mathe 10 – Zufalls-Simulator: Umschalter „ohne / mit Zurücklegen“ unter der Lostrommel (Wunsch Luca)**
 - Direkt unter der Lostrommel steht jetzt ein Umschalter „ohne Zurücklegen | mit Zurücklegen“ zum Antippen. Er ist mit dem Haken in den Einstellungen gekoppelt (beide zeigen immer dasselbe) und erscheint nur bei „Urne / Karten“.
