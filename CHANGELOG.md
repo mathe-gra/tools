@@ -2,6 +2,16 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-16.22
+**Abitur-Katalog – Probeabitur: Hinweis zum Urheberrecht, Links im Ausdruck (Wunsch Luca; enthält Build .21)**
+- Hinweis „Warum steht der Aufgabentext nicht hier?“ (Urheberrecht, Einwilligung laut Kultusministerium) auf dem Ausdruck und im Reiter; QR-Code und Link „Angabe öffnen“ im PDF anklickbar.
+
+## 2026-12-16.21
+**Abitur-Katalog – Probeabitur druckt wie eine echte Abiturangabe (Auswahl Luca)**
+- „Drucken“ im Reiter Probeabitur (und bei der ISB-Musterprüfung): Prüfungsteil A mit Hinweis „ohne Hilfsmittel, spätestens nach 110 Minuten“, Namenszeile, Kästchen für die Wahl von zwei Aufgaben aus A5–A10, Aufgabengruppe 1/2; Prüfungsteil B mit Hilfsmittel-Hinweis. Je Aufgabe Kopf „Aufgabe A1 (Analysis) … BE“, Teilaufgaben mit BE-Spalte rechts und Summe, QR-Code zum Aufgabentext im ISB-PDF.
+- Pflichtteil hat jetzt immer genau 20 BE.
+- Behoben: „…, Teil A, Aufgabe“ ohne Nummer bei Aufgaben ohne Nummer; doppeltes „W5 Wahlteil A5:“ im Wahlteil.
+
 ## 2026-12-16.20
 **Abitur-Katalog – Paket 3: Daten und Probeabitur (Auswahl Luca aus der Schwächen-Prüfung)**
 - Neuer Reiter „Probeabitur“: stellt aus echten Abituraufgaben eine Prüfung im Format ab 2026 zusammen (Pflichtteil 2 Ana/1 Sto/1 Geo aus ganzen Teil-A-Aufgaben mit 4–6 BE, nur AFB I/II; Wahlteil je Sachgebiet 2 aus echten Wahlteil-Aufgaben und der ISB-Musterprüfung, solange es weniger als 6 je Sachgebiet gibt ergänzt durch ältere Teil-A-Aufgaben mit hohem Anspruch (markiert); Teil B je Sachgebiet eine Angabe, gekürzt auf etwa 30/20/20 BE). Mit Link/QR-Code (gleiche Zusammenstellung) und Drucken.
