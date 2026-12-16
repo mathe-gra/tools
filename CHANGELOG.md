@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-16.18
+**Technik-Team – Startseite springt beim Neuladen nicht mehr (Rückmeldung Luca)**
+- Ob „Willkommen im Team“ schon erledigt ist und ob die Abzeichen gezeigt werden, wird jetzt vor dem ersten Zeichnen festgelegt (Reihenfolge per CSS statt Verschieben der Kachel). Vorher setzte Safari die Willkommen-Kachel und die Abzeichen-Box erst nach dem Zeichnen um.
+
 ## 2026-12-16.17
 **Abitur-Katalog – Paket 2: Werkzeuge (Auswahl Luca aus der Schwächen-Prüfung)**
 - Schüler- und Lehrkraft-Ansicht: Standard „leicht / mittel / anspruchsvoll (geschätzt)“; Schalter „Lehrkraft-Ansicht“ (unter „So geht’s“ und „Für Lehrkräfte“) zeigt AFB I–III, den Operatoren-Filter und die Themenmatrix.
