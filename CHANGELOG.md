@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-16.8
+**Mathe 12 – „Erwartungswert und Varianz üben“: Histogramme auf großen Bildschirmen passend (Rückmeldung Luca)**
+- Am PC-Bildschirm wurde das Histogramm im Reiter „Histogramm“ so groß wie die ganze Kartenbreite – man sah nur die obere Hälfte und musste zum Ziehen scrollen. Jetzt ist es höchstens etwa halb so hoch wie das Fenster (max. 430 px) und mittig; Histogramm, Tabelle und Prüfen-Knopf passen zusammen auf den Bildschirm.
+- Geprüft bei 1300, 1920 und 2560 px Breite sowie 150 % Skalierung; Ziehen mit der Maus weiterhin genau (alle 94 Testfälle).
+
 ## 2026-12-16.7
 **Mathe 12 – „Erwartungswert und Varianz üben“: Reiter „Entdecken“ einstellbar, Herleitung sichtbar (Wunsch Luca)**
 - Neue Einstellungen: Form (Glocke, gleichmäßig, schief, zwei Gipfel), Breite, Sollwert 100–1000 g und Abstand der Werte (0,5 / 1 / 2 / 5 g). Maschine A und B bleiben als Vorlage und lassen sich verschieben bzw. strecken.
