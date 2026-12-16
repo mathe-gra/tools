@@ -40,11 +40,9 @@ body.hero main{padding-top:14px;min-height:calc(100vh - 40px);min-height:calc(10
 .abz{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px}
 .abz li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:12px 8px 14px;border-radius:14px;font-size:13.5px;line-height:1.3;color:var(--mute)}
 .abz li b{display:block;color:var(--ink);font-size:16px;margin-top:2px}
-.med{position:relative;width:84px;height:108px;flex:none}
-.med::before,.med::after{content:'';position:absolute;top:0;width:24px;height:50px;background:var(--c);box-shadow:inset 0 0 0 3px rgba(255,255,255,.28)}
-.med::before{left:19px;transform:skewX(16deg)}.med::after{right:19px;transform:skewX(-16deg);filter:brightness(.82)}
-.med i{position:absolute;left:0;bottom:0;z-index:1;width:84px;height:84px;box-sizing:border-box;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:36px;border:7px solid var(--c);background:radial-gradient(circle at 36% 30%,#fff 0,#ece9f2 62%,#cfcad8 100%);box-shadow:0 0 0 2px rgba(0,0,0,.18),inset 0 0 0 3px rgba(255,255,255,.55),0 4px 10px rgba(0,0,0,.3)}
 .abz li:not(.ja) .med{filter:grayscale(1);opacity:.38}
+.abzmini{float:right;display:flex;flex-direction:column;align-items:center;gap:2px;margin:2px 0 8px 14px;min-width:56px;text-decoration:none;color:var(--ink);font-size:12.5px;font-weight:700;line-height:1.1}.abzmini[hidden]{display:none}.sos{clear:both}.abzmini .w{display:block;width:48px;height:63px}.abzmini .med{transform:scale(.55);transform-origin:0 0}
+.abznx{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 12px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--tape) 10%,transparent)}.abznx b{color:var(--ink)}.abznx a{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--tape);color:#fff;font-weight:700;text-decoration:none}
 .abz .st{font-size:13px;font-weight:700;color:var(--mute)}.abz li.ja .st{color:var(--tape)}
 .abzh{margin:10px 0 0;font-size:14px;color:var(--mute)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
@@ -54,7 +52,7 @@ body.hero main{padding-top:14px;min-height:calc(100vh - 40px);min-height:calc(10
 .box{background:var(--case);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:18px}.box h2{font:700 22px 'Barlow Condensed',sans-serif;margin:0 0 6px}
 .box ol{margin:6px 0;padding-left:22px}#off{font-weight:600}#off.ok{color:var(--ok)}
 footer{color:var(--mute);font-size:13px;margin-top:26px}footer a{color:inherit}
-</style><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="KHG Technik-Team"><meta property="og:description" content="Licht, Ton und Bühne in der Mehrzweckhalle: planen, üben, Fehler finden"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-16.17">
+</style><script>/* vor dem ersten Zeichnen: Reihenfolge und Abzeichen-Box festlegen, damit beim Laden nichts springt */(function(){try{var g=function(k){return JSON.parse(localStorage.getItem(k)||'null')||{}},w=g('khgTechnikWillkommen'),t=g('khg-technik-trainer-v1'),m=g('khg-m32-kurs-v1'),h=document.documentElement;if(w.fertig)h.classList.add('wf');if(w.k>0||w.fertig||(t.done||[]).length||(m.done||[]).length)h.classList.add('hat-abz')}catch(e){}})()</script><style>html.wf #willk{order:9}html:not(.hat-abz) #abz{display:none}</style><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="KHG Technik-Team"><meta property="og:description" content="Licht, Ton und Bühne in der Mehrzweckhalle: planen, üben, Fehler finden"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-16.19">
 <style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style></head><body class="hero">
 <h1 class="vh">Technik-Team KHG</h1>
 <div class="banner" id="banner" role="img" aria-label="Technik-Team KHG – Licht, Ton, Bühne: Konzerte, Theater, Musical, Schulveranstaltungen"><div class="bi">
@@ -65,7 +63,7 @@ footer{color:var(--mute);font-size:13px;margin-top:26px}footer a{color:inherit}
 <nav class="appnav" aria-label="Bereiche"><a href="index.html" aria-current="page" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb">Trainer</a><a href="m32.html" class="ueb">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a><a href="anfrage.html" class="lkr">Anfragen</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;function f(){n.classList.toggle('mehr',n.scrollLeft+n.clientWidth<n.scrollWidth-24)}f();n.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);addEventListener('load',f);addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
 <main>
 
-<p class="lead">Licht, Ton und Bild in Mehrzweckhalle und Pausenhalle – üben, nachschlagen, Fehler finden.</p>
+<script src="abzeichen.js"></script><a id="abzMini" class="abzmini" href="#abz" hidden></a><script>(function(){var K=window.KHGABZ,m=document.getElementById('abzMini');if(!K||!K.begonnen())return;var L=K.liste(),a=null;for(var i=0;i<L.length;i++)if(L[i].ok)a=L[i];if(!a)return;m.innerHTML='<span class="w">'+K.medaille(a)+'</span><span>'+K.esc(a.n)+'</span>';m.setAttribute('aria-label','Dein Abzeichen: '+a.n+' – alle Abzeichen ansehen');m.hidden=false})()</script><p class="lead">Licht, Ton und Bild in Mehrzweckhalle und Pausenhalle – üben, nachschlagen, Fehler finden.</p>
 <div class="sos"><a class="sosF" href="trainer.html#fehler"><i>🔧</i><span>Es geht was nicht?<b>Fehler finden →</b></span></a><a class="sosS" href="trainer.html#regeln"><i>⚠️</i><span>Vor dem Aufbau<b>Sicherheitsregeln</b></span></a></div>
 <div class="tiles">
 <a class="tile neu" href="start.html" id="willk"><i>👋</i><b>Willkommen im Team</b><span class="ub nt">Neu im Team? Hier starten</span><p>Kurzer Einstieg in etwa 8 Minuten: wer wir sind, wo was steht, das Pult zum Ausprobieren, Ablauf, Regeln und dein Lernweg.</p></a>
@@ -74,9 +72,14 @@ footer{color:var(--mute);font-size:13px;margin-top:26px}footer a{color:inherit}
 <a class="tile" href="anfrage.html"><i>✉️</i><b>Technik anfragen</b><span class="ub lk">Für Lehrkräfte</span><p>Veranstaltung beschreiben, daraus entsteht eine fertige Anfrage an das Technik-Team.</p></a>
 <a class="tile" href="planer.html"><i>📋</i><b>Veranstaltung planen</b><p>Fragebogen ausfüllen, im digitalen M32 ansehen, Szene fürs Pult und Kanalliste herunterladen.</p></a>
 </div>
-<div class="box" id="abz" hidden><h2>Deine Abzeichen</h2>
-<ul class="abz" id="abzL"></ul>
+<script>(function(){var w=document.getElementById('willk');if(!w)return;var f=0;try{var s=JSON.parse(localStorage.getItem('khgTechnikWillkommen')||'null');f=s&&s.fertig}catch(e){}if(!f){w.classList.add('hl');var kk=s&&s.k|0;if(kk>0){w.querySelector('.nt').textContent='Angefangen: weiter bei Karte '+(kk+1)+' von '+(s.n||10)}}else{w.querySelector('b').textContent='Willkommen im Team';w.querySelector('p').textContent='Nochmal ansehen: wer wir sind, Ablauf, Regeln und dein Lernweg.';w.classList.add('fertig')}})();</script>
+<div class="box" id="abz"><h2>Deine Abzeichen</h2>
+<p class="abznx" id="abzN"></p><ul class="abz" id="abzL"></ul>
 <p class="abzh">Nur auf diesem Gerät gespeichert: Die Abzeichen zeigen, was du hier schon geübt hast.</p></div>
+<script>/* Abzeichen: inoffiziell, nur aus dem gespeicherten Fortschritt auf diesem Gerät (nichts wird übertragen) */
+(function(){var K=window.KHGABZ;if(!K||!K.begonnen())return;var e=K.esc,L=K.liste(),n=K.naechstes();
+document.getElementById('abzN').innerHTML=n?'<span>Als Nächstes: <b>'+e(n.n)+'</b> – '+e(n.f)+'</span><a class="btn" href="'+n.href+'">Weitermachen ›</a>':'<span><b>Alle Abzeichen geschafft!</b> Jetzt am echten Pult üben – am Anfang mit den Älteren im Team.</span>';
+document.getElementById('abzL').innerHTML=L.map(function(a){return '<li class="'+(a.ok?'ja':'')+'">'+K.medaille(a)+'<b>'+e(a.n)+'</b><span>'+e(a.b)+'</span><span class="st">'+(a.ok?'✓ geschafft':a.p?'noch offen · '+e(a.p):'noch offen')+'</span></li>'}).join('')})();</script>
 <div class="box"><h2>Als App aufs Gerät</h2>
 <ol><li><b>iPad/iPhone:</b> in Safari öffnen → Teilen-Symbol → „Zum Home-Bildschirm“.</li><li><b>Android/Chrome:</b> Menü ⋮ → „App installieren“ bzw. „Zum Startbildschirm“.</li></ol>
 <p id="off">Offline-Speicher wird vorbereitet …</p></div>
@@ -87,19 +90,6 @@ footer{color:var(--mute);font-size:13px;margin-top:26px}footer a{color:inherit}
 <script>(function(){var o=document.getElementById('off');
 if(!('serviceWorker' in navigator)||!location.protocol.startsWith('http')){o.textContent='Offline-Speicher nur über die Website verfügbar.';return}
 navigator.serviceWorker.ready.then(function(){o.textContent='✓ Offline bereit – läuft auch ohne Internet.';o.className='ok'});})();</script>
-<script>(function(){var w=document.getElementById('willk');if(!w)return;var f=0;try{var s=JSON.parse(localStorage.getItem('khgTechnikWillkommen')||'null');f=s&&s.fertig}catch(e){}if(!f){w.classList.add('hl');var kk=s&&s.k|0;if(kk>0){w.querySelector('.nt').textContent='Angefangen: weiter bei Karte '+(kk+1)+' von '+(s.n||10)}}else{w.querySelector('b').textContent='Willkommen im Team';w.querySelector('p').textContent='Nochmal ansehen: wer wir sind, Ablauf, Regeln und dein Lernweg.';w.parentNode.appendChild(w)}})();</script>
-<script>/* Abzeichen: inoffiziell, nur aus dem gespeicherten Fortschritt auf diesem Gerät (nichts wird übertragen) */
-(function(){function j(k){try{return JSON.parse(localStorage.getItem(k)||'null')||{}}catch(e){return {}}}
-var w=j('khgTechnikWillkommen'),t=j('khg-technik-trainer-v1'),m=j('khg-m32-kurs-v1'),td=(t.done||[]),md=(m.done||[]),tn=t.n||12,mn=m.n||12;
-function bis(d,n){for(var i=0;i<n;i++)if(d.indexOf(i)<0)return false;return true}function zahl(d,n){return d.filter(function(i){return i<n}).length}
-var A=[['🎒','Roadie','„Willkommen im Team“ durchgeklickt',!!w.fertig,'','#20a898'],
-['🔌','Stagehand','Trainer Schritte 1–4: Stecker, Kabel, Signalwege',bis(td,4),zahl(td,4)+' von 4','#3b7ddd'],
-['💡','Operator','Alle '+tn+' Schritte im Trainer: Licht und Ton selbst schalten',bis(td,tn),zahl(td,tn)+' von '+tn,'#e3a500'],
-['🎚️','FOH','Front of House – wer am Abend mischt: Trainer und alle '+mn+' Lektionen im M32-Kurs',bis(td,tn)&&bis(md,mn),'M32-Kurs '+zahl(md,mn)+' von '+mn,'#e0006f']];
-if(!(w.k>0||w.fertig||td.length||md.length))return;
-var e=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-document.getElementById('abzL').innerHTML=A.map(function(a){return '<li class="'+(a[3]?'ja':'')+'"><span class="med" style="--c:'+a[5]+'" aria-hidden="true"><i>'+a[0]+'</i></span><b>'+e(a[1])+'</b><span>'+e(a[2])+'</span><span class="st">'+(a[3]?'✓ geschafft':a[4]?'noch offen · '+e(a[4]):'noch offen')+'</span></li>'}).join('');
-document.getElementById('abz').hidden=false})();</script>
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>(function(){var b=document.getElementById('banner');if(!b)return;var im=[].slice.call(b.querySelectorAll('img[data-src]')),i=Math.floor(Math.random()*im.length);
 /* Nur das gezeigte Bild sofort laden, das zweite erst nach dem Laden der Seite (spart beim Öffnen bis zu 180 KB) */
