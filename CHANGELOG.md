@@ -2,6 +2,16 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-16.6
+**Ganze Seite – Verbesserungen aus der Code-Prüfung (Nr. 3–9, 12–15, Lucas Auswahl vom 16.12.)**
+- iPhone/iPad: Safari zoomt beim Antippen eines Eingabefelds nicht mehr automatisch heran (Schrift in Feldern auf Touch-Geräten mindestens 16 px; Zoomen mit zwei Fingern bleibt). Betrifft u. a. Anfrage, Planer, Abitur-Katalog, Grundwissen.
+- Abitur-Katalog: Stern zum Merken und kleine Knöpfe/Links lassen sich am Handy sicherer treffen (größere unsichtbare Tippfläche, Aussehen gleich).
+- Teilen-Fenster nutzt das Standard-Element des Browsers: schließt mit Esc, ✕ oder Tippen daneben, Fokus springt hinein und zurück.
+- Banner der Übersichts- und GeoGebra-Seiten als WebP (77 statt 94 KB), auf dem Handy in kleinerer Fassung (32 KB).
+- Technik-Team: pulsierende Taste im Trainer sieht gleich aus, das iPad rechnet dafür aber kaum noch (Leerlauf-Rechenzeit 0,48 → 0,004 s je 3 s, gedrosselt gemessen); Pegel-Schleife im M32-Kurs läuft nur noch, solange eine Pegelanzeige im Bild ist; zweites Startfoto lädt erst nach dem Öffnen (beim Start 185 statt 329 KB).
+- Sichtbare Bildschirmhöhe (iPhone-Adressleiste) bei Mindesthöhen und GeoGebra-Rahmen; zwei ungenutzte Logo-Dateien nicht mehr veröffentlicht; Lizenzangabe Vivaldi „Frühling“ ergänzt (Mutopia Project, Setzer nicht angegeben).
+- Geprüft: WebKit iPhone/iPad (Eingabefelder, Tippflächen, Teilen, Banner), Bildvergleich der Taste, Technik-Tests (Orchester, Ganzes Pult, Lichtpult, Tasten erklären, Lichtübung), Sprung-Scan Technik ohne neue Sprünge.
+
 ## 2026-12-16.5
 **Mathe 12 – Matheschrift 93 % kleiner (Code-Prüfung Nr. 2)**
 - Die Formelschrift STIX Two Math wird nur noch mit den Zeichen geliefert, für die der Browser sie überhaupt verwendet: 28 KB statt 394 KB. Aussehen unverändert (Bildschirmfotos vorher/nachher auf iPhone und iPad pixelgleich).
