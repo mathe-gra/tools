@@ -138,7 +138,7 @@
   };
   /* Matrix → SVG (Ruhezone 4 Module), schwarz auf weiß */
   GW.qrSvg = function (text, titel) {
-    var q = GW.qrMatrix(text), M = q.matrix, n = M.length, d = '', rz = 4, w = n + 2 * rz;
+    var q = GW.qrMatrix(text), M = q.matrix, n = M.length, d = '', rz = 2, w = n + 2 * rz;
     for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (M[y][x]) d += 'M' + (x + rz) + ' ' + (y + rz) + 'h1v1h-1z';
     return '<svg class="qr" viewBox="0 0 ' + w + ' ' + w + '" role="img" aria-label="' + GW.esc(titel || 'QR-Code') + '" shape-rendering="crispEdges"><rect width="' + w + '" height="' + w + '" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
   };
