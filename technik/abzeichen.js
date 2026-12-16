@@ -1,0 +1,69 @@
+/* Abzeichen des Technik-Teams: inoffiziell, nur aus dem gespeicherten Fortschritt auf diesem Gerät.
+   Nichts wird übertragen. Genutzt von index.html (Übersicht), start.html, trainer.html und m32.html (Verleih-Moment). */
+(function () {
+  var GEZEIGT = 'khg-technik-abz-gezeigt';
+  function j(k) { try { return JSON.parse(localStorage.getItem(k) || 'null') || {} } catch (e) { return {} } }
+  function bis(d, n) { for (var i = 0; i < n; i++) if (d.indexOf(i) < 0) return false; return true }
+  function zahl(d, n) { return d.filter(function (i) { return i < n }).length }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
+
+  /* id, Symbol, Name, Beschreibung, erreicht, Fortschritt, fehlt (Kurztext), Farbe, Link zum Weitermachen */
+  function liste() {
+    var w = j('khgTechnikWillkommen'), t = j('khg-technik-trainer-v1'), m = j('khg-m32-kurs-v1');
+    var td = t.done || [], md = m.done || [], tn = t.n || 12, mn = m.n || 12, tOk = bis(td, tn);
+    return [
+      { id: 'roadie', s: '🎒', n: 'Roadie', b: '„Willkommen im Team“ durchgeklickt', ok: !!w.fertig, p: '', f: 'Willkommen im Team zu Ende klicken', c: '#20a898', href: 'start.html' },
+      { id: 'stagehand', s: '🔌', n: 'Stagehand', b: 'Trainer Schritte 1–4: Stecker, Kabel, Signalwege', ok: bis(td, 4), p: zahl(td, 4) + ' von 4', f: 'noch ' + (4 - zahl(td, 4)) + ' Trainer-Schritt' + (4 - zahl(td, 4) === 1 ? '' : 'e'), c: '#3b7ddd', href: 'trainer.html' },
+      { id: 'operator', s: '💡', n: 'Operator', b: 'Alle ' + tn + ' Schritte im Trainer: Licht und Ton selbst schalten', ok: tOk, p: zahl(td, tn) + ' von ' + tn, f: 'noch ' + (tn - zahl(td, tn)) + ' Trainer-Schritt' + (tn - zahl(td, tn) === 1 ? '' : 'e'), c: '#e3a500', href: 'trainer.html' },
+      { id: 'foh', s: '🎚️', n: 'FOH', b: 'Front of House – wer am Abend mischt: Trainer und alle ' + mn + ' Lektionen im M32-Kurs', ok: tOk && bis(md, mn), p: 'M32-Kurs ' + zahl(md, mn) + ' von ' + mn, f: (tOk ? '' : 'Trainer fertig und ') + 'noch ' + (mn - zahl(md, mn)) + ' Lektion' + (mn - zahl(md, mn) === 1 ? '' : 'en') + ' im M32-Kurs', c: '#e0006f', href: tOk ? 'm32.html' : 'trainer.html' }
+    ];
+  }
+  function begonnen() {
+    var w = j('khgTechnikWillkommen'), t = j('khg-technik-trainer-v1'), m = j('khg-m32-kurs-v1');
+    return w.k > 0 || !!w.fertig || (t.done || []).length > 0 || (m.done || []).length > 0;
+  }
+  function medaille(a, gross) {
+    return '<span class="med' + (gross ? ' gross' : '') + '" style="--c:' + a.c + '" aria-hidden="true"><i><span>' + a.s + '</span></i></span>';
+  }
+
+  var CSS =
+    '.med{position:relative;display:inline-block;width:88px;height:114px;flex:none;filter:drop-shadow(0 5px 6px rgba(0,0,0,.32))}' +
+    '.med::before,.med::after{content:"";position:absolute;top:0;width:26px;height:54px;background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 30%,transparent 70%,rgba(0,0,0,.22)),linear-gradient(90deg,var(--c) 0 28%,rgba(255,255,255,.75) 28% 40%,var(--c) 40% 60%,rgba(255,255,255,.75) 60% 72%,var(--c) 72%)}' +
+    '.med::before{left:20px;transform:skewX(17deg)}.med::after{right:20px;transform:skewX(-17deg);filter:brightness(.78)}' +
+    '.med i{position:absolute;left:0;bottom:0;z-index:1;width:88px;height:88px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:36px;line-height:1;' +
+    'background:conic-gradient(from 210deg,color-mix(in srgb,var(--c) 45%,#fff),var(--c) 18%,color-mix(in srgb,var(--c) 60%,#000) 40%,var(--c) 58%,color-mix(in srgb,var(--c) 35%,#fff) 75%,var(--c) 90%,color-mix(in srgb,var(--c) 45%,#fff));' +
+    'box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55),inset 0 -3px 4px rgba(0,0,0,.25)}' +
+    '.med i::before{content:"";position:absolute;inset:9px;border-radius:50%;background:radial-gradient(circle at 38% 30%,#fff 0,color-mix(in srgb,var(--c) 14%,#fff) 45%,color-mix(in srgb,var(--c) 40%,#fff) 100%);box-shadow:inset 0 3px 5px rgba(0,0,0,.35),inset 0 -2px 3px rgba(255,255,255,.8),0 0 0 1.5px rgba(0,0,0,.12)}' +
+    '.med i::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(140deg,rgba(255,255,255,.6),rgba(255,255,255,0) 38%,rgba(255,255,255,0) 70%,rgba(255,255,255,.18));pointer-events:none}' +
+    '.med i span{position:relative;filter:drop-shadow(0 2px 1px rgba(0,0,0,.3))}' +
+    '.med.gross{transform:scale(1.3);margin:18px 0 22px}' +
+    '.abzneu{margin:18px auto 6px;padding:14px 16px 16px;max-width:360px;border-radius:16px;text-align:center;background:color-mix(in srgb,var(--c) 12%,transparent);border:2px solid color-mix(in srgb,var(--c) 55%,transparent)}' +
+    '.abzneu p{margin:4px 0}.abzneu .t{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.8}.abzneu .n{font-size:22px;font-weight:800}' +
+    '.abzneu a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:inherit}' +
+    '@media (prefers-reduced-motion:no-preference){.abzneu .med{animation:abzpop .7s cubic-bezier(.2,1.6,.4,1) both}@keyframes abzpop{from{transform:scale(.2) rotate(-25deg);opacity:0}to{transform:scale(1.3) rotate(0);opacity:1}}}';
+  var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+
+  var cache = {};
+  window.KHGABZ = {
+    liste: liste, begonnen: begonnen, medaille: medaille, esc: esc,
+    /* Erstes Abzeichen, das noch fehlt (für „Als Nächstes“) */
+    naechstes: function () { var l = liste(); for (var i = 0; i < l.length; i++) if (!l[i].ok) return l[i]; return null },
+    /* Verleih-Moment: Gibt für ein neu erreichtes, noch nie gezeigtes Abzeichen einen Kasten zurück (sonst '').
+       ctx hält den Kasten fest, solange dieselbe Fertig-Ansicht neu gezeichnet wird. */
+    neu: function (ctx) {
+      if (ctx && cache[ctx] != null) return cache[ctx];
+      var g = []; try { g = JSON.parse(localStorage.getItem(GEZEIGT) || '[]') } catch (e) { }
+      var l = liste(), a = null;
+      for (var i = l.length - 1; i >= 0; i--) if (l[i].ok && g.indexOf(l[i].id) < 0) { a = a || l[i]; g.push(l[i].id) }
+      var h = '';
+      if (a) {
+        try { localStorage.setItem(GEZEIGT, JSON.stringify(g)) } catch (e) { }
+        h = '<div class="abzneu" style="--c:' + a.c + '" role="status">' + medaille(a, true) +
+          '<p class="t">Neues Abzeichen</p><p class="n">' + esc(a.n) + '</p><p>' + esc(a.b) + '</p>' +
+          '<p><a href="index.html#abz">Zu deinen Abzeichen ›</a></p></div>';
+      }
+      if (ctx) cache[ctx] = h;
+      return h;
+    }
+  };
+})();

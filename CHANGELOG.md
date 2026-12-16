@@ -2,6 +2,16 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-16.19
+**Technik-Team – Medaillen plastischer, Verleih-Moment, „Als Nächstes“ (Auswahl Luca)**
+- Medaillen mit Metallrand, vertiefter Mitte und gestreiftem Band (gemeinsam in `abzeichen.js` für alle Technik-Seiten).
+- Verleih-Moment: Wer ein Abzeichen verdient, sieht die Medaille einmal groß im Kasten „Geschafft!“ (Ende Willkommen, Trainer-Schritt 4 und 12, letzte M32-Lektion), mit Link „Zu deinen Abzeichen“. Keine Pop-ups, kein Ton; Animation nur ohne „Bewegung reduzieren“.
+- Startseite: oben rechts klein die höchste erreichte Medaille (führt zu den Abzeichen); in der Abzeichen-Box „Als Nächstes: … – noch 2 Trainer-Schritte“ mit Knopf „Weitermachen“.
+
+## 2026-12-16.18
+**Technik-Team – Startseite springt beim Neuladen nicht mehr (Rückmeldung Luca)**
+- Ob „Willkommen im Team“ schon erledigt ist und ob die Abzeichen gezeigt werden, wird jetzt vor dem ersten Zeichnen festgelegt (Reihenfolge per CSS statt Verschieben der Kachel). Vorher setzte Safari die Willkommen-Kachel und die Abzeichen-Box erst nach dem Zeichnen um.
+
 ## 2026-12-16.17
 **Abitur-Katalog – Paket 2: Werkzeuge (Auswahl Luca aus der Schwächen-Prüfung)**
 - Schüler- und Lehrkraft-Ansicht: Standard „leicht / mittel / anspruchsvoll (geschätzt)“; Schalter „Lehrkraft-Ansicht“ (unter „So geht’s“ und „Für Lehrkräfte“) zeigt AFB I–III, den Operatoren-Filter und die Themenmatrix.
