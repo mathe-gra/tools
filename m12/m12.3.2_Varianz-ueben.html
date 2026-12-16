@@ -48,6 +48,11 @@ sub{font-size:.72em;line-height:0}
 .vt th,.vt td{padding:8px 10px;text-align:center;border:1px solid #d9cfbb;font-size:clamp(15px,2.4vw,19px);white-space:nowrap}
 .vt th{background:#efe7d3;font-weight:600;text-align:left;white-space:nowrap}
 .vt td.q{color:var(--red);font-weight:700}
+.hbox{margin-top:14px;background:#fffaf0;color:#1d2620;border-radius:10px;padding:8px 8px 4px}
+.hbox svg{display:block;width:100%;height:auto;font-family:"Source Sans 3",system-ui,sans-serif}
+.hbox .hb{fill:#1f6b45;fill-opacity:.8;stroke:#185837;stroke-width:1.2}
+.hbox .hq{fill:none;stroke:#c0392b;stroke-width:1.5;stroke-dasharray:5 4}
+.hnote{margin:2px 4px 4px;font-size:13px;color:#5b6359}
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .task-note{font-size:14px;opacity:.92;margin:10px 0 0}
 .ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
@@ -130,7 +135,8 @@ details.lehr summary{cursor:pointer;font-weight:700;min-height:32px;display:flex
   <p id="tText" style="margin:0 0 4px">Die Zufallsgröße <span class="m">X</span> hat die folgende Wahrscheinlichkeitsverteilung.</p>
   <div class="scroll"><table class="vt" id="vt" aria-label="Wahrscheinlichkeitsverteilung"></table></div>
   <p class="task-note" id="tNote"></p>
-  <div class="ctrl"><button type="button" class="btn" id="neu">Neue Aufgabe</button></div>
+  <div class="ctrl"><button type="button" class="btn" id="neu">Neue Aufgabe</button><button type="button" class="btn ghost" id="histBtn" aria-pressed="false" aria-controls="histBox">Histogramm einblenden</button></div>
+  <div class="hbox" id="histBox" hidden><svg id="uhist" viewBox="0 0 560 270" role="img" aria-label="Histogramm der Wahrscheinlichkeitsverteilung"></svg><p class="hnote" id="hNote"></p></div>
 </div>
 
 <div class="panel" aria-label="Eingabe">
@@ -257,7 +263,7 @@ function newTask(){T=gen(level);helpRows=0;helpUsed=false;countedThis=false;okF.
   for(const id of ['iP','iMu','iVar','iSig']){const e=$(id);e.value='';e.className='';}
   for(const id of ['fP','fMu','fVar','fSig']){$(id).textContent='';$(id).className='fb'}
   $('done').className='done';$('done').textContent='';
-  buildHelp();$('neu').textContent='Neue Aufgabe';
+  buildHelp();drawU();$('neu').textContent='Neue Aufgabe';
   (hasP?$('iP'):$('iMu')).focus({preventScroll:true});
 }
 /* ---------- Kandidaten für typische Fehler ---------- */
@@ -354,6 +360,31 @@ function buildHelp(){
 }
 $('row').addEventListener('click',()=>{if(helpRows<=T.n){helpRows++;helpUsed=true;buildHelp()}});
 $('hide').addEventListener('click',()=>{helpRows=0;buildHelp()});
+/* ---------- Histogramm im Üben-Reiter ---------- */
+function niceStep(r){const e=10**Math.floor(Math.log10(r)),m=r/e;return (m<=1.5?.2:m<=3?.5:m<=7?1:2)*e}
+function drawU(){if($('histBox').hidden||!T)return;
+  const xs=T.xs.map(val),ps=T.ps.map(val),n=xs.length;
+  let g=Infinity;for(let i=1;i<n;i++)g=Math.min(g,xs[i]-xs[i-1]);const w=Math.min(1,g);
+  const lo=xs[0]-w/2,hi=xs[n-1]+w/2,pad=Math.max(w,(hi-lo)*.06);
+  const W=560,H=270,L=48,R=26,Tt=22,B=40,x0=lo-pad,x1=hi+pad;
+  const known=ps.filter((p,i)=>i!==T.miss),pm=Math.max(...known,T.miss>=0?.1:0);
+  const st=pm>.25?.1:.05,yMax=Math.ceil(pm/st+1e-9)*st;
+  const X=x=>L+(x-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-v/yMax*(H-Tt-B);
+  let s='';
+  for(let v=st;v<=yMax+1e-9;v+=st)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1d2620" stroke-opacity=".12"/><text x="${L-6}" y="${Y(v)+4}" font-size="12" text-anchor="end">${fmt(v,2)}</text>`;
+  xs.forEach((x,i)=>{const a=X(x-w/2),b=X(x+w/2);
+    if(i===T.miss)s+=`<rect class="hq" x="${a}" y="${Tt+6}" width="${b-a}" height="${Y(0)-Tt-6}"/><text x="${(a+b)/2}" y="${(Y(0)+Tt)/2+6}" font-size="18" font-weight="700" fill="#c0392b" text-anchor="middle">?</text>`;
+    else s+=`<rect class="hb" x="${a}" y="${Y(ps[i])}" width="${b-a}" height="${Y(0)-Y(ps[i])}"><title>P(X = ${fqd(T.xs[i])}) = ${T.showFrac?fq(T.ps[i]):fqd(T.ps[i])}</title></rect>`;
+    s+=`<line x1="${X(x)}" x2="${X(x)}" y1="${Y(0)}" y2="${Y(0)+5}" stroke="#1d2620" stroke-width="1.2"/><text x="${X(x)}" y="${Y(0)+19}" font-size="12.5" text-anchor="middle">${fqd(T.xs[i])}</text>`});
+  const y0=Y(0),xa=x0<=0&&0<=x1?X(0):L;
+  s+=`<path d="M${L} ${y0}H${W-6}M${W-13} ${y0-5}l7 5-7 5" fill="none" stroke="#1d2620" stroke-width="1.4"/>`;
+  s+=`<path d="M${xa} ${y0}V6M${xa-5} 13l5-7 5 7" fill="none" stroke="#1d2620" stroke-width="1.4"/>`;
+  if(xa!==L)s+=`<text x="${xa-4}" y="${y0+19}" font-size="12.5" text-anchor="end"></text>`;
+  s+=`<text x="${W-4}" y="${y0-8}" font-size="12.5" text-anchor="end" font-style="italic">x</text><text x="${xa+8}" y="14" font-size="12.5" font-style="italic">P(X = x)</text>`;
+  $('uhist').innerHTML=s;
+  $('hNote').textContent=(w===1?'Rechteckbreite 1: Flächeninhalt = Wahrscheinlichkeit.':'Rechteckbreite '+fmt(w,3)+' (kleinster Abstand der Werte); die Höhe zeigt die Wahrscheinlichkeit.')+(T.miss>=0?' Die fehlende Wahrscheinlichkeit ist gestrichelt markiert.':'');
+}
+$('histBtn').addEventListener('click',()=>{const on=$('histBox').hidden;$('histBox').hidden=!on;$('histBtn').setAttribute('aria-pressed',on);$('histBtn').textContent=on?'Histogramm ausblenden':'Histogramm einblenden';drawU()});
 /* ---------- Ereignisse ---------- */
 $('form').addEventListener('submit',e=>{e.preventDefault();runCheck()});
 $('clr').addEventListener('click',()=>{for(const id of ['iP','iMu','iVar','iSig']){$(id).value='';$(id).className=''}for(const id of ['fP','fMu','fVar','fSig']){$(id).textContent='';$(id).className='fb'}$('done').className='done';okF.P=okF.mu=okF.v=okF.s=false});
@@ -401,7 +432,7 @@ window.__qs={get T(){return T},get E(){return E},gen,set(xs,ps,miss=-1,frac=fals
   const mu=xq.reduce((a,x,i)=>add(a,mul(x,pq[i])),Z),ex2=xq.reduce((a,x,i)=>add(a,mul(mul(x,x),pq[i])),Z),vr=sub(ex2,mul(mu,mu));
   const keep=gen;T=null;const tmp=level;newTask();T={xs:xq,ps:pq,n:xq.length,miss,showFrac:frac,mu,ex2,vr,sig:Math.sqrt(val(vr))};helpRows=0;helpUsed=false;countedThis=false;okF.P=okF.mu=okF.v=okF.s=false;
   $('lP').hidden=$('iP').hidden=$('fP').hidden=!(miss>=0);if(miss>=0)$('lP').innerHTML=`P(X = ${fqd(T.xs[miss])}) =`;
-  $('vt').innerHTML='<tr><th>x</th>'+T.xs.map(x=>`<td>${fqd(x)}</td>`).join('')+'</tr><tr><th>P</th>'+T.ps.map((p,i)=>i===miss?'<td class="q">?</td>':`<td>${frac?fq(p):fqd(p)}</td>`).join('')+'</tr>';buildHelp()}};
+  $('vt').innerHTML='<tr><th>x</th>'+T.xs.map(x=>`<td>${fqd(x)}</td>`).join('')+'</tr><tr><th>P</th>'+T.ps.map((p,i)=>i===miss?'<td class="q">?</td>':`<td>${frac?fq(p):fqd(p)}</td>`).join('')+'</tr>';buildHelp();drawU()}};
 /* Start */
 newTask();drawE();
 }

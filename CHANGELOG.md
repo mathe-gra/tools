@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-15.13
+**Mathe 12 – „Erwartungswert und Varianz üben“: Histogramm zur Aufgabe (Wunsch Luca)**
+- Neuer Knopf „Histogramm einblenden“ im Reiter „Üben“: zeigt die Verteilung der aktuellen Aufgabe als Histogramm mit Achsenpfeilen (Rechteckbreite 1; bei Dezimalwerten mit kleinerem Abstand entsprechend schmaler, mit Hinweis). Eine fehlende Wahrscheinlichkeit erscheint gestrichelt mit „?“.
+- Ein- und Ausblenden bleibt bei „Neue Aufgabe“ und beim Wechsel der Stufe erhalten. μ wird bewusst nicht eingezeichnet, damit das Bild die Lösung nicht verrät.
+- Geprüft: alle 69 Testfälle, 120 Zufallsaufgaben mit Histogramm, Geräte iPhone SE bis Laptop.
+
 ## 2026-12-15.12
 **Mathe 12 – neu: „Erwartungswert und Varianz üben“ (III.2, verlinkt auf dem T-Blatt „Endlos üben“)**
 - Reiter „Üben“: Zufallsaufgaben in drei Stufen (○ ganzzahlig · ◐ Dezimalzahlen und negative Werte · ● Brüche oder eine fehlende Wahrscheinlichkeit). Gesucht μ = E(X), Var(X) und σ; Eingabe mit Komma, auf drei Nachkommastellen gerundet oder als exakter Bruch.
