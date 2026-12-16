@@ -2,6 +2,22 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-16.12
+**Technik-Team – Abzeichen, Beamer-Ansicht, Fehler melden (Ideen aus der Schwächen-Prüfung, Auswahl Luca)**
+- Startseite: Box „Deine Abzeichen“ mit Crew-Stufen Roadie (Willkommen), Stagehand (Trainer 1–4), Operator (Trainer komplett), FOH (Trainer und M32-Kurs). Nur aus dem gespeicherten Fortschritt auf dem Gerät, erscheint erst nach dem Anfangen.
+- Trainer und M32-Kurs: Schalter „🔍 Groß“ für Beamer und Einweisungen (alles ca. 35 % größer, Wahl bleibt gespeichert, am Handy ausgeblendet).
+- Fußzeilen der Technik-Seiten: „Fehler gefunden? Bitte bei GRA oder der Team-Leitung melden.“
+
+## 2026-12-16.11
+**Technik-Team – Verbesserungen aus der Schwächen-Prüfung (Auswahl Luca je Punkt)**
+- Sicherheitsregeln: Gehörschutz-Regel ehrlich gefasst (Pausen, Abstand zu den Boxen, eigene Ohrstöpsel) und Kopfhörer-Hinweis fürs Vorhören; Fluchtwege nach BayVStättV § 7 Abs. 4 genauer (1,20 m je 200 Personen).
+- Stecker: DMX-Kabel 3- und 5-polig richtig erklärt (bei uns mobil 3-polig, fest 5-polig).
+- Startseite: „weiter bei Karte … von 10“ statt „von 9“ (zählt jetzt mit), Dauer des Einstiegs überall „etwa 8 Minuten“.
+- Menü oben: am Handy zeigt ein Pfeil rechts, dass weitere Punkte (Sicherheit, Anfragen) folgen.
+- Spickzettel am Bildschirm dunkel, wenn das Gerät dunkel eingestellt ist (Druck bleibt hell).
+- Größere Tippflächen bei gleicher Optik: Pfeile und ✕ im Planer (✕ mit Abstand), i-Knöpfe auf „Anfragen“, „‹ Zum Trainer“.
+- Lizenz-Seite: Absatz zum Technik-Team (Klänge CC0, Notenvorlagen, Sprecher, Markenhinweis) mit Link zur vollständigen Liste; Datenschutz nennt den gespeicherten Stand von „Willkommen im Team“.
+
 ## 2026-12-16.10
 **Alle Seiten + Grundwissen-Trainer – QR-Codes mit schmalerem Rand (Rückmeldung Luca)**
 - Die QR-Codes als PNG (Teilen-Fenster, „QR als PNG“ auf der Seite „Links & QR-Codes“) hatten 4 Module weißen Rand – in GoodNotes/Arbeitsblättern viel zu viel Platz. Jetzt 2 Module wie bei den SVG-Dateien. Geprüft: Codes werden auf hellem und dunklem Hintergrund weiter sicher erkannt. Die Inhalte der Codes bleiben gleich (gedruckte Codes bleiben gültig).
