@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-16.7
+**Mathe 12 – „Erwartungswert und Varianz üben“: Reiter „Entdecken“ einstellbar, Herleitung sichtbar (Wunsch Luca)**
+- Neue Einstellungen: Form (Glocke, gleichmäßig, schief, zwei Gipfel), Breite, Sollwert 100–1000 g und Abstand der Werte (0,5 / 1 / 2 / 5 g). Maschine A und B bleiben als Vorlage und lassen sich verschieben bzw. strecken.
+- Entdeckbar: Verschieben ändert Var(X) nicht; doppelter Abstand → Var(X) ×4, σ ×2; „etwa 68 %“ gilt nur bei Glockenform; bei schiefer Form liegt μ nicht beim Gipfel.
+- Rechte Spalte als nummerierte Herleitung: ① μ → ② gewichtete Abweichungen ergeben 0 → ③ quadrieren → Var(X) in g² → ④ Wurzel → σ wieder in g, je mit einem Satz Begründung. Dazu aufklappbar der Rechenweg als Tabelle (xᵢ − μ, (xᵢ − μ)·P, (xᵢ − μ)², (xᵢ − μ)²·P mit Summen).
+- Geprüft: 94 + 10 Testfälle, darunter alle 64 Kombinationen aus Form, Breite und Abstand (Σ P = 1, Σ(x − μ)·P = 0); Geräte iPhone SE bis Laptop, Dunkelmodus.
+
 ## 2026-12-16.6
 **Ganze Seite – Verbesserungen aus der Code-Prüfung (Nr. 3–9, 12–15, Lucas Auswahl vom 16.12.)**
 - iPhone/iPad: Safari zoomt beim Antippen eines Eingabefelds nicht mehr automatisch heran (Schrift in Feldern auf Touch-Geräten mindestens 16 px; Zoomen mit zwei Fingern bleibt). Betrifft u. a. Anfrage, Planer, Abitur-Katalog, Grundwissen.

@@ -89,7 +89,8 @@ details.lehr summary{cursor:pointer;font-weight:700;min-height:32px;display:flex
 .bars rect.in{fill-opacity:.95}
 .ax{stroke:currentColor;stroke-width:1.4;fill:none}
 .axt{font-size:12px;fill:currentColor}
-.rng{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:12px}
+.eset{display:grid;gap:8px;margin-top:12px}.erow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.elab{font-weight:600;min-width:9ch}
+.rng{display:grid;grid-template-columns:9ch minmax(0,1fr) 7ch;gap:10px;align-items:center}.rng label{font-weight:600}
 .rng input[type=range]{width:100%;min-height:44px;accent-color:var(--felt)}
 .rng output{font-weight:700;font-variant-numeric:tabular-nums;min-width:4ch;text-align:right}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -102,6 +103,13 @@ details.lehr summary{cursor:pointer;font-weight:700;min-height:32px;display:flex
 .dt td{border:1px solid var(--line);padding:3px}
 .dt input{width:72px;min-height:42px;font:600 17px/1 "Source Sans 3",system-ui,sans-serif;text-align:center;border:1.5px solid transparent;border-radius:6px;background:var(--bg);color:var(--ink)}
 .dt input.bad{border-color:var(--red);background:var(--redbg)}
+.chain{list-style:none;margin:0;padding:0;counter-reset:c}
+.chain li{position:relative;background:var(--soft);border-radius:10px;padding:10px 12px 10px 46px;margin-bottom:22px;display:grid;gap:2px}
+.chain li:last-child{margin-bottom:0}
+.chain li::before{counter-increment:c;content:counter(c);position:absolute;left:12px;top:11px;width:24px;height:24px;border-radius:50%;background:var(--felt);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+.chain li:not(:last-child)::after{content:"↓";position:absolute;left:18px;bottom:-21px;color:var(--felt);font-weight:700}
+.chain b{font-size:clamp(20px,2.6vw,24px);line-height:1.1;font-variant-numeric:tabular-nums}
+.chain .cf{font-size:14px}.chain .cw{font-size:13.5px;color:var(--mut)}
 .pt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:10px;font-size:14px}
 .pt th,.pt td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
 .pt th:first-child,.pt td:first-child{text-align:left;font-weight:600;color:var(--mut)}
@@ -197,23 +205,29 @@ details.lehr summary{cursor:pointer;font-weight:700;min-height:32px;display:flex
 <section id="panE" role="tabpanel" aria-labelledby="tabE" hidden>
 <div class="ent">
 <div class="panel">
-  <h2 style="margin-top:0">Abfüllmaschinen: Füllmenge <span class="m">X</span> in g</h2>
+  <h2 style="margin-top:0">Abfüllmaschine: Füllmenge <span class="m">X</span> in g</h2>
   <div class="pre" role="group" aria-label="Verteilung wählen"><button type="button" class="btn" data-p="A" aria-pressed="true">Maschine A</button><button type="button" class="btn" data-p="B" aria-pressed="false">Maschine B</button></div>
   <div class="fig"><svg id="hist" viewBox="0 0 640 360" role="img" aria-label="Histogramm der Wahrscheinlichkeitsverteilung, Rechteckbreite 1"></svg></div>
-  <div class="rng"><label for="w">Breite der Glocke</label><input type="range" id="w" min="0.35" max="2.6" step="0.01" value="1" aria-describedby="wNote"><output for="w" id="wOut">1,00</output></div>
-  <p class="hint" id="wNote" style="margin-top:4px"><span class="m">μ</span> bleibt 500 g – nur die Streuung ändert sich. Beide Maschinen sind über die Knöpfe wieder erreichbar.</p>
+  <div class="eset">
+    <div class="erow"><span class="elab">Form</span><span class="seg" id="eForm" role="group" aria-label="Form der Verteilung"><button type="button" data-f="g" aria-pressed="true">Glocke</button><button type="button" data-f="u" aria-pressed="false">gleichmäßig</button><button type="button" data-f="s" aria-pressed="false">schief</button><button type="button" data-f="z" aria-pressed="false">zwei Gipfel</button></span></div>
+    <div class="rng"><label for="w">Breite</label><input type="range" id="w" min="0.35" max="3" step="0.01" value="1"><output for="w" id="wOut">1,00</output></div>
+    <div class="rng"><label for="m">Sollwert (Mitte)</label><input type="range" id="m" min="100" max="1000" step="10" value="500"><output for="m" id="mOut">500 g</output></div>
+    <div class="erow"><span class="elab">Abstand der Werte</span><span class="seg" id="eStep" role="group" aria-label="Abstand der Werte"><button type="button" data-d="0.5" aria-pressed="false">0,5 g</button><button type="button" data-d="1" aria-pressed="true">1 g</button><button type="button" data-d="2" aria-pressed="false">2 g</button><button type="button" data-d="5" aria-pressed="false">5 g</button></span></div>
+  </div>
+  <p class="hint" id="wNote" style="margin-top:6px"></p>
   <div class="scroll"><table class="pt" id="pt" aria-label="Wahrscheinlichkeiten"></table></div>
 </div>
 <div class="panel">
-  <h2 style="margin-top:0">Live berechnet</h2>
-  <div class="stats">
-    <div class="stat"><b id="eMu">500 g</b><span><span class="m">μ</span> = E(<span class="m">X</span>) = Σ <span class="m">x<sub>i</sub></span> · P(<span class="m">X</span> = <span class="m">x<sub>i</sub></span>)</span></div>
-    <div class="stat"><b id="eDev">0 g</b><span>Σ (<span class="m">x<sub>i</sub></span> − <span class="m">μ</span>) · P(<span class="m">X</span> = <span class="m">x<sub>i</sub></span>)</span></div>
-    <div class="stat"><b id="eVar">1 g²</b><span>Var(<span class="m">X</span>) = Σ (<span class="m">x<sub>i</sub></span> − <span class="m">μ</span>)² · P(<span class="m">X</span> = <span class="m">x<sub>i</sub></span>)</span></div>
-    <div class="stat"><b id="eSig">1 g</b><span><span class="m">σ</span> = √Var(<span class="m">X</span>)</span></div>
-    <div class="stat wide"><b id="eIn">87,5 %</b><span>Anteil der Wahrscheinlichkeit in [<span class="m">μ</span> − <span class="m">σ</span>; <span class="m">μ</span> + <span class="m">σ</span>] = <span id="eInt">[499; 501]</span> – zum Vergleich: etwa 68 % bei der Glockenkurve</span></div>
-  </div>
-  <p class="note">Die gewichteten Abweichungen heben sich immer auf – deshalb werden sie quadriert. Je breiter die Glocke, desto größer Var(<span class="m">X</span>) und <span class="m">σ</span>; der Anteil in [<span class="m">μ</span> − <span class="m">σ</span>; <span class="m">μ</span> + <span class="m">σ</span>] schwankt bei so wenigen Werten noch deutlich um 68 %.</p>
+  <h2 style="margin-top:0">Vom Erwartungswert zur Standardabweichung</h2>
+  <ol class="chain">
+    <li><b id="eMu">500 g</b><span class="cf"><span class="m">μ</span> = E(<span class="m">X</span>) = Σ <span class="m">x<sub>i</sub></span> · P(<span class="m">X</span> = <span class="m">x<sub>i</sub></span>)</span><span class="cw">Um diesen Wert streuen die Füllmengen.</span></li>
+    <li><b id="eDev">0 g</b><span class="cf">Σ (<span class="m">x<sub>i</sub></span> − <span class="m">μ</span>) · P(<span class="m">X</span> = <span class="m">x<sub>i</sub></span>)</span><span class="cw">Die Abweichungen nach oben und unten heben sich immer auf – als Streumaß unbrauchbar.</span></li>
+    <li><b id="eVar">1 g²</b><span class="cf">Var(<span class="m">X</span>) = Σ (<span class="m">x<sub>i</sub></span> − <span class="m">μ</span>)² · P(<span class="m">X</span> = <span class="m">x<sub>i</sub></span>)</span><span class="cw">Quadrieren macht alle Abweichungen positiv (große zählen stärker) – aber die Einheit wird g².</span></li>
+    <li><b id="eSig">1 g</b><span class="cf"><span class="m">σ</span> = √Var(<span class="m">X</span>)</span><span class="cw">Die Wurzel bringt die Einheit zurück zu g – <span class="m">σ</span> ist im Histogramm als Klammer <span class="m">μ</span> ± <span class="m">σ</span> eingezeichnet.</span></li>
+  </ol>
+  <div class="stat wide" style="margin-top:12px"><b id="eIn">87,5 %</b><span>Anteil der Wahrscheinlichkeit in [<span class="m">μ</span> − <span class="m">σ</span>; <span class="m">μ</span> + <span class="m">σ</span>]: <span id="eInt">[499; 501]</span> – zum Vergleich: etwa 68 % bei einer Glockenform</span></div>
+  <details class="lehr"><summary>Rechenweg als Tabelle</summary><div class="scroll"><table class="ht" id="eTab"></table></div></details>
+  <p class="note">Probieren Sie: Was passiert mit Var(<span class="m">X</span>) und <span class="m">σ</span>, wenn Sie die Verteilung nur verschieben (Sollwert)? Wenn Sie den Abstand der Werte verdoppeln? Gilt „etwa 68 %“ auch bei gleichmäßiger Form oder zwei Gipfeln?</p>
 </div>
 </div>
 </section>
@@ -527,33 +541,47 @@ function showTab(id){tabs.forEach(([t,p])=>{const on=t===id;$(t).setAttribute('a
 tabs.forEach(([t],k)=>{$(t).addEventListener('click',()=>showTab(t));$(t).addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const o=tabs[(k+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length][0];showTab(o);$(o).focus()})});
 /* ---------- Entdecken ---------- */
 const PRE={A:{xs:[498,499,500,501,502],ps:[1,4,6,4,1].map(k=>Q(k,16))},B:{xs:[497,498,499,500,501,502,503],ps:[1,2,3,4,3,2,1].map(k=>Q(k,16))}};
-let E={preset:'A',xs:PRE.A.xs,ps:PRE.A.ps,frac:true};
-function fromWidth(w){const xs=[],ws=[];for(let x=494;x<=506;x++){const g=Math.exp(-((x-500)**2)/(2*w*w));if(g>5e-4){xs.push(x);ws.push(g)}}const s=ws.reduce((a,b)=>a+b,0);return {xs,ps:ws.map(g=>Q(Math.round(g/s*1e6),1e6)),frac:false}}
+let E={preset:'A',form:'g',w:1,m:500,d:1,xs:PRE.A.xs,ps:PRE.A.ps,frac:true};
+function shapeW(f,k,w){if(f==='g')return Math.exp(-k*k/(2*w*w));
+  if(f==='u')return Math.abs(k)<=Math.max(0,Math.round(w*1.6))?1:0;
+  if(f==='s'){const sc=Math.max(.45,w*.9),u=k/sc+1.2;if(u<=0)return 0;return u**1.2*Math.exp(-u)}
+  const c=Math.max(1,Math.round(w*1.3)),v=Math.max(.35,w*.5);return Math.exp(-((k-c)**2)/(2*v*v))+Math.exp(-((k+c)**2)/(2*v*v))}
+function buildE(){const K=9,xs=[],ws=[];for(let k=-K;k<=K;k++){const g=shapeW(E.form,k,E.w);if(g>1e-3*0+0&&g/1>0){xs.push(E.m+k*E.d);ws.push(g)}}
+  const mx=Math.max(...ws);const keep=ws.map(g=>g>=mx*3e-3);const X2=[],W2=[];xs.forEach((x,i)=>{if(keep[i]){X2.push(x);W2.push(ws[i])}});
+  const sum=W2.reduce((a,b)=>a+b,0);E.xs=X2;E.ps=W2.map(g=>Q(Math.round(g/sum*1e6),1e6));E.frac=false;E.preset=''}
 const f16=q=>Math.round(val(q)*16)+'/16';
 function statsE(){const xs=E.xs,ps=E.ps.map(val),S=ps.reduce((a,b)=>a+b,0);const p=ps.map(v=>v/S);
   const mu=xs.reduce((a,x,i)=>a+x*p[i],0),dev=xs.reduce((a,x,i)=>a+(x-mu)*p[i],0),vr=xs.reduce((a,x,i)=>a+(x-mu)**2*p[i],0),sg=Math.sqrt(vr);
   const inn=xs.reduce((a,x,i)=>a+(Math.abs(x-mu)<=sg+1e-9?p[i]:0),0);return {mu,dev,vr,sg,inn,p}}
-function drawE(){const st=statsE();const xs=E.xs,p=st.p;
-  $('eMu').textContent=fmt(st.mu,3)+' g';$('eDev').textContent=fmt(st.dev,3)+' g';$('eVar').textContent=fmt(st.vr,3)+' g²';$('eSig').textContent=fmt(st.sg,3)+' g';
-  $('eIn').textContent=fmt(st.inn*100,1)+' %';const lo=Math.ceil(st.mu-st.sg-1e-9),hi=Math.floor(st.mu+st.sg+1e-9);$('eInt').textContent=`ganzzahlige Werte von ${lo} bis ${hi} g`;
+function drawE(){const st=statsE();const xs=E.xs,p=st.p,d=E.d;
+  $('eMu').textContent=fmt(st.mu,3)+' g';$('eDev').textContent=fmt(Math.abs(st.dev)<1e-9?0:st.dev,3)+' g';$('eVar').textContent=fmt(st.vr,3)+' g²';$('eSig').textContent=fmt(st.sg,3)+' g';
+  $('eIn').textContent=fmt(st.inn*100,1)+' %';const inX=xs.filter(x=>Math.abs(x-st.mu)<=st.sg+1e-9);$('eInt').textContent=inX.length?`Werte von ${fmt(inX[0],1)} bis ${fmt(inX[inX.length-1],1)} g`:'kein Wert';
   /* Histogramm */
-  const W=640,H=360,L=56,R=22,Tt=26,B=64;const x0=493,x1=507;const pm=Math.max(...p);const yMax=Math.ceil(pm*20)/20||.05;
+  const W=640,H=360,L=56,R=22,Tt=26,B=64;const K=10;const x0=E.m-K*d,x1=E.m+K*d;const pm=Math.max(...p);const ys=pm>.3?.1:.05;const yMax=Math.max(ys,Math.ceil(pm/ys-1e-9)*ys);
   const X=x=>L+(x-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-v/yMax*(H-Tt-B);
-  let s=`<g class="bars">`;xs.forEach((x,i)=>{const inn=Math.abs(x-st.mu)<=st.sg+1e-9;s+=`<rect class="${inn?'in':''}" x="${X(x-.5).toFixed(1)}" y="${Y(p[i]).toFixed(1)}" width="${(X(x+.5)-X(x-.5)).toFixed(1)}" height="${(Y(0)-Y(p[i])).toFixed(1)}"><title>P(X = ${x}) = ${E.frac?fq(E.ps[i]):fmt(p[i],3)}</title></rect>`});s+='</g>';
-  /* Achsen mit Pfeilen */
+  let s=`<g class="bars">`;xs.forEach((x,i)=>{const inn=Math.abs(x-st.mu)<=st.sg+1e-9;s+=`<rect class="${inn?'in':''}" x="${X(x-d/2).toFixed(1)}" y="${Y(p[i]).toFixed(1)}" width="${(X(x+d/2)-X(x-d/2)).toFixed(1)}" height="${(Y(0)-Y(p[i])).toFixed(1)}"><title>P(X = ${fmt(x,1)}) = ${E.frac?f16(E.ps[i]):fmt(p[i],3)}</title></rect>`});s+='</g>';
   s+=`<path class="ax" d="M${L} ${Y(0)}H${W-6}M${W-13} ${Y(0)-5}l7 5-7 5"/><path class="ax" d="M${L} ${Y(0)}V8M${L-5} 15l5-7 5 7"/>`;
-  for(let x=x0+1;x<x1;x++){s+=`<line x1="${X(x)}" x2="${X(x)}" y1="${Y(0)}" y2="${Y(0)+5}" class="ax"/>`;s+=`<text class="axt" x="${X(x)}" y="${Y(0)+19}" text-anchor="middle">${x}</text>`}
-  for(let v=0;v<=yMax+1e-9;v+=yMax>.3?.1:.05){s+=`<line x1="${L-5}" x2="${L}" y1="${Y(v)}" y2="${Y(v)}" class="ax"/><text class="axt" x="${L-8}" y="${Y(v)+4}" text-anchor="end">${fmt(v,2)}</text>`;if(v>0)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" stroke-opacity=".12"/>`}
+  for(let k=-K+1;k<K;k++){const x=E.m+k*d;s+=`<line x1="${X(x)}" x2="${X(x)}" y1="${Y(0)}" y2="${Y(0)+5}" class="ax"/>`;if(k%2===0)s+=`<text class="axt" x="${X(x)}" y="${Y(0)+19}" text-anchor="middle">${fmt(x,1)}</text>`}
+  for(let v=0;v<=yMax+1e-9;v+=ys){s+=`<line x1="${L-5}" x2="${L}" y1="${Y(v)}" y2="${Y(v)}" class="ax"/><text class="axt" x="${L-8}" y="${Y(v)+4}" text-anchor="end">${fmt(v,2)}</text>`;if(v>0)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" stroke-opacity=".12"/>`}
   s+=`<text class="axt" x="${W-4}" y="${Y(0)-8}" text-anchor="end" font-style="italic">x in g</text><text class="axt" x="${L+8}" y="12" font-style="italic">P(X = x)</text>`;
-  /* μ und μ ± σ */
   s+=`<line x1="${X(st.mu)}" x2="${X(st.mu)}" y1="${Y(0)}" y2="${Tt}" stroke="#b8860b" stroke-width="1.6" stroke-dasharray="5 4"/><text class="axt" x="${X(st.mu)}" y="${Tt-8}" text-anchor="middle" fill="#b8860b" font-style="italic">μ</text>`;
   const a=X(st.mu-st.sg),b=X(st.mu+st.sg),yy=Y(0)+36;s+=`<line x1="${a}" x2="${b}" y1="${yy}" y2="${yy}" stroke="#b8860b" stroke-width="2"/><line x1="${a}" x2="${a}" y1="${yy-5}" y2="${yy+5}" stroke="#b8860b" stroke-width="2"/><line x1="${b}" x2="${b}" y1="${yy-5}" y2="${yy+5}" stroke="#b8860b" stroke-width="2"/><text class="axt" x="${(a+b)/2}" y="${yy+16}" text-anchor="middle" fill="#b8860b" font-style="italic">μ − σ … μ + σ</text>`;
-  $('hist').innerHTML=s;
-  $('pt').innerHTML=`<tr><th><span class="m">x</span> in g</th>${xs.map(x=>`<td>${x}</td>`).join('')}</tr><tr><th>P(<span class="m">X</span> = <span class="m">x</span>)</th>${xs.map((x,i)=>`<td>${E.frac?f16(E.ps[i]):fmt(p[i],3)}</td>`).join('')}</tr>`;
+  $('hist').innerHTML=s;$('hist').setAttribute('aria-label',`Histogramm der Wahrscheinlichkeitsverteilung, Rechteckbreite ${fmt(d,1)}`);
+  $('pt').innerHTML=`<tr><th><span class="m">x</span> in g</th>${xs.map(x=>`<td>${fmt(x,1)}</td>`).join('')}</tr><tr><th>P(<span class="m">X</span> = <span class="m">x</span>)</th>${xs.map((x,i)=>`<td>${E.frac?f16(E.ps[i]):fmt(p[i],3)}</td>`).join('')}</tr>`;
+  {const f=v=>fmt(v,3);let t='<tr><th><span class="m">x<sub>i</sub></span></th><th>P</th><th><span class="m">x<sub>i</sub></span> − <span class="m">μ</span></th><th>(<span class="m">x<sub>i</sub></span> − <span class="m">μ</span>) · P</th><th>(<span class="m">x<sub>i</sub></span> − <span class="m">μ</span>)²</th><th>(<span class="m">x<sub>i</sub></span> − <span class="m">μ</span>)² · P</th></tr>';
+   xs.forEach((x,i)=>{const dv=x-st.mu;t+=`<tr><td>${fmt(x,1)}</td><td>${E.frac?f16(E.ps[i]):f(p[i])}</td><td>${f(dv)}</td><td>${f(dv*p[i])}</td><td>${f(dv*dv)}</td><td>${f(dv*dv*p[i])}</td></tr>`});
+   t+=`<tr class="sum"><td>Σ</td><td>1</td><td></td><td>${f(Math.abs(st.dev)<1e-9?0:st.dev)}</td><td></td><td>Var = ${f(st.vr)}</td></tr>`;$('eTab').innerHTML=t}
   document.querySelectorAll('.pre button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===E.preset));
+  document.querySelectorAll('#eForm button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===E.form));
+  document.querySelectorAll('#eStep button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===E.d));
+  $('wOut').textContent=fmt(E.w,2);$('mOut').textContent=E.m+' g';$('w').value=E.w;$('m').value=E.m;
+  $('wNote').textContent=(d===1?'Rechteckbreite 1 g: Flächeninhalt = Wahrscheinlichkeit.':`Rechteckbreite ${fmt(d,1)} g: Die Höhe zeigt die Wahrscheinlichkeit (Flächeninhalt = Wahrscheinlichkeit nur bei Breite 1).`)+(E.preset?` Maschine ${E.preset} – mit den Reglern verändern.`:'');
 }
-document.querySelectorAll('.pre button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.p;E={preset:k,xs:PRE[k].xs,ps:PRE[k].ps,frac:true};const st=statsE();$('w').value=st.sg.toFixed(2);$('wOut').textContent=fmt(+$('w').value,2);drawE()}));
-$('w').addEventListener('input',()=>{const w=+$('w').value;$('wOut').textContent=fmt(w,2);const d=fromWidth(w);E={preset:'',xs:d.xs,ps:d.ps,frac:false};drawE()});
+document.querySelectorAll('.pre button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.p;Object.assign(E,{preset:k,form:'g',m:500,d:1,xs:PRE[k].xs,ps:PRE[k].ps,frac:true});E.w=Math.round(statsE().sg*100)/100;drawE()}));
+$('w').addEventListener('input',()=>{E.w=+$('w').value;buildE();drawE()});
+$('m').addEventListener('input',()=>{const dm=+$('m').value-E.m;E.m=+$('m').value;if(E.preset){E.xs=E.xs.map(x=>x+dm);drawE()}else{buildE();drawE()}});
+$('eForm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;E.form=b.dataset.f;buildE();drawE()});
+$('eStep').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const nd=+b.dataset.d;if(E.preset){E.xs=E.xs.map(x=>E.m+(x-E.m)/E.d*nd);E.d=nd;drawE()}else{E.d=nd;buildE();drawE()}});
 /* Testhaken (ohne Oberfläche): feste Aufgabe setzen, Zustand lesen */
 window.__hz=()=>HZ;window.__qs={get T(){return T},get E(){return E},gen,set(xs,ps,miss=-1,frac=false){const xq=xs.map(v=>Array.isArray(v)?Q(v[0],v[1]):Q(Math.round(v*1000),1000)),pq=ps.map(v=>Array.isArray(v)?Q(v[0],v[1]):Q(Math.round(v*1e6),1e6));
   const mu=xq.reduce((a,x,i)=>add(a,mul(x,pq[i])),Z),ex2=xq.reduce((a,x,i)=>add(a,mul(mul(x,x),pq[i])),Z),vr=sub(ex2,mul(mu,mu));
