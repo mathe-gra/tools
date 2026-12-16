@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-16.9
+**Alle Seiten – QR-Code im Teilen-Fenster lässt sich am iPad sichern und kopieren (Rückmeldung Luca)**
+- Bisher zeigte das Teilen-Fenster den QR-Code als SVG mit durchsichtigem Hintergrund: „In Fotos sichern“ ging am iPad nicht, kopiert kam er in anderen Apps nicht oder schwarz auf schwarz an. Jetzt gibt es zu jedem Kurzlink zusätzlich `qr.png` (weißer Rand), und das Teilen-Fenster zeigt diese – gedrückt halten → „In Fotos sichern“ oder „Kopieren“. Kurzer Hinweis dazu erscheint nur auf Touch-Geräten.
+- Seite „Links & QR-Codes“: neben „QR als SVG“ jetzt auch „QR als PNG“. Die SVG-Dateien bleiben unverändert (gedruckte Codes bleiben gültig).
+
 ## 2026-12-16.8
 **Mathe 12 – „Erwartungswert und Varianz üben“: Histogramme auf großen Bildschirmen passend (Rückmeldung Luca)**
 - Am PC-Bildschirm wurde das Histogramm im Reiter „Histogramm“ so groß wie die ganze Kartenbreite – man sah nur die obere Hälfte und musste zum Ziehen scrollen. Jetzt ist es höchstens etwa halb so hoch wie das Fenster (max. 430 px) und mittig; Histogramm, Tabelle und Prüfen-Knopf passen zusammen auf den Bildschirm.
