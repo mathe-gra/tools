@@ -49,6 +49,12 @@ th{font-size:.85rem;color:var(--muted)}
 .ok{color:var(--hit);font-weight:700} .no{color:var(--miss);font-weight:700}
 canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:#fff}
 button.b:disabled{opacity:.45;cursor:default}
+.seg{display:flex;justify-content:center;margin:2px 0 12px}
+.seg button{font:inherit;font-weight:600;min-height:44px;padding:8px 12px;border:2px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer}
+.seg button:first-child{border-radius:10px 0 0 10px;border-right-width:1px}
+.seg button:last-child{border-radius:0 10px 10px 0;border-left-width:1px}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+.seg button:disabled{opacity:.45;cursor:default}
 .stagewrap{position:relative}
 .c3{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);perspective:1400px;width:min(17%,120px);aspect-ratio:1}
 /* Würfel W6: wie Chuck-a-Luck (WebGL, abgerundet; sonst CSS-3D), bis zu 6 nebeneinander */
@@ -164,6 +170,7 @@ button.b:disabled{opacity:.45;cursor:default}
         <div id="d3" class="d3 hide" aria-hidden="true"></div>
         <div id="c3" class="c3 hide" aria-hidden="true"><div class="coin3" id="coin3"><div class="cf cw">W</div><div class="cf cz">Z</div></div></div>
       </div>
+      <div id="replsw" class="seg hide" role="group" aria-label="Ziehen mit oder ohne Zurücklegen"><button type="button" data-r="0" aria-pressed="true">ohne Zurücklegen</button><button type="button" data-r="1" aria-pressed="false">mit Zurücklegen</button></div>
       <div class="row">
         <button class="b" id="one">▶ 1 Durchgang (langsam)</button>
         <button class="b" data-n="10">+ 10</button>
@@ -302,6 +309,7 @@ button.b:disabled{opacity:.45;cursor:default}
   function syncUI(){
     const d = $('dev').value;
     ['die', 'wheel', 'urn', 'num'].forEach(x => $('p-' + x).classList.toggle('hide', d !== x));
+    $('replsw').classList.toggle('hide', d !== 'urn'); document.querySelectorAll('#replsw button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.r === '1') === $('repl').checked)));
     const ua = $('untilAll').checked; $('k').disabled = ua; $('fs-ev').classList.toggle('hide', ua);
     const ev = $('ev').value;
     $('e-count').classList.toggle('hide', ev !== 'count'); $('e-sum').classList.toggle('hide', ev !== 'sum');
@@ -763,7 +771,7 @@ const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
       sg.fillStyle = '#5d6675'; sg.font = '28px ' + FONT; sg.fillText('W = Wappen,  Z = Zahl', CX, CY + 165);
     } else if (dev === 'urn'){
       const ds = drawDrum(D);
-      sg.fillStyle = '#5d6675'; sg.font = '28px ' + FONT; sg.fillText((D.repl ? 'mit Zurücklegen' : 'ohne Zurücklegen') + (ds.sc < 1 ? ` · Bild: Auswahl von ${ds.sl.length} der ${D.bag.length} Kugeln` : ''), CX, CY + 205);
+      sg.fillStyle = '#5d6675'; sg.font = '28px ' + FONT; if (ds.sc < 1) sg.fillText(`Bild: Auswahl von ${ds.sl.length} der ${D.bag.length} Kugeln`, CX, CY + 205);
     } else {
       const n = flapWidth(D), st = (V.fl && V.fl.length === n) ? V.fl : flapState(V.num === '?' ? '' : V.num, n);
       FL.draw(sg, st, CX, CY - 10, Math.min(0.8, 1100 / ((n * 160 + 32))));
@@ -801,7 +809,7 @@ const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
     if (cfg.untilAll){ const need = new Set(D.vals), seen = new Set(); while (seen.size < need.size && draws.length < 500){ const d = pick(); draws.push(d); seen.add(d.v); } }
     else for (let i = 0; i < cfg.k; i++) draws.push(pick());
     if (draws.length > 60){ simulate(1); return; }
-    busy = true; document.querySelectorAll('#one, button[data-n], #reset').forEach(b => b.disabled = true);
+    busy = true; document.querySelectorAll('#one, button[data-n], #reset, #replsw button').forEach(b => b.disabled = true);
     V.chips = []; V.gone = {}; V.out = {}; V.lay = null; V.result = null; V.moving = null;
     const f = Math.max(0.15, Math.min(1, 5 / draws.length));
     if (dev === 'die' && D.vals.length === 6){
@@ -849,9 +857,10 @@ const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
     if (S.log.length > 12) S.log.shift();
     V.result = resultLine(r, S.log[S.log.length - 1][1]);
     show(); drawStage();
-    busy = false; document.querySelectorAll('#one, button[data-n], #reset').forEach(b => b.disabled = false);
+    busy = false; document.querySelectorAll('#one, button[data-n], #reset, #replsw button').forEach(b => b.disabled = false);
   }
   $('one').addEventListener('click', animOne);
+  document.querySelectorAll('#replsw button').forEach(b => b.addEventListener('click', () => { if (busy) return; const r = b.dataset.r === '1'; if ($('repl').checked === r) return; $('repl').checked = r; $('repl').dispatchEvent(new Event('change', {bubbles: true})); }));
   document.querySelectorAll('button[data-n]').forEach(b => b.addEventListener('click', () => { if (!busy){ simulate(+b.dataset.n); showLast(); } }));
   $('reset').addEventListener('click', () => { if (busy) return; resetS(); show(); resetStage(); });
   resetS();
