@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-16.2
+**Mathe 12 – „Erwartungswert und Varianz üben“: neuer Reiter „Histogramm“ (Wunsch Luca)**
+- „Histogramm zeichnen“: Zu einer zufälligen Verteilung (3–6 Werte, Wahrscheinlichkeiten in 0,05-Schritten) ziehen Sie jedes Rechteck auf die richtige Höhe – mit Finger oder Maus, angewählt auch mit den Pfeiltasten. „Prüfen“ markiert falsche Rechtecke rot, sagt „zu hoch/zu niedrig“ und meldet, wenn die Flächen zusammen nicht 1 ergeben. Zähler „Richtig gezeichnet“.
+- „Eigene Daten“: Werte und Wahrscheinlichkeiten (oder absolute Häufigkeiten) eintippen – das Histogramm entsteht sofort, mit Prüfung (Summe 1, doppelte Werte, negative oder unlesbare Einträge). Kennwerte μ, Var(X), σ zuschaltbar; bei Häufigkeiten mit relativen Häufigkeiten und Hinweis auf σx am Taschenrechner. Beispiel lädt Maschine A.
+- Achsenbeschriftung im Histogramm lesbarer (bei feinem Raster nur jede zweite Linie beschriftet).
+- Geprüft: 94 Testfälle (u. a. Ziehen mit der Maus, Pfeiltasten, 300 Zufallsverteilungen, alle Eingabefehler bei eigenen Daten), Geräte iPhone SE bis Laptop, Dunkelmodus.
+
 ## 2026-12-16.1
 **Mathe 12 – „Erwartungswert und Varianz üben“: ruhigeres Design (Wunsch Luca)**
 - Spieltisch-Optik (Westernschrift, Holzrahmen, Filzgrün) ersetzt durch ein helles Trainer-Design: weiße Karten mit grauem Rand, Grün nur als Akzent (Stufenwahl, Prüfen-Knopf, Histogramm), Titel in Source Sans 3 und deutlich kleiner – auf dem iPad mehr Platz für Aufgabe und Eingabe.

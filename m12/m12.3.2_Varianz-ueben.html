@@ -97,6 +97,11 @@ details.lehr summary{cursor:pointer;font-weight:700;min-height:32px;display:flex
 .stat b{display:block;font-size:clamp(20px,3vw,26px);line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
 .stat span{font-size:13px;color:var(--mut)}
 .stat.wide{grid-column:1/-1}
+.dt{border-collapse:collapse;margin-top:12px;font-variant-numeric:tabular-nums}
+.dt th{background:var(--soft);font-weight:600;text-align:left;padding:6px 10px;border:1px solid var(--line);white-space:nowrap}
+.dt td{border:1px solid var(--line);padding:3px}
+.dt input{width:72px;min-height:42px;font:600 17px/1 "Source Sans 3",system-ui,sans-serif;text-align:center;border:1.5px solid transparent;border-radius:6px;background:var(--bg);color:var(--ink)}
+.dt input.bad{border-color:var(--red);background:var(--redbg)}
 .pt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:10px;font-size:14px}
 .pt th,.pt td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
 .pt th:first-child,.pt td:first-child{text-align:left;font-weight:600;color:var(--mut)}
@@ -107,10 +112,11 @@ details.lehr summary{cursor:pointer;font-weight:700;min-height:32px;display:flex
 <link rel="stylesheet" href="../fonts/fonts.css"><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Erwartungswert und Varianz üben · Mathe 12"><meta property="og:description" content="μ, Var(X) und σ in drei Stufen berechnen – die Rückmeldung benennt den Fehler, ohne die Lösung zu verraten; dazu Abfüllmaschinen zum Entdecken"><meta property="og:image" content="https://mathe-gra.github.io/tools/logo/og-m.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><link rel="apple-touch-icon" href="../logo/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../logo/favicon-32.png"></head><body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript><div id="mgbar" role="navigation" aria-label="Übersicht und Teilen"><a class="mgb mgf" href="./" aria-label="Zur Übersicht Mathe 12" title="Zur Übersicht Mathe 12"><img src="../logo/fach-m.svg" alt="">Mathe 12</a><button type="button" class="sh mgb" data-u="https://mathe-gra.github.io/tools/k/12evu/" data-q="../k/12evu/qr.svg" data-t="Erwartungswert und Varianz üben" aria-label="Erwartungswert und Varianz üben teilen" title="Teilen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Teilen</button></div><style>#mgbar{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:none;margin:0;padding:6px max(2vw,10px) 0;box-sizing:border-box;position:relative;z-index:5;color:inherit}.mgb{display:inline-flex!important;align-items:center;justify-content:center;width:34px;height:34px;min-height:34px;padding:0!important;font-size:0!important;line-height:0!important;color:inherit!important;background:rgba(127,127,127,.16)!important;border:0!important;border-radius:50%!important;text-decoration:none!important;cursor:pointer;margin:0!important;box-shadow:none!important;opacity:.85}.mgb:hover,.mgb:focus-visible{opacity:1;background:rgba(127,127,127,.28)!important}.mgb:focus-visible{outline:2px solid currentColor;outline-offset:2px}.mgb svg{width:18px!important;height:18px!important}.mgf{background:none!important;opacity:1}.mgf img{width:34px;height:34px;display:block}.mgf:hover,.mgf:focus-visible{background:none!important;filter:brightness(1.12)}@media print{#mgbar{display:none!important}}</style>
 <main class="band"><div class="wrap">
 <h1>Erwartungswert und Varianz</h1>
-<p class="sub">Zu einer Wahrscheinlichkeitsverteilung <span class="m">μ</span> = E(<span class="m">X</span>), Var(<span class="m">X</span>) und <span class="m">σ</span> berechnen – mit Rückmeldung, die den Fehler benennt, aber die Lösung nicht verrät. Eingabe mit Komma, gerundet auf drei Nachkommastellen; exakte Brüche wie 7/12 sind ebenfalls richtig.</p>
+<p class="sub">Zu einer Wahrscheinlichkeitsverteilung <span class="m">μ</span> = E(<span class="m">X</span>), Var(<span class="m">X</span>) und <span class="m">σ</span> berechnen – mit Rückmeldung, die den Fehler benennt, aber die Lösung nicht verrät. Eingabe mit Komma, gerundet auf drei Nachkommastellen; exakte Brüche wie 7/12 sind ebenfalls richtig. Im Reiter „Histogramm“ zeichnen Sie Histogramme selbst oder lassen sich eigene Daten darstellen.</p>
 
 <div class="tabs" role="tablist" aria-label="Bereich wählen">
   <button type="button" role="tab" id="tabU" aria-selected="true" aria-controls="panU">Üben</button>
+  <button type="button" role="tab" id="tabH" aria-selected="false" aria-controls="panH" tabindex="-1">Histogramm</button>
   <button type="button" role="tab" id="tabE" aria-selected="false" aria-controls="panE" tabindex="-1">Entdecken</button>
 </div>
 
@@ -158,6 +164,33 @@ details.lehr summary{cursor:pointer;font-weight:700;min-height:32px;display:flex
     <p style="margin:6px 0 0">Im Statistikmodus (1 Variable, Häufigkeitsspalte eingeschaltet) die Werte <span class="m">x<sub>i</sub></span> eingeben und als Häufigkeit die Wahrscheinlichkeit P(<span class="m">X</span> = <span class="m">x<sub>i</sub></span>) – oder ein Vielfaches davon, z. B. 100 · P. Der Rechner liefert dann <span class="m">x̄</span> = <span class="m">μ</span> und <span class="m">σx</span> = <span class="m">σ</span>. Abgelesen wird <b><span class="m">σx</span></b>, nicht <span class="m">sx</span>: <span class="m">sx</span> ist die Stichproben-Standardabweichung (Teilen durch <span class="m">n</span> − 1) und weicht bei kleinen Häufigkeitssummen deutlich ab. Das Applet erkennt diesen Ablesefehler.</p>
   </details>
 </section>
+</section>
+
+<!-- ======================= HISTOGRAMM ======================= -->
+<section id="panH" role="tabpanel" aria-labelledby="tabH" hidden>
+<div class="panel" style="margin-top:18px">
+  <div class="top">
+    <span class="seg" id="hMode" role="group" aria-label="Modus"><button type="button" data-m="z" aria-pressed="true">Histogramm zeichnen</button><button type="button" data-m="d" aria-pressed="false">Eigene Daten</button></span>
+    <span class="cnt" id="hzCnt" aria-live="polite">Richtig gezeichnet: <span id="hzN">0</span></span>
+  </div>
+  <div id="hz">
+    <p class="hint" style="margin:12px 0 0">Zeichnen Sie das Histogramm zur Verteilung (Rechteckbreite 1): Ziehen Sie jedes Rechteck auf die richtige Höhe – mit dem Finger oder der Maus; ein angewähltes Rechteck lässt sich auch mit den Pfeiltasten verstellen.</p>
+    <div class="scroll"><table class="vt" id="hzT" aria-label="Wahrscheinlichkeitsverteilung"></table></div>
+    <div class="hbox"><svg id="hzS" viewBox="0 0 560 300" role="group" aria-label="Histogramm zum Zeichnen" style="touch-action:none"></svg></div>
+    <div class="ctrl"><button type="button" class="btn green" id="hzChk">Prüfen</button><button type="button" class="btn" id="hzNeu">Neue Verteilung</button><button type="button" class="btn ghost" id="hzRes">Zurücksetzen</button></div>
+    <div class="fb" id="hzFb" aria-live="polite" style="margin-top:10px"></div>
+  </div>
+  <div id="hd" hidden>
+    <p class="hint" style="margin:12px 0 0">Geben Sie eine Verteilung ein – das Histogramm entsteht sofort. Erlaubt sind Dezimalzahlen mit Komma, negative Werte und Brüche wie 3/8.</p>
+    <div class="ctrl" style="margin-top:10px"><span class="seg" id="hdArt" role="group" aria-label="Art der Daten"><button type="button" data-a="p" aria-pressed="true">Wahrscheinlichkeiten</button><button type="button" data-a="h" aria-pressed="false">absolute Häufigkeiten</button></span></div>
+    <div class="scroll"><table class="dt" id="hdT"></table></div>
+    <div class="ctrl"><button type="button" class="btn" id="hdAdd">+ Spalte</button><button type="button" class="btn" id="hdDel">− Spalte</button><button type="button" class="btn ghost" id="hdBsp">Beispiel laden</button><button type="button" class="btn ghost" id="hdClr">Alles leeren</button></div>
+    <div class="fb" id="hdMsg" aria-live="polite" style="margin-top:10px"></div>
+    <div class="hbox" id="hdBox" hidden><svg id="hdS" viewBox="0 0 560 270" role="img" aria-label="Histogramm Ihrer Daten"></svg><p class="hnote" id="hdNote"></p></div>
+    <div class="ctrl"><button type="button" class="btn ghost" id="hdKBtn" aria-pressed="false" aria-controls="hdK">Kennwerte anzeigen</button></div>
+    <div class="stats" id="hdK" hidden style="margin-top:10px"></div>
+  </div>
+</div>
 </section>
 
 <!-- ======================= ENTDECKEN ======================= -->
@@ -244,7 +277,7 @@ function gen(level){
   return {xs,ps,n,miss,showFrac,mu,ex2,vr,sig:Math.sqrt(val(vr))}
 }
 /* ---------- Zustand ---------- */
-let level=1,T=null,solved=0,solvedNoHelp=0,helpRows=0,helpUsed=false,countedThis=false;
+let lastInp=null;let level=1,T=null,solved=0,solvedNoHelp=0,helpRows=0,helpUsed=false,countedThis=false;
 const okF={};
 function newTask(){T=gen(level);helpRows=0;helpUsed=false;countedThis=false;okF.P=okF.mu=okF.v=okF.s=false;
   const fr=T.showFrac;
@@ -384,15 +417,114 @@ $('histBtn').addEventListener('click',()=>{const on=$('histBox').hidden;$('histB
 $('form').addEventListener('submit',e=>{e.preventDefault();runCheck()});
 $('clr').addEventListener('click',()=>{for(const id of ['iP','iMu','iVar','iSig']){$(id).value='';$(id).className=''}for(const id of ['fP','fMu','fVar','fSig']){$(id).textContent='';$(id).className='fb'}$('done').className='done';okF.P=okF.mu=okF.v=okF.s=false});
 $('neu').addEventListener('click',newTask);
-let lastInp=null;['iP','iMu','iVar','iSig'].forEach(id=>$(id).addEventListener('focus',()=>lastInp=$(id)));
+['iP','iMu','iVar','iSig'].forEach(id=>$(id).addEventListener('focus',()=>lastInp=$(id)));
 document.querySelectorAll('.keys button').forEach(b=>{b.addEventListener('mousedown',e=>e.preventDefault());b.addEventListener('click',()=>{const t=lastInp&&!lastInp.hidden?lastInp:$('iMu');const a=t.selectionStart??t.value.length,z=t.selectionEnd??a;t.value=t.value.slice(0,a)+b.dataset.k+t.value.slice(z);t.focus({preventScroll:true});t.setSelectionRange(a+1,a+1)})});
 $('lvl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;level=+b.dataset.l;document.querySelectorAll('#lvl button').forEach(x=>x.setAttribute('aria-pressed',x===b));newTask()});
 /* Enter springt zum nächsten Feld, im letzten Feld wird geprüft */
 ['iP','iMu','iVar','iSig'].forEach((id,i,arr)=>$(id).addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();runCheck();const nxt=arr.slice(i+1).map($).find(x=>!x.hidden);if(nxt)nxt.focus()}));
+/* ---------- gemeinsamer Histogramm-Zeichner ---------- */
+function histFrame(xs,w,yMax,W,H){const n=xs.length,lo=xs[0]-w/2,hi=xs[n-1]+w/2,pad=Math.max(w,(hi-lo)*.06);
+  const L=48,R=26,Tt=22,B=40,x0=lo-pad,x1=hi+pad;return {X:x=>L+(x-x0)/(x1-x0)*(W-L-R),Y:v=>H-B-v/yMax*(H-Tt-B),L,R,Tt,B,x0,x1,W,H}}
+function axes(F,xs,labels,yMax,st){const {X,Y,L,R,W,x0,x1}=F;let s='';
+  for(let v=st;v<=yMax+1e-9;v+=st){const lab=st>=.1||yMax<=.3||Math.round(v*100)%10===0;s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" stroke-opacity="${lab?.16:.08}"/>`+(lab?`<text x="${L-6}" y="${Y(v)+4}" font-size="13" text-anchor="end" fill="currentColor">${fmt(v,2)}</text>`:'')}
+  xs.forEach((x,i)=>{s+=`<line x1="${X(x)}" x2="${X(x)}" y1="${Y(0)}" y2="${Y(0)+5}" stroke="currentColor" stroke-width="1.2"/><text x="${X(x)}" y="${Y(0)+19}" font-size="12.5" text-anchor="middle" fill="currentColor">${labels[i]}</text>`});
+  const y0=Y(0),xa=x0<=0&&0<=x1?X(0):L;
+  s+=`<path d="M${L} ${y0}H${W-6}M${W-13} ${y0-5}l7 5-7 5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M${xa} ${y0}V6M${xa-5} 13l5-7 5 7" fill="none" stroke="currentColor" stroke-width="1.4"/>`;
+  s+=`<text x="${W-4}" y="${y0-8}" font-size="12.5" text-anchor="end" font-style="italic" fill="currentColor">x</text><text x="${xa+8}" y="14" font-size="12.5" font-style="italic" fill="currentColor">P(X = x)</text>`;return s}
+const minGap=xs=>{let g=Infinity;for(let i=1;i<xs.length;i++)g=Math.min(g,xs[i]-xs[i-1]);return Math.min(1,g)};
+/* exakte Zahl aus Eingabe (Dezimal mit Komma, Bruch, Minus) */
+function toQ(s){s=(s||'').trim().replace(/−/g,'-').replace(/\s+/g,'');if(!s)return null;
+  let m=s.match(/^(-?)(\d+)\/(\d+)$/);if(m){if(+m[3]===0)return null;return Q((m[1]?-1:1)*+m[2],+m[3])}
+  m=s.match(/^(-?)(\d*)(?:[.,](\d+))?$/);if(!m||(m[2]===''&&!m[3]))return null;const dec=m[3]||'';if(dec.length>6)return null;
+  const d=10**dec.length;return Q((m[1]?-1:1)*(+(m[2]||0)*d+(+dec||0)),d)}
+/* ---------- Histogramm zeichnen (Aufgabe) ---------- */
+const HZ={xs:[],ps:[],vals:[],yMax:.5,done:false,n:0,act:-1,step:.05};
+function genDraw(){const n=ri(3,6);let start=pick([0,0,1,1,2,-2,-1]);const xs=[];let x=start;for(let i=0;i<n;i++){xs.push(x);x+=Math.random()<.18?2:1}
+  let p;do{p=parts(n,20,1)}while(!p||Math.max(...p)>12);return {xs,ps:p.map(k=>k/20)}}
+function hzNew(){const t=genDraw();HZ.xs=t.xs;HZ.ps=t.ps;HZ.vals=t.xs.map(()=>0);HZ.done=false;HZ.bad=[];
+  HZ.yMax=Math.max(.5,Math.ceil(Math.max(...t.ps)*10-1e-9)/10+.1);
+  $('hzT').innerHTML='<tr><th><span class="m">x<sub>i</sub></span></th>'+t.xs.map(x=>`<td>${fmt(x)}</td>`).join('')+'</tr><tr><th>P(<span class="m">X</span> = <span class="m">x<sub>i</sub></span>)</th>'+t.ps.map(p=>`<td>${fmt(p,2)}</td>`).join('')+'</tr>';
+  $('hzFb').textContent='';$('hzFb').className='fb';hzDraw()}
+function hzDraw(){const W=560,H=300,xs=HZ.xs,F=histFrame(xs,1,HZ.yMax,W,H),{X,Y}=F;
+  let s=axes(F,xs,xs.map(x=>fmt(x)),HZ.yMax,.05);
+  xs.forEach((x,i)=>{const a=X(x-.5),b=X(x+.5),v=HZ.vals[i],bad=HZ.bad&&HZ.bad.includes(i);
+    s+=`<rect x="${a}" y="${Y(v)}" width="${b-a}" height="${Y(0)-Y(v)}" fill="var(--felt)" fill-opacity="${HZ.act===i?.9:.65}" stroke="${bad?'var(--red)':'var(--felt)'}" stroke-width="${bad?2.5:1.2}"/>`;
+    s+=`<line x1="${a+3}" x2="${b-3}" y1="${Y(v)}" y2="${Y(v)}" stroke="${bad?'var(--red)':'var(--felt)'}" stroke-width="4" stroke-linecap="round"/><circle cx="${(a+b)/2}" cy="${Y(v)}" r="7" fill="var(--card)" stroke="var(--felt)" stroke-width="2"/>`;
+    s+=`<rect class="hit" data-i="${i}" x="${a}" y="${F.Tt-6}" width="${b-a}" height="${Y(0)-F.Tt+6}" fill="transparent" tabindex="0" role="slider" aria-label="Höhe des Rechtecks bei x = ${fmt(x)}" aria-valuemin="0" aria-valuemax="${HZ.yMax}" aria-valuenow="${v}" aria-valuetext="${fmt(v,2)}" style="cursor:ns-resize;outline:none"/>`});
+  $('hzS').innerHTML=s;HZ.F=F;
+  if(HZ.act>=0&&HZ.focus){const el=$('hzS').querySelector(`.hit[data-i="${HZ.act}"]`);if(el)el.focus({preventScroll:true})}}
+function hzSet(i,v){v=Math.max(0,Math.min(HZ.yMax,Math.round(v/HZ.step)*HZ.step));v=Math.round(v*100)/100;if(HZ.vals[i]!==v){HZ.vals[i]=v;HZ.bad=[];$('hzFb').textContent='';$('hzFb').className='fb'}hzDraw()}
+function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+function hzIdx(px){const xs=HZ.xs,{X}=HZ.F;let best=-1,bd=Infinity;xs.forEach((x,i)=>{const d=Math.abs(px-X(x));if(d<bd){bd=d;best=i}});return bd<=(X(1)-X(0))*.6?best:-1}
+$('hzS').addEventListener('pointerdown',e=>{const pt=svgPt($('hzS'),e);const i=hzIdx(pt.x);if(i<0)return;e.preventDefault();HZ.drag=true;HZ.act=i;HZ.focus=true;$('hzS').setPointerCapture(e.pointerId);hzSet(i,(HZ.F.Y(0)-pt.y)/(HZ.F.Y(0)-HZ.F.Y(1))*1)});
+$('hzS').addEventListener('pointermove',e=>{if(!HZ.drag)return;const pt=svgPt($('hzS'),e);hzSet(HZ.act,(HZ.F.Y(0)-pt.y)/(HZ.F.Y(0)-HZ.F.Y(1)))});
+['pointerup','pointercancel'].forEach(t=>$('hzS').addEventListener(t,()=>{HZ.drag=false}));
+$('hzS').addEventListener('keydown',e=>{const el=e.target.closest('.hit');if(!el)return;const i=+el.dataset.i;let d=0;
+  if(e.key==='ArrowUp')d=HZ.step;else if(e.key==='ArrowDown')d=-HZ.step;else if(e.key==='PageUp')d=.1;else if(e.key==='PageDown')d=-.1;else if(e.key==='Enter'){hzCheck();return}else return;
+  e.preventDefault();HZ.act=i;HZ.focus=true;hzSet(i,HZ.vals[i]+d)});
+$('hzS').addEventListener('focusin',e=>{const el=e.target.closest('.hit');if(el&&HZ.act!==+el.dataset.i){HZ.act=+el.dataset.i;HZ.focus=true;hzDraw()}});
+function hzCheck(){const xs=HZ.xs,ps=HZ.ps,v=HZ.vals;const k=a=>Math.round(a*20);
+  const bad=[];xs.forEach((x,i)=>{if(k(v[i])!==k(ps[i]))bad.push(i)});HZ.bad=bad;HZ.focus=false;hzDraw();
+  const fb=$('hzFb');
+  if(!bad.length){fb.className='fb ok';fb.textContent='Richtig! Jedes Rechteck hat die richtige Höhe – und weil die Breite 1 ist, sind die Flächeninhalte genau die Wahrscheinlichkeiten.';if(!HZ.done){HZ.done=true;HZ.n++;$('hzN').textContent=HZ.n}return}
+  const sum=v.reduce((a,b)=>a+b,0);const hi=bad.filter(i=>v[i]>ps[i]).map(i=>fmt(xs[i])),lo=bad.filter(i=>v[i]<ps[i]).map(i=>fmt(xs[i]));
+  let m=`${bad.length} von ${xs.length} Rechtecken stimmen noch nicht (rot umrandet).`;
+  if(hi.length)m+=` Zu hoch bei x = ${hi.join('; ')}.`;if(lo.length)m+=` Zu niedrig bei x = ${lo.join('; ')}.`;
+  if(Math.abs(sum-1)>1e-9)m+=` Ihre Flächen ergeben zusammen ${fmt(sum,2)} – insgesamt muss 1 herauskommen.`;
+  fb.className='fb bad';fb.textContent=m}
+$('hzChk').addEventListener('click',hzCheck);$('hzNeu').addEventListener('click',hzNew);
+$('hzRes').addEventListener('click',()=>{HZ.vals=HZ.xs.map(()=>0);HZ.bad=[];$('hzFb').textContent='';$('hzFb').className='fb';hzDraw()});
+/* ---------- Eigene Daten ---------- */
+const HD={art:'p',cols:[{x:'',p:''},{x:'',p:''},{x:'',p:''},{x:'',p:''}],k:false};
+function hdTable(){const lab=HD.art==='p'?'P(<span class="m">X</span> = <span class="m">x<sub>i</sub></span>)':'Häufigkeit <span class="m">H</span>';
+  $('hdT').innerHTML=`<tr><th><span class="m">x<sub>i</sub></span></th>${HD.cols.map((c,i)=>`<td><input type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-i="${i}" data-f="x" value="${c.x}" aria-label="x-Wert ${i+1}"></td>`).join('')}</tr><tr><th>${lab}</th>${HD.cols.map((c,i)=>`<td><input type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-i="${i}" data-f="p" value="${c.p}" aria-label="${HD.art==='p'?'Wahrscheinlichkeit':'Häufigkeit'} ${i+1}"></td>`).join('')}</tr>`;
+  $('hdDel').disabled=HD.cols.length<=1;$('hdAdd').disabled=HD.cols.length>=12;hdCalc()}
+$('hdT').addEventListener('input',e=>{const t=e.target;if(!t.dataset.f)return;HD.cols[+t.dataset.i][t.dataset.f]=t.value;hdCalc()});
+$('hdT').addEventListener('focusin',e=>{if(e.target.tagName==='INPUT')lastInp=e.target});
+function hdCalc(){const msg=$('hdMsg'),box=$('hdBox'),K=$('hdK');const errs=[];const rows=[];
+  $('hdT').querySelectorAll('input').forEach(el=>el.classList.remove('bad'));
+  HD.cols.forEach((c,i)=>{const ex=c.x.trim(),ep=c.p.trim();if(!ex&&!ep)return;
+    const qx=toQ(ex),qp=toQ(ep);const ix=$('hdT').querySelector(`input[data-i="${i}"][data-f="x"]`),ip=$('hdT').querySelector(`input[data-i="${i}"][data-f="p"]`);
+    if(!ex||qx==null){ix.classList.add('bad');errs.push(`Spalte ${i+1}: x-Wert fehlt oder ist nicht lesbar.`);return}
+    if(!ep||qp==null){ip.classList.add('bad');errs.push(`Spalte ${i+1}: ${HD.art==='p'?'Wahrscheinlichkeit':'Häufigkeit'} fehlt oder ist nicht lesbar.`);return}
+    if(val(qp)<0){ip.classList.add('bad');errs.push(`Spalte ${i+1}: ${HD.art==='p'?'Eine Wahrscheinlichkeit':'Eine Häufigkeit'} ist nie negativ.`);return}
+    if(HD.art==='p'&&val(qp)>1){ip.classList.add('bad');errs.push(`Spalte ${i+1}: Eine Wahrscheinlichkeit ist höchstens 1.`);return}
+    rows.push({x:qx,p:qp,i})});
+  const seen=new Map();rows.forEach(r=>{const k=val(r.x);if(seen.has(k)){errs.push(`Der Wert x = ${fqd(r.x)} kommt doppelt vor – jeder Wert darf nur einmal stehen.`);$('hdT').querySelector(`input[data-i="${r.i}"][data-f="x"]`).classList.add('bad')}seen.set(k,1)});
+  rows.sort((a,b)=>val(a.x)-val(b.x));
+  let ps,sumOk=true,warn='';
+  if(HD.art==='p'){const s=rows.reduce((a,r)=>add(a,r.p),Z);ps=rows.map(r=>r.p);if(rows.length&&(s.n!==s.d)){sumOk=false;warn=`Die Wahrscheinlichkeiten ergeben zusammen ${fqd(s)}${s.d>1&&!/^\d+$/.test(String(s.d).replace(/^(2|5)+$/,''))?' (= '+fq(s)+')':''} – für eine Wahrscheinlichkeitsverteilung muss die Summe genau 1 sein.`}}
+  else{const s=rows.reduce((a,r)=>add(a,r.p),Z);if(rows.length&&s.n===0){sumOk=false;warn='Mindestens eine Häufigkeit muss größer als 0 sein.';ps=rows.map(()=>Z)}else ps=rows.map(r=>s.n?Q(r.p.n*s.d,r.p.d*s.n):Z)}
+  const all=[...errs];if(warn)all.push(warn);
+  if(!rows.length){msg.className='fb';msg.textContent=errs.length?errs.join(' '):'';box.hidden=true;K.innerHTML='';$('hdKBtn').disabled=true;return}
+  msg.className=all.length?'fb bad':'fb ok';msg.textContent=all.length?all.join(' '):(HD.art==='p'?'Summe der Wahrscheinlichkeiten = 1 ✓':'Relative Häufigkeiten berechnet ✓');
+  /* Histogramm */
+  const xs=rows.map(r=>val(r.x)),pv=ps.map(val),w=minGap(xs.length>1?xs:[xs[0]-1,xs[0]]);
+  const pm=Math.max(...pv,.05),st=pm>.25?.1:.05,yMax=Math.ceil(pm/st-1e-9)*st;
+  const W=560,H=270,F=histFrame(xs,w,yMax,W,H),{X,Y}=F;let s=axes(F,xs,rows.map(r=>fqd(r.x)),yMax,st);
+  xs.forEach((x,i)=>{const a=X(x-w/2),b=X(x+w/2);s+=`<rect class="hb" x="${a}" y="${Y(pv[i])}" width="${b-a}" height="${Y(0)-Y(pv[i])}" fill="var(--felt)" fill-opacity=".75" stroke="var(--felt)"><title>P(X = ${fqd(rows[i].x)}) = ${fmt(pv[i],3)}</title></rect>`});
+  $('hdS').innerHTML=s;box.hidden=false;
+  let note=w===1?'Rechteckbreite 1: Flächeninhalt = Wahrscheinlichkeit.':'Rechteckbreite '+fmt(w,3)+' (kleinster Abstand der Werte); die Höhe zeigt die Wahrscheinlichkeit.';
+  if(HD.art==='h')note+=' Höhe = relative Häufigkeit H / Σ H ('+ps.map(q=>fq(q)).join('; ')+').';
+  $('hdNote').textContent=note;
+  /* Kennwerte */
+  const ok=!errs.length&&sumOk;$('hdKBtn').disabled=!ok;
+  if(!ok){K.innerHTML='';K.hidden=true;$('hdKBtn').setAttribute('aria-pressed','false');$('hdKBtn').textContent='Kennwerte anzeigen';HD.k=false;return}
+  const xq=rows.map(r=>r.x);const mu=xq.reduce((a,x,i)=>add(a,mul(x,ps[i])),Z),ex2=xq.reduce((a,x,i)=>add(a,mul(mul(x,x),ps[i])),Z),vr=sub(ex2,mul(mu,mu)),sg=Math.sqrt(val(vr));
+  const show=q=>{const d=fqd(q);const exact=q.d===1||Math.abs(val(q)*1e6-Math.round(val(q)*1e6))<1e-6;return exact&&d.replace(/[^0-9]/g,'').length<=8?d:fq(q)+' ≈ '+fmt(val(q),3)};
+  K.innerHTML=`<div class="stat"><b>${show(mu)}</b><span><span class="m">μ</span> = E(<span class="m">X</span>)</span></div><div class="stat"><b>${show(vr)}</b><span>Var(<span class="m">X</span>)</span></div><div class="stat"><b>${Number.isInteger(sg)?fmt(sg):'≈ '+fmt(sg,3)}</b><span><span class="m">σ</span> = √Var(<span class="m">X</span>)${HD.art==='h'?' – entspricht σx am Taschenrechner':''}</span></div>`;
+  K.hidden=!HD.k}
+$('hdKBtn').addEventListener('click',()=>{HD.k=!HD.k;$('hdKBtn').setAttribute('aria-pressed',HD.k);$('hdKBtn').textContent=HD.k?'Kennwerte ausblenden':'Kennwerte anzeigen';$('hdK').hidden=!HD.k});
+$('hdAdd').addEventListener('click',()=>{if(HD.cols.length<12){HD.cols.push({x:'',p:''});hdTable()}});
+$('hdDel').addEventListener('click',()=>{if(HD.cols.length>1){HD.cols.pop();hdTable()}});
+$('hdClr').addEventListener('click',()=>{HD.cols=HD.cols.map(()=>({x:'',p:''}));hdTable()});
+$('hdBsp').addEventListener('click',()=>{if(HD.art==='p')HD.cols=[498,499,500,501,502].map((x,i)=>({x:String(x),p:['1/16','4/16','6/16','4/16','1/16'][i]}));else HD.cols=[1,2,3,4,5,6].map((x,i)=>({x:String(x),p:String([8,11,9,12,7,13][i])}));hdTable()});
+$('hdArt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;HD.art=b.dataset.a;document.querySelectorAll('#hdArt button').forEach(x=>x.setAttribute('aria-pressed',x===b));hdTable()});
+$('hMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const z=b.dataset.m==='z';document.querySelectorAll('#hMode button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('hz').hidden=!z;$('hd').hidden=z;$('hzCnt').style.visibility=z?'visible':'hidden';if(z)hzDraw()});
 /* ---------- Reiter ---------- */
-const tabs=[['tabU','panU'],['tabE','panE']];
-function showTab(id){tabs.forEach(([t,p])=>{const on=t===id;$(t).setAttribute('aria-selected',on);$(t).tabIndex=on?0:-1;$(p).hidden=!on});if(id==='tabE')drawE()}
-tabs.forEach(([t])=>{$(t).addEventListener('click',()=>showTab(t));$(t).addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const o=t==='tabU'?'tabE':'tabU';showTab(o);$(o).focus()}})});
+const tabs=[['tabU','panU'],['tabH','panH'],['tabE','panE']];
+function showTab(id){tabs.forEach(([t,p])=>{const on=t===id;$(t).setAttribute('aria-selected',on);$(t).tabIndex=on?0:-1;$(p).hidden=!on});if(id==='tabE')drawE();if(id==='tabH')hzDraw()}
+tabs.forEach(([t],k)=>{$(t).addEventListener('click',()=>showTab(t));$(t).addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const o=tabs[(k+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length][0];showTab(o);$(o).focus()})});
 /* ---------- Entdecken ---------- */
 const PRE={A:{xs:[498,499,500,501,502],ps:[1,4,6,4,1].map(k=>Q(k,16))},B:{xs:[497,498,499,500,501,502,503],ps:[1,2,3,4,3,2,1].map(k=>Q(k,16))}};
 let E={preset:'A',xs:PRE.A.xs,ps:PRE.A.ps,frac:true};
@@ -423,13 +555,13 @@ function drawE(){const st=statsE();const xs=E.xs,p=st.p;
 document.querySelectorAll('.pre button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.p;E={preset:k,xs:PRE[k].xs,ps:PRE[k].ps,frac:true};const st=statsE();$('w').value=st.sg.toFixed(2);$('wOut').textContent=fmt(+$('w').value,2);drawE()}));
 $('w').addEventListener('input',()=>{const w=+$('w').value;$('wOut').textContent=fmt(w,2);const d=fromWidth(w);E={preset:'',xs:d.xs,ps:d.ps,frac:false};drawE()});
 /* Testhaken (ohne Oberfläche): feste Aufgabe setzen, Zustand lesen */
-window.__qs={get T(){return T},get E(){return E},gen,set(xs,ps,miss=-1,frac=false){const xq=xs.map(v=>Array.isArray(v)?Q(v[0],v[1]):Q(Math.round(v*1000),1000)),pq=ps.map(v=>Array.isArray(v)?Q(v[0],v[1]):Q(Math.round(v*1e6),1e6));
+window.__hz=()=>HZ;window.__qs={get T(){return T},get E(){return E},gen,set(xs,ps,miss=-1,frac=false){const xq=xs.map(v=>Array.isArray(v)?Q(v[0],v[1]):Q(Math.round(v*1000),1000)),pq=ps.map(v=>Array.isArray(v)?Q(v[0],v[1]):Q(Math.round(v*1e6),1e6));
   const mu=xq.reduce((a,x,i)=>add(a,mul(x,pq[i])),Z),ex2=xq.reduce((a,x,i)=>add(a,mul(mul(x,x),pq[i])),Z),vr=sub(ex2,mul(mu,mu));
   const keep=gen;T=null;const tmp=level;newTask();T={xs:xq,ps:pq,n:xq.length,miss,showFrac:frac,mu,ex2,vr,sig:Math.sqrt(val(vr))};helpRows=0;helpUsed=false;countedThis=false;okF.P=okF.mu=okF.v=okF.s=false;
   $('lP').hidden=$('iP').hidden=$('fP').hidden=!(miss>=0);if(miss>=0)$('lP').innerHTML=`P(X = ${fqd(T.xs[miss])}) =`;
   $('vt').innerHTML='<tr><th>x</th>'+T.xs.map(x=>`<td>${fqd(x)}</td>`).join('')+'</tr><tr><th>P</th>'+T.ps.map((p,i)=>i===miss?'<td class="q">?</td>':`<td>${frac?fq(p):fqd(p)}</td>`).join('')+'</tr>';buildHelp();drawU()}};
 /* Start */
-newTask();drawE();
+newTask();drawE();hzNew();hdTable();
 }
 </script>
 <div id="shbox" role="dialog" aria-modal="true" aria-labelledby="shT" hidden><div class="shc"><button type="button" class="shx" aria-label="Schließen">✕</button><h2 id="shT"></h2><p class="shs">Diesen Link oder QR-Code weitergeben.</p><img id="shQ" alt="QR-Code" width="220" height="220"><p class="shl" id="shL"></p><div class="shb"><button type="button" id="shC">Link kopieren</button><button type="button" id="shN" hidden>Teilen …</button></div><p class="shm" id="shM" role="status"></p></div></div>
