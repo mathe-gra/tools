@@ -2,6 +2,16 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-16.20
+**Abitur-Katalog – Paket 3: Daten und Probeabitur (Auswahl Luca aus der Schwächen-Prüfung)**
+- Neuer Reiter „Probeabitur“: stellt aus echten Abituraufgaben eine Prüfung im Format ab 2026 zusammen (Pflichtteil 2 Ana/1 Sto/1 Geo aus ganzen Teil-A-Aufgaben mit 4–6 BE, nur AFB I/II; Wahlteil je Sachgebiet 2 aus echten Wahlteil-Aufgaben und der ISB-Musterprüfung, solange es weniger als 6 je Sachgebiet gibt ergänzt durch ältere Teil-A-Aufgaben mit hohem Anspruch (markiert); Teil B je Sachgebiet eine Angabe, gekürzt auf etwa 30/20/20 BE). Mit Link/QR-Code (gleiche Zusammenstellung) und Drucken.
+- Schnellstart „ISB-Musterprüfung G9“: Übersicht A1–A10, B1–B6 mit eigenen Kurzbeschreibungen und Links auf Angabe und Lösungsvorschlag beim ISB (kein ISB-Text auf der Seite; zählt nicht in Liste, Zahlen oder Themenmatrix).
+- Abitur ab 2026 mit den offiziellen Nummern (A1 a · Pflicht, A6 a · Wahl, B2 1a), die doppelt erfasste Pflichtaufgabe erscheint nur einmal; Prüfungsteil-Filter „A Pflicht / A Wahl / B“.
+- Knopf „ganze Angabe“ je Teilaufgabe: zeigt alle Teilaufgaben derselben Aufgabe (Teil A) bzw. Angabe (Teil B).
+- Schild „über G9 hinaus“ an 2016 Analysis I, A 2 (x²·sin x); G9-Abschnitt korrigiert (alle übrigen Altaufgaben im G9-Rahmen, 2020 Analysis II A 2 als Grenzfall).
+- Stufen in der Schüleransicht heißen jetzt „einfach / mittel / knifflig“.
+- Nummern und BE aller 964 Teilaufgaben mit den ISB-PDFs abgeglichen (neu: `werkzeuge/abitur_pruefen.py`); Fußzeile nennt jetzt das ISB als Grundlage.
+
 ## 2026-12-16.19
 **Technik-Team – Medaillen plastischer, Verleih-Moment, „Als Nächstes“ (Auswahl Luca)**
 - Medaillen mit Metallrand, vertiefter Mitte und gestreiftem Band (gemeinsam in `abzeichen.js` für alle Technik-Seiten).
