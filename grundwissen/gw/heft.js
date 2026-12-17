@@ -18,12 +18,13 @@
       11: { heft: '11/12', kap: [['I', 'Spezielle Eigenschaften von Funktionen', 4], ['II', 'Gebrochen-rationale Funktionen', 6], ['III', 'Bedingte Wahrscheinlichkeit', 8], ['IV', 'Lokales und globales Differenzieren', 10], ['V', 'Anwendungen der Differentialrechnung', 12]], test: 18 },
       12: { heft: '11/12', kap: [['I', 'Funktionenscharen, Stammfunktionen und weitere Ableitungsregeln', 36], ['II', 'Natürliche Exponentialfunktion', 38], ['III', 'Zufallsgrößen und Binomialverteilung', 40], ['IV', 'Beurteilende Statistik', 42], ['V', 'Quotientenregel und Funktionsuntersuchungen', 44], ['VI', 'Wurzelfunktion', 46], ['VII', 'Natürliche Logarithmusfunktion', 48], ['VIII', 'Grundlagen der Koordinatengeometrie im Raum', 50]], test: 58 }
     },
-    /* Lernbereich (wie in katalog.js) → Heft-Kapitel; Anzeige im Themenbaum für Jgst. 5–8 (Entscheidung Luca 12.12.2026, L-16) */
+    /* Lernbereich (wie in katalog.js) → Heft-Kapitel; Anzeige im Themenbaum für Jgst. 5–8 (Entscheidung Luca 12.12.2026, L-16), seit Paket 8 auch Jgst. 9 */
     lb: {
       5: { '1': ['I', 'II'], '2': ['III'], '3': ['IV'], '4.1': ['V'], '4.2': ['VI'] },
       6: { '1.1': ['I'], '1.2': ['I'], '1.3': ['II'], '1.4': ['III'], '1.5': ['VI'], '2.1': ['IV'], '2.2': ['V'], '3': ['VII'] },
       7: { '1.1': ['I'], '1.2': ['II'], '2': ['III', 'IV'], '3': ['V'], '4': ['VI'], '5': ['VII'] },
-      8: { '1': ['I'], '2': ['II'], '3': ['III'], '4': ['IV'], '5': ['V'], '6': ['VI'], '7': ['VII'] }
+      8: { '1': ['I'], '2': ['II'], '3': ['III'], '4': ['IV'], '5': ['V'], '6': ['VI'], '7': ['VII'] },
+      9: { '1': ['I'], '2': ['II', 'III'], '3': ['IV'], '4': ['V'], '5': ['VI'], '6': ['VII'], '7': ['VIII'] }
     },
     /* Aufgabentyp → [Jgst., Kapitel] */
     typ: {
@@ -47,7 +48,10 @@
       d1: [7, 'VI'], d2: [7, 'VI'], df: [7, 'VI'], de: [7, 'VI'], dz: [7, 'VI'], du: [7, 'VI'], bz: [7, 'VI'], bd: [7, 'VI'], bk: [7, 'VI'],
       w1: [8, 'V'], w2: [8, 'V'], wf: [8, 'V'], we: [8, 'V'], wz: [8, 'V'], wu: [8, 'V'],
       /* Themen-Ausbau: Lineare Gleichungssysteme (M8 LB 6) */
-      l1: [8, 'VI'], lg: [8, 'VI'], ls: [8, 'VI'], l2: [8, 'VI'], lf: [8, 'VI'], le: [8, 'VI'], lz: [8, 'VI'], lu: [8, 'VI']
+      l1: [8, 'VI'], lg: [8, 'VI'], ls: [8, 'VI'], l2: [8, 'VI'], lf: [8, 'VI'], le: [8, 'VI'], lz: [8, 'VI'], lu: [8, 'VI'],
+      /* Themen-Ausbau Jgst. 9: Quadratwurzeln (LB 1), Satz des Pythagoras (LB 6) */
+      s1: [9, 'I'], s2: [9, 'I'], s3: [9, 'I'], s4: [9, 'I'], sf: [9, 'I'], se: [9, 'I'], su: [9, 'I'],
+      y1: [9, 'VII'], y2: [9, 'VII'], y3: [9, 'VII'], yf: [9, 'VII'], ye: [9, 'VII'], yu: [9, 'VII']
     }
   };
   /* Heft-Kapitel eines Lernbereichs: [[Kap., Titel, Seite], …] oder null */

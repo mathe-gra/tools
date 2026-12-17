@@ -252,11 +252,11 @@
           return '<button type="button" role="radio" aria-checked="false" data-f="' + f.id + '" data-w="' + GW.esc(o.w) + '">' + (f.klein ? '' : '<b class="ob">' + GW.buchst(i) + '</b>') + '<span>' + o.h + '</span></button>';
         }).join('') + '</div></div>';
     }
-    var im = GROB ? ' inputmode="none"' : (f.art === 'term' || f.art === 'gleichung' ? '' : ' inputmode="decimal"');
+    var im = GROB ? ' inputmode="none"' : (f.art === 'term' || f.art === 'gleichung' || f.art === 'wurzel' ? '' : ' inputmode="decimal"');
     var inp = '<input id="f_' + f.id + '" data-art="' + f.art + '" data-id="' + f.id + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"' + im + ' aria-label="' + (f.vor ? txt(f.vor) : f.art === 'gleichung' ? 'Gleichung' : 'Antwort') + '">';
     if (f.art === 'menge') return '<div class="feld menge"><span class="vor">L = {</span>' + inp + '<span class="nach">}</span></div>' +
       '<div class="mengeKn" role="group" aria-label="Sonderfälle"><button type="button" data-m="LEER" aria-pressed="false">keine Lösung: L = { }</button><button type="button" data-m="ALLE" aria-pressed="false">alle Zahlen: L = ℚ</button></div>';
-    return '<label class="feld' + (f.art === 'term' || f.art === 'gleichung' ? ' breit' : '') + '">' + (f.vor ? '<span class="vor">' + f.vor + '</span>' : '') + inp + (f.nach ? '<span class="nach">' + f.nach + '</span>' : '') + '</label>';
+    return '<label class="feld' + (f.art === 'term' || f.art === 'gleichung' || (f.art === 'wurzel' && !f.schmal) ? ' breit' : '') + '">' + (f.vor ? '<span class="vor">' + f.vor + '</span>' : '') + inp + (f.nach ? '<span class="nach">' + f.nach + '</span>' : '') + '</label>';
   }
   // M3 (17.12.2026): auf kleinen Bildschirmen beim Antippen so weit scrollen, dass Tastatur samt Prüfen-Taste sichtbar ist (Feld bleibt oben sichtbar)
   function tastaturZeigen() {
@@ -293,7 +293,7 @@
   function ohneZusatz(f, v) {
     var t = GW.norm(v), m;
     if ((m = /^[a-zA-Z][a-zA-Z0-9₀-₉]*\s*=\s*(\S.*)$/.exec(t))) t = m[1];
-    if ((m = /^(.*[\d)])\s*([A-Za-zÄÖÜäöüµ€°][^]*)$/.exec(t))) {
+    if ((m = /^(.*[\d)])\s*([A-Za-zÄÖÜäöüµ€°][^]*)$/.exec(t)) && !/^(sqrt|wurzel)/i.test(m[2])) {
       var soll = f.nach ? einheitNorm(txt(f.nach)) : '';
       if (soll && einheitNorm(m[2]) === soll) t = m[1];
       else if (soll) EINHEIT = { ist: m[2].trim(), soll: txt(f.nach) };
@@ -305,7 +305,7 @@
     akt.felder.forEach(function (f) {
       if (f.art === 'wahl' || f.art === 'eigen') { w[f.id] = WA[f.id] || ''; return; }
       var v = $('f_' + f.id).value;
-      if (f.art === 'zahl' || f.art === 'bruch') v = ohneZusatz(f, v);
+      if (f.art === 'zahl' || f.art === 'bruch' || f.art === 'wurzel') v = ohneZusatz(f, v);
       w[f.id] = f.art === 'menge' && mengeWahl ? mengeWahl : v;
     });
     return w;
@@ -322,6 +322,9 @@
         out.push(GW.astHTML(r.ast));
       }
       if (out) h = '<span class="vl">Eingabe:</span> ' + out.join(' = ');
+    } else if (art === 'wurzel' && v.trim()) {   // Jgst. 9: Zahlen mit Wurzeln
+      var rw = GW.leseWurzel(v);
+      h = '<span class="vl">Eingabe:</span> ' + (rw.ast ? GW.wAstHTML(rw.ast) : '<span class="vf">' + GW.esc(rw.fehler) + '</span>');
     } else if (/\//.test(v)) {
       var z = GW.leseZahl(v);
       if (z && z.art === 'bruch') h = '<span class="vl">Eingabe:</span> ' + (z.q.n < 0 ? M : '') + GW.frac(z.z, z.n);
@@ -337,7 +340,8 @@
     if (art === 'term' || art === 'gleichung') {
       var vs = f.vars || ['x'];
       rows = [['7', '8', '9', '+', M, '⌫'], ['4', '5', '6', '·', '/', '←'], ['1', '2', '3', '(', ')', '→'], (art === 'gleichung' ? ['0', ','].concat(vs).concat(['²', '=']) : ['0', ','].concat(vs).concat(['²', '^'])).slice(0, 6), ['✓']];
-    } else rows = [['7', '8', '9', '/', '⌫'], ['4', '5', '6', M, '←'], ['1', '2', '3', ',', '→'], ['0'].concat(art === 'bruch' ? ['␣'] : []).concat(['✓'])];
+    } else if (art === 'wurzel') rows = [['7', '8', '9', '+', M, '⌫'], ['4', '5', '6', '·', '/', '←'], ['1', '2', '3', '(', ')', '→'], ['0', ',', '√', '²', '✓']];
+    else rows = [['7', '8', '9', '/', '⌫'], ['4', '5', '6', M, '←'], ['1', '2', '3', ',', '→'], ['0'].concat(art === 'bruch' ? ['␣'] : []).concat(['✓'])];
     $('tastatur').hidden = false;
     $('tastatur').innerHTML = rows.map(function (r) {
       return '<div class="tr">' + r.map(function (k) {

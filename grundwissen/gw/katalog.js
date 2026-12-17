@@ -36,12 +36,12 @@
       { lb: '6', titel: 'Lineare Gleichungssysteme', typen: ['l1', 'lg', 'ls', 'l2', 'lf', 'le', 'lz', 'lu'] },
       { lb: '7', titel: 'Kreis und Zylinder', typen: [] } ] },
     { jg: 9, lbs: [
-      { lb: '1', titel: 'Quadratwurzeln', typen: [], plan: ['Wurzeln vereinfachen, Nenner rational machen'] },
+      { lb: '1', titel: 'Quadratwurzeln', typen: ['s1', 's2', 's3', 's4', 'sf', 'se', 'su'] },
       { lb: '2', titel: 'Quadratische Funktionen und Gleichungen', typen: [], plan: ['Quadratische Gleichungen (kurz) – ausführlich: Selbsttests Mathe 9'] },
       { lb: '3', titel: 'Wahrscheinlichkeit verknüpfter Ereignisse', typen: [] },
       { lb: '4', titel: 'Ähnlichkeit und Strahlensatz', typen: [] },
       { lb: '5', titel: 'Potenzfunktionen, Erweiterung des Potenzbegriffs', typen: [] },
-      { lb: '6', titel: 'Satz des Pythagoras', typen: [], plan: ['Pythagoras'] },
+      { lb: '6', titel: 'Satz des Pythagoras', typen: ['y1', 'y2', 'y3', 'yf', 'ye', 'yu'] },
       { lb: '7', titel: 'Trigonometrie', typen: [], plan: ['sin, cos, tan im rechtwinkligen Dreieck'] } ] },
     { jg: 10, lbs: [
       { lb: '1', titel: 'Exponentielles Wachstum und Logarithmus', typen: [], plan: ['Logarithmus'] },

@@ -43,6 +43,12 @@
       '2': { a: '215539', ke: 'Lineare Funktionen y = mx + t deuten (Steigung, y-Achsenabschnitt), Geradengleichungen aufstellen, Nullstellen und Schnittpunkte bestimmen, Sachzusammenhänge beschreiben; direkte Proportionalität als Spezialfall y = k · x erkennen (Graph: Ursprungsgerade), auch in Sachzusammenhängen.' },
       '3': { a: '215563', ke: 'Einfache gebrochen-rationale Funktionen untersuchen; indirekte Proportionalität als Spezialfall y = a/x verstehen (Produkt x · y konstant), am Graphen erläutern und in Sachzusammenhängen erkennen.' },
       '4': { a: '215546', ke: 'Bruchterme erweitern, kürzen und mit ihnen rechnen, Bruchgleichungen lösen, Formeln umstellen; Rechengesetze für Potenzen mit ganzzahligen Exponenten plausibel machen und in einfachen Fällen anwenden.' }, '5': { a: '215555', ke: 'Zufallsexperimente mit Fachbegriffen (Ergebnis, Ergebnismenge, Ereignis, Gegenereignis) beschreiben; relative Häufigkeiten als Schätzwerte für Wahrscheinlichkeiten nutzen (Gesetz der großen Zahlen); Laplace-Experimente von Experimenten ohne gleich wahrscheinliche Ergebnisse abgrenzen; Laplace-Wahrscheinlichkeiten berechnen, auch mit Zählprinzip und Baumdiagramm.' }, '6': { a: '215550', ke: 'Sachzusammenhänge mit einem System linearer Gleichungen beschreiben und das Vorgehen erläutern; LGS mit zwei Unbekannten graphisch und rechnerisch (z. B. Einsetzungsverfahren) lösen, begründen, dass die Umformungen die Lösungsmenge erhalten, Verfahren vergleichen und Ergebnisse im Sachzusammenhang deuten; Aussagen zur Lösbarkeit und Lösungsvielfalt formulieren und veranschaulichen.' }, '7': { a: '215551' }
+    },
+    9: {
+      '1': { a: '217169', ke: 'Quadratwurzeln definieren und im Kopf bestimmen bzw. abschätzen; Wurzeln als Beispiele irrationaler Zahlen erkennen; Produkte, Quotienten, Summen und Differenzen von Wurzeln zusammenfassen, auch Potenzen von Wurzeltermen; teilweise radizieren und Nenner rational machen; Wurzelterme mit Variablen vereinfachen, falls nötig mit Betrag.' },
+      '2': { a: '217174' }, '2.1': { a: '217149' }, '2.2': { a: '217156' }, '3': { a: '217177' }, '4': { a: '217171' }, '5': { a: '217170' },
+      '6': { a: '217150', ke: 'Satz des Pythagoras beweisen und von seiner Umkehrung unterscheiden; fehlende Seiten in rechtwinkligen Dreiecken flexibel berechnen; Anwendungsaufgaben (z. B. Diagonalen, Höhen, Abstände) mit dem Satz und seiner Umkehrung lösen und mit Skizzen erläutern.' },
+      '7': { a: '217160' }, '7.1': { a: '217159' }, '7.2': { a: '217163' }
     }
   };
   var S = 'https://de.serlo.org/mathe/';
@@ -84,6 +90,12 @@
     lgsK1: ['Einführung in lineare Gleichungssysteme (Kurs, Teil 1)', S + '71996/einfuehrung-in-lineare-gleichungssysteme-teil-1'], lgsK2: ['Einführung in lineare Gleichungssysteme (Kurs, Teil 2)', S + '72174/einfuehrung-in-lineare-gleichungssysteme-teil-2'],
     lgsA: ['Aufgaben zum Lösen linearer Gleichungssysteme', S + '78918/aufgaben-zum-loesen-linearer-gleichungssysteme'], lgsL: ['Aufgaben zur Lösbarkeit linearer Gleichungssysteme', S + '135629/aufgaben-zur-loesbarkeit-linearer-gleichungssysteme'],
     lgsS: ['Aufgaben mit zwei Unbekannten', S + '24468/aufgaben-mit-zwei-unbekannten'], lgsT: ['Aufgaben zu linearen Gleichungssystemen (Themenbereich)', S + '40769/aufgaben-zu-linearen-gleichungssystemen'],
+    wurz: ['Quadratwurzel (Wurzel ziehen und vereinfachen)', S + '24050/quadratwurzel-wurzelziehen-und-wurzel-vereinfachen'], wurzR: ['Rechnen mit Quadratwurzeln', S + '1511/rechnen-mit-quadratwurzeln'],
+    wurzA: ['Aufgaben zum Rechnen mit Quadratwurzeln', S + '111507/aufgaben-zum-rechnen-mit-quadratwurzeln'], wurzN: ['Aufgaben zum Rationalmachen von Nennern', S + '111516/aufgaben-zum-rationalmachen-von-nennern'],
+    wurzT: ['Aufgaben zu Termen mit Quadratwurzeln', S + '111518/aufgaben-zu-termen-mit-quadratwurzeln'], wurzV: ['Rechen- und Verständnisaufgaben zur Quadratwurzel', S + '25481/rechen-und-verstaendnisaufgaben-zur-quadratwurzel'],
+    wurzS: ['Aufgaben zum Schätzen von Quadratwurzeln', S + '281060/aufgaben-zum-schaetzen-von-quadratwurzeln'], reell: ['Reelle Zahlen', S + '84842/reelle-zahlen'],
+    pyth: ['Satz des Pythagoras', S + '1515/satz-des-pythagoras'], pythU: ['Kehrsatz des Satzes des Pythagoras', S + '169702/kehrsatz-des-satz-des-pythagoras'],
+    pythB: ['Beispielrechnungen mit dem Satz des Pythagoras', S + '59467/beispielrechnungen-mit-dem-satz-des-pythagoras'], pythA: ['Aufgaben zur Satzgruppe des Pythagoras', S + '30678/aufgaben-zur-satzgruppe-des-pythagoras'],
     null: ['Nullstellen berechnen', S + '1531/nullstellen-berechnen'], nullA: ['Aufgaben zu Nullstellen und Achsenschnittpunkten', S + '26396/aufgaben-zu-linearen-funktionen-nullstellen-achsenschnittpunkten-ua']
   };
   GW.serloAlle = K;
@@ -105,6 +117,8 @@
     v1: [K.volE, K.volEA], v2: [K.quaV, K.quaA], ve: [K.volE, K.quaV], vz: [K.volE, K.quaV],
     d1: [K.med, K.mitA, K.medA], d2: [K.med, K.kenn], df: [K.med, K.medA, K.mitA], de: [K.med, K.kenn], dz: [K.med, K.kenn], du: [K.med, K.mitA], bz: [K.med, K.kenn], bd: [K.med, K.kenn], bk: [K.med, K.kenn],
     w1: [K.lap, K.lapA, K.lapB], w2: [K.zaehl, K.lapB], wf: [K.lap, K.lapB], we: [K.lap, K.relH, K.lapE], wz: [K.lap, K.lapA], wu: [K.lap, K.lapA],
-    l1: [K.lgsK2, K.lgsA], lg: [K.lgsK1, K.lgsT], ls: [K.lgsS, K.lgsK1], l2: [K.lgsL, K.lgsK2], lf: [K.lgsK2, K.lgsA], le: [K.lgsL, K.lgsK2], lz: [K.lgsK1, K.lgsL], lu: [K.lgsL, K.lgsT]
+    l1: [K.lgsK2, K.lgsA], lg: [K.lgsK1, K.lgsT], ls: [K.lgsS, K.lgsK1], l2: [K.lgsL, K.lgsK2], lf: [K.lgsK2, K.lgsA], le: [K.lgsL, K.lgsK2], lz: [K.lgsK1, K.lgsL], lu: [K.lgsL, K.lgsT],
+    s1: [K.wurz, K.wurzS, K.wurzV], s2: [K.wurzR, K.wurzA], s3: [K.wurzR, K.wurzN], s4: [K.wurzR, K.wurzT], sf: [K.wurzR, K.wurzA, K.wurzT], se: [K.wurz, K.reell, K.wurzV], su: [K.wurzR, K.wurzA],
+    y1: [K.pyth, K.pythB, K.pythA], y2: [K.pythU, K.pyth], y3: [K.pythB, K.pythA], yf: [K.pyth, K.pythB], ye: [K.pythU, K.pyth], yu: [K.pyth, K.pythA]
   };
 })(typeof window !== 'undefined' ? window : globalThis);
