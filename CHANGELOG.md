@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-17.7
+**Abitur-Katalog – Probeabitur: Punktefelder im Ausdruck (Auswahl Luca)**
+- Jede Aufgabe endet mit „___ / 5“ (bzw. BE der Aufgabe); am Ende von Teil A eine Übersicht Pflichtteil ___/20, Wahlteil ___/10 (nur die zwei gewählten Aufgaben), Teil A ___/30; am Ende von Teil B Teil A, Teil B und Gesamt ___/100.
+
 ## 2026-12-17.6
 **Abitur-Katalog – Probeabitur: Teil A und Teil B einzeln drucken (Wunsch Luca)**
 - Neue Knöpfe „nur Teil A“ und „nur Teil B“ neben „Drucken“: So lassen sich beide Teile beidseitig drucken und getrennt heften wie im echten Abitur (zwei Gehefte). Hinweis dazu unter den Knöpfen; der Urheberrechts-Hinweis steht jetzt auf beiden Teilen.
