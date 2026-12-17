@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-17.10
+**Lizenz jetzt CC BY-NC-SA 4.0 (Entscheidung Luca)**
+- Alle eigenen Inhalte der Seite einschließlich Technik-Bereich stehen jetzt unter CC BY-NC-SA 4.0 (nicht kommerziell). Unterricht und Weitergabe an anderen Schulen bleiben erlaubt. Der Programmcode bleibt MIT.
+- Ausnahme: Die Klassik-Ausschnitte nach CC-BY-SA-Notenvorlagen (Air, Donauwalzer, Frühling, Largo) bleiben CC BY-SA, weil die Vorlage das verlangt. Beim Hörbeispiel steht das jetzt dabei, ebenso die Bearbeitung (Ausschnitt, Instrumentierung).
+- Lizenzseite, LICENSE.md und alle Fußzeilen angepasst. Hinweis: Fassungen bis Build 2026-12-17.9 bleiben CC BY-SA.
+
 ## 2026-12-17.9
 **Grundwissen-Trainer – Jgst. 9: Quadratische Funktionen und Potenzfunktionen (Paket 9 des Ausbaus)**
 - 14 neue Aufgabentypen (nr 95–108) für LehrplanPLUS M9 LB 2 (quadratische Funktionen und Gleichungen) und LB 5 (Potenzfunktionen, rationale Exponenten): Scheitelform lesen, Diskriminante, quadratische Gleichungen ohne Formel, Term und Parabel zuordnen, Parabel durch zwei Punkte, Extremwertaufgaben (Rechteck, Zaun, Wurf), Potenzfunktionen zuordnen, a·xⁿ = c lösen, Potenzen mit rationalen Exponenten und Wurzeln, je mit Fehler finden, Entscheiden und begründen und Umkehraufgabe. Alle mit Tipps zu typischen Fehlern, Lösungsweg mit Graph, Heft-Verweis, serlo-Links, LehrplanPLUS-Bezug und Verweis auf die passenden Selbsttests Mathe 9.
