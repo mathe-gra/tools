@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-16.23
+**Abitur-Katalog – Probeabitur: Formeldokument verlinkt (Wunsch Luca)**
+- Teil B im Reiter Probeabitur und bei der ISB-Musterprüfung: Link zum Formeldokument des ISB; im Ausdruck auf dem Deckblatt von Teil B als QR-Code und anklickbarer Link.
+
 ## 2026-12-16.22
 **Abitur-Katalog – Probeabitur: Hinweis zum Urheberrecht, Links im Ausdruck (Wunsch Luca; enthält Build .21)**
 - Hinweis „Warum steht der Aufgabentext nicht hier?“ (Urheberrecht, Einwilligung laut Kultusministerium) auf dem Ausdruck und im Reiter; QR-Code und Link „Angabe öffnen“ im PDF anklickbar.
