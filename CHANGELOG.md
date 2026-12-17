@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-17.11
+**Grundwissen-Trainer – Jgst. 9: Verknüpfte Ereignisse und Strahlensatz (Paket 10 des Ausbaus)**
+- 11 neue Aufgabentypen (nr 109–119) für LehrplanPLUS M9 LB 3 (Wahrscheinlichkeit verknüpfter Ereignisse) und LB 4 (Ähnlichkeit und Strahlensatz): Vierfeldertafel vervollständigen, Wahrscheinlichkeiten aus der Tafel, Additionssatz, Beschreibung und Ereignis zuordnen (Ā ∩ B̄, „höchstens eines“ …), Strahlensatz an V- und X-Figur, ähnliche Dreiecke erkennen, Fläche und Volumen beim Vergrößern, je mit Fehler finden und Entscheiden und begründen. Alle mit Tipps zu typischen Fehlern (z. B. Schnitt doppelt gezählt, Abschnitt statt ganzer Strecke), Lösungsweg, Heft-Verweis, serlo-Links und LehrplanPLUS-Bezug.
+- Strahlensatz-Figuren sind maßstäblich; der Test misst jede Figur nach (Parallelität, Maßstab, gesuchte Länge).
+- Beamer: Passt die Lösung nicht auf 1280×720, wird bei Auswahl-Aufgaben zuletzt die Auswahlliste ausgeblendet (die Lösung nennt die richtige Wahl) und die Schritte stehen zweispaltig. Damit scrollen auch viele ältere Aufgaben (Entscheiden, Fehler finden) nicht mehr. Die Vierfeldertafel steht am Beamer neben dem Text.
+- Geprüft: 11 000 neue Aufgaben unabhängig nachgerechnet (dabei einen Fehler bei „Ähnliche Dreiecke“ gefunden und behoben), 18 typische Fehler mit gezieltem Tipp, 58 Bedien-Prüfungen, iPhone SE und iPad (Safari/WebKit) ohne seitliches Scrollen, alle 118 serlo-Links erreichbar.
+
 ## 2026-12-17.10
 **Lizenz jetzt CC BY-NC-SA 4.0 (Entscheidung Luca)**
 - Alle eigenen Inhalte der Seite einschließlich Technik-Bereich stehen jetzt unter CC BY-NC-SA 4.0 (nicht kommerziell). Unterricht und Weitergabe an anderen Schulen bleiben erlaubt. Der Programmcode bleibt MIT.
