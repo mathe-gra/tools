@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-17.4
+**Impressum ergänzt (Wunsch Luca, mit OK der Schulleitung)**
+- Neue Seite „Impressum“ mit den Angaben nach § 18 Abs. 1 MStV: Luca Del Grande, c/o Kurt-Huber-Gymnasium, Adalbert-Stifter-Platz 2, 82166 Gräfelfing; Hinweis „privates Angebot, kein offizielles Angebot der Schule“, Haftung für Inhalte und Links.
+- Link „Impressum“ in jeder Fußzeile (Start, Fach- und Jahrgangsseiten, Lizenz, Datenschutz, Technik-Bereich); Datenschutz verweist auf das Impressum.
+
 ## 2026-12-17.3
 **Abitur-Katalog – Drucken am iPad repariert (Fehlermeldung Luca)**
 - Safari am iPad/iPhone sprang in der Druckvorschau nach kurzer Zeit vom Probeabitur-Blatt auf die normale Seite um. Ursache: Die Druckansicht wurde nach 1,5 Sekunden wieder abgeschaltet, Safari baut die Vorschau aber später neu auf. Jetzt bleibt die Druckansicht, bis die Seite wieder angetippt wird. Gilt für alle drei Druckknöpfe (Probeabitur, Fortschritt, Aufgabenblatt der Merkliste).
