@@ -1,18 +1,20 @@
 # Lizenz
 
 Die Übungsmaterialien auf https://mathe-gra.github.io/tools/ (HTML-Seiten, Texte, Grafiken, GeoGebra-Dateien) stehen unter der
-**Creative Commons Namensnennung – Weitergabe unter gleichen Bedingungen 4.0 International (CC BY-SA 4.0)**.
+**Creative Commons Namensnennung – Nicht kommerziell – Weitergabe unter gleichen Bedingungen 4.0 International (CC BY-NC-SA 4.0)**.
 
 Sie dürfen das Material teilen und bearbeiten, auch für den Unterricht an anderen Schulen,
-wenn Sie den Urheber nennen („mathe-gra“, mit Link auf https://mathe-gra.github.io/tools/) und Bearbeitungen unter derselben Lizenz weitergeben.
+wenn Sie den Urheber nennen („mathe-gra“, mit Link auf https://mathe-gra.github.io/tools/), das Material nicht kommerziell nutzen und Bearbeitungen unter derselben Lizenz weitergeben.
 
-Lizenztext: https://creativecommons.org/licenses/by-sa/4.0/legalcode.de
+Bis Build 2026-12-17.9 stand das Material unter CC BY-SA 4.0; für damals bezogene Fassungen gilt diese Lizenz weiter.
 
-Ausgenommen sind die Bestandteile Dritter, siehe `THIRD_PARTY.md`. Alle Angaben ohne Gewähr.
+Lizenztext: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.de
+
+Ausgenommen sind die Bestandteile Dritter, siehe `THIRD_PARTY.md`. Die Klassik-Ausschnitte nach CC-BY-SA-Notenvorlagen (Air, Donauwalzer, Frühling, Largo in `technik/klassik.js`) stehen wegen der Share-Alike-Bedingung der Vorlage weiter unter CC BY-SA. Alle Angaben ohne Gewähr.
 
 ## Programmcode (MIT-Lizenz)
 
-Der Programmcode neuer Werkzeuge (z. B. Grundwissen-Trainer, Ordner `grundwissen/gw/`) steht zusätzlich unter der MIT-Lizenz. Texte und Aufgaben bleiben CC BY-SA 4.0.
+Der Programmcode neuer Werkzeuge (z. B. Grundwissen-Trainer, Ordner `grundwissen/gw/`) steht zusätzlich unter der MIT-Lizenz. Texte und Aufgaben stehen unter CC BY-NC-SA 4.0.
 
 MIT License
 
