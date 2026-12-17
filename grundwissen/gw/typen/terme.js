@@ -56,7 +56,8 @@
       var errC = -fak * inner[1][0];
       if (fak < 0) fallen.push([poly(lin([[fak, mono]]) + '*(' + lin([inner[0]]) + ')' + (errC >= 0 ? '+' : '') + lin([[errC, mono + inner[1][1]]]), vars), 'Minus vor der Klammer: Das Vorzeichen ändert sich bei <b>beiden</b> Summanden.']);
       var fH = p.form === 'B' ? GW.koef(Q(fak), true) + '<i>x</i>' : GW.zk(Q(fak));
-      weg.push(H(aufg, vars) + ' = ' + fH + ' · ' + GW.zk(Q(inner[0][0])) + (inner[0][1] ? '<i>' + inner[0][1] + '</i>' : '') + ' + ' + fH + ' · ' + GW.zk(Q(inner[1][0])) + (inner[1][1] ? '<i>' + inner[1][1] + '</i>' : ''));
+      var gl = function (t) { var v = t[1] ? '<i>' + t[1] + '</i>' : ''; return v && t[0] === 1 ? v : v && t[0] === -1 ? '(' + M + v + ')' : GW.zk(Q(t[0])) + v; };   // nicht „1x“ (17.12.2026)
+      weg.push(H(aufg, vars) + ' = ' + fH + ' · ' + gl(inner[0]) + ' + ' + fH + ' · ' + gl(inner[1]));
       weg.push('= ' + pH(soll));
     }
     return {
@@ -204,7 +205,7 @@
   function tf(p) {
     var aufg, ok = [], bad = [], k;
     if (p.v === 'dist') { // k(ax + b) + cx
-      aufg = zk(p.k) + '(' + lin([[p.a, 'x'], [p.b, '']]) + ')' + (p.c < 0 ? '' : '+') + p.c + 'x';
+      aufg = zk(p.k) + '(' + lin([[p.a, 'x'], [p.b, '']]) + ')' + (p.c < 0 ? '' : '+') + lin([[p.c, 'x']]);
       var xa = (p.a === 1 ? '' : p.a) + 'x', cx = lin([[p.c, 'x']]), kax = lin([[p.k * p.a, 'x']]);
       ok = [sum([zk(p.k) + '*' + xa, zk(p.k) + '*' + zk(p.b), cx]), sum([kax, String(p.k * p.b), cx]), lin([[p.k * p.a + p.c, 'x'], [p.k * p.b, '']])];
       if (p.err === 'jeder') { bad = [sum([zk(p.k) + '*' + xa, String(p.b), cx]), sum([kax, String(p.b), cx]), lin([[p.k * p.a + p.c, 'x'], [p.b, '']])]; k = 1; }

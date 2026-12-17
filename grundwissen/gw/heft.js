@@ -51,7 +51,9 @@
       l1: [8, 'VI'], lg: [8, 'VI'], ls: [8, 'VI'], l2: [8, 'VI'], lf: [8, 'VI'], le: [8, 'VI'], lz: [8, 'VI'], lu: [8, 'VI'],
       /* Themen-Ausbau Jgst. 9: Quadratwurzeln (LB 1), Satz des Pythagoras (LB 6) */
       s1: [9, 'I'], s2: [9, 'I'], s3: [9, 'I'], s4: [9, 'I'], sf: [9, 'I'], se: [9, 'I'], su: [9, 'I'],
-      y1: [9, 'VII'], y2: [9, 'VII'], y3: [9, 'VII'], yf: [9, 'VII'], ye: [9, 'VII'], yu: [9, 'VII']
+      y1: [9, 'VII'], y2: [9, 'VII'], y3: [9, 'VII'], yf: [9, 'VII'], ye: [9, 'VII'], yu: [9, 'VII'],
+      k1: [9, 'II'], k2: [9, 'II'], k3: [9, 'II'], kz: [9, 'II'], kf: [9, 'II'], ke: [9, 'II'], ku: [9, 'II'], k4: [9, 'III'], k5: [9, 'III'],
+      n1: [9, 'VI'], n2: [9, 'VI'], n3: [9, 'VI'], n4: [9, 'VI'], nf: [9, 'VI']
     }
   };
   /* Heft-Kapitel eines Lernbereichs: [[Kap., Titel, Seite], …] oder null */

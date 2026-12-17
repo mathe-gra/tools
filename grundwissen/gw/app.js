@@ -192,6 +192,7 @@
       '<dt>Typische Fehler</dt><dd><ul>' + T.fehler.map(function (f) { return '<li>' + GW.esc(f) + '</li>'; }).join('') + '</ul></dd>' +
       (heft ? '<dt>Grundwissen-Heft</dt><dd>' + GW.esc(heft) + ' (Lambacher Schweizer, Klett)</dd>' : '') +
       (se.length ? '<dt>Zum Wiederholen (serlo.org)</dt><dd>' + se.map(function (s) { return '<a href="' + s[1] + '" target="_blank" rel="noopener noreferrer">' + GW.esc(s[0]) + ' ↗</a>'; }).join(' · ') + '</dd>' : '') +
+      ((GW.mehr || {})[t] ? '<dt>Ausführlicher üben</dt><dd>' + GW.mehr[t].map(function (s) { return '<a href="' + s[1] + '">Selbsttest Mathe 9: ' + GW.esc(s[0]) + '</a>'; }).join(' · ') + '</dd>' : '') +
       '<dt>Beispiel</dt><dd class="bsp">' + bsp.frage + (bsp.term ? '<div class="bspT">' + bsp.term + '</div>' : '') + (bsp.bild ? '<div class="bspB">' + bsp.bild + '</div>' : '') + '<div class="bspL">Lösung: ' + bsp.loesung + '</div></dd></dl>';
     $('dInfo').hidden = false; $('dInfoX').focus();
   }
@@ -252,10 +253,10 @@
           return '<button type="button" role="radio" aria-checked="false" data-f="' + f.id + '" data-w="' + GW.esc(o.w) + '">' + (f.klein ? '' : '<b class="ob">' + GW.buchst(i) + '</b>') + '<span>' + o.h + '</span></button>';
         }).join('') + '</div></div>';
     }
-    var im = GROB ? ' inputmode="none"' : (f.art === 'term' || f.art === 'gleichung' || f.art === 'wurzel' ? '' : ' inputmode="decimal"');
+    var im = GROB ? ' inputmode="none"' : (f.art === 'term' || f.art === 'gleichung' || f.art === 'wurzel' || (f.art === 'menge' && f.mehr) ? '' : ' inputmode="decimal"');
     var inp = '<input id="f_' + f.id + '" data-art="' + f.art + '" data-id="' + f.id + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"' + im + ' aria-label="' + (f.vor ? txt(f.vor) : f.art === 'gleichung' ? 'Gleichung' : 'Antwort') + '">';
-    if (f.art === 'menge') return '<div class="feld menge"><span class="vor">L = {</span>' + inp + '<span class="nach">}</span></div>' +
-      '<div class="mengeKn" role="group" aria-label="Sonderfälle"><button type="button" data-m="LEER" aria-pressed="false">keine Lösung: L = { }</button><button type="button" data-m="ALLE" aria-pressed="false">alle Zahlen: L = ℚ</button></div>';
+    if (f.art === 'menge') return '<div class="feld menge' + (f.mehr ? ' breit' : '') + '"><span class="vor">L = {</span>' + inp + '<span class="nach">}</span></div>' + (f.mehr ? '<p class="mengeHin">Mehrere Lösungen mit ; trennen, z. B. 3; ' + M + '3</p>' : '') +
+      '<div class="mengeKn" role="group" aria-label="Sonderfälle"><button type="button" data-m="LEER" aria-pressed="false">keine Lösung: L = { }</button>' + (f.ohneAlle ? '' : '<button type="button" data-m="ALLE" aria-pressed="false">alle Zahlen: L = ' + (f.reell ? 'ℝ' : 'ℚ') + '</button>') + '</div>';
     return '<label class="feld' + (f.art === 'term' || f.art === 'gleichung' || (f.art === 'wurzel' && !f.schmal) ? ' breit' : '') + '">' + (f.vor ? '<span class="vor">' + f.vor + '</span>' : '') + inp + (f.nach ? '<span class="nach">' + f.nach + '</span>' : '') + '</label>';
   }
   // M3 (17.12.2026): auf kleinen Bildschirmen beim Antippen so weit scrollen, dass Tastatur samt Prüfen-Taste sichtbar ist (Feld bleibt oben sichtbar)
@@ -322,6 +323,9 @@
         out.push(GW.astHTML(r.ast));
       }
       if (out) h = '<span class="vl">Eingabe:</span> ' + out.join(' = ');
+    } else if (art === 'menge' && f.mehr && v.trim()) {   // Jgst. 9: mehrere Lösungen
+      var rm = GW.leseMenge(v);
+      h = '<span class="vl">Eingabe:</span> ' + (rm.asts ? 'L = { ' + rm.asts.map(function (a) { return a.k === 'pm' ? '±' + GW.wAstHTML(a.e) : GW.wAstHTML(a); }).join('; ') + ' }' : '<span class="vf">' + GW.esc(rm.fehler) + '</span>');
     } else if (art === 'wurzel' && v.trim()) {   // Jgst. 9: Zahlen mit Wurzeln
       var rw = GW.leseWurzel(v);
       h = '<span class="vl">Eingabe:</span> ' + (rw.ast ? GW.wAstHTML(rw.ast) : '<span class="vf">' + GW.esc(rw.fehler) + '</span>');
@@ -340,7 +344,8 @@
     if (art === 'term' || art === 'gleichung') {
       var vs = f.vars || ['x'];
       rows = [['7', '8', '9', '+', M, '⌫'], ['4', '5', '6', '·', '/', '←'], ['1', '2', '3', '(', ')', '→'], (art === 'gleichung' ? ['0', ','].concat(vs).concat(['²', '=']) : ['0', ','].concat(vs).concat(['²', '^'])).slice(0, 6), ['✓']];
-    } else if (art === 'wurzel') rows = [['7', '8', '9', '+', M, '⌫'], ['4', '5', '6', '·', '/', '←'], ['1', '2', '3', '(', ')', '→'], ['0', ',', '√', '²', '✓']];
+    } else if (art === 'menge' && f.mehr) rows = [['7', '8', '9', ';', M, '⌫'], ['4', '5', '6', '/', '√', '←'], ['1', '2', '3', '(', ')', '→'], ['0', ',', '±', '✓']];
+    else if (art === 'wurzel') rows = [['7', '8', '9', '+', M, '⌫'], ['4', '5', '6', '·', '/', '←'], ['1', '2', '3', '(', ')', '→'], ['0', ',', '√', '²', '✓']];
     else rows = [['7', '8', '9', '/', '⌫'], ['4', '5', '6', M, '←'], ['1', '2', '3', ',', '→'], ['0'].concat(art === 'bruch' ? ['␣'] : []).concat(['✓'])];
     $('tastatur').hidden = false;
     $('tastatur').innerHTML = rows.map(function (r) {
@@ -451,7 +456,8 @@
         '<p class="lw">' + (x.f ? '✗ ' + x.f + ' falsch' : '') + (x.f && x.r2 ? ', ' : '') + (x.r2 ? '✓ ' + x.r2 + ' erst im zweiten Versuch' : '') + ' (von ' + x.n + ')</p>' +
         (x.tipps.length ? '<p class="lt"><b>Woran es lag:</b> ' + x.tipps.slice(0, 2).map(GW.esc).join(' · ') + '</p>' : '') +
         '<p class="lz"><b>Zum Wiederholen:</b> ' + (heft ? GW.esc(heft) + ' (Lambacher Schweizer)' : '') + (heft && se.length ? '<br>' : '') +
-        se.map(function (s) { return '<a href="' + s[1] + '" target="_blank" rel="noopener noreferrer">serlo: ' + GW.esc(s[0]) + ' ↗</a>'; }).join(' · ') + '</p></div>';
+        se.map(function (s) { return '<a href="' + s[1] + '" target="_blank" rel="noopener noreferrer">serlo: ' + GW.esc(s[0]) + ' ↗</a>'; }).join(' · ') +
+        ((GW.mehr || {})[t] || []).map(function (s) { return '<br><a href="' + s[1] + '">Selbsttest Mathe 9: ' + GW.esc(s[0]) + '</a>'; }).join('') + '</p></div>';
     }).join('') + '<p class="extern">serlo.org ist ein freies Lernangebot (externe Seite, öffnet in neuem Fenster).</p>' : '';
     $('endeTab').innerHTML = '<thead><tr><th>Thema</th><th title="beim ersten Versuch richtig">✓</th><th title="im zweiten Versuch richtig">✓ 2.</th><th title="falsch">✗</th></tr></thead><tbody>' +
       A2.reihe.map(function (t) { var x = A2.je[t]; return '<tr><td>' + GW.esc(TYP[t].titel) + '<small>' + GW.esc(TYP[t].thema) + ' · Jgst. ' + TYP[t].jg + ' · ' + STUFE_SUS[TYP[t].afb] + '</small></td><td>' + x.r1 + '</td><td>' + x.r2 + '</td><td>' + x.f + '</td></tr>'; }).join('') + '</tbody>';
@@ -643,7 +649,8 @@
     $('bThema').textContent = T.thema + ' · ' + T.titel;
     $('bFrage').innerHTML = a.frage; $('bTerm').innerHTML = a.term || ''; $('bTerm').hidden = !a.term; $('bTerm').classList.toggle('satz', !!a.satz); $('bBild').innerHTML = a.bild || ''; $('bBild').hidden = !a.bild;
     $('bOpt').innerHTML = optHTML(a); $('bOpt').hidden = !$('bOpt').innerHTML;
-    $('bAufg').classList.toggle('kompakt', !!(a.bild || $('bOpt').innerHTML || a.satz));
+    $('bAufg').dataset.kb = (a.bild || $('bOpt').innerHTML || a.satz) ? '1' : '';
+    $('bAufg').classList.toggle('kompakt', !!$('bAufg').dataset.kb);
     $('bAufg').classList.toggle('mitOpt', !!($('bOpt').innerHTML && a.bild));
     $('bLoesung').hidden = true; $('bLoesung').innerHTML = '<div class="bl">' + a.loesung + '</div>' + a.weg.map(function (z) { return '<div class="wz">' + z + '</div>'; }).join('');
     $('bLsg').textContent = 'Lösung zeigen';
@@ -660,17 +667,22 @@
   }
   function bWeiter() { if (B.i + 1 < B.auf.length) { B.i++; beamerZeig(); } else beamerEnde(); }
   function bZurueck() { if (B.i > 0) { B.i--; beamerZeig(); } else if (B.i === 0) { B.i = -1; beamerZeig(); } }
-  function bLsg() { var l = $('bLoesung'); l.hidden = !l.hidden; $('bLsg').textContent = l.hidden ? 'Lösung zeigen' : 'Lösung ausblenden'; if (!l.hidden) { clearInterval(tim); $('bTimer').hidden = true; bPassen(); if (document.documentElement.scrollHeight > innerHeight + 1) try { l.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {} } }
+  function bLsg() { var l = $('bLoesung'); l.hidden = !l.hidden; $('bLsg').textContent = l.hidden ? 'Lösung zeigen' : 'Lösung ausblenden'; bPassen(); if (!l.hidden) { clearInterval(tim); $('bTimer').hidden = true; if (document.documentElement.scrollHeight > innerHeight + 1) try { l.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {} } }
   // M8 (17.12.2026): Lösung am Beamer verkleinern (bis 60 %, lange Wege zweispaltig), damit nichts scrollt
   function bPassen() {
-    var l = $('bLoesung'), z = 1, zu = function () { return document.documentElement.scrollHeight > innerHeight + 1; };
-    l.style.setProperty('--lz', 1); l.classList.remove('zwei');
-    if (l.hidden || $('sBeamer').hidden) return;
-    while (z > 0.7 && zu()) { z -= 0.06; l.style.setProperty('--lz', z.toFixed(2)); }
-    if (zu() && l.querySelectorAll('.wz').length > 1) {   // lange Lösungswege zweispaltig statt winzig
-      l.classList.add('zwei'); z = 1; l.style.setProperty('--lz', 1);
-      while (z > 0.64 && zu()) { z -= 0.06; l.style.setProperty('--lz', z.toFixed(2)); }   // nicht kleiner als 60 %: sonst von hinten nicht lesbar – dann lieber scrollen
-    }
+    var l = $('bLoesung'), A = $('bAufg'), z, zu = function () { return document.documentElement.scrollHeight > innerHeight + 1; };
+    A.classList.toggle('kompakt', !!A.dataset.kb);
+    if (l.hidden || $('sBeamer').hidden) { l.style.setProperty('--lz', 1); l.classList.remove('zwei'); return; }
+    var versuch = function () {
+      z = 1; l.style.setProperty('--lz', 1); l.classList.remove('zwei');
+      while (z > 0.7 && zu()) { z -= 0.06; l.style.setProperty('--lz', z.toFixed(2)); }
+      if (zu() && l.querySelectorAll('.wz').length > 1) {   // lange Lösungswege zweispaltig statt winzig
+        l.classList.add('zwei'); z = 1; l.style.setProperty('--lz', 1);
+        while (z > 0.64 && zu()) { z -= 0.06; l.style.setProperty('--lz', z.toFixed(2)); }   // nicht kleiner als 60 %: sonst von hinten nicht lesbar – dann lieber scrollen
+      }
+    };
+    versuch();
+    if (zu() && !A.classList.contains('kompakt')) { A.classList.add('kompakt'); versuch(); }   // dann auch die Aufgabe kleiner (wie bei Bild-Aufgaben)
   }
   window.addEventListener('resize', function () { if (B && !$('sBeamer').hidden) bPassen(); });
   function beamerEnde() {

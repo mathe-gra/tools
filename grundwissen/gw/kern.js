@@ -160,7 +160,7 @@
     while (i < s.length) {
       var c = s[i];
       if (c === ' ') { i++; continue; }
-      if (/[0-9.]/.test(c)) { var j = i; while (j < s.length && /[0-9.]/.test(s[j])) j++; var t = s.slice(i, j); if ((t.match(/\./g) || []).length > 1 || t === '.') throw new Fehler('Zahl „' + t.replace('.', ',') + '“ nicht lesbar', i); toks.push({ t: 'n', v: t, p: i }); i = j; continue; }
+      if (/[0-9.]/.test(c)) { var j = i; while (j < s.length && /[0-9.]/.test(s[j])) j++; var t = s.slice(i, j); if ((t.match(/\./g) || []).length > 1 || t[t.length - 1] === '.') throw new Fehler('Zahl „' + t.replace('.', ',') + '“ nicht lesbar', i); toks.push({ t: 'n', v: t, p: i }); i = j; continue; }
       if (/[a-zA-Z]/.test(c)) {
         if (vars.indexOf(c) < 0) throw new Fehler(vars.length === 1 ? 'Nur die Variable ' + vars[0] + ' verwenden' : 'Nur die Variablen ' + vars.join(', ') + ' verwenden', i);
         toks.push({ t: 'v', v: c, p: i }); i++; continue;
@@ -447,7 +447,7 @@
       while (i < s.length) {
         var c = s[i];
         if (c === ' ') { i++; continue; }
-        if (/[0-9.]/.test(c)) { var j = i; while (j < s.length && /[0-9.]/.test(s[j])) j++; var t = s.slice(i, j); if ((t.match(/\./g) || []).length > 1 || t === '.') throw new Fehler('Zahl „' + t.replace('.', ',') + '“ nicht lesbar', i); toks.push({ t: 'n', v: t, p: i }); i = j; continue; }
+        if (/[0-9.]/.test(c)) { var j = i; while (j < s.length && /[0-9.]/.test(s[j])) j++; var t = s.slice(i, j); if ((t.match(/\./g) || []).length > 1 || t[t.length - 1] === '.') throw new Fehler('Zahl „' + t.replace('.', ',') + '“ nicht lesbar', i); toks.push({ t: 'n', v: t, p: i }); i = j; continue; }
         if ('+-*/^()√'.indexOf(c) >= 0) { toks.push({ t: c, p: i }); i++; continue; }
         if (c === '=') throw new Fehler('Nur das Ergebnis eingeben, ohne „=“', i);
         if (/[a-zA-Z]/.test(c)) throw new Fehler('Hier nur Zahlen und √ verwenden', i);
@@ -571,6 +571,70 @@
     }
     if (opt.dez && r.dez && !soll.istQ() && Math.abs(r.w.val() - soll.val()) <= 0.5 * Math.pow(10, -r.dez) + 1e-9) return { ok: true, w: r.w, gerundet: true };
     return { ok: false, w: r.w, dez: r.dez };
+  };
+
+  /* ---------- Lösungsmengen mit mehreren Zahlen (Jgst. 9: quadratische und Potenzgleichungen) ----------
+     Eingabe „3; −3“ oder „√5; −√5“ (Trennzeichen ;) → Liste exakter Wurzelzahlen. Sonderfälle LEER/ALLE kommen über die Knöpfe. */
+  GW.leseMenge = function (str) {
+    var teile = String(str || '').split(/[;|]/), werte = [], asts = [];
+    if (!teile.join('').trim()) return { leer: true, fehler: 'Noch nichts eingegeben' };
+    for (var i = 0; i < teile.length; i++) {
+      if (!teile[i].trim()) return { fehler: 'Zwischen zwei Strichpunkten fehlt eine Zahl' };
+      if (/=/.test(teile[i])) return { fehler: 'Nur die Lösungen eintragen, ohne „x =“' };
+      var pm = /^\s*(±|\+\s*\/?\s*-|\+\s*\/?\s*−)/.exec(teile[i]), r = GW.leseWurzel(pm ? teile[i].slice(pm[0].length) : teile[i]);   // „±3“ = 3 und −3
+      if (r.fehler) return { fehler: (teile.length > 1 ? (i + 1) + '. Zahl: ' : '') + r.fehler };
+      werte.push(r.w); asts.push(pm ? { k: 'pm', e: r.ast } : r.ast);
+      if (pm && !r.w.isZero()) werte.push(r.w.neg());
+    }
+    return { werte: werte, asts: asts };
+  };
+  function wListeH(l) { return l.map(function (w) { return GW.wH(w); }).join('; '); }
+  GW.mengeH = function (l) { return '<i>L</i> = {' + (l.length ? ' ' + wListeH(l) + ' ' : ' ') + '}'; };
+  function gleicheMenge(a, b) { return a.length === b.length && a.every(function (x) { return b.some(function (y) { return y.eq(x); }); }); }
+  GW.gleicheMenge = gleicheMenge;
+  /* soll: Liste von Wz (leer = keine Lösung); fallen: [[Liste von Wz, Tipp]] für typische falsche Mengen */
+  GW.pruefMenge = function (eingabe, soll, fallen, tippStd) {
+    var v = String(eingabe || '').trim();
+    if (!v) return { ungueltig: true, leer: true, tipp: 'Noch nichts eingegeben: Lösungen mit ; getrennt eintragen oder „keine Lösung“ wählen.' };
+    if (v === 'LEER') return soll.length ? { ok: false, tipp: 'Es gibt Lösungen. ' + (tippStd || 'Noch einmal genau umformen.') } : { ok: true };
+    if (v === 'ALLE') return { ok: false, tipp: 'Nicht jede Zahl erfüllt die Gleichung – Probe mit x = 1.' };
+    var r = GW.leseMenge(v);
+    if (r.fehler) return { ungueltig: true, tipp: r.fehler + '. Mehrere Lösungen mit ; trennen, z. B. 3; ' + MINUS + '3.' };
+    for (var i = 0; i < r.werte.length; i++) for (var j = 0; j < i; j++) if (r.werte[i].eq(r.werte[j])) return { ungueltig: true, tipp: 'Jede Lösung nur einmal eintragen.' };
+    if (gleicheMenge(r.werte, soll)) return { ok: true };
+    for (var k = 0; k < (fallen || []).length; k++) if (fallen[k][0] && gleicheMenge(r.werte, fallen[k][0])) return { ok: false, tipp: fallen[k][1] };
+    var falsch = r.werte.filter(function (x) { return !soll.some(function (y) { return y.eq(x); }); });
+    if (!soll.length) return { ok: false, tipp: 'Probe machen: Erfüllt ' + GW.wH(r.werte[0]) + ' die Gleichung wirklich? ' + (tippStd || '') };
+    if (!falsch.length) return { ok: false, tipp: (r.werte.length === 1 ? 'Diese Lösung stimmt' : 'Diese Lösungen stimmen') + ', aber es fehlt noch ' + (soll.length - r.werte.length === 1 ? 'eine' : 'mehr') + '. ' + (tippStd || '') };
+    return { ok: false, tipp: 'Probe: ' + GW.wH(falsch[0]) + ' ist keine Lösung. ' + (tippStd || '') };
+  };
+
+  /* ---------- Funktionsgraphen im Koordinatensystem (quadratische und Potenzfunktionen) ----------
+     o = { fs: [function (x) → y], x0, x1, y0, y1 (ganzzahlig), S (px je Einheit), schritt (Beschriftung), pkt: [[x, y]], label }
+     Kurven als <polyline class="gr" points="…"> in Pixeln; der Prüfer rechnet sie über die Achsen (class="ax") zurück. */
+  GW.svgKS = function (o) {
+    var x0 = o.x0, x1 = o.x1, y0 = o.y0, y1 = o.y1, S = o.S || 22, st = o.schritt || 2, g = '', i;
+    var B = (x1 - x0) * S, H = (y1 - y0) * S;
+    function X(x) { return ((x - x0) * S).toFixed(1); } function Y(y) { return ((y1 - y) * S).toFixed(1); }
+    for (i = x0; i <= x1; i++) g += '<line x1="' + X(i) + '" y1="0" x2="' + X(i) + '" y2="' + H + '" class="gl"/>';
+    for (i = y0; i <= y1; i++) g += '<line x1="0" y1="' + Y(i) + '" x2="' + B + '" y2="' + Y(i) + '" class="gl"/>';
+    var ox = X(0), oy = Y(0);
+    g += '<line x1="0" y1="' + oy + '" x2="' + B + '" y2="' + oy + '" class="ax"/><line x1="' + ox + '" y1="0" x2="' + ox + '" y2="' + H + '" class="ax"/>';
+    g += '<path d="M' + (B - 8) + ' ' + (oy - 5) + 'L' + B + ' ' + oy + 'L' + (B - 8) + ' ' + (+oy + 5) + 'M' + (ox - 5) + ' 8L' + ox + ' 0L' + (+ox + 5) + ' 8" class="ax" fill="none"/>';
+    g += '<text x="' + (B - 10) + '" y="' + (+oy + 18) + '" class="lb">x</text><text x="' + (+ox + 8) + '" y="14" class="lb">y</text>';
+    for (i = x0 + 1; i < x1; i++) if (i && i % st === 0) g += '<text x="' + X(i) + '" y="' + (+oy + 16) + '" class="nb" text-anchor="middle">' + (i < 0 ? MINUS : '') + Math.abs(i) + '</text>';
+    for (i = y0 + 1; i < y1; i++) if (i && i % st === 0) g += '<text x="' + (ox - 5) + '" y="' + (+Y(i) + 4) + '" class="nb" text-anchor="end">' + (i < 0 ? MINUS : '') + Math.abs(i) + '</text>';
+    (o.fs || []).forEach(function (f) {
+      var seg = [], n = Math.round((x1 - x0) * 20);
+      var flush = function () { if (seg.length > 1) g += '<polyline points="' + seg.join(' ') + '" class="gr" fill="none"/>'; seg = []; };
+      for (var k = 0; k <= n; k++) {
+        var x = x0 + k * (x1 - x0) / n, y = f(x);
+        if (y >= y0 - 0.5 && y <= y1 + 0.5) seg.push(X(x) + ',' + Y(Math.max(y0 - 0.5, Math.min(y1 + 0.5, y)))); else flush();
+      }
+      flush();
+    });
+    (o.pkt || []).forEach(function (q) { g += '<circle cx="' + X(q[0]) + '" cy="' + Y(q[1]) + '" r="5" class="pt"/>'; });
+    return '<svg class="ks" viewBox="0 0 ' + B + ' ' + H + '" role="img" aria-label="' + (o.label || 'Graph im Koordinatensystem') + '">' + g + '</svg>';
   };
 
   /* ---------- Klassen-Code ---------- */
