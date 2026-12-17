@@ -2,6 +2,14 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-17.8
+**Grundwissen-Trainer – Jgst. 9: Quadratwurzeln und Satz des Pythagoras (Paket 8 des Ausbaus, Wahl Luca: ganzer Plan)**
+- 13 neue Aufgabentypen (nr 82–94) für LehrplanPLUS M9 LB 1 (Quadratwurzeln) und LB 6 (Satz des Pythagoras): Wurzeln im Kopf, vereinfachen, Nenner rational machen, Wurzeln mit Variablen (Betrag), Pythagoras am Bild, Umkehrung, Anwendungen (Rechteck, Leiter, Raumdiagonale), je mit Fehler finden, Entscheiden und begründen und Umkehraufgabe. Alle mit Tipps zu typischen Fehlern, Lösungsweg, Heft-Verweis, serlo-Links und LehrplanPLUS-Bezug.
+- Neue Wurzel-Eingabe mit √-Taste und Vorschau: Exakte Ergebnisse wie „6√2“, „(3+√5)/2“ oder „2√3“ werden in jeder gleichwertigen Schreibweise erkannt; nicht ganz vereinfachte Antworten bekommen einen Hinweis statt „falsch“; bei Längen geht auch gerundet (zwei Nachkommastellen).
+- Kürzerer Klassen-Code: Runden nur aus den neuen Jahrgangsthemen haben jetzt etwa 10 statt 31 Zeichen. Alle bisherigen Codes gelten unverändert weiter.
+- Beamer: Die Lizenzzeile wird in der Beamer-Ansicht ausgeblendet – sie schob bei 1280×720 jede Aufgabe ein Stück unter den Rand.
+- Geprüft: 13 000 Aufgaben unabhängig nachgerechnet (SymPy), 22 typische Fehler mit gezieltem Tipp, 61 Bedien-Prüfungen, iPhone SE und iPad (Safari/WebKit) ohne seitliches Scrollen.
+
 ## 2026-12-17.7
 **Abitur-Katalog – Probeabitur: Punktefelder im Ausdruck (Auswahl Luca)**
 - Jede Aufgabe endet mit „___ / 5“ (bzw. BE der Aufgabe); am Ende von Teil A eine Übersicht Pflichtteil ___/20, Wahlteil ___/10 (nur die zwei gewählten Aufgaben), Teil A ___/30; am Ende von Teil B Teil A, Teil B und Gesamt ___/100.

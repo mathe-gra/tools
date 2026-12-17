@@ -373,9 +373,210 @@
     return '';
   };
 
+  /* ---------- Wurzelzahlen (Jgst. 9, seit Paket 8): exakt als Summe Bruch · √r, r quadratfrei ---------- */
+  // Darstellung { '1': Q, '2': Q, '3': Q, … } (Schlüssel = Radikand, '1' = rationaler Teil); Nullen werden entfernt.
+  function sqf(n) {   // n = k² · s mit s quadratfrei → [k, s]
+    if (n === 0) return [0, 1];
+    var k = 1, s = 1, m = n;
+    for (var p = 2; p * p <= m; p++) { var e = 0; while (m % p === 0) { m /= p; e++; } k *= Math.pow(p, e >> 1); if (e & 1) s *= p; }
+    return [k, s * m];
+  }
+  GW.sqf = sqf;
+  function Wz(t) { this.t = {}; for (var r in (t || {})) if (!t[r].isZero()) this.t[r] = t[r]; }
+  function wAdd(a, b, neg) { var o = {}, r; for (r in a.t) o[r] = a.t[r]; for (r in b.t) { var c = neg ? b.t[r].neg() : b.t[r]; o[r] = o[r] ? o[r].add(c) : c; } return new Wz(o); }
+  Wz.prototype.add = function (o) { return wAdd(this, o); };
+  Wz.prototype.sub = function (o) { return wAdd(this, o, true); };
+  Wz.prototype.neg = function () { var o = {}; for (var r in this.t) o[r] = this.t[r].neg(); return new Wz(o); };
+  Wz.prototype.mul = function (b) {
+    var o = {};
+    for (var r1 in this.t) for (var r2 in b.t) {
+      var ks = sqf(+r1 * +r2), c = this.t[r1].mul(b.t[r2]).mul(new Q(ks[0]));
+      o[ks[1]] = o[ks[1]] ? o[ks[1]].add(c) : c;
+    }
+    return new Wz(o);
+  };
+  Wz.prototype.terme = function () { return Object.keys(this.t).map(Number).sort(function (a, b) { return a - b; }); };
+  Wz.prototype.isZero = function () { return !this.terme().length; };
+  Wz.prototype.istQ = function () { var r = this.terme(); return !r.length || (r.length === 1 && r[0] === 1); };
+  Wz.prototype.q = function () { return this.t[1] || new Q(0); };
+  Wz.prototype.eq = function (o) { return this.sub(o).isZero(); };
+  Wz.prototype.val = function () { var s = 0; for (var r in this.t) s += this.t[r].val() * Math.sqrt(+r); return s; };
+  Wz.prototype.inv = function () {   // 1/(c√r) oder 1/(a + b√r) – sonst nicht vorgesehen
+    var rs = this.terme();
+    if (!rs.length) throw new Fehler('Division durch 0', 0);
+    if (rs.length === 1) { var r = rs[0], c = this.t[r]; var o = {}; o[r] = new Q(1).div(c.mul(new Q(r))); return new Wz(o); }
+    if (rs.length === 2 && rs[0] === 1) {
+      var a = this.t[1], b = this.t[rs[1]], n = a.mul(a).sub(b.mul(b).mul(new Q(rs[1])));   // (a + b√r)(a − b√r) = a² − b²r
+      var o2 = {}; o2[1] = a.div(n); o2[rs[1]] = b.neg().div(n); return new Wz(o2);
+    }
+    throw new Fehler('Durch diesen Wurzelterm kann hier nicht geteilt werden', 0);
+  };
+  Wz.prototype.div = function (o) { return this.mul(o.inv()); };
+  Wz.prototype.pow = function (k) { var r = GW.W(1); for (var i = 0; i < k; i++) r = r.mul(this); return r; };
+  GW.W = function (x) { var o = {}; o[1] = x instanceof Q ? x : new Q(x); return new Wz(o); };   // rationale Zahl
+  GW.Wsqrt = function (q, c) {   // c · √q (q ≥ 0 rational, c optional)
+    q = q instanceof Q ? q : new Q(q); if (q.n < 0) throw new Error('Wsqrt negativ');
+    var ks = sqf(q.n * q.d), o = {}; o[ks[1]] = new Q(ks[0], q.d).mul(c === undefined ? new Q(1) : (c instanceof Q ? c : new Q(c)));
+    return new Wz(o);
+  };
+  GW.istW = function (x) { return x instanceof Wz; };
+  GW.wurzel = function (inner) { return '<span class="wu">√<span class="wr">' + inner + '</span></span>'; };
+  function koefH(c, r, erstes) {   // ein Summand c·√r als HTML (ohne führendes +)
+    var neg = c.n < 0, a = c.abs(), w = r === 1 ? '' : GW.wurzel(String(r)), z;
+    if (r === 1) z = a.d === 1 ? String(a.n) : GW.frac(a.n, a.d);
+    else z = a.d === 1 ? (a.n === 1 ? w : a.n + w) : GW.frac(a.n === 1 ? w : a.n + w, a.d);
+    return (neg ? (erstes ? MINUS : ' ' + MINUS + ' ') : (erstes ? '' : ' + ')) + z;
+  }
+  function wOrd(w) { var rs = w.terme(); if (rs.length > 1 && rs[0] === 1 && w.t[1].n < 0) rs.push(rs.shift()); return rs; }   // „√11 − 2“ statt „−2 + √11“
+  GW.wH = function (w) { var rs = wOrd(w); if (!rs.length) return '0'; return rs.map(function (r, i) { return koefH(w.t[r], r, i === 0); }).join(''); };
+  GW.wText = function (w) {   // Text für Musterlösungen, z. B. „6√2“, „(3+√5)/2“, „2√3/3“
+    var rs = wOrd(w); if (!rs.length) return '0';
+    var D = rs.reduce(function (d, r) { return kgv(d, w.t[r].d); }, 1);
+    var s = rs.map(function (r, i) {
+      var c = w.t[r].mul(new Q(D)).n, a = Math.abs(c), t = r === 1 ? String(a) : (a === 1 ? '' : a) + '√' + r;
+      return (c < 0 ? '-' : (i ? '+' : '')) + t;
+    }).join('');
+    return D === 1 ? s : (rs.length > 1 ? '(' + s + ')' : s) + '/' + D;
+  };
+  /* Parser für Zahlen mit Wurzeln: 2√3, √(16/25), (3+√5)/2, 3√8 + √18, (2√3)², 6/√3, „sqrt“ und „wurzel“ wie √.
+     → { w: Wurzelzahl, ast, dez: Eingabe ist eine reine Dezimalzahl mit k Nachkommastellen } oder { fehler } */
+  GW.leseWurzel = function (str) {
+    var s = GW.norm(str).replace(/:/g, '/').replace(/sqrt|wurzel/gi, '√').replace(/,/g, '.'), i = 0, toks = [];
+    if (!s) return { leer: true, fehler: 'Noch nichts eingegeben' };
+    try {
+      while (i < s.length) {
+        var c = s[i];
+        if (c === ' ') { i++; continue; }
+        if (/[0-9.]/.test(c)) { var j = i; while (j < s.length && /[0-9.]/.test(s[j])) j++; var t = s.slice(i, j); if ((t.match(/\./g) || []).length > 1 || t === '.') throw new Fehler('Zahl „' + t.replace('.', ',') + '“ nicht lesbar', i); toks.push({ t: 'n', v: t, p: i }); i = j; continue; }
+        if ('+-*/^()√'.indexOf(c) >= 0) { toks.push({ t: c, p: i }); i++; continue; }
+        if (c === '=') throw new Fehler('Nur das Ergebnis eingeben, ohne „=“', i);
+        if (/[a-zA-Z]/.test(c)) throw new Fehler('Hier nur Zahlen und √ verwenden', i);
+        throw new Fehler('Zeichen „' + c + '“ nicht erlaubt', i);
+      }
+      var p = 0;
+      var peek = function () { return toks[p]; }, eat = function (t) { if (toks[p] && toks[p].t === t) return toks[p++]; return null; };
+      var expr = function () {
+        var it = [], neg = false;
+        if (eat('-')) neg = true; else eat('+');
+        it.push({ neg: neg, e: term() });
+        while (peek() && (peek().t === '+' || peek().t === '-')) { var n = toks[p++].t === '-'; if (peek() && (peek().t === '+' || peek().t === '-')) throw new Fehler('Zwei Rechenzeichen hintereinander', peek().p); it.push({ neg: n, e: term() }); }
+        return it.length === 1 && !it[0].neg ? it[0].e : { k: 'add', it: it };
+      };
+      var term = function () {
+        var it = [{ div: false, e: unary() }];
+        for (;;) {
+          var t = peek();
+          if (t && (t.t === '*' || t.t === '/')) { p++; if (peek() && (peek().t === '*' || peek().t === '/')) throw new Fehler('Zwei Rechenzeichen hintereinander', peek().p); it.push({ div: t.t === '/', e: unary() }); }
+          else if (t && (t.t === '√' || t.t === '(' || t.t === 'n')) {
+            if (t.t === 'n') throw new Fehler('Zwischen zwei Zahlen fehlt ein Rechenzeichen', t.p);
+            it.push({ div: false, e: unary(), impl: true });
+          } else break;
+        }
+        return it.length === 1 ? it[0].e : { k: 'mul', it: it };
+      };
+      var unary = function () { if (eat('-')) return { k: 'neg', e: unary() }; return power(); };
+      var power = function () {
+        var b = atom();
+        if (eat('^')) { var t = eat('n'); if (!t || !/^\d$/.test(t.v)) throw new Fehler('Nach ^ eine kleine ganze Zahl als Exponent', (t || peek() || { p: s.length }).p); return { k: 'pow', b: b, p: +t.v }; }
+        return b;
+      };
+      var atom = function () {
+        var t = peek();
+        if (!t) throw new Fehler('Eingabe ist unvollständig', s.length);
+        if (t.t === 'n') { p++; return { k: 'n', q: GW.dezQ(t.v), txt: t.v }; }
+        if (t.t === '√') { p++; if (!peek()) throw new Fehler('Nach √ fehlt die Zahl', s.length); return { k: 'w', e: atom() }; }
+        if (t.t === '(') { p++; if (peek() && peek().t === ')') throw new Fehler('Leere Klammer', peek().p); var e = expr(); if (!eat(')')) throw new Fehler('Klammer wird nicht geschlossen', s.length); return { k: 'par', e: e }; }
+        if (t.t === ')') throw new Fehler('Klammer zu ohne Klammer auf', t.p);
+        throw new Fehler('Rechenzeichen an falscher Stelle', t.p);
+      };
+      var ast = expr();
+      if (p < toks.length) throw new Fehler(toks[p].t === ')' ? 'Klammer zu ohne Klammer auf' : 'Eingabe nicht lesbar', toks[p].p);
+      var w = wWert(ast), dm = /^\d+\.(\d+)$/.exec(s.replace(/\s/g, ''));
+      return { w: w, ast: ast, dez: dm ? dm[1].length : 0 };
+    } catch (e) { if (e instanceof Fehler) return { fehler: e.msg }; throw e; }
+  };
+  function wWert(a) {
+    switch (a.k) {
+      case 'n': return GW.W(a.q);
+      case 'par': return wWert(a.e);
+      case 'neg': return wWert(a.e).neg();
+      case 'add': return a.it.reduce(function (acc, x) { var v = wWert(x.e); return x.neg ? acc.sub(v) : acc.add(v); }, GW.W(0));
+      case 'mul': return a.it.reduce(function (acc, x) { var v = wWert(x.e); if (x.div && v.isZero()) throw new Fehler('Division durch 0', 0); return x.div ? acc.div(v) : acc.mul(v); }, GW.W(1));
+      case 'pow': return wWert(a.b).pow(a.p);
+      case 'w': {
+        var v = wWert(a.e);
+        if (!v.istQ()) throw new Fehler('Eine Wurzel aus einem Wurzelterm ist hier nicht vorgesehen', 0);
+        if (v.q().n < 0) throw new Fehler('Aus einer negativen Zahl gibt es keine Quadratwurzel', 0);
+        return GW.Wsqrt(v.q());
+      }
+    }
+    throw new Error('wWert ' + a.k);
+  }
+  /* Ist die Eingabe „vollständig vereinfacht“? Jede Wurzel aus einer quadratfreien natürlichen Zahl ≥ 2, keine Wurzel im
+     Nenner, höchstens eine Wurzel je Summand, kein Radikand doppelt, keine Potenz einer Wurzel. → '' oder Grund */
+  GW.wurzelForm = function (ast) {
+    var rad = {}, grund = '';
+    function monom(e, imNenner) {
+      if (grund) return;
+      if (e.k === 'par') return monom(e.e, imNenner);
+      if (e.k === 'neg') return monom(e.e, imNenner);
+      if (e.k === 'n') return;
+      if (e.k === 'pow') { if (enthaeltW(e.b)) grund = 'potenz'; return; }
+      if (e.k === 'w') {
+        if (imNenner) { grund = 'nenner'; return; }
+        var ie = e.e; while (ie.k === 'par') ie = ie.e;
+        var v = wWert(ie); if (!v.istQ() || !v.q().isInt() || ie.k !== 'n' || /\./.test(ie.txt)) { grund = 'radikand'; return; }
+        var n = v.q().n; if (n < 2 || sqf(n)[0] !== 1) { grund = 'radikand'; return; }
+        if (rad[n]) { grund = 'doppelt'; return; } rad[n] = 1; return;
+      }
+      if (e.k === 'mul') {
+        var nw = 0; e.it.forEach(function (x) { if (!x.div) nw += anzW(x.e); }); if (nw > 1) { grund = 'produkt'; return; }
+        e.it.forEach(function (x) { if (x.div && enthaeltW(x.e)) grund = grund || 'nenner'; monom(x.e, imNenner || x.div); }); return;
+      }
+      if (e.k === 'add') { e.it.forEach(function (x) { monom(x.e, imNenner); }); return; }
+    }
+    function enthaeltW(e) { return anzW(e) > 0; }
+    function anzW(e) { if (e.k === 'w') return 1; if (e.k === 'n') return 0; if (e.k === 'par' || e.k === 'neg') return anzW(e.e); if (e.k === 'pow') return anzW(e.b); return e.it.reduce(function (s, x) { return s + anzW(x.e); }, 0); }
+    monom(ast, false);
+    if (!grund) { var nr = 0; (function zaehle(e) { if (e.k === 'par' || e.k === 'neg') return zaehle(e.e); if (e.k === 'add') return e.it.forEach(function (x) { zaehle(x.e); }); if (!anzW(e)) nr++; })(ast); if (nr > 1) grund = 'doppelt'; }
+    return grund;
+  };
+  GW.wAstHTML = function (e) {   // Vorschau beim Tippen
+    switch (e.k) {
+      case 'n': return e.txt.replace('.', ',');
+      case 'par': return '(' + GW.wAstHTML(e.e) + ')';
+      case 'neg': return MINUS + GW.wAstHTML(e.e);
+      case 'w': return GW.wurzel(e.e.k === 'par' ? GW.wAstHTML(e.e.e) : GW.wAstHTML(e.e));
+      case 'pow': return GW.wAstHTML(e.b) + '<sup>' + e.p + '</sup>';
+      case 'add': return e.it.map(function (x, i) { return (x.neg ? (i ? ' ' + MINUS + ' ' : MINUS) : (i ? ' + ' : '')) + GW.wAstHTML(x.e); }).join('');
+      case 'mul': {
+        if (e.it.length === 2 && e.it[1].div && !e.it[0].div) return GW.frac(GW.wAstHTML(e.it[0].e.k === 'par' ? e.it[0].e.e : e.it[0].e), GW.wAstHTML(e.it[1].e.k === 'par' ? e.it[1].e.e : e.it[1].e));
+        return e.it.map(function (x, i) { return (i ? (x.div ? ' : ' : x.impl ? '' : ' · ') : '') + GW.wAstHTML(x.e); }).join('');
+      }
+    }
+    return '';
+  };
+  var FORM_TIPP = { nenner: 'Im Nenner steht noch eine Wurzel – den Nenner rational machen.', radikand: 'Unter einer Wurzel steckt noch eine Quadratzahl als Faktor (oder keine natürliche Zahl) – teilweise radizieren.',
+    doppelt: 'Gleichartige Summanden noch zusammenfassen (gleiche Wurzel bzw. die Zahlen ohne Wurzel).', produkt: 'Wurzeln in einem Produkt noch zu einer Wurzel zusammenfassen und vereinfachen.', potenz: 'Die Potenz der Wurzel noch ausrechnen.' };
+  GW.wurzelFormTipp = FORM_TIPP;
+  /* Antwort mit Wurzeln prüfen. opt.einfach: vollständig vereinfacht verlangt; opt.dez: gerundete Dezimalzahl (mind. 1 Nachkommastelle) zulassen */
+  GW.pruefWurzel = function (eingabe, soll, opt) {
+    opt = opt || {};
+    var r = GW.leseWurzel(eingabe);
+    if (r.fehler) return { ungueltig: true, leer: !!r.leer, tipp: r.leer ? 'Noch nichts eingegeben.' : r.fehler + '.' };
+    if (r.w.eq(soll)) {
+      var g = opt.einfach ? GW.wurzelForm(r.ast) : '';
+      if (g) return { ok: false, form: g, w: r.w, tipp: 'Richtiger Wert, aber noch nicht vollständig vereinfacht: ' + FORM_TIPP[g] };
+      return { ok: true, w: r.w };
+    }
+    if (opt.dez && r.dez && !soll.istQ() && Math.abs(r.w.val() - soll.val()) <= 0.5 * Math.pow(10, -r.dez) + 1e-9) return { ok: true, w: r.w, gerundet: true };
+    return { ok: false, w: r.w, dez: r.dez };
+  };
+
   /* ---------- Klassen-Code ---------- */
   // Version 1 (Kern, Build .28): Version 01 (2 Bit) · Rundenlänge 10? (1 Bit) · Startwert (15 Bit) · Bitmaske der Aufgabentypen (nach fester Nummer nr)
   // Version 2 (Ausbau 2):      Version 10 (2 Bit) · Anzahl − 1 (5 Bit, 1–32) · gestaffelt I→II→III (1 Bit) · Startwert (15 Bit) · Bitmaske
+  // Version 3 (Jgst. 9, 12/2026): Version 11, sonst wie 2, dazu kleinste nr − 1 (7 Bit); die Bitmaske beginnt bei dieser nr (kürzer bei hohen nr)
   // Base32 ohne verwechselbare Zeichen (kein 0/O, 1/I), plus Prüfzeichen gegen Tippfehler. Alte Codes (Version 1) bleiben lesbar
   // und ergeben dieselben Aufgaben wie vorher (ungestaffelt, 5 oder 10 Aufgaben).
   var ALPH = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
@@ -386,11 +587,17 @@
     ALPH: ALPH,
     enc: function (o) {
       var bits, i;
+      if (o.v === undefined) {   // automatisch: Version 3, wenn kürzer (nur Typen mit hohen Nummern, z. B. Jgst. 9), sonst Version 2
+        var c2 = GW.code.enc(Object.assign({}, o, { v: 2 })), c3 = GW.code.enc(Object.assign({}, o, { v: 3 }));
+        return c3.length < c2.length ? c3 : c2;
+      }
+      var min = Math.min.apply(null, o.nrs.concat([1]).filter(function (x) { return x > 0; })), start = 1;
       if (o.v === 1) bits = [0, 1, o.n === 10 ? 1 : 0];
-      else { bits = [1, 0]; for (i = 4; i >= 0; i--) bits.push(((o.n - 1) >> i) & 1); bits.push(o.st === false ? 0 : 1); }
+      else { bits = o.v === 3 ? [1, 1] : [1, 0]; for (i = 4; i >= 0; i--) bits.push(((o.n - 1) >> i) & 1); bits.push(o.st === false ? 0 : 1); }
       for (i = 14; i >= 0; i--) bits.push((o.seed >> i) & 1);
+      if (o.v === 3) { start = Math.min.apply(null, o.nrs); if (start > 128) start = 128; for (i = 6; i >= 0; i--) bits.push(((start - 1) >> i) & 1); }
       var max = Math.max.apply(null, o.nrs.concat([0]));
-      for (i = 1; i <= max; i++) bits.push(o.nrs.indexOf(i) >= 0 ? 1 : 0);
+      for (i = start; i <= max; i++) bits.push(o.nrs.indexOf(i) >= 0 ? 1 : 0);
       while (bits.length % 5) bits.push(0);
       var s = '', sum = 7;
       for (i = 0; i < bits.length; i += 5) { var v = bits[i] * 16 + bits[i + 1] * 8 + bits[i + 2] * 4 + bits[i + 3] * 2 + bits[i + 4]; s += ALPH[v]; sum = (sum * 31 + v * gew(i / 5)) % 32; }
@@ -405,11 +612,13 @@
       if (ALPH[sum] !== s[s.length - 1]) return null;
       var v, n, st, seed = 0, p;
       if (bits[0] === 0 && bits[1] === 1) { v = 1; n = bits[2] ? 10 : 5; st = false; p = 3; }
-      else if (bits[0] === 1 && bits[1] === 0) { v = 2; n = 0; for (i = 2; i < 7; i++) n = n * 2 + bits[i]; n++; st = !!bits[7]; p = 8; if (n > GW.MAXN) return null; }
+      else if (bits[0] === 1) { v = bits[1] ? 3 : 2; n = 0; for (i = 2; i < 7; i++) n = n * 2 + bits[i]; n++; st = !!bits[7]; p = 8; if (n > GW.MAXN) return null; }
       else return null;
       for (i = p; i < p + 15; i++) seed = seed * 2 + bits[i];
-      var nrs = [];
-      for (i = p + 15; i < bits.length; i++) if (bits[i]) nrs.push(i - p - 14);
+      var nrs = [], start = 1; p += 15;
+      if (v === 3) { if (bits.length < p + 7) return null; start = 0; for (i = p; i < p + 7; i++) start = start * 2 + bits[i]; start++; p += 7; }
+      for (i = p; i < bits.length; i++) if (bits[i]) nrs.push(i - p + start);
+      if (v === 3 && !nrs.length) return null;
       return { v: v, n: n, st: st, seed: seed, nrs: nrs };
     }
   };
