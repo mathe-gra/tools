@@ -2,6 +2,16 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-17.3
+**Abitur-Katalog – Drucken am iPad repariert (Fehlermeldung Luca)**
+- Safari am iPad/iPhone sprang in der Druckvorschau nach kurzer Zeit vom Probeabitur-Blatt auf die normale Seite um. Ursache: Die Druckansicht wurde nach 1,5 Sekunden wieder abgeschaltet, Safari baut die Vorschau aber später neu auf. Jetzt bleibt die Druckansicht, bis die Seite wieder angetippt wird. Gilt für alle drei Druckknöpfe (Probeabitur, Fortschritt, Aufgabenblatt der Merkliste).
+
+## 2026-12-17.2
+**Mathe 12 – „Erwartungswert und Varianz üben“: Tastatur am iPad verdeckt die Aufgabe nicht mehr (Rückmeldung Luca)**
+- Bei „Neue Aufgabe“ und beim Wechsel der Stufe sprang der Cursor ins μ-Feld – am iPad öffnete sich sofort die Tastatur und verdeckte die Tabelle. Auf Touch-Geräten wird das Feld jetzt nicht mehr automatisch angewählt; die Tastatur kommt erst, wenn man ins Feld tippt. Am PC bleibt der Cursor wie bisher im ersten Feld.
+- Auf iPad und Handy steht die Tabelle der Aufgabe zusätzlich kompakt direkt über den Eingabefeldern – sie bleibt auch bei offener Tastatur sichtbar.
+- Geprüft: alle 104 Testfälle, iPad hoch/quer mit simulierter Tastatur, PC.
+
 ## 2026-12-17.1
 **Grundwissen-Trainer – Verbesserungen aus der Schwächen-Prüfung (Auswahl Luca)**
 - Ehrlicher Hinweis, wenn Jahrgangsstufen ab 9 gewählt sind: Dafür gibt es noch keine Aufgaben, geübt wird bis dahin das Grundwissen aus 5–8.
