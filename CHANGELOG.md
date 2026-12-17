@@ -2,6 +2,15 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-17.6
+**Abitur-Katalog – Probeabitur: Teil A und Teil B einzeln drucken (Wunsch Luca)**
+- Neue Knöpfe „nur Teil A“ und „nur Teil B“ neben „Drucken“: So lassen sich beide Teile beidseitig drucken und getrennt heften wie im echten Abitur (zwei Gehefte). Hinweis dazu unter den Knöpfen; der Urheberrechts-Hinweis steht jetzt auf beiden Teilen.
+
+## 2026-12-17.5
+**Lizenz- und Impressum-Hinweis auf jeder Seite (Wunsch Luca: Lizenz immer prüfen)**
+- 20 Seiten (u. a. Selbsttests Mathe 9, Tools Mathe 12, Technik-Trainer, M32-Kurs, Planer, Spickzettel) hatten weder Lizenzhinweis noch Impressum-Link. Jetzt steht unten auf jeder Seite „© mathe-gra · CC BY-SA 4.0 · Impressum · Datenschutz“ (mit Abstand zu schwebenden Knöpfen). CC BY-SA verlangt den Hinweis bei jeder Weitergabe, das Impressum muss von jeder Seite erreichbar sein.
+- MIT-Lizenz für den Programmcode jetzt mit vollständigem Lizenztext und Copyright-Zeile in LICENSE.md (vorher nur Link).
+
 ## 2026-12-17.4
 **Impressum ergänzt (Wunsch Luca, mit OK der Schulleitung)**
 - Neue Seite „Impressum“ mit den Angaben nach § 18 Abs. 1 MStV: Luca Del Grande, c/o Kurt-Huber-Gymnasium, Adalbert-Stifter-Platz 2, 82166 Gräfelfing; Hinweis „privates Angebot, kein offizielles Angebot der Schule“, Haftung für Inhalte und Links.
