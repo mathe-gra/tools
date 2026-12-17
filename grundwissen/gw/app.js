@@ -102,6 +102,14 @@
     alle('#filter [data-afb]').forEach(function (b) { b.setAttribute('aria-pressed', A.afb[b.dataset.afb] ? 'true' : 'false'); });
     alle('#filter [data-k]').forEach(function (b) { b.setAttribute('aria-pressed', A.kf[b.dataset.k] ? 'true' : 'false'); });
     $('filterHin').hidden = !filterAktiv();
+    // M1 (17.12.2026): ehrlicher Hinweis, solange es für höhere Jahrgangsstufen noch keine Aufgaben gibt
+    var hoch = 0; KAT.forEach(function (j) { if (gebaut(j.jg).length) hoch = Math.max(hoch, j.jg); });
+    var hin = $('hinAb');
+    if (A.bis > hoch) {
+      var ab = Math.max(A.von, hoch + 1), ohne = ab === A.bis ? 'Jgst. ' + ab : 'Jgst. ' + ab + '–' + A.bis;
+      hin.innerHTML = '<b>Hinweis:</b> Für ' + ohne + ' gibt es noch keine Aufgaben, sie folgen nach und nach. ' + (A.von <= hoch ? 'Geübt wird bis dahin das Grundwissen aus Jgst. ' + A.von + '–' + hoch + '.' : 'Bitte eine Jahrgangsstufe bis ' + hoch + ' wählen.');
+      hin.hidden = false;
+    } else hin.hidden = true;
     // „bis Kapitel …“ für die Jgst. „bis“ (beide Ansichten)
     var jb = KAT.filter(function (j) { return j.jg === A.bis; })[0], opt = '<option value="">' + (LK ? 'bis … (Jgst. ' + A.bis + ')' : 'ganze Jahrgangsstufe ' + A.bis) + '</option>';
     jb.lbs.forEach(function (l, i) {
@@ -250,7 +258,13 @@
       '<div class="mengeKn" role="group" aria-label="Sonderfälle"><button type="button" data-m="LEER" aria-pressed="false">keine Lösung: L = { }</button><button type="button" data-m="ALLE" aria-pressed="false">alle Zahlen: L = ℚ</button></div>';
     return '<label class="feld' + (f.art === 'term' || f.art === 'gleichung' ? ' breit' : '') + '">' + (f.vor ? '<span class="vor">' + f.vor + '</span>' : '') + inp + (f.nach ? '<span class="nach">' + f.nach + '</span>' : '') + '</label>';
   }
-  $('felder').addEventListener('focusin', function (e) { if (e.target.tagName === 'INPUT') { aktFeld = e.target; tastatur(); vorschau(); } });
+  // M3 (17.12.2026): auf kleinen Bildschirmen beim Antippen so weit scrollen, dass Tastatur samt Prüfen-Taste sichtbar ist (Feld bleibt oben sichtbar)
+  function tastaturZeigen() {
+    var k = $('tastatur'); if (k.hidden || !aktFeld) return;
+    var d = Math.min(k.getBoundingClientRect().bottom - innerHeight + 8, aktFeld.getBoundingClientRect().top - 8);
+    if (d > 0) window.scrollBy(0, d);
+  }
+  $('felder').addEventListener('focusin', function (e) { if (e.target.tagName === 'INPUT') { aktFeld = e.target; tastatur(); vorschau(); tastaturZeigen(); } });
   $('felder').addEventListener('input', function (e) {
     if (e.target.dataset.art === 'menge' && mengeWahl) { mengeWahl = null; mengeKn(); }
     e.target.classList.remove('falsch'); vorschau();
@@ -273,11 +287,26 @@
   $('felder').addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); if (!fertig) pruefen(); else weiter(); }
   });
+  /* M9 (17.12.2026): „x = 3“ und die Einheit, die schon hinter dem Feld steht („12 cm²“), annehmen; andere Einheit → Hinweis (kostet keinen Versuch) */
+  var EINHEIT = null;
+  function einheitNorm(t) { return GW.norm(t).replace(/\s+/g, '').toLowerCase(); }
+  function ohneZusatz(f, v) {
+    var t = GW.norm(v), m;
+    if ((m = /^[a-zA-Z][a-zA-Z0-9₀-₉]*\s*=\s*(\S.*)$/.exec(t))) t = m[1];
+    if ((m = /^(.*[\d)])\s*([A-Za-zÄÖÜäöüµ€°][^]*)$/.exec(t))) {
+      var soll = f.nach ? einheitNorm(txt(f.nach)) : '';
+      if (soll && einheitNorm(m[2]) === soll) t = m[1];
+      else if (soll) EINHEIT = { ist: m[2].trim(), soll: txt(f.nach) };
+    }
+    return t;
+  }
   function werte() {
-    var w = {};
+    var w = {}; EINHEIT = null;
     akt.felder.forEach(function (f) {
       if (f.art === 'wahl' || f.art === 'eigen') { w[f.id] = WA[f.id] || ''; return; }
-      var v = $('f_' + f.id).value; w[f.id] = f.art === 'menge' && mengeWahl ? mengeWahl : v;
+      var v = $('f_' + f.id).value;
+      if (f.art === 'zahl' || f.art === 'bruch') v = ohneZusatz(f, v);
+      w[f.id] = f.art === 'menge' && mengeWahl ? mengeWahl : v;
     });
     return w;
   }
@@ -307,11 +336,12 @@
     var art = aktFeld.dataset.art, f = akt.felder.filter(function (x) { return x.id === aktFeld.dataset.id; })[0], rows;
     if (art === 'term' || art === 'gleichung') {
       var vs = f.vars || ['x'];
-      rows = [['7', '8', '9', '+', M, '⌫'], ['4', '5', '6', '·', '/', '←'], ['1', '2', '3', '(', ')', '→'], (art === 'gleichung' ? ['0', ','].concat(vs).concat(['²', '=']) : ['0', ','].concat(vs).concat(['²', '^'])).slice(0, 6)];
-    } else rows = [['7', '8', '9', '/', '⌫'], ['4', '5', '6', M, '←'], ['1', '2', '3', ',', '→'], ['0'].concat(art === 'bruch' ? ['␣'] : [])];
+      rows = [['7', '8', '9', '+', M, '⌫'], ['4', '5', '6', '·', '/', '←'], ['1', '2', '3', '(', ')', '→'], (art === 'gleichung' ? ['0', ','].concat(vs).concat(['²', '=']) : ['0', ','].concat(vs).concat(['²', '^'])).slice(0, 6), ['✓']];
+    } else rows = [['7', '8', '9', '/', '⌫'], ['4', '5', '6', M, '←'], ['1', '2', '3', ',', '→'], ['0'].concat(art === 'bruch' ? ['␣'] : []).concat(['✓'])];
     $('tastatur').hidden = false;
     $('tastatur').innerHTML = rows.map(function (r) {
       return '<div class="tr">' + r.map(function (k) {
+        if (k === '✓') return '<button type="button" class="tk ok" data-k="✓">Prüfen ✓</button>';   // M3 (17.12.2026): Prüfen direkt unter den Fingern
         var lab = k === '␣' ? 'Leerzeichen' : k === '⌫' ? 'Löschen' : k === '←' ? 'Cursor links' : k === '→' ? 'Cursor rechts' : k;
         return '<button type="button" class="tk' + (/^[0-9]$/.test(k) ? ' z' : '') + (/^[a-z]$/.test(k) ? ' v' : '') + '" data-k="' + k + '" aria-label="' + lab + '">' + (/^[a-z]$/.test(k) ? '<i>' + k + '</i>' : k) + '</button>';
       }).join('') + '</div>';
@@ -320,6 +350,7 @@
   $('tastatur').addEventListener('pointerdown', function (e) { if (e.target.closest('.tk')) e.preventDefault(); });   // Fokus bleibt im Feld
   $('tastatur').addEventListener('click', function (e) {
     var b = e.target.closest('.tk'); if (!b || !aktFeld || fertig) return;
+    if (b.dataset.k === '✓') { pruefen(); return; }
     var k = b.dataset.k, el = aktFeld, s = el.selectionStart == null ? el.value.length : el.selectionStart, en = el.selectionEnd == null ? s : el.selectionEnd;
     if (k === '⌫') { if (s === en && s > 0) s--; el.setRangeText('', s, en, 'end'); }
     else if (k === '←') { s = Math.max(0, s - 1); el.setSelectionRange(s, s); }
@@ -335,6 +366,7 @@
     if (fertig) return;
     var r;
     try { r = akt.pruefe(werte()); } catch (x) { r = { ungueltig: true, tipp: 'Eingabe nicht lesbar.' }; }
+    if (EINHEIT) r = { ungueltig: true, tipp: 'Die Einheit steht schon hinter dem Feld: <b>' + GW.esc(EINHEIT.soll) + '</b>. „' + GW.esc(EINHEIT.ist) + '“ passt nicht dazu – bitte nur die Zahl in ' + GW.esc(EINHEIT.soll) + ' eingeben.' };
     var box = $('rueck');
     if (r.ungueltig) { box.className = 'rueck info'; box.innerHTML = '<b>ⓘ</b> ' + r.tipp; return; }
     versuch++;
@@ -583,6 +615,9 @@
     var seed = GW.zufallsStart(15), nrs = ids.map(function (t) { return TYP[t].nr; }), code = GW.code.enc({ n: A.n, st: A.st, seed: seed, nrs: nrs });
     B = { auf: GW.runde(ids, A.n, seed, A.st), i: -1, code: code, offen: false };
     zeige('sBeamer'); $('bCode').textContent = code; $('bCodeKlein').textContent = 'Code ' + code;
+    // M2 (17.12.2026): Mitmachen per QR-Code – Kurzlink k/gw/ reicht #c=… an den Trainer weiter, Code ohne Bindestriche (kürzer, gröberer QR)
+    var mitmachen = new URL('../k/gw/', location.href).href + '#c=' + code.replace(/-/g, '');
+    $('bQr').innerHTML = GW.qrSvg(mitmachen, 'QR-Code: mit dem Klassen-Code mitmachen');
     // Code-Schrift nach Länge: bis 22 Zeichen (mit Bindestrichen) 5,2vw, längere Codes kleiner – bleibt einzeilig (Paket 5)
     $('bCode').style.fontSize = code.length > 22 ? 'max(' + (5.2 * 22 / code.length).toFixed(2) + 'vw, 22px)' : '';
     beamerZeig();
@@ -621,7 +656,19 @@
   }
   function bWeiter() { if (B.i + 1 < B.auf.length) { B.i++; beamerZeig(); } else beamerEnde(); }
   function bZurueck() { if (B.i > 0) { B.i--; beamerZeig(); } else if (B.i === 0) { B.i = -1; beamerZeig(); } }
-  function bLsg() { var l = $('bLoesung'); l.hidden = !l.hidden; $('bLsg').textContent = l.hidden ? 'Lösung zeigen' : 'Lösung ausblenden'; if (!l.hidden) { clearInterval(tim); $('bTimer').hidden = true; try { l.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {} } }
+  function bLsg() { var l = $('bLoesung'); l.hidden = !l.hidden; $('bLsg').textContent = l.hidden ? 'Lösung zeigen' : 'Lösung ausblenden'; if (!l.hidden) { clearInterval(tim); $('bTimer').hidden = true; bPassen(); if (document.documentElement.scrollHeight > innerHeight + 1) try { l.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {} } }
+  // M8 (17.12.2026): Lösung am Beamer verkleinern (bis 60 %, lange Wege zweispaltig), damit nichts scrollt
+  function bPassen() {
+    var l = $('bLoesung'), z = 1, zu = function () { return document.documentElement.scrollHeight > innerHeight + 1; };
+    l.style.setProperty('--lz', 1); l.classList.remove('zwei');
+    if (l.hidden || $('sBeamer').hidden) return;
+    while (z > 0.7 && zu()) { z -= 0.06; l.style.setProperty('--lz', z.toFixed(2)); }
+    if (zu() && l.querySelectorAll('.wz').length > 1) {   // lange Lösungswege zweispaltig statt winzig
+      l.classList.add('zwei'); z = 1; l.style.setProperty('--lz', 1);
+      while (z > 0.64 && zu()) { z -= 0.06; l.style.setProperty('--lz', z.toFixed(2)); }   // nicht kleiner als 60 %: sonst von hinten nicht lesbar – dann lieber scrollen
+    }
+  }
+  window.addEventListener('resize', function () { if (B && !$('sBeamer').hidden) bPassen(); });
   function beamerEnde() {
     clearInterval(tim);
     try { if (wake) wake.release(); } catch (e) {} wake = null;

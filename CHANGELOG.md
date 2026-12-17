@@ -2,6 +2,17 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-17.1
+**Grundwissen-Trainer – Verbesserungen aus der Schwächen-Prüfung (Auswahl Luca)**
+- Ehrlicher Hinweis, wenn Jahrgangsstufen ab 9 gewählt sind: Dafür gibt es noch keine Aufgaben, geübt wird bis dahin das Grundwissen aus 5–8.
+- Beamer: QR-Code zum Mitmachen neben dem Klassen-Code (Kurzlink, iPad-Kamera genügt); Kopfleiste einzeilig, lange Lösungswege werden eingepasst bzw. zweispaltig.
+- Bildschirmtastatur mit eigener Taste „Prüfen ✓“; auf kleinen iPhones scrollt die Seite beim Antippen so, dass die Tastatur ganz zu sehen ist.
+- Dunkelmodus (automatisch); Beamer-Ansicht und Druck bleiben hell, Grafiken auf hellem Kärtchen.
+- Die Null erscheint ohne Schrägstrich (nicht mehr wie Ø).
+- „12 cm²“ oder „x = 3“ wird angenommen, wenn die Einheit zum Feld passt; bei anderer Einheit kommt ein Hinweis (kostet keinen Versuch).
+- Läuft nach dem ersten Öffnen auch ohne Internet (Offline-Speicher); Datenschutzseite ergänzt.
+- Intern: Aufgaben-Test bricht ab, wenn er den Schutz der Klassen-Codes nicht prüfen kann.
+
 ## 2026-12-16.23
 **Abitur-Katalog – Probeabitur: Formeldokument verlinkt (Wunsch Luca)**
 - Teil B im Reiter Probeabitur und bei der ISB-Musterprüfung: Link zum Formeldokument des ISB; im Ausdruck auf dem Deckblatt von Teil B als QR-Code und anklickbarer Link.

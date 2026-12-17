@@ -8,10 +8,14 @@
 <link rel="stylesheet" href="../fonts/fonts.css">
 <!-- Grundwissen-Trainer · mathe-gra (GRA) · Code MIT, Texte CC BY-SA 4.0 · keine Verbindung nach außen -->
 <style>
+/* Ziffern aus Source Sans 3 (M6, 17.12.2026): Atkinson Hyperlegible zeichnet die Null mit Schrägstrich (wie Ø) */
+@font-face{font-family:'GW Ziffern';font-style:normal;font-display:swap;font-weight:400;src:url('../fonts/source-sans-3-latin-400-normal.woff2') format('woff2');unicode-range:U+0030-0039}
+@font-face{font-family:'GW Ziffern';font-style:normal;font-display:swap;font-weight:600;src:url('../fonts/source-sans-3-latin-600-normal.woff2') format('woff2');unicode-range:U+0030-0039}
+@font-face{font-family:'GW Ziffern';font-style:normal;font-display:swap;font-weight:700;src:url('../fonts/source-sans-3-latin-700-normal.woff2') format('woff2');unicode-range:U+0030-0039}
 :root{--c:#174C86;--c2:#0f3a6a;--bg:#f5f3ef;--karte:#fff;--rand:#d9d3c7;--text:#1b1f27;--grau:#5a6270;--ok:#14652f;--okbg:#e5f4e9;--warn:#7a4a00;--warnbg:#fff3d6;--fehl:#a3261b;--fehlbg:#fdeceb;--info:#1f4e9a;--infobg:#e8eef8}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;font:17px/1.45 'Atkinson Hyperlegible',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--text);background:var(--bg)}
+body{margin:0;font:17px/1.45 'GW Ziffern','Atkinson Hyperlegible',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--text);background:var(--bg)}
 main{max-width:1240px;margin:0 auto;padding:6px max(3vw,12px) 40px}
 h1{font-size:clamp(24px,4vw,32px);line-height:1.15;margin:8px 0 2px;color:var(--c2)}
 h1 small{display:block;font-size:15px;font-weight:400;color:var(--grau);margin-top:4px}
@@ -56,6 +60,7 @@ ul.plan li{min-height:30px;display:flex;align-items:center;gap:6px}
 .kommt{font-size:11.5px;font-weight:700;color:#5f6672;background:#eceae4;border-radius:999px;padding:1px 8px;white-space:nowrap}
 .fp{font-size:12.5px;color:var(--ok);font-weight:700;white-space:nowrap}
 input[type=checkbox]{width:22px;height:22px;flex:0 0 22px;accent-color:var(--c);margin:0}
+.hinab{margin:12px 0 0;background:var(--warnbg);border:1px solid #c58a1a;border-radius:12px;padding:10px 14px;font-size:15.5px}
 /* Leiste unten */
 .leiste{position:sticky;bottom:0;z-index:4;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;background:rgba(245,243,239,.97);border-top:1px solid var(--rand);padding:10px 0 calc(10px + env(safe-area-inset-bottom));margin-top:14px}
 #anzahl{flex:1 1 160px;font-size:15px;color:#3d4350}
@@ -106,7 +111,7 @@ ol.punkte li.f{background:var(--fehlbg);color:var(--fehl);border-color:var(--feh
 .tastatur{display:flex;flex-direction:column;gap:6px;margin:8px 0;max-width:460px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .tr{display:flex;gap:6px}
 .tk{flex:1 1 0;min-width:0;min-height:48px;border:1px solid #c9c3b6;border-radius:10px;background:#eceae4;font-size:21px;font-weight:600;color:var(--text);padding:0}
-.tk.z{background:#fff}.tk.v{background:var(--infobg);color:var(--c2)}
+.tk.z{background:#fff}.tk.ok{flex:2 1 0;background:var(--c);border-color:var(--c);color:#fff;font-size:19px}.tk.v{background:var(--infobg);color:var(--c2)}
 .tk:active{transform:scale(.96);background:#dcd7cc}
 .knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .rueck{margin-top:12px;border-radius:12px;padding:0;font-size:17px}
@@ -163,7 +168,7 @@ table.ende td small{display:block;font-size:12.5px;color:var(--grau)}
 body.bm{background:#fff}body.bm main{max-width:none;padding:4px 3vw 0}
 .beamer{color:#111;display:flex;flex-direction:column;min-height:calc(100vh - 48px);min-height:calc(100dvh - 48px)}.beamer[hidden]{display:none}#bIntro,#bAufg{flex:1 0 auto}
 .bkopf{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:clamp(14px,1.4vw,22px);color:#222;padding:4px 0 8px;border-bottom:2px solid #111}
-.bkopf .sp{flex:1}
+.bkopf .sp{flex:1}@media(min-width:1100px){.bkopf{flex-wrap:nowrap}}#bThema{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bkopf>*{flex-shrink:0}.bkopf>#bThema{flex-shrink:1}#bCodeKlein{white-space:nowrap}.bkopf label{white-space:nowrap}
 .bkopf select,.bkopf .knopf{font-size:clamp(14px,1.4vw,20px);min-height:44px}
 #bPos{font-weight:700}
 .bhaupt{display:flex;gap:3vw;align-items:flex-start;margin-top:2vh}
@@ -172,15 +177,16 @@ body.bm{background:#fff}body.bm main{max-width:none;padding:4px 3vw 0}
 #bFrage{font-size:max(4.4vw,26px);font-weight:700;line-height:1.25;margin:1vh 0}
 #bTerm{font-size:max(5.4vw,34px);line-height:1.5}#bTerm.satz{font-size:max(3.4vw,26px);font-weight:600}
 #bBild svg{height:min(55vh,60vw);width:auto;max-width:100%;display:block}
-#bLoesung{margin-top:2vh;font-size:max(4.4vw,24px);color:#0a4d22;border-top:3px dashed #0a4d22;padding-top:1vh}
-#bLoesung .bl{font-weight:700}
+#bLoesung{margin-top:2vh;font-size:calc(var(--lz,1) * max(4.4vw,24px));color:#0a4d22;border-top:3px dashed #0a4d22;padding-top:1vh}
+#bLoesung .bl{font-weight:700}#bLoesung.zwei{columns:2;column-gap:4vw}#bLoesung.zwei .bl{column-span:all}#bLoesung.zwei .wz{break-inside:avoid}
 #bLoesung .wz{line-height:1.7;font-size:.75em}
-#bLoesung svg{height:45vh;width:auto;max-width:100%}
+#bLoesung svg{height:calc(var(--lz,1) * 45vh);width:auto;max-width:100%}
 .btimer{flex:0 0 auto;text-align:center;font-weight:700;color:#111;border:4px solid #111;border-radius:2vh;padding:1vh 2vw}
 .btimer.aus{background:#111;color:#fff}
 #bTimerZ{font-size:25vh;line-height:1;font-variant-numeric:tabular-nums}
-.bintro{text-align:center;margin-top:6vh}
+.bintro{text-align:center;margin-top:2vh}
 .bintro p{font-size:max(2.6vw,20px);margin:1vh 0}
+.bjoin{display:flex;align-items:center;justify-content:center;gap:3vw;text-align:left;margin-top:1vh}.bjoin p{font-size:max(2.2vw,18px)}#bQr svg{display:block;height:min(36vh,28vw);width:auto;border:1px solid #111}
 #bCode{display:inline-block;font:700 max(5.2vw,40px)/1.1 ui-monospace,Menlo,monospace;letter-spacing:.06em;border:5px solid #111;border-radius:3vh;padding:2vh 4vw;margin:2vh 0}
 .bfuss{position:sticky;bottom:0;display:flex;justify-content:space-between;gap:12px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:2px solid #111;margin-top:3vh}
 .bfuss button{min-height:60px;font-size:clamp(18px,2vw,28px);padding:0 2.4vw;border-radius:14px}
@@ -281,7 +287,7 @@ dl.hg ul{margin:2px 0 0;padding-left:20px}dl.hg a{color:var(--c)}
 ol.schritte{margin:4px 0 10px;padding-left:0;list-style:none;counter-reset:s;font-size:20px;line-height:1.7}
 ol.schritte li{counter-increment:s;display:flex;gap:10px;align-items:baseline;padding:2px 0;border-bottom:1px solid #f0ece4;overflow-x:auto}
 ol.schritte .sz{flex:1 1 auto;min-width:0}
-ol.schritte li:before{content:counter(s);flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#eceae4;font:700 14px/1 'Atkinson Hyperlegible',sans-serif;color:#3d4350;transform:translateY(-2px)}
+ol.schritte li:before{content:counter(s);flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#eceae4;font:700 14px/1 'GW Ziffern','Atkinson Hyperlegible',sans-serif;color:#3d4350;transform:translateY(-2px)}
 .op{margin-left:14px;color:var(--grau);font-size:.85em;white-space:nowrap}
 /* Wertetabelle (Proportionalität) */
 .wtw{overflow-x:auto;max-width:100%;margin:4px 0 10px}table.wt{border-collapse:collapse;font-size:20px;background:#fff}table.wt th,table.wt td{border:1px solid #cfc8ba;padding:5px 12px;text-align:center;min-width:44px}table.wt th{background:#eceae4;font-style:italic}table.wt td.lk{font-weight:700;color:#3d4350;background:#faf8f4;border-style:dashed}
@@ -348,8 +354,28 @@ table.ttab td:nth-child(2),table.ttab th:nth-child(2){text-align:left}table.ttab
 @media print{.schmier{display:none!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.leiste,.tastatur,.knoepfe,#mgbar{display:none!important}}
+/* Dunkelmodus (M4, 17.12.2026): automatisch nach Systemeinstellung; Beamer (body.bm) und Druck bleiben hell. Grafiken liegen auf hellem Kärtchen. */
+@media screen and (prefers-color-scheme:dark){
+body:not(.bm){color-scheme:dark;--c:#86b6ee;--c2:#b4d0f3;--bg:#15181d;--karte:#1f242c;--rand:#3b4351;--text:#e7e9ed;--grau:#a7afbb;--ok:#7cd69a;--okbg:#16301f;--warn:#f2c46e;--warnbg:#382c12;--fehl:#ff9a90;--fehlbg:#3b1c1a;--info:#a3c4f1;--infobg:#1c2a3e;--fl:#232931;--fl2:#2c333d}
+body:not(.bm) .knopf,body:not(.bm) .termgross.satz,body:not(.bm) .mengeKn button,body:not(.bm) .weg,body:not(.bm) .bsp,body:not(.bm) .zk,body:not(.bm) table.wt td.lk{background:var(--fl);color:var(--text)}
+body:not(.bm) select,body:not(.bm) .seg,body:not(.bm) .seg button,body:not(.bm) ol.punkte li,body:not(.bm) .feld input,body:not(.bm) .tk.z,body:not(.bm) table.ende,body:not(.bm) .dbox,body:not(.bm) .chip,body:not(.bm) #nEigen,body:not(.bm) .feld.wahl button,body:not(.bm) table.wt,body:not(.bm) .bpk .kn,body:not(.bm) #endeFazit,body:not(.bm) .luecke,body:not(.bm) .abgabe,body:not(.bm) .tweg,body:not(.bm) .aufgabe{background:var(--karte);color:var(--text)}
+body:not(.bm) .lbn,body:not(.bm) .kommt,body:not(.bm) .tk,body:not(.bm) .afb,body:not(.bm) .dx,body:not(.bm) .ob,body:not(.bm) ol.schritte li:before,body:not(.bm) .balken,body:not(.bm) table.wt th{background:var(--fl2);color:var(--text)}
+body:not(.bm) .tk{border-color:#4a5262}body:not(.bm) .tk:active{background:#3a424e}body:not(.bm) .tk.v{background:var(--infobg);color:var(--c2)}body:not(.bm) .tk.ok{background:#2f6bb5;border-color:#2f6bb5;color:#fff}
+body:not(.bm) .intro,body:not(.bm) .schnell label,body:not(.bm) #anzahl,body:not(.bm) .vorschau,body:not(.bm) .dbox p,body:not(.bm) .codek p,body:not(.bm) .selbst p,body:not(.bm) .filter,body:not(.bm) .staffel,body:not(.bm) .feld.wahl .vor,body:not(.bm) table.wt td.lk,body:not(.bm) .tweg p,body:not(.bm) .bpSel,body:not(.bm) .stN,body:not(.bm) .bph,body:not(.bm) .grau{color:var(--grau)}
+body:not(.bm) .leiste{background:rgba(21,24,29,.97)}
+body:not(.bm) #baum details.jg,body:not(.bm) table.ende th,body:not(.bm) table.ende td,body:not(.bm) ol.schritte li,body:not(.bm) details.schmier{border-color:var(--rand)}
+body:not(.bm) .feld input{border-color:#6b7381}body:not(.bm) .feld.wahl button,body:not(.bm) .bpk .kn{border-color:#4a5262}body:not(.bm) table.wt th,body:not(.bm) table.wt td{border-color:#4a5262}
+body:not(.bm) .rueck.tipp{color:#f6dba4;border-color:#8a6420}body:not(.bm) .rueck.falsch{color:#ffd0cb;border-color:#a3463d}body:not(.bm) .rueck.info{color:#cfe0f7;border-color:#4a6a96}
+body:not(.bm) .codek,body:not(.bm) .vertiefen{border-color:#4a6a96}
+body:not(.bm) .primaer,body:not(.bm) .seg button[aria-pressed=true],body:not(.bm) .chip[aria-pressed=true],body:not(.bm) #nEigen.an,body:not(.bm) .mengeKn button[aria-pressed=true],body:not(.bm) .sbk button[aria-pressed=true],body:not(.bm) .feld.wahl.klein button[aria-checked=true]{background:#2f6bb5;border-color:#2f6bb5;color:#fff}
+body:not(.bm) .primaer:hover{background:#3b79c4}body:not(.bm) .zk>b{background:#2f6bb5}body:not(.bm) .stufe{background:#4a5262}
+body:not(.bm) .bpk .kn[aria-pressed=true]{background:#3b1c1a;border-color:#ff9a90}
+body:not(.bm) svg.ks,body:not(.bm) svg.fg,body:not(.bm) svg.bp{background:#fff;border-radius:8px;color:#1b1f27}
+body:not(.bm) .dialog{background:rgba(0,0,0,.65)}
+}
+
 </style>
-<meta name="build" content="2026-12-16.23"><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Grundwissen-Trainer · Mathe"><meta property="og:description" content="Grundwissen von Jgst. 5 bis 13 wiederholen: Themen wählen, neue Aufgaben, sofortige Rückmeldung."><meta property="og:image" content="https://mathe-gra.github.io/tools/logo/og-m.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><link rel="apple-touch-icon" href="../logo/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../logo/favicon-32.png"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style></head>
+<meta name="build" content="2026-12-17.1"><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Grundwissen-Trainer · Mathe"><meta property="og:description" content="Grundwissen von Jgst. 5 bis 13 wiederholen: Themen wählen, neue Aufgaben, sofortige Rückmeldung."><meta property="og:image" content="https://mathe-gra.github.io/tools/logo/og-m.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><link rel="apple-touch-icon" href="../logo/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../logo/favicon-32.png"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style></head>
 <body class="sus">
 <noscript><div><b>Hinweis:</b> Der Grundwissen-Trainer braucht JavaScript. Bitte im Browser (z. B. Safari) öffnen – nicht in einer Dateivorschau.</div></noscript><div id="mgbar" role="navigation" aria-label="Übersicht und Teilen"><a class="mgb mgf" href="../#fm" aria-label="Zur Übersicht Mathematik" title="Zur Übersicht Mathematik"><img src="../logo/fach-m.svg" alt="">Mathematik</a><button type="button" class="sh mgb" data-u="https://mathe-gra.github.io/tools/k/gw/" data-q="../k/gw/qr.png" data-t="Grundwissen-Trainer" aria-label="Grundwissen-Trainer teilen" title="Teilen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Teilen</button></div><style>#mgbar{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:none;margin:0;padding:6px max(2vw,10px) 0;box-sizing:border-box;position:relative;z-index:5;color:inherit}.mgb{display:inline-flex!important;align-items:center;justify-content:center;width:34px;height:34px;min-height:34px;padding:0!important;font-size:0!important;line-height:0!important;color:inherit!important;background:rgba(127,127,127,.16)!important;border:0!important;border-radius:50%!important;text-decoration:none!important;cursor:pointer;margin:0!important;box-shadow:none!important;opacity:.85}.mgb:hover,.mgb:focus-visible{opacity:1;background:rgba(127,127,127,.28)!important}.mgb:focus-visible{outline:2px solid currentColor;outline-offset:2px}.mgb svg{width:18px!important;height:18px!important}.mgf{background:none!important;opacity:1}.mgf img{width:34px;height:34px;display:block}.mgf:hover,.mgf:focus-visible{background:none!important;filter:brightness(1.12)}@media print{#mgbar{display:none!important}}</style>
 <main>
@@ -386,6 +412,7 @@ table.ttab td:nth-child(2),table.ttab th:nth-child(2){text-align:left}table.ttab
     </div>
     <div id="baum"></div>
   </details>
+  <p class="hinab" id="hinAb" role="status" hidden></p>
   <div class="leiste">
     <span id="anzahl" aria-live="polite"></span>
     <div class="seg" id="rundenl" role="group" aria-label="Aufgaben pro Runde"><span>Aufgaben</span><button type="button" data-n="5" aria-pressed="true">5</button><button type="button" data-n="10" aria-pressed="false">10</button><input id="nEigen" type="number" min="1" max="30" step="1" inputmode="numeric" placeholder="1–30" aria-label="eigene Anzahl Aufgaben (1 bis 30)"></div>
@@ -488,8 +515,9 @@ table.ttab td:nth-child(2),table.ttab th:nth-child(2){text-align:left}table.ttab
   <div class="bintro" id="bIntro">
     <p>Klassen-Code für die iPads:</p>
     <div id="bCode"></div>
-    <p>Grundwissen-Trainer öffnen → <b>„Klassen-Code eingeben“</b><br>→ dieselben Aufgaben in derselben Reihenfolge</p>
-    <p class="bhin">Am Ende <b>„Abgeben“</b>: Ticket an der Tür zeigen oder per AirDrop/IServ senden.</p>
+    <div class="bjoin"><div id="bQr"></div>
+      <div><p><b>QR-Code mit der Kamera scannen</b><br>oder Grundwissen-Trainer öffnen → <b>„Klassen-Code eingeben“</b></p><p>→ dieselben Aufgaben in derselben Reihenfolge</p>
+      <p class="bhin">Am Ende <b>„Abgeben“</b>: Ticket an der Tür zeigen oder per AirDrop/IServ senden.</p></div></div>
   </div>
   <div id="bAufg" hidden>
     <div class="bhaupt">
@@ -533,6 +561,7 @@ table.ttab td:nth-child(2),table.ttab th:nth-child(2){text-align:left}table.ttab
 <script src="gw/typen/daten.js"></script>
 <script src="gw/typen/lgs.js"></script>
 <script src="gw/app.js"></script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
 <dialog id="shbox" aria-labelledby="shT"><div class="shc"><button type="button" class="shx" aria-label="Schließen">✕</button><h2 id="shT"></h2><p class="shs">Diesen Link oder QR-Code weitergeben.</p><img id="shQ" alt="QR-Code" width="220" height="220"><p class="shh">QR-Code am iPad gedrückt halten → „In Fotos sichern“ oder „Kopieren“.</p><p class="shl" id="shL"></p><div class="shb"><button type="button" id="shC">Link kopieren</button><button type="button" id="shN" hidden>Teilen …</button></div><p class="shm" id="shM" role="status"></p></div></dialog>
 <style>.sh{position:relative;z-index:2;display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:11.5px;font-weight:700;color:#4f5664;border:1px solid #d9d3c7;border-radius:6px;padding:0 8px;min-height:26px;background:#faf8f4;cursor:pointer}.sh svg{width:13px;height:13px}.shi{padding:0 7px;min-width:30px;justify-content:center}.shi svg{width:15px;height:15px}.sh:hover{border-color:var(--c,#174C86);color:var(--c,#174C86)}.shp{font-size:14px;min-height:40px;padding:0 14px;border-radius:999px}.shp svg{width:16px;height:16px}.pshare{display:flex;justify-content:flex-end;margin:14px 0 -6px}
 #shbox{font:16px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;background:rgba(20,24,34,.55);z-index:9999;align-items:center;justify-content:center;padding:16px;color:inherit}#shbox[open]{display:flex}#shbox::backdrop{background:transparent}.shc{position:relative;background:#fff;color:#1f2430;max-width:420px;width:100%;border-radius:18px;padding:22px 22px 18px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.3)}.shc h2{font-size:19px;margin:0 30px 2px;display:block}.shs{margin:0 0 12px;color:#5a6270;font-size:14px}#shQ{width:min(220px,60vw);height:auto;display:block;margin:0 auto}.shh{margin:6px 0 0;font-size:12.5px;color:#5a6270}@media(hover:hover) and (pointer:fine){.shh{display:none}}.shl{font-family:ui-monospace,Menlo,monospace;font-size:15px;word-break:break-all;margin:10px 0}.shb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.shb button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid var(--c,#174C86);background:var(--c,#174C86);color:#fff;cursor:pointer}.shb #shN{background:#fff;color:var(--c,#174C86)}.shx{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;background:none;font-size:20px;cursor:pointer;color:#5a6270}.shm{min-height:20px;margin:8px 0 0;font-size:14px;color:#1d7a3e;font-weight:600}</style>
