@@ -106,6 +106,7 @@ ol.punkte li.f{background:var(--fehlbg);color:var(--fehl);border-color:var(--feh
 .mengeKn{display:flex;flex-wrap:wrap;gap:8px;width:100%}
 .mengeKn button{min-height:44px;padding:0 12px;border:1px solid var(--rand);border-radius:10px;background:#faf8f4;font-size:15.5px}
 .mengeKn button[aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--c)}
+.mengeHin{width:100%;margin:-4px 0 0;font-size:14px;color:var(--grau,#555)}
 .vorschau{min-height:28px;font-size:20px;color:#3d4350;margin:2px 0}
 .vl{font-size:13px;color:var(--grau)}.vf{font-size:14px;color:var(--warn)}
 .tastatur{display:flex;flex-direction:column;gap:6px;margin:8px 0;max-width:460px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -131,7 +132,7 @@ ol.punkte li.f{background:var(--fehlbg);color:var(--fehl);border-color:var(--feh
 .fr>span{padding:0 .15em}
 .fr>span:first-child{border-bottom:.07em solid currentColor;padding-bottom:.04em}
 .fr .fr{font-size:.9em}
-.wu{white-space:nowrap}.wr{border-top:.07em solid currentColor;padding:0 .08em;margin-left:.02em}
+.wu{white-space:nowrap}.wr{display:inline-block;line-height:1.05;border-top:.07em solid currentColor;padding:.04em .08em 0;margin-left:.02em}.fr .wu{display:inline-block;margin-top:.12em}.wn{white-space:nowrap}.wn>sup{font-size:.6em;margin-right:-.45em;vertical-align:baseline;top:-.95em;position:relative;z-index:1}
 sup{font-size:.62em;line-height:0}
 i{font-style:italic;font-family:'Times New Roman',Times,serif;font-size:1.08em}
 /* Koordinatensystem */
@@ -376,7 +377,7 @@ body:not(.bm) .dialog{background:rgba(0,0,0,.65)}
 }
 
 </style>
-<meta name="build" content="2026-12-17.8"><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Grundwissen-Trainer · Mathe"><meta property="og:description" content="Grundwissen von Jgst. 5 bis 13 wiederholen: Themen wählen, neue Aufgaben, sofortige Rückmeldung."><meta property="og:image" content="https://mathe-gra.github.io/tools/logo/og-m.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><link rel="apple-touch-icon" href="../logo/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../logo/favicon-32.png"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head>
+<meta name="build" content="2026-12-17.9"><meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Grundwissen-Trainer · Mathe"><meta property="og:description" content="Grundwissen von Jgst. 5 bis 13 wiederholen: Themen wählen, neue Aufgaben, sofortige Rückmeldung."><meta property="og:image" content="https://mathe-gra.github.io/tools/logo/og-m.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><link rel="apple-touch-icon" href="../logo/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../logo/favicon-32.png"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head>
 <body class="sus">
 <noscript><div><b>Hinweis:</b> Der Grundwissen-Trainer braucht JavaScript. Bitte im Browser (z. B. Safari) öffnen – nicht in einer Dateivorschau.</div></noscript><div id="mgbar" role="navigation" aria-label="Übersicht und Teilen"><a class="mgb mgf" href="../#fm" aria-label="Zur Übersicht Mathematik" title="Zur Übersicht Mathematik"><img src="../logo/fach-m.svg" alt="">Mathematik</a><button type="button" class="sh mgb" data-u="https://mathe-gra.github.io/tools/k/gw/" data-q="../k/gw/qr.png" data-t="Grundwissen-Trainer" aria-label="Grundwissen-Trainer teilen" title="Teilen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Teilen</button></div><style>#mgbar{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:none;margin:0;padding:6px max(2vw,10px) 0;box-sizing:border-box;position:relative;z-index:5;color:inherit}.mgb{display:inline-flex!important;align-items:center;justify-content:center;width:34px;height:34px;min-height:34px;padding:0!important;font-size:0!important;line-height:0!important;color:inherit!important;background:rgba(127,127,127,.16)!important;border:0!important;border-radius:50%!important;text-decoration:none!important;cursor:pointer;margin:0!important;box-shadow:none!important;opacity:.85}.mgb:hover,.mgb:focus-visible{opacity:1;background:rgba(127,127,127,.28)!important}.mgb:focus-visible{outline:2px solid currentColor;outline-offset:2px}.mgb svg{width:18px!important;height:18px!important}.mgf{background:none!important;opacity:1}.mgf img{width:34px;height:34px;display:block}.mgf:hover,.mgf:focus-visible{background:none!important;filter:brightness(1.12)}@media print{#mgbar{display:none!important}}</style>
 <main>
@@ -563,6 +564,8 @@ body:not(.bm) .dialog{background:rgba(0,0,0,.65)}
 <script src="gw/typen/lgs.js"></script>
 <script src="gw/typen/wurzeln.js"></script>
 <script src="gw/typen/pythagoras.js"></script>
+<script src="gw/typen/quadfkt.js"></script>
+<script src="gw/typen/potfkt.js"></script>
 <script src="gw/app.js"></script>
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
 <dialog id="shbox" aria-labelledby="shT"><div class="shc"><button type="button" class="shx" aria-label="Schließen">✕</button><h2 id="shT"></h2><p class="shs">Diesen Link oder QR-Code weitergeben.</p><img id="shQ" alt="QR-Code" width="220" height="220"><p class="shh">QR-Code am iPad gedrückt halten → „In Fotos sichern“ oder „Kopieren“.</p><p class="shl" id="shL"></p><div class="shb"><button type="button" id="shC">Link kopieren</button><button type="button" id="shN" hidden>Teilen …</button></div><p class="shm" id="shM" role="status"></p></div></dialog>

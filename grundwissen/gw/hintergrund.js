@@ -46,7 +46,8 @@
     },
     9: {
       '1': { a: '217169', ke: 'Quadratwurzeln definieren und im Kopf bestimmen bzw. abschätzen; Wurzeln als Beispiele irrationaler Zahlen erkennen; Produkte, Quotienten, Summen und Differenzen von Wurzeln zusammenfassen, auch Potenzen von Wurzeltermen; teilweise radizieren und Nenner rational machen; Wurzelterme mit Variablen vereinfachen, falls nötig mit Betrag.' },
-      '2': { a: '217174' }, '2.1': { a: '217149' }, '2.2': { a: '217156' }, '3': { a: '217177' }, '4': { a: '217171' }, '5': { a: '217170' },
+      '2': { a: '217174', ke: 'An Termen der Form a(x + d)² + e beschreiben, wie a, d und e die Parabel verändern, und daraus Scheitel und Anzahl der Nullstellen bestimmen; Scheitel auch aus ax² + bx + c ermitteln; allgemeine, Scheitel- und Nullstellenform situationsgerecht nutzen; quadratische Gleichungen je nach Form mit Lösungsformel oder geschickter (z. B. Ausklammern) lösen und Aussagen zur Lösbarkeit begründen; Funktionsterme aus Parabelpunkten bestimmen (LGS) und Extremwertprobleme mit quadratischen Funktionen lösen.' }, '2.1': { a: '217149' }, '2.2': { a: '217156' }, '3': { a: '217177' }, '4': { a: '217171' },
+      '5': { a: '217170', ke: 'Den Verlauf und die Symmetrie der Graphen von a · xⁿ abhängig von a und n beschreiben; mit der allgemeinen (n-ten) Wurzel Gleichungen der Form xⁿ = c lösen und die Anzahl der Lösungen mit einer Skizze begründen; Potenzen mit rationalen Exponenten als Wurzeln verstehen, beide Schreibweisen ineinander umwandeln und Produkte und Quotienten mit den Potenzgesetzen zusammenfassen.' },
       '6': { a: '217150', ke: 'Satz des Pythagoras beweisen und von seiner Umkehrung unterscheiden; fehlende Seiten in rechtwinkligen Dreiecken flexibel berechnen; Anwendungsaufgaben (z. B. Diagonalen, Höhen, Abstände) mit dem Satz und seiner Umkehrung lösen und mit Skizzen erläutern.' },
       '7': { a: '217160' }, '7.1': { a: '217159' }, '7.2': { a: '217163' }
     }
@@ -90,6 +91,13 @@
     lgsK1: ['Einführung in lineare Gleichungssysteme (Kurs, Teil 1)', S + '71996/einfuehrung-in-lineare-gleichungssysteme-teil-1'], lgsK2: ['Einführung in lineare Gleichungssysteme (Kurs, Teil 2)', S + '72174/einfuehrung-in-lineare-gleichungssysteme-teil-2'],
     lgsA: ['Aufgaben zum Lösen linearer Gleichungssysteme', S + '78918/aufgaben-zum-loesen-linearer-gleichungssysteme'], lgsL: ['Aufgaben zur Lösbarkeit linearer Gleichungssysteme', S + '135629/aufgaben-zur-loesbarkeit-linearer-gleichungssysteme'],
     lgsS: ['Aufgaben mit zwei Unbekannten', S + '24468/aufgaben-mit-zwei-unbekannten'], lgsT: ['Aufgaben zu linearen Gleichungssystemen (Themenbereich)', S + '40769/aufgaben-zu-linearen-gleichungssystemen'],
+    qfS: ['Scheitelform einer quadratischen Funktion', S + '164142/scheitelform-einer-quadratischen-funktion'], qfSA: ['Aufgaben zum Scheitelpunkt', S + '155979/aufgaben-zum-scheitelpunkt'],
+    qfN: ['Zusammenhang von Nullstellen- und Scheitelform', S + '112566/zusammenhang-der-nullstellen-und-scheitelpunktsform'], qfNA: ['Aufgaben zur Nullstellenform', S + '100328/aufgaben-zur-nullstellenform'],
+    qfG: ['Gemischte Aufgaben zu quadratischen Funktionen', S + '1412/gemischte-aufgaben-zu-quadratischen-funktionen'], qfT: ['Funktionsterm aufstellen für quadratische Funktionen', S + '2201/funktionsterm-aufstellen-fuer-quadratische-funktionen'],
+    qfAnw: ['Anwendungsaufgaben zu quadratischen Funktionen', S + '160062/anwendungsaufgaben-zu-quadratischen-funktionen'], qfExt: ['Extremwertaufgabe mit quadratischer Ergänzung', S + '54682/extremwertaufgabe-mittels-quadratischer-ergaenzung-loesen'],
+    diskr: ['Diskriminante', S + '1513/diskriminante'], qgl: ['Quadratische Gleichungen lösen', S + '82343/quadratische-gleichungen-loesen'], qglA: ['Aufgaben zu quadratischen Gleichungen', S + '26259/aufgaben-zu-quadratischen-gleichungen'],
+    potF: ['Potenzfunktionen mit natürlichen Exponenten', S + '51404/potenzfunktionen-mit-natuerlichen-exponenten'], potFA: ['Aufgaben zu Potenz- und Wurzelfunktionen', S + '26402/aufgaben-zu-potenz-und-wurzelfunktionen'],
+    nWz: ['Beliebige n-te Wurzeln', S + '23675/beliebige-n-te-wurzeln'], nWzA: ['Aufgaben zu n-ten Wurzeln', S + '25486/aufgaben-zu-beliebigen-n-ten-wurzeln'], potG: ['Potenzgesetze', S + '1867/potenzgesetze'], potGA: ['Aufgaben zu den Potenzgesetzen', S + '23665/aufgaben-zu-den-potenzgesetzen'],
     wurz: ['Quadratwurzel (Wurzel ziehen und vereinfachen)', S + '24050/quadratwurzel-wurzelziehen-und-wurzel-vereinfachen'], wurzR: ['Rechnen mit Quadratwurzeln', S + '1511/rechnen-mit-quadratwurzeln'],
     wurzA: ['Aufgaben zum Rechnen mit Quadratwurzeln', S + '111507/aufgaben-zum-rechnen-mit-quadratwurzeln'], wurzN: ['Aufgaben zum Rationalmachen von Nennern', S + '111516/aufgaben-zum-rationalmachen-von-nennern'],
     wurzT: ['Aufgaben zu Termen mit Quadratwurzeln', S + '111518/aufgaben-zu-termen-mit-quadratwurzeln'], wurzV: ['Rechen- und Verständnisaufgaben zur Quadratwurzel', S + '25481/rechen-und-verstaendnisaufgaben-zur-quadratwurzel'],
@@ -118,6 +126,8 @@
     d1: [K.med, K.mitA, K.medA], d2: [K.med, K.kenn], df: [K.med, K.medA, K.mitA], de: [K.med, K.kenn], dz: [K.med, K.kenn], du: [K.med, K.mitA], bz: [K.med, K.kenn], bd: [K.med, K.kenn], bk: [K.med, K.kenn],
     w1: [K.lap, K.lapA, K.lapB], w2: [K.zaehl, K.lapB], wf: [K.lap, K.lapB], we: [K.lap, K.relH, K.lapE], wz: [K.lap, K.lapA], wu: [K.lap, K.lapA],
     l1: [K.lgsK2, K.lgsA], lg: [K.lgsK1, K.lgsT], ls: [K.lgsS, K.lgsK1], l2: [K.lgsL, K.lgsK2], lf: [K.lgsK2, K.lgsA], le: [K.lgsL, K.lgsK2], lz: [K.lgsK1, K.lgsL], lu: [K.lgsL, K.lgsT],
+    k1: [K.qfS, K.qfSA], k2: [K.diskr, K.qglA], k3: [K.qgl, K.qglA], kz: [K.qfN, K.qfNA, K.qfG], kf: [K.qgl, K.qglA], ke: [K.qfS, K.diskr, K.qfG], ku: [K.qfN, K.qfT], k4: [K.qfT, K.qfG], k5: [K.qfAnw, K.qfExt],
+    n1: [K.potF, K.potFA], n2: [K.nWz, K.nWzA], n3: [K.nWz, K.nWzA], n4: [K.potG, K.potGA, K.nWz], nf: [K.nWz, K.potG],
     s1: [K.wurz, K.wurzS, K.wurzV], s2: [K.wurzR, K.wurzA], s3: [K.wurzR, K.wurzN], s4: [K.wurzR, K.wurzT], sf: [K.wurzR, K.wurzA, K.wurzT], se: [K.wurz, K.reell, K.wurzV], su: [K.wurzR, K.wurzA],
     y1: [K.pyth, K.pythB, K.pythA], y2: [K.pythU, K.pyth], y3: [K.pythB, K.pythA], yf: [K.pyth, K.pythB], ye: [K.pythU, K.pyth], yu: [K.pyth, K.pythA]
   };

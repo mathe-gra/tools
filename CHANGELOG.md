@@ -2,6 +2,15 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-17.9
+**Grundwissen-Trainer – Jgst. 9: Quadratische Funktionen und Potenzfunktionen (Paket 9 des Ausbaus)**
+- 14 neue Aufgabentypen (nr 95–108) für LehrplanPLUS M9 LB 2 (quadratische Funktionen und Gleichungen) und LB 5 (Potenzfunktionen, rationale Exponenten): Scheitelform lesen, Diskriminante, quadratische Gleichungen ohne Formel, Term und Parabel zuordnen, Parabel durch zwei Punkte, Extremwertaufgaben (Rechteck, Zaun, Wurf), Potenzfunktionen zuordnen, a·xⁿ = c lösen, Potenzen mit rationalen Exponenten und Wurzeln, je mit Fehler finden, Entscheiden und begründen und Umkehraufgabe. Alle mit Tipps zu typischen Fehlern, Lösungsweg mit Graph, Heft-Verweis, serlo-Links, LehrplanPLUS-Bezug und Verweis auf die passenden Selbsttests Mathe 9.
+- Neue Eingabe für Lösungsmengen: mehrere Lösungen mit „;“, ±-Taste („±3“ zählt als beide Lösungen), Knopf „keine Lösung“; fehlt eine Lösung, kommt der Hinweis „stimmt, aber es fehlt noch eine“.
+- Wurzeln mit Index (∛8) und Wurzeln im Bruch werden sauber gesetzt; der Wurzelstrich sitzt jetzt auch bei den Wurzeln aus Paket 8 enger an der Zahl.
+- Beamer: Passt die Lösung auch verkleinert nicht auf 1280×720, wird zusätzlich die Aufgabe kleiner gesetzt (wie schon bei Bild-Aufgaben).
+- Korrigiert: In „Terme: Klammern auflösen“ (Lösungsweg) und „Fehler finden: Terme“ stand bei Faktor 1 „1x“ statt „x“. Der Test prüft das jetzt für alle Aufgabentypen.
+- Geprüft: 14 000 Aufgaben unabhängig nachgerechnet (SymPy), typische Fehler mit gezieltem Tipp, 58 Bedien-Prüfungen, iPhone SE und iPad (Safari/WebKit) ohne seitliches Scrollen, alle 105 serlo-Links erreichbar.
+
 ## 2026-12-17.8
 **Grundwissen-Trainer – Jgst. 9: Quadratwurzeln und Satz des Pythagoras (Paket 8 des Ausbaus, Wahl Luca: ganzer Plan)**
 - 13 neue Aufgabentypen (nr 82–94) für LehrplanPLUS M9 LB 1 (Quadratwurzeln) und LB 6 (Satz des Pythagoras): Wurzeln im Kopf, vereinfachen, Nenner rational machen, Wurzeln mit Variablen (Betrag), Pythagoras am Bild, Umkehrung, Anwendungen (Rechteck, Leiter, Raumdiagonale), je mit Fehler finden, Entscheiden und begründen und Umkehraufgabe. Alle mit Tipps zu typischen Fehlern, Lösungsweg, Heft-Verweis, serlo-Links und LehrplanPLUS-Bezug.
