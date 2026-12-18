@@ -2,6 +2,14 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-18.20
+**Mathe 12 – Roulette: schärfer beim Zoomen, Drehkreuz neu gezeichnet, schnellerer Start, Kugel bleibt im Fach (Rückmeldung Luca)**
+- Schärfe: Der Kessel wird in der Pixeldichte des Geräts gezeichnet (iPhone 3-fach statt bisher höchstens 2-fach) und nach dem Hineinzoomen mit zwei Fingern in höherer Auflösung neu gezeichnet (bis 4-fach, mit Obergrenze für den Speicher).
+- Drehkreuz in der Mitte neu: Glockensockel in zwei Stufen, verjüngte Säule mit Kragen, Kugelnabe, vier verjüngte Arme mit Chromkugeln, Spitze und Schatten auf dem Konus. Die alten Zeichenfehler (Arme über dem Knauf, eckige Säule) sind weg.
+- Start schneller: Kugel beginnt mit 16–20 statt 10,5–13,5 rad/s, der Kranz dreht etwa 35 % schneller.
+- Kugel im Fach: Nach der letzten Landung läuft die Kugel mit dem Kranz mit und pendelt nur noch zwischen den Stegen (höchstens 0,012 rad bei 0,027 rad freiem Platz); vorher rutschte sie beim Ausrollen über die Stege.
+- Geprüft: 2000 geplante Würfe (immer richtiges Fach, kein Sprung, Pendeln innerhalb des Fachs), je 4 Würfe in Safari-Engine und Chrome ohne Fehler. Wahrscheinlichkeiten und Auswertung unverändert.
+
 ## 2026-12-18.19
 **Grundwissen-Trainer Jgst. 10 – Paket 15: Raumgeometrie (11 neue Aufgabentypen)**
 - M10 LB 5 (nr 166–176): Fachbegriffe an Pyramide und Kegel (markiertes Element benennen), Zuordnen Netz ↔ Körper, Volumen von Pyramide und Kegel, Oberfläche und Mantel des Kegels (auch über die Mantellinie mit Pythagoras), Kugel (Volumen, Oberfläche, Radius rückwärts), Längen in Pyramide und Kegel (Höhe, Seitenhöhe, Öffnungswinkel), Kegelnetz (Mittelpunktswinkel ↔ Radius), zusammengesetzte Körper (Silo, Eistüte, Kuppel, Bohrung), Fehler finden (Drittel vergessen, Höhe statt Mantellinie, Durchmesser statt Radius, …), Wahr/Falsch mit Begründung (u. a. „doppelter Radius → doppeltes Volumen“), Umkehraufgabe (Körper zu einem Volumen angeben, jede passende Lösung gilt).

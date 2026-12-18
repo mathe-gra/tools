@@ -223,7 +223,8 @@ const Z_RIM=0.06,Z_WHEEL=-0.09;
 function zs(r){if(r>=0.92)return Z_RIM;if(r>=0.82)return 0;if(r>=RW)return -0.08*(0.82-r)/(0.82-RW);if(r>=0.44)return Z_WHEEL;return Z_WHEEL+0.07*Math.min(1,(0.44-r)/0.32)}
 function proj(r,a,z){return [CX+R*r*Math.cos(a),CY+R*(r*Math.sin(a)*S-z*C)]}
 function layout(){
-  const w=cv.clientWidth||cv.parentNode.clientWidth||320;dpr=Math.min(2,window.devicePixelRatio||1);
+  const w=cv.clientWidth||cv.parentNode.clientWidth||320;const zm=(window.visualViewport&&visualViewport.scale)||1;
+  dpr=Math.max(1,Math.min(4,(window.devicePixelRatio||1)*Math.max(1,zm),Math.sqrt(7e6/(w*w*1.0))));
   E=view==='s'?54*Math.PI/180:Math.PI/2;S=Math.sin(E);C=Math.cos(E);
   const top=S+Z_RIM*C+0.035,bot=S+0.26*C+0.04;
   const wl=w*dpr;R=wl/2.08;W=Math.round(wl);H=Math.round(R*(top+bot));
@@ -333,19 +334,35 @@ function draw(){
   ctx.drawImage(over,0,0);
 }
 function drawTurret(){
-  const z0=-0.02,zt=0.075,za=0.06,L=0.17;
+  const zb=-0.025,zc=0.045,zh=0.085,L=0.165,hr=0.032;   // Sockelhöhe, Kragen, Nabe (= Höhe der Arme), Armlänge, Nabenradius
   const items=[];for(let i=0;i<4;i++){const a=thW+i*Math.PI/2-Math.PI/4;items.push({a,y:Math.sin(a)})}
-  const [hx,hy]=proj(0,0,z0),[tx,ty]=proj(0,0,zt),[ax,ay]=proj(0,0,za);
-  const arm=it=>{const [ex,ey]=proj(L,it.a,za);const gr=ctx.createLinearGradient(ax,ay-R*0.02,ax,ay+R*0.02);gr.addColorStop(0,'#ffffff');gr.addColorStop(1,'#7e868d');
-    ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(ex,ey);ctx.strokeStyle='#5d646b';ctx.lineWidth=R*0.026;ctx.lineCap='round';ctx.stroke();ctx.strokeStyle=gr;ctx.lineWidth=R*0.016;ctx.stroke();
-    const kr=R*0.027;ctx.beginPath();ctx.arc(ex,ey,kr,0,TAU);ctx.fillStyle=chrome(ctx,ex,ey,kr);ctx.fill();ctx.beginPath();ctx.arc(ex-kr*0.36,ey-kr*0.42,kr*0.16,0,TAU);ctx.fillStyle='rgba(255,255,255,.95)';ctx.fill()};
-  // Sockel
-  ctx.beginPath();ctx.ellipse(hx,hy,R*0.07,R*0.07*S,0,0,TAU);const sk=ctx.createLinearGradient(hx-R*0.07,hy,hx+R*0.07,hy);sk.addColorStop(0,'#5b6268');sk.addColorStop(.35,'#eef1f4');sk.addColorStop(.6,'#8d959c');sk.addColorStop(1,'#3f454a');ctx.fillStyle=sk;ctx.fill();
-  items.filter(i=>i.y<0).forEach(arm);
-  // Säule
-  if(C>0.01){const pg=ctx.createLinearGradient(hx-R*0.03,0,hx+R*0.03,0);pg.addColorStop(0,'#7e868d');pg.addColorStop(.4,'#ffffff');pg.addColorStop(1,'#5d646b');ctx.fillStyle=pg;ctx.fillRect(hx-R*0.028,ty,R*0.056,hy-ty)}
-  ctx.beginPath();ctx.arc(tx,ty,R*0.042,0,TAU);ctx.fillStyle=chrome(ctx,tx,ty,R*0.042);ctx.fill();ctx.beginPath();ctx.arc(tx-R*0.015,ty-R*0.018,R*0.007,0,TAU);ctx.fillStyle='rgba(255,255,255,.95)';ctx.fill();
-  items.filter(i=>i.y>=0).forEach(arm);
+  const [bx,by]=proj(0,0,zb),[cx,cy]=proj(0,0,zc),[hx,hy]=proj(0,0,zh);
+  const sph=(x,y,r)=>{ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fillStyle=chrome(ctx,x,y,r);ctx.fill();ctx.lineWidth=Math.max(.6,r*0.08);ctx.strokeStyle='rgba(40,44,48,.55)';ctx.stroke();
+    ctx.beginPath();ctx.ellipse(x-r*0.36,y-r*0.42,r*0.2,r*0.13,-0.7,0,TAU);ctx.fillStyle='rgba(255,255,255,.95)';ctx.fill()};
+  const disc=(x,y,rx,top)=>{const ry=Math.max(rx*S,rx*0.06);ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,TAU);
+    const g=ctx.createLinearGradient(x-rx,y-ry,x+rx*0.6,y+ry);g.addColorStop(0,top?'#ffffff':'#c9ced3');g.addColorStop(.45,top?'#d5dade':'#9aa1a7');g.addColorStop(1,'#596066');ctx.fillStyle=g;ctx.fill();ctx.lineWidth=Math.max(.6,R*0.002);ctx.strokeStyle='rgba(40,44,48,.5)';ctx.stroke()};
+  const arm=it=>{const [sx0,sy0]=proj(hr*0.8,it.a,zh),[ex,ey]=proj(L,it.a,zh);const d=Math.hypot(ex-sx0,ey-sy0)||1,nx=-(ey-sy0)/d,ny=(ex-sx0)/d;
+    const w0=R*0.011,w1=R*0.007;const g=ctx.createLinearGradient(sx0+nx*w0,sy0+ny*w0,sx0-nx*w0,sy0-ny*w0);g.addColorStop(0,'#6b7279');g.addColorStop(.35,'#ffffff');g.addColorStop(.6,'#c3c9ce');g.addColorStop(1,'#545b61');
+    ctx.beginPath();ctx.moveTo(sx0+nx*w0,sy0+ny*w0);ctx.lineTo(ex+nx*w1,ey+ny*w1);ctx.lineTo(ex-nx*w1,ey-ny*w1);ctx.lineTo(sx0-nx*w0,sy0-ny*w0);ctx.closePath();ctx.fillStyle=g;ctx.fill();ctx.lineWidth=Math.max(.5,R*0.0015);ctx.strokeStyle='rgba(40,44,48,.45)';ctx.stroke();
+    sph(ex,ey,R*0.022*(1+0.08*it.y*C))};
+  // Schatten des Kreuzes auf dem Konus
+  ctx.save();ctx.translate(bx+R*0.03,by+R*0.025*S);ctx.scale(1,Math.max(S,0.45));const sg=ctx.createRadialGradient(0,0,0,0,0,R*0.2);sg.addColorStop(0,'rgba(20,8,2,.38)');sg.addColorStop(1,'rgba(20,8,2,0)');ctx.fillStyle=sg;ctx.beginPath();ctx.arc(0,0,R*0.2,0,TAU);ctx.fill();ctx.restore();
+  // Sockel: zweistufige Glocke
+  disc(bx,by,R*0.075,false);
+  if(C>0.01){const [mx,my]=proj(0,0,zb+0.012);const g=ctx.createLinearGradient(bx-R*0.075,0,bx+R*0.075,0);g.addColorStop(0,'#5c6369');g.addColorStop(.3,'#f4f6f8');g.addColorStop(.55,'#a4abb1');g.addColorStop(1,'#464c51');
+    ctx.beginPath();ctx.ellipse(bx,by,R*0.075,R*0.075*S,0,0,Math.PI);ctx.lineTo(mx-R*0.075,my);ctx.ellipse(mx,my,R*0.075,R*0.075*S,0,Math.PI,0,true);ctx.closePath();ctx.fillStyle=g;ctx.fill()}
+  const [mx,my]=proj(0,0,zb+0.012);disc(mx,my,R*0.075,true);disc(mx,my-R*0.008*C,R*0.045,true);
+  items.filter(i=>i.y<0).sort((p,q)=>p.y-q.y).forEach(arm);
+  // Säule (leicht verjüngt) mit Kragen
+  if(C>0.01){const r0=R*0.02,r1=R*0.014;const g=ctx.createLinearGradient(cx-r0,0,cx+r0,0);g.addColorStop(0,'#5c6369');g.addColorStop(.32,'#ffffff');g.addColorStop(.6,'#aeb5bb');g.addColorStop(1,'#4b5157');
+    ctx.beginPath();ctx.moveTo(mx-r0,my-R*0.008*C);ctx.lineTo(hx-r1,hy);ctx.lineTo(hx+r1,hy);ctx.lineTo(mx+r0,my-R*0.008*C);ctx.closePath();ctx.fillStyle=g;ctx.fill();
+    disc(cx,cy,R*0.026,true)}
+  // Nabe (Kugel) – Arme vorne liegen davor, hinten dahinter
+  sph(hx,hy,R*hr);
+  items.filter(i=>i.y>=0).sort((p,q)=>p.y-q.y).forEach(arm);
+  // Spitze
+  const [px,py]=proj(0,0,zh+0.03);if(C>0.01){ctx.beginPath();ctx.moveTo(hx-R*0.007,hy-R*hr*0.6);ctx.lineTo(px,py);ctx.lineTo(hx+R*0.007,hy-R*hr*0.6);ctx.closePath();ctx.fillStyle='#c9ced3';ctx.fill()}
+  sph(px,py,R*0.012);
 }
 const BR=0.029;
 function drawBall(){
@@ -379,22 +396,23 @@ function drawBall(){
 const DT=1/120;let anim=null;
 function plan(n){
   const u=Math.random;
-  const Wsp=0.9+0.35*u();
+  const Wsp=1.25+0.4*u();
   const TA=2.4+0.9*u(),TB=1.05+0.2*u(),TC=1.7+0.6*u(),T=TA+TB+TC,TE=T+5.5;
-  const B0=10.5+3*u(),Bc=5.2+0.6*u(),Bb=Bc*0.78;
+  const B0=16+4*u(),Bc=5.2+0.6*u(),Bb=Bc*0.78;
   const wOm=t=>{let w=Wsp*Math.min(1,t/0.5)*Math.exp(-t/25);if(t>T){const q=Math.min(1,(t-T)/(TE-T));w=Wsp*Math.exp(-T/25)*(1-q)*(1-q)}return w};
   const hops=[],nh=3+Math.floor(u()*3);let hs=TA+TB,hh=0.034+0.012*u();
   // Rautentreffer beim Abstieg
   const tDef=TA+TB*(0.45+0.3*u());
   hops.push([tDef,0.17,0.018+0.01*u()]);
   for(let i=0;i<nh;i++){const d=0.32*Math.pow(0.72,i)+0.04;hops.push([hs,d,hh]);hs+=d;hh*=0.5}
+  const tL=Math.min(hs,T-0.3);   // letzte Landung: ab hier liegt die Kugel im Fach und läuft mit dem Kranz mit
   const n2=Math.ceil(TE/DT)+1,thw=new Float32Array(n2),thb=new Float32Array(n2),rb=new Float32Array(n2),hb=new Float32Array(n2);
   let w=thW,b=0,wT=0;
   for(let i=0;i<n2;i++){const t=i*DT;thw[i]=w;
     let om,r;
     if(t<TA){om=-(B0+(Bc-B0)*t/TA);r=0.875+0.006*Math.sin(t*7)}
     else if(t<TA+TB){const q=(t-TA)/TB;om=-(Bc+(Bb-Bc)*q);r=0.875-(0.875-RW-0.005)*q*q}
-    else if(t<T){const q=(t-TA-TB)/TC;if(!wT)wT=wOm(T);om=-Bb+(wT+Bb)*q;r=q<0.25?RW+0.005-(RW+0.005-0.555)*(q/0.25):0.555-0.055*(1-Math.pow(1-(q-0.25)/0.75,2))}
+    else if(t<T){const q=(t-TA-TB)/TC;if(!wT)wT=wOm(T);const qL=Math.max(0.05,(tL-TA-TB)/TC);om=t>=tL?wOm(t):-Bb+(wOm(t)+Bb)*Math.min(1,q/qL);r=q<0.25?RW+0.005-(RW+0.005-0.555)*(q/0.25):0.555-0.055*(1-Math.pow(1-(q-0.25)/0.75,2))}
     else{om=wOm(t);r=0.5}
     thb[i]=b;rb[i]=r;
     let h=0;for(const [s,d,ht] of hops)if(t>=s&&t<s+d){const q=(t-s)/d;h=Math.max(h,4*ht*q*(1-q))}
@@ -404,9 +422,11 @@ function plan(n){
   const target=-Math.PI/2+POS[n]*SEG+thw[iT];
   const b0=target-thb[iT];
   // Wackeln im Fach (endet genau bei 0)
-  for(let i=0;i<n2;i++){const t=i*DT;let j=0;if(t>TA+TB&&t<T){const q=(t-TA-TB)/TC;j=0.05*Math.sin(TAU*2.2*q)*(1-q)*(1-q)}
+  for(let i=0;i<n2;i++){const t=i*DT;let j=0;if(t>=tL&&t<T){const q=(t-tL)/(T-tL),am=Math.max(0,SEG/2-BR/0.5-0.012);j=am*Math.sin(TAU*2.5*q)*(1-q)*(1-q)}   // Pendeln nur innerhalb des Fachs (zwischen den Stegen)
     thb[i]=t<T?b0+thb[i]+j:target+thw[i]-thw[iT]}
-  return {n,thw,thb,rb,hb,T,TE,hops,iT,n2}
+  /* Prüfwert: größte Abweichung von der Fachmitte nach der letzten Landung (muss kleiner als der freie Platz sein) */
+  let dev=0;for(let i=Math.ceil(tL/DT)+1;i<n2;i++){const rel=thb[i]-thw[i]-(target-thw[iT]);dev=Math.max(dev,Math.abs(rel))}
+  return {n,thw,thb,rb,hb,T,TE,hops,iT,n2,dev,tL}
 }
 let busy=false;
 function spin(){
@@ -555,6 +575,7 @@ $('reset').addEventListener('click',()=>{reset();hiN=null;draw();showIdle()});
 $('reveal').addEventListener('click',e=>{const on=document.body.classList.toggle('show');e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'Theorie verbergen':'Theorie aufdecken';render()});
 $('partage').addEventListener('change',e=>{partage=e.target.checked;markTab();reset();showIdle()});
 $('view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;$('view').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));layout()});
+let zq=0;if(window.visualViewport)visualViewport.addEventListener('resize',()=>{clearTimeout(zq);zq=setTimeout(()=>{const want=Math.min(4,(window.devicePixelRatio||1)*Math.max(1,visualViewport.scale||1));if(Math.abs(want-dpr)>0.4)layout()},250)});   // nach Pinch-Zoom schärfer neu zeichnen
 let rw=0;const ro=new ResizeObserver(()=>{const w=cv.clientWidth;if(w&&w!==rw){rw=w;layout()}buildTab();render()});ro.observe(document.body);
 ball={r:0.5,a:-Math.PI/2+thW,h:0};
 window.ROULETTE={plan,POS,SEG,ORDER,rel:()=>ball&&(((ball.a-thW+Math.PI/2)%TAU+TAU)%TAU),state:()=>st,spin,busy:()=>busy};
