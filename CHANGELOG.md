@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-18.22
+**Grundwissen-Trainer Jgst. 8 – Paket 15a: Kreis und Zylinder (4 neue Aufgabentypen) und kürzerer Klassen-Code**
+- M8 LB 7 (nr 177–180): Umfang und Flächeninhalt des Kreises (auch aus dem Durchmesser und rückwärts zum Radius), Kreisteile (Bogenlänge, Sektorfläche, Mittelpunktswinkel, Kreisring), Volumen des Zylinders (auch Höhe rückwärts), Mantel und Oberfläche des Zylinders (auch Dose ohne Deckel, Rechtecklänge im Netz). Ergebnisse exakt mit π, ohne Taschenrechner; Tipps für typische Fehler (Umfang/Fläche verwechselt, Durchmesser eingesetzt, Anteil α/360° vergessen, (R − r)² statt R² − r², ein Kreis zu wenig bei der Oberfläche). 4 neue serlo-Links.
+- Neue Skizzen: Kreis, Kreissektor (Rest des Kreises gestrichelt), Kreisring, Zylinder und Zylindernetz, maßstäblich.
+- Klassen-Code: Neue Codierung nach Nummernbereichen hält den Code kurz, auch wenn eine Auswahl weit auseinanderliegende Aufgabentypen enthält (z. B. Jgst. 5–8: 15 statt 41 Zeichen, Jgst. 5–10: 11 Zeichen). Vorher wurden lange Codes mit Bindestrichen im Eingabefeld abgeschnitten und als „ungültig“ gemeldet; das Feld nimmt jetzt bis zu 80 Zeichen. Alte Codes bleiben gültig und ergeben dieselben Aufgaben.
+- Geprüft: 1000 Zufallsaufgaben je Typ unabhängig nachgerechnet (Maße aus der Skizze, Winkel des Sektors nachgemessen, Maßstab ±2 %), 60 neue Fallen/Schreibweisen, Klassen-Code 20 000 Auswahlen hin und zurück, Bedienung 66/66, Geräte inkl. iPhone SE 320 px, Safari iPhone/iPad hell und dunkel, Beamer 1280×720 ohne Scrollen.
+
 ## 2026-12-18.21
 **Mathe 12 – Roulette: Arme des Drehkreuzes springen nicht mehr (Rückmeldung Luca)**
 - Beim Drehen sprang der Ansatz eines Arms sichtbar, sobald er von hinten nach vorne an der mittleren Kugel vorbeikam: Der Arm begann ein Stück innerhalb der Kugel und wurde hinten verdeckt, vorne aber davor gezeichnet. Jetzt setzt jeder Arm genau auf der Kugeloberfläche an – der Übergang ist stufenlos.

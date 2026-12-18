@@ -34,7 +34,7 @@
       { lb: '4', titel: 'Bruchterme und Bruchgleichungen', typen: ['q3'], plan: ['Bruchterme kürzen und erweitern'] },
       { lb: '5', titel: 'Laplace-Experimente', typen: ['w1', 'w2', 'wf', 'we', 'wz', 'wu'] },
       { lb: '6', titel: 'Lineare Gleichungssysteme', typen: ['l1', 'lg', 'ls', 'l2', 'lf', 'le', 'lz', 'lu'] },
-      { lb: '7', titel: 'Kreis und Zylinder', typen: [] } ] },
+      { lb: '7', titel: 'Kreis und Zylinder', typen: ['j1', 'j2', 'j3', 'j4'] } ] },
     { jg: 9, lbs: [
       { lb: '1', titel: 'Quadratwurzeln', typen: ['s1', 's2', 's3', 's4', 'sf', 'se', 'su'] },
       { lb: '2', titel: 'Quadratische Funktionen und Gleichungen', typen: ['k1', 'k2', 'k3', 'kz', 'kf', 'ke', 'ku', 'k4', 'k5'] },
