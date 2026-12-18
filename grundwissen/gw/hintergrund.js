@@ -119,6 +119,9 @@
     pythB: ['Beispielrechnungen mit dem Satz des Pythagoras', S + '59467/beispielrechnungen-mit-dem-satz-des-pythagoras'], pythA: ['Aufgaben zur Satzgruppe des Pythagoras', S + '30678/aufgaben-zur-satzgruppe-des-pythagoras'],
     null: ['Nullstellen berechnen', S + '1531/nullstellen-berechnen'], nullA: ['Aufgaben zu Nullstellen und Achsenschnittpunkten', S + '26396/aufgaben-zu-linearen-funktionen-nullstellen-achsenschnittpunkten-ua'],
     /* Jgst. 10 (Paket 12, 18.12.2026) */
+    baum: ['Baumdiagramm und Pfadregeln', S + '1721/baumdiagramm-und-pfadregeln'], zusA: ['Aufgaben zu zusammengesetzten Zufallsexperimenten', S + '105183/aufgaben-zu-zusammengesetzten-zufallsexperimenten'],
+    urne: ['Urnenmodell', S + '1997/urnenmodell'], ggZ: ['Gesetz der großen Zahlen', S + '29577/gesetz-der-grossen-zahlen'], simZ: ['Simulation von Zufallsexperimenten', S + '186075/simulation-von-zufallsexperimenten'],
+    wktA: ['Aufgaben zur Berechnung von Wahrscheinlichkeiten', S + '63558/aufgaben-zur-berechnung-von-wahrscheinlichkeiten'],
     expF: ['Exponentialfunktion', S + '2143/exponentialfunktion'], expW: ['Exponentielles Wachstum', S + '2035/exponentielles-wachstum'], wachZ: ['Wachstum und Zerfall', S + '65943/wachstum-und-zerfall'],
     expG: ['Funktionsgraphen der Exponentialfunktionen', S + '65945/funktionsgraphen-der-exponentialfunktionen'], expLin: ['Unterschied exponentielles, quadratisches und lineares Wachstum', S + '65948/unterschied-exponentielles-quadratisches-und-lineares-wachstum'],
     expA: ['Aufgaben zu Exponentialfunktionen', S + '58876/aufgaben-zu-exponentialfunktionen'], expWA: ['Aufgaben zum exponentiellen Wachstum', S + '78869/aufgaben-zum-exponentiellen-wachstum'],
@@ -158,6 +161,7 @@
     s1: [K.wurz, K.wurzS, K.wurzV], s2: [K.wurzR, K.wurzA], s3: [K.wurzR, K.wurzN], s4: [K.wurzR, K.wurzT], sf: [K.wurzR, K.wurzA, K.wurzT], se: [K.wurz, K.reell, K.wurzV], su: [K.wurzR, K.wurzA],
     y1: [K.pyth, K.pythB, K.pythA], y2: [K.pythU, K.pyth], y3: [K.pythB, K.pythA], yf: [K.pyth, K.pythB], ye: [K.pythU, K.pyth], yu: [K.pyth, K.pythA],
     x1: [K.wachZ, K.expW], x2: [K.expLin, K.expW], x3: [K.expW, K.expWA, K.expA], x4: [K.log, K.logA], x5: [K.expGl, K.expGlA], x6: [K.wachZ, K.expWA], xz: [K.expG, K.expF], xf: [K.expGl, K.wachZ], xe: [K.expF, K.log], xu: [K.expG, K.expA],
+    z1: [K.baum, K.zusA], z2: [K.baum, K.zusA], z3: [K.urne, K.zusA], z4: [K.ereig, K.wktA], z5: [K.ggZ, K.simZ], zz: [K.baum, K.ereig], zf: [K.baum, K.urne], ze: [K.baum, K.wktA], zu: [K.urne, K.zusA],
     i1: [K.ganzG, K.ganzF], i2: [K.vielf, K.vielfA], i3: [K.ganzN, K.ganzA], i4: [K.subst, K.substA], i5: [K.symG, K.symGA], iz: [K.ganzG, K.vielf], 'if': [K.ganzN, K.substA], ie: [K.ganzF, K.symG], iu: [K.vielf, K.ganzA]
   };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-18.11
+**Grundwissen-Trainer Jgst. 10 – Paket 13: Zusammengesetzte Zufallsexperimente (9 neue Aufgabentypen)**
+- M10 LB 2 (nr 147–155): Pfadregeln am Baumdiagramm, Baumdiagramm ergänzen, Ziehen ohne Zurücklegen, „mindestens einmal“ über das Gegenereignis, Simulation auswerten (relative Häufigkeit, passt sie zur Wahrscheinlichkeit?), Zuordnen Ereignis ↔ Rechnung, Fehler finden, Wahr/Falsch mit Begründung (u. a. Laplace-Falle, Spielerfehlschluss), Umkehraufgabe (Urne angeben, jede passende gilt).
+- Neue Baumdiagramm-Skizze (zweistufig, Brüche oder Dezimalzahlen an den Ästen, Lücken als Eingabefeld); am Beamer steht der Baum rechts neben dem Text.
+- Ergebnisse als Bruch oder Dezimalzahl, ungekürzt auch richtig; Tipps für typische Fehler (Pfad addiert, Pfad vergessen, mit statt ohne Zurücklegen, n · p, Prozentangabe). Links zu den Mathe-10-Tools Zufalls-Simulator, Ziegenproblem und Würfelduell, 6 neue serlo-Links.
+- Geprüft: 1000 Zufallsaufgaben je Typ unabhängig nachgerechnet (Baum aus der Skizze zurückgelesen, Urnen durch Abzählen aller Ziehungen), 14 neue Fallen/Schreibweisen, Bedienung 61/61, Geräte, Safari iPhone/iPad hell und dunkel, Beamer 1280×720.
+
 ## 2026-12-18.10
 **Grundwissen-Trainer Jgst. 10 – Paket 12: Exponentialfunktion/Logarithmus und ganzrationale Funktionen (19 neue Aufgabentypen)**
 - M10 LB 1 (nr 128–137): Wachstumsfaktor und Prozentsatz, linear oder exponentiell (Tabelle fortsetzen), Exponentialfunktion aufstellen (Text, Prozent, zwei Punkte), Logarithmus im Kopf (auch Brüche, Wurzeln, lg), Exponentialgleichungen (Exponentenvergleich; Lösung als Logarithmus auswählen), Halbwertszeit/Verdopplungszeit, Zuordnen Term ↔ Graph, Fehler finden, Wahr/Falsch mit Begründung, Umkehraufgabe (Funktion mit Eigenschaften angeben).

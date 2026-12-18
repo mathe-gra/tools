@@ -59,6 +59,7 @@
       h1: [9, 'V'], h2: [9, 'V'], h3: [9, 'V'], hf: [9, 'V'], he: [9, 'V'],
       o1: [9, 'VIII'], o2: [9, 'VIII'], o3: [9, 'VIII'], o4: [9, 'VIII'], of: [9, 'VIII'], ou: [9, 'VIII'], o5: [9, 'VIII'], o6: [9, 'VIII'],
       /* Themen-Ausbau Jgst. 10: Exponentielles Wachstum (LB 1), Ganzrationale Funktionen (LB 4) */
+      z1: [10, 'II'], z2: [10, 'II'], z3: [10, 'II'], z4: [10, 'II'], z5: [10, 'II'], zz: [10, 'II'], zf: [10, 'II'], ze: [10, 'II'], zu: [10, 'II'],
       x1: [10, 'I'], x2: [10, 'I'], x3: [10, 'I'], x4: [10, 'I'], x5: [10, 'I'], x6: [10, 'I'], xz: [10, 'I'], xf: [10, 'I'], xe: [10, 'I'], xu: [10, 'I'],
       i1: [10, 'IV'], i2: [10, 'IV'], i3: [10, 'IV'], i4: [10, 'IV'], i5: [10, 'IV'], iz: [10, 'IV'], 'if': [10, 'IV'], ie: [10, 'IV'], iu: [10, 'IV']
     }
