@@ -700,7 +700,7 @@
   function bPassen() {
     var l = $('bLoesung'), A = $('bAufg'), z, zu = function () { return document.documentElement.scrollHeight > innerHeight + 1; };
     A.classList.toggle('kompakt', !!A.dataset.kb);
-    A.classList.remove('ohneOpt');
+    A.classList.remove('ohneOpt'); A.style.removeProperty('--bh');
     if (l.hidden || $('sBeamer').hidden) { l.style.setProperty('--lz', 1); l.classList.remove('zwei'); return; }
     var versuch = function () {
       z = 1; l.style.setProperty('--lz', 1); l.classList.remove('zwei');
@@ -713,6 +713,9 @@
     versuch();
     if (zu() && !A.classList.contains('kompakt')) { A.classList.add('kompakt'); versuch(); }   // dann auch die Aufgabe kleiner (wie bei Bild-Aufgaben)
     if (zu() && $('bOpt').innerHTML) { A.classList.add('ohneOpt'); versuch(); }   // zuletzt die Auswahlliste ausblenden – die Lösung nennt die richtige Wahl
+    if (zu() && A.querySelector('#bBild svg.fg')) {   // Skizze schrittweise kleiner, höchstens bis 30 % der Höhe (Beschriftung bleibt lesbar)
+      for (var bh = 40; bh >= 30 && zu(); bh -= 2) { A.style.setProperty('--bh', bh + 'vh'); versuch(); }
+    }
   }
   window.addEventListener('resize', function () { if (B && !$('sBeamer').hidden) bPassen(); });
   function beamerEnde() {

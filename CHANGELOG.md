@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-18.2
+**Grundwissen-Trainer – Jgst. 9: Trigonometrie (Paket 11, letztes Paket für die 9)**
+- 8 neue Aufgabentypen (nr 120–127) für LehrplanPLUS M9 LB 7: Sinus, Kosinus und Tangens als Seitenverhältnis benennen, Seite mit gegebenem sin/cos/tan berechnen, exakte Werte bei 0°, 30°, 45°, 60°, 90° (mit √-Eingabe), Zusammenhänge (sin α)² + (cos α)² = 1, cos α = sin(90° − α) und tan = sin : cos, Fehler finden, Einheitskreis (Vorzeichen, zweiter Winkel, alle Winkel bis 360°), „Welcher Satz passt?“ (Sinussatz, Kosinussatz, Pythagoras) und eine Knobelaufgabe (Dreieck zu gegebenem sin/cos/tan angeben). Alles ohne Taschenrechner, mit Tipps zu typischen Fehlern, Lösungsweg, Heft-Verweis (Kap. VIII), serlo-Links und LehrplanPLUS-Bezug (LB 7.1 und 7.2).
+- Dreiecke maßstäblich mit rechtem Winkel an wechselnder Ecke und markiertem Winkel; Einheitskreis mit Punkt P. Der Test misst jede Skizze nach.
+- Beamer: Passt eine Aufgabe mit Skizze und Lösung nicht auf 1280×720, wird die Skizze schrittweise kleiner (bis 30 % der Höhe). Damit scrollen jetzt auch ältere Bild-Aufgaben (z. B. Pythagoras, Strahlensatz) nicht mehr.
+- Geprüft: 8 000 neue Aufgaben unabhängig nachgerechnet, 19 typische Fehler mit gezieltem Tipp, 61 Bedien-Prüfungen, iPhone SE und iPad (Safari/WebKit), Beamer 1280×720, alle 126 serlo-Links erreichbar.
+
 ## 2026-12-18.1
 **Grundwissen-Trainer – Schwierigkeit für Schüler: einfach / mittel / knifflig**
 - In der Schüler-Ansicht unter „Selbst üben“ drei Knöpfe „einfach“, „mittel“, „knifflig“ (= Anforderungsbereich I, II, III). Zu Beginn sind alle drei an; mindestens einer bleibt immer an. Die Wahl bleibt auf dem Gerät gespeichert und steht im Link (`s=III`).
