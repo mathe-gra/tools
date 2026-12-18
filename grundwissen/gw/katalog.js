@@ -42,7 +42,8 @@
       { lb: '4', titel: 'Ähnlichkeit und Strahlensatz', typen: ['h1', 'h2', 'h3', 'hf', 'he'] },
       { lb: '5', titel: 'Potenzfunktionen, Erweiterung des Potenzbegriffs', typen: ['n1', 'n2', 'n3', 'n4', 'nf'] },
       { lb: '6', titel: 'Satz des Pythagoras', typen: ['y1', 'y2', 'y3', 'yf', 'ye', 'yu'] },
-      { lb: '7', titel: 'Trigonometrie', typen: [], plan: ['sin, cos, tan im rechtwinkligen Dreieck'] } ] },
+      { lb: '7.1', titel: 'Trigonometrie am rechtwinkligen Dreieck', typen: ['o1', 'o2', 'o3', 'o4', 'of', 'ou'] },
+      { lb: '7.2', titel: 'Einheitskreis, Sinus- und Kosinussatz', typen: ['o5', 'o6'] } ] },
     { jg: 10, lbs: [
       { lb: '1', titel: 'Exponentielles Wachstum und Logarithmus', typen: [], plan: ['Logarithmus'] },
       { lb: '2', titel: 'Zusammengesetzte Zufallsexperimente', typen: [] },
