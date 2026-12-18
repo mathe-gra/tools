@@ -26,7 +26,6 @@
     }
     return falsch.length ? { ok: false, falsch: falsch, tipp: tipp } : { ok: true };
   }
-  var SIM = [['Zufalls-Simulator', '../m10/m10.2.4_Zufalls-Simulator.html']];
 
   /* ===== x1 – Wachstumsfaktor und Prozentsatz (M10 LB 1) =====
      p = { v: 'faktor' (Text → a) | 'prozent' (Term → Zu-/Abnahme und p %), p (Prozent), zu (bool), b (Anfangswert) } */

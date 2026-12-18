@@ -220,7 +220,7 @@
       '<dt>Typische Fehler</dt><dd><ul>' + T.fehler.map(function (f) { return '<li>' + GW.esc(f) + '</li>'; }).join('') + '</ul></dd>' +
       (heft ? '<dt>Grundwissen-Heft</dt><dd>' + GW.esc(heft) + ' (Lambacher Schweizer, Klett)</dd>' : '') +
       (se.length ? '<dt>Zum Wiederholen (serlo.org)</dt><dd>' + se.map(function (s) { return '<a href="' + s[1] + '" target="_blank" rel="noopener noreferrer">' + GW.esc(s[0]) + ' ↗</a>'; }).join(' · ') + '</dd>' : '') +
-      ((GW.mehr || {})[t] ? '<dt>Ausführlicher üben</dt><dd>' + GW.mehr[t].map(function (s) { return '<a href="' + s[1] + '">Selbsttest Mathe 9: ' + GW.esc(s[0]) + '</a>'; }).join(' · ') + '</dd>' : '') +
+      ((GW.mehr || {})[t] ? '<dt>Ausführlicher üben</dt><dd>' + GW.mehr[t].map(function (s) { return '<a href="' + s[1] + '">' + (s[2] ? 'Tool ' + s[2] : 'Selbsttest Mathe 9') + ': ' + GW.esc(s[0]) + '</a>'; }).join(' · ') + '</dd>' : '') +
       '<dt>Beispiel</dt><dd class="bsp">' + bsp.frage + (bsp.term ? '<div class="bspT">' + bsp.term + '</div>' : '') + (bsp.bild ? '<div class="bspB">' + bsp.bild + '</div>' : '') + '<div class="bspL">Lösung: ' + bsp.loesung + '</div></dd></dl>';
     $('dInfo').hidden = false; $('dInfoX').focus();
   }
@@ -485,7 +485,7 @@
         (x.tipps.length ? '<p class="lt"><b>Woran es lag:</b> ' + x.tipps.slice(0, 2).map(GW.esc).join(' · ') + '</p>' : '') +
         '<p class="lz"><b>Zum Wiederholen:</b> ' + (heft ? GW.esc(heft) + ' (Lambacher Schweizer)' : '') + (heft && se.length ? '<br>' : '') +
         se.map(function (s) { return '<a href="' + s[1] + '" target="_blank" rel="noopener noreferrer">serlo: ' + GW.esc(s[0]) + ' ↗</a>'; }).join(' · ') +
-        ((GW.mehr || {})[t] || []).map(function (s) { return '<br><a href="' + s[1] + '">Selbsttest Mathe 9: ' + GW.esc(s[0]) + '</a>'; }).join('') + '</p></div>';
+        ((GW.mehr || {})[t] || []).map(function (s) { return '<br><a href="' + s[1] + '">' + (s[2] ? 'Tool ' + s[2] : 'Selbsttest Mathe 9') + ': ' + GW.esc(s[0]) + '</a>'; }).join('') + '</p></div>';
     }).join('') + '<p class="extern">serlo.org ist ein freies Lernangebot (externe Seite, öffnet in neuem Fenster).</p>' : '';
     $('endeTab').innerHTML = '<thead><tr><th>Thema</th><th title="beim ersten Versuch richtig">✓</th><th title="im zweiten Versuch richtig">✓ 2.</th><th title="falsch">✗</th></tr></thead><tbody>' +
       A2.reihe.map(function (t) { var x = A2.je[t]; return '<tr><td>' + GW.esc(TYP[t].titel) + '<small>' + GW.esc(TYP[t].thema) + ' · Jgst. ' + TYP[t].jg + ' · ' + STUFE_SUS[TYP[t].afb] + '</small></td><td>' + x.r1 + '</td><td>' + x.r2 + '</td><td>' + x.f + '</td></tr>'; }).join('') + '</tbody>';
