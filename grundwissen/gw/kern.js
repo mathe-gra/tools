@@ -439,10 +439,13 @@
     return D === 1 ? s : (rs.length > 1 ? '(' + s + ')' : s) + '/' + D;
   };
   /* Parser für Zahlen mit Wurzeln: 2√3, √(16/25), (3+√5)/2, 3√8 + √18, (2√3)², 6/√3, „sqrt“ und „wurzel“ wie √.
-     → { w: Wurzelzahl, ast, dez: Eingabe ist eine reine Dezimalzahl mit k Nachkommastellen } oder { fehler } */
+     → { w: Wurzelzahl, ast, dez: Eingabe ist eine reine Dezimalzahl mit k Nachkommastellen, wert: genauer Wert bei mehr als 8 Stellen } oder { fehler } */
   GW.leseWurzel = function (str) {
     var s = GW.norm(str).replace(/:/g, '/').replace(/sqrt|wurzel/gi, '√').replace(/,/g, '.'), i = 0, toks = [];
     if (!s) return { leer: true, fehler: 'Noch nichts eingegeben' };
+    /* volle Taschenrechner-Anzeige (mehr als 8 Nachkommastellen): Wert auf 8 Stellen, Rundung wird mit dem genauen Wert geprüft */
+    var lang = /^(\d*)\.(\d{9,})$/.exec(s.replace(/\s/g, ''));
+    if (lang) { var fv = parseFloat(lang[0]), q8 = GW.dezQ(fv.toFixed(8)); return { w: GW.W(q8), ast: { k: 'n', q: q8, txt: lang[0] }, dez: lang[2].length, wert: fv }; }
     try {
       while (i < s.length) {
         var c = s[i];
@@ -559,7 +562,7 @@
   var FORM_TIPP = { nenner: 'Im Nenner steht noch eine Wurzel – den Nenner rational machen.', radikand: 'Unter einer Wurzel steckt noch eine Quadratzahl als Faktor (oder keine natürliche Zahl) – teilweise radizieren.',
     doppelt: 'Gleichartige Summanden noch zusammenfassen (gleiche Wurzel bzw. die Zahlen ohne Wurzel).', produkt: 'Wurzeln in einem Produkt noch zu einer Wurzel zusammenfassen und vereinfachen.', potenz: 'Die Potenz der Wurzel noch ausrechnen.' };
   GW.wurzelFormTipp = FORM_TIPP;
-  /* Antwort mit Wurzeln prüfen. opt.einfach: vollständig vereinfacht verlangt; opt.dez: gerundete Dezimalzahl (mind. 1 Nachkommastelle) zulassen */
+  /* Antwort mit Wurzeln prüfen. opt.einfach: vollständig vereinfacht verlangt; opt.dez: richtig gerundete Dezimalzahl zulassen (true = mind. 1, Zahl = mind. so viele Nachkommastellen) */
   GW.pruefWurzel = function (eingabe, soll, opt) {
     opt = opt || {};
     var r = GW.leseWurzel(eingabe);
@@ -569,7 +572,9 @@
       if (g) return { ok: false, form: g, w: r.w, tipp: 'Richtiger Wert, aber noch nicht vollständig vereinfacht: ' + FORM_TIPP[g] };
       return { ok: true, w: r.w };
     }
-    if (opt.dez && r.dez && !soll.istQ() && Math.abs(r.w.val() - soll.val()) <= 0.5 * Math.pow(10, -r.dez) + 1e-9) return { ok: true, w: r.w, gerundet: true };
+    var minD = opt.dez === true ? 1 : opt.dez, rd = Math.pow(10, minD || 0);
+    if (opt.dez && r.dez && r.dez < minD && !soll.istQ() && Math.abs(r.w.val() - Math.round(soll.val() * rd) / rd) < 1e-9) return { ok: true, w: r.w, gerundet: true };   // 7,30 als 7,3: Nullen am Ende dürfen fehlen
+    if (opt.dez && r.dez && r.dez >= minD && !soll.istQ() && Math.abs((r.wert !== undefined ? r.wert : r.w.val()) - soll.val()) <= 0.5 * Math.pow(10, -r.dez) + 1e-9) return { ok: true, w: r.w, gerundet: true };
     return { ok: false, w: r.w, dez: r.dez };
   };
 

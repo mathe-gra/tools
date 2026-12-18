@@ -2,6 +2,20 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-18.7
+**Richtig runden: Prüfung streng nach Rundungsregel (Varianz, Mitternachtsformel, Lösungsstrategie, Grundwissen-Pythagoras)**
+- Richtig ist jetzt nur ein exakter Wert (Bruch, √) oder ein richtig gerundeter Wert mit mindestens der verlangten Zahl an Nachkommastellen; die volle Taschenrechner-Anzeige zählt weiter, fehlende Nullen am Ende (2,53 für 2,530) auch.
+- Varianz üben (M12): mindestens drei Stellen; falsch gerundete Werte (auch mit vier Stellen) bekommen den Hinweis „nicht richtig gerundet … ab 5 wird aufgerundet“ statt einer Fehldiagnose.
+- Mitternachtsformel- und Lösungsstrategie-Selbsttest (M9): mindestens zwei Stellen (vorher galt alles im Abstand 0,01, z. B. 2,61 für 2,618…). Neuer Hinweis bei zu wenigen Stellen bzw. falsch gerundeter letzter Stelle; Eingabehinweise nennen die Stellenzahl.
+- Grundwissen-Trainer, Pythagoras (Jgst. 9): mindestens zwei Stellen wie in der Aufgabe (vorher reichte eine). Die volle Taschenrechner-Anzeige (9–10 Nachkommastellen) führte dort zu einem Fehler und wird jetzt gelesen.
+- Geprüft: Rückmeldungs-Test mit neuer Rundungsprüfung, Grundwissen-Test (alle Typen, neue Fälle 7,2 / 7,22 / volle Anzeige), 120 Zufallswerte der Varianz-Übung.
+
+## 2026-12-18.6
+**Technik-Team – Lichtpult: ganzes Pult am Finger bedienbar, Einschaltknopf erkennbar blau**
+- Trainer Schritt 8, Ansicht „Ganzes Pult“: Am iPad oder Handy sind die Fader dort sehr klein. Ein Tipp auf einen Fader springt jetzt zur normalen Größe genau an diesen Fader und markiert ihn kurz gelb; dann lässt er sich ziehen. Mit der Maus und nach eigenem Aufziehen mit zwei Fingern bleibt das ganze Pult direkt bedienbar.
+- Einschaltknopf des Element: auch ausgeschaltet mit sichtbarem blauem Ring, eingeschaltet leuchtet er hellblau (vorher war er aus fast schwarz).
+- Geprüft: Finger-Test auf iPad quer/hoch und Handy (neuer Test `tests/ganzes_lichtpult.py`), Lichtpult-Durchlauf mit allen 10 Fehlern (1366 und 320 px), Lichtpult-Übung, Tasten erklären.
+
 ## 2026-12-18.5
 **Technik-Team – „Ganzes Pult“ (M32) nach Fotos vom Schulpult abgeglichen**
 - Kanalzüge wie am echten M32: SEL, Pegel-LEDs, SOLO, Namensfeld, MUTE, Fader (SOLO sitzt jetzt über dem Namensfeld).
