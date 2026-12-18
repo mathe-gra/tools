@@ -2,6 +2,15 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-18.5
+**Technik-Team – „Ganzes Pult“ (M32) nach Fotos vom Schulpult abgeglichen**
+- Kanalzüge wie am echten M32: SEL, Pegel-LEDs, SOLO, Namensfeld, MUTE, Fader (SOLO sitzt jetzt über dem Namensfeld).
+- Bus Sends mit vier Reglern (1–4) wie am Pult; Gate und Talkback mit eigener View-Taste.
+- Neu: Taste DAW REMOTE über den Ebenen-Tasten, mit Erklärung („bei Veranstaltungen nicht drücken“).
+- Rechts in der richtigen Reihenfolge: Show Control oben, darunter Assign mit vier Reglern, vier Anzeigen und den Tasten 5–12, dann Mute Groups.
+- Grundlage: Fotos des Schul-M32 (normales M32 mit USB-Karte DN32-USB), nicht veröffentlicht.
+- Geprüft: Test „Ganzes Pult“ (Laptop, iPad, Handy) ohne Fehler, kein Bereich läuft über.
+
 ## 2026-12-18.4
 **Mathe 12 – neues Tool: Roulette (III.1, neben Chuck-a-Luck)**
 - Europäischer Roulettekessel mit 37 Fächern in der echten Zahlenfolge, schräg von oben (oder „von oben“ zum Ablesen). Der Kessel dreht sich, die Kugel läuft gegenläufig auf der Bahn, wird langsamer, trifft eine Raute, springt über die Stege und bleibt im Fach liegen; danach dreht sie mit dem Kessel aus. Das Ergebnis wird vorher gleichverteilt gezogen (Zufallsgenerator des Browsers) und die Bahn so berechnet, dass die Kugel genau in diesem Fach landet – der Kessel zeigt immer das echte Ergebnis. „Schneller“ springt zur Landung.
