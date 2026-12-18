@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-18.1
+**Grundwissen-Trainer – Schwierigkeit für Schüler: einfach / mittel / knifflig**
+- In der Schüler-Ansicht unter „Selbst üben“ drei Knöpfe „einfach“, „mittel“, „knifflig“ (= Anforderungsbereich I, II, III). Zu Beginn sind alle drei an; mindestens einer bleibt immer an. Die Wahl bleibt auf dem Gerät gespeichert und steht im Link (`s=III`).
+- Gibt es in der Auswahl zur gewählten Stufe keine Aufgabe (z. B. „knifflig“ bei einem Thema ohne Knobelaufgabe), nimmt der Trainer die nächstleichtere Stufe dazu und sagt das unter den Knöpfen.
+- Bei einer Klassen-Code-Runde gilt die Auswahl der Lehrkraft, die eigene Schwierigkeit spielt dann keine Rolle.
+- Geprüft: 61 Bedien-Prüfungen (3 neue), iPhone SE und iPad (Safari/WebKit), Dunkelmodus.
+
 ## 2026-12-17.11
 **Grundwissen-Trainer – Jgst. 9: Verknüpfte Ereignisse und Strahlensatz (Paket 10 des Ausbaus)**
 - 11 neue Aufgabentypen (nr 109–119) für LehrplanPLUS M9 LB 3 (Wahrscheinlichkeit verknüpfter Ereignisse) und LB 4 (Ähnlichkeit und Strahlensatz): Vierfeldertafel vervollständigen, Wahrscheinlichkeiten aus der Tafel, Additionssatz, Beschreibung und Ereignis zuordnen (Ā ∩ B̄, „höchstens eines“ …), Strahlensatz an V- und X-Figur, ähnliche Dreiecke erkennen, Fläche und Volumen beim Vergrößern, je mit Fehler finden und Entscheiden und begründen. Alle mit Tipps zu typischen Fehlern (z. B. Schnitt doppelt gezählt, Abschnitt statt ganzer Strecke), Lösungsweg, Heft-Verweis, serlo-Links und LehrplanPLUS-Bezug.
