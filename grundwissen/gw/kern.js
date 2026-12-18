@@ -382,38 +382,44 @@
     return [k, s * m];
   }
   GW.sqf = sqf;
-  function Wz(t) { this.t = {}; for (var r in (t || {})) if (!t[r].isZero()) this.t[r] = t[r]; }
-  function wAdd(a, b, neg) { var o = {}, r; for (r in a.t) o[r] = a.t[r]; for (r in b.t) { var c = neg ? b.t[r].neg() : b.t[r]; o[r] = o[r] ? o[r].add(c) : c; } return new Wz(o); }
+  /* Seit Paket 14 (Jgst. 10): Faktor π^pi für die ganze Zahl (Bogenmaß 2π/3, Volumen 36π); Summen nur bei gleicher π-Potenz */
+  function Wz(t, pi) { this.t = {}; for (var r in (t || {})) if (!t[r].isZero()) this.t[r] = t[r]; this.pi = Object.keys(this.t).length ? (pi || 0) : 0; }
+  function wAdd(a, b, neg) {
+    if (b.isZero()) return a; if (a.isZero()) return neg ? b.neg() : b;
+    if (a.pi !== b.pi) throw new Fehler('Zahlen mit π und ohne π lassen sich nicht zu einer Zahl zusammenfassen', 0);
+    var o = {}, r; for (r in a.t) o[r] = a.t[r]; for (r in b.t) { var c = neg ? b.t[r].neg() : b.t[r]; o[r] = o[r] ? o[r].add(c) : c; } return new Wz(o, a.pi);
+  }
   Wz.prototype.add = function (o) { return wAdd(this, o); };
   Wz.prototype.sub = function (o) { return wAdd(this, o, true); };
-  Wz.prototype.neg = function () { var o = {}; for (var r in this.t) o[r] = this.t[r].neg(); return new Wz(o); };
+  Wz.prototype.neg = function () { var o = {}; for (var r in this.t) o[r] = this.t[r].neg(); return new Wz(o, this.pi); };
   Wz.prototype.mul = function (b) {
     var o = {};
     for (var r1 in this.t) for (var r2 in b.t) {
       var ks = sqf(+r1 * +r2), c = this.t[r1].mul(b.t[r2]).mul(new Q(ks[0]));
       o[ks[1]] = o[ks[1]] ? o[ks[1]].add(c) : c;
     }
-    return new Wz(o);
+    return new Wz(o, this.pi + b.pi);
   };
   Wz.prototype.terme = function () { return Object.keys(this.t).map(Number).sort(function (a, b) { return a - b; }); };
   Wz.prototype.isZero = function () { return !this.terme().length; };
-  Wz.prototype.istQ = function () { var r = this.terme(); return !r.length || (r.length === 1 && r[0] === 1); };
+  Wz.prototype.istQ = function () { var r = this.terme(); return !r.length || (r.length === 1 && r[0] === 1 && !this.pi); };
   Wz.prototype.q = function () { return this.t[1] || new Q(0); };
-  Wz.prototype.eq = function (o) { return this.sub(o).isZero(); };
-  Wz.prototype.val = function () { var s = 0; for (var r in this.t) s += this.t[r].val() * Math.sqrt(+r); return s; };
+  Wz.prototype.eq = function (o) { if (this.pi !== o.pi) return this.isZero() && o.isZero(); return this.sub(o).isZero(); };
+  Wz.prototype.val = function () { var s = 0; for (var r in this.t) s += this.t[r].val() * Math.sqrt(+r); return s * Math.pow(Math.PI, this.pi); };
   Wz.prototype.inv = function () {   // 1/(c√r) oder 1/(a + b√r) – sonst nicht vorgesehen
     var rs = this.terme();
     if (!rs.length) throw new Fehler('Division durch 0', 0);
-    if (rs.length === 1) { var r = rs[0], c = this.t[r]; var o = {}; o[r] = new Q(1).div(c.mul(new Q(r))); return new Wz(o); }
+    if (rs.length === 1) { var r = rs[0], c = this.t[r]; var o = {}; o[r] = new Q(1).div(c.mul(new Q(r))); return new Wz(o, -this.pi); }
     if (rs.length === 2 && rs[0] === 1) {
       var a = this.t[1], b = this.t[rs[1]], n = a.mul(a).sub(b.mul(b).mul(new Q(rs[1])));   // (a + b√r)(a − b√r) = a² − b²r
-      var o2 = {}; o2[1] = a.div(n); o2[rs[1]] = b.neg().div(n); return new Wz(o2);
+      var o2 = {}; o2[1] = a.div(n); o2[rs[1]] = b.neg().div(n); return new Wz(o2, -this.pi);
     }
     throw new Fehler('Durch diesen Wurzelterm kann hier nicht geteilt werden', 0);
   };
   Wz.prototype.div = function (o) { return this.mul(o.inv()); };
   Wz.prototype.pow = function (k) { var r = GW.W(1); for (var i = 0; i < k; i++) r = r.mul(this); return r; };
   GW.W = function (x) { var o = {}; o[1] = x instanceof Q ? x : new Q(x); return new Wz(o); };   // rationale Zahl
+  GW.Wpi = function (x, k) { var o = {}; o[1] = x instanceof Q ? x : new Q(x); return new Wz(o, k === undefined ? 1 : k); };   // x · π (Paket 14)
   GW.Wsqrt = function (q, c) {   // c · √q (q ≥ 0 rational, c optional)
     q = q instanceof Q ? q : new Q(q); if (q.n < 0) throw new Error('Wsqrt negativ');
     var ks = sqf(q.n * q.d), o = {}; o[ks[1]] = new Q(ks[0], q.d).mul(c === undefined ? new Q(1) : (c instanceof Q ? c : new Q(c)));
@@ -428,7 +434,16 @@
     return (neg ? (erstes ? MINUS : ' ' + MINUS + ' ') : (erstes ? '' : ' + ')) + z;
   }
   function wOrd(w) { var rs = w.terme(); if (rs.length > 1 && rs[0] === 1 && w.t[1].n < 0) rs.push(rs.shift()); return rs; }   // „√11 − 2“ statt „−2 + √11“
-  GW.wH = function (w) { var rs = wOrd(w); if (!rs.length) return '0'; return rs.map(function (r, i) { return koefH(w.t[r], r, i === 0); }).join(''); };
+  function piH(k) { return k === 1 ? 'π' : 'π<sup>' + k + '</sup>'; }
+  GW.wH = function (w) {
+    var rs = wOrd(w); if (!rs.length) return '0';
+    if (w.pi > 0 && rs.length === 1) {   // „π/3“, „2π/3“, „−5π/6“, „√3π“
+      var c = w.t[rs[0]], a = c.abs(), r0 = rs[0], kern = (a.n === 1 ? '' : a.n) + (r0 === 1 ? '' : GW.wurzel(String(r0))) + piH(w.pi);
+      return (c.n < 0 ? MINUS : '') + (a.d === 1 ? kern : GW.frac(kern, a.d));
+    }
+    var h = rs.map(function (r, i) { return koefH(w.t[r], r, i === 0); }).join('');
+    return w.pi ? (rs.length > 1 ? '(' + h + ')' : h) + (w.pi > 0 ? piH(w.pi) : ' · ' + piH(w.pi)) : h;
+  };
   GW.wText = function (w) {   // Text für Musterlösungen, z. B. „6√2“, „(3+√5)/2“, „2√3/3“
     var rs = wOrd(w); if (!rs.length) return '0';
     var D = rs.reduce(function (d, r) { return kgv(d, w.t[r].d); }, 1);
@@ -436,12 +451,14 @@
       var c = w.t[r].mul(new Q(D)).n, a = Math.abs(c), t = r === 1 ? String(a) : (a === 1 ? '' : a) + '√' + r;
       return (c < 0 ? '-' : (i ? '+' : '')) + t;
     }).join('');
-    return D === 1 ? s : (rs.length > 1 ? '(' + s + ')' : s) + '/' + D;
+    if (w.pi === 1 && rs.length === 1) { var k = s.replace(/^-/, ''); return (s[0] === '-' ? '-' : '') + (k === '1' ? '' : k) + 'π' + (D === 1 ? '' : '/' + D); }
+    var t = D === 1 ? s : (rs.length > 1 ? '(' + s + ')' : s) + '/' + D;
+    return w.pi ? '(' + t + ')·π^' + w.pi : t;
   };
   /* Parser für Zahlen mit Wurzeln: 2√3, √(16/25), (3+√5)/2, 3√8 + √18, (2√3)², 6/√3, „sqrt“ und „wurzel“ wie √.
      → { w: Wurzelzahl, ast, dez: Eingabe ist eine reine Dezimalzahl mit k Nachkommastellen, wert: genauer Wert bei mehr als 8 Stellen } oder { fehler } */
   GW.leseWurzel = function (str) {
-    var s = GW.norm(str).replace(/:/g, '/').replace(/sqrt|wurzel/gi, '√').replace(/,/g, '.'), i = 0, toks = [];
+    var s = GW.norm(str).replace(/:/g, '/').replace(/sqrt|wurzel/gi, '√').replace(/pi/gi, 'π').replace(/,/g, '.'), i = 0, toks = [];
     if (!s) return { leer: true, fehler: 'Noch nichts eingegeben' };
     /* volle Taschenrechner-Anzeige (mehr als 8 Nachkommastellen): Wert auf 8 Stellen, Rundung wird mit dem genauen Wert geprüft */
     var lang = /^(\d*)\.(\d{9,})$/.exec(s.replace(/\s/g, ''));
@@ -451,7 +468,7 @@
         var c = s[i];
         if (c === ' ') { i++; continue; }
         if (/[0-9.]/.test(c)) { var j = i; while (j < s.length && /[0-9.]/.test(s[j])) j++; var t = s.slice(i, j); if ((t.match(/\./g) || []).length > 1 || t[t.length - 1] === '.') throw new Fehler('Zahl „' + t.replace('.', ',') + '“ nicht lesbar', i); toks.push({ t: 'n', v: t, p: i }); i = j; continue; }
-        if ('+-*/^()√'.indexOf(c) >= 0) { toks.push({ t: c, p: i }); i++; continue; }
+        if ('+-*/^()√π'.indexOf(c) >= 0) { toks.push({ t: c, p: i }); i++; continue; }
         if (c === '=') throw new Fehler('Nur das Ergebnis eingeben, ohne „=“', i);
         if (/[a-zA-Z]/.test(c)) throw new Fehler('Hier nur Zahlen und √ verwenden', i);
         throw new Fehler('Zeichen „' + c + '“ nicht erlaubt', i);
@@ -470,7 +487,7 @@
         for (;;) {
           var t = peek();
           if (t && (t.t === '*' || t.t === '/')) { p++; if (peek() && (peek().t === '*' || peek().t === '/')) throw new Fehler('Zwei Rechenzeichen hintereinander', peek().p); it.push({ div: t.t === '/', e: unary() }); }
-          else if (t && (t.t === '√' || t.t === '(' || t.t === 'n')) {
+          else if (t && (t.t === '√' || t.t === '(' || t.t === 'n' || t.t === 'π')) {
             if (t.t === 'n') throw new Fehler('Zwischen zwei Zahlen fehlt ein Rechenzeichen', t.p);
             it.push({ div: false, e: unary(), impl: true });
           } else break;
@@ -487,6 +504,7 @@
         var t = peek();
         if (!t) throw new Fehler('Eingabe ist unvollständig', s.length);
         if (t.t === 'n') { p++; return { k: 'n', q: GW.dezQ(t.v), txt: t.v }; }
+        if (t.t === 'π') { p++; return { k: 'pi' }; }
         if (t.t === '√') { p++; if (!peek()) throw new Fehler('Nach √ fehlt die Zahl', s.length); return { k: 'w', e: atom() }; }
         if (t.t === '(') { p++; if (peek() && peek().t === ')') throw new Fehler('Leere Klammer', peek().p); var e = expr(); if (!eat(')')) throw new Fehler('Klammer wird nicht geschlossen', s.length); return { k: 'par', e: e }; }
         if (t.t === ')') throw new Fehler('Klammer zu ohne Klammer auf', t.p);
@@ -501,6 +519,7 @@
   function wWert(a) {
     switch (a.k) {
       case 'n': return GW.W(a.q);
+      case 'pi': return GW.Wpi(1);
       case 'par': return wWert(a.e);
       case 'neg': return wWert(a.e).neg();
       case 'add': return a.it.reduce(function (acc, x) { var v = wWert(x.e); return x.neg ? acc.sub(v) : acc.add(v); }, GW.W(0));
@@ -508,7 +527,7 @@
       case 'pow': return wWert(a.b).pow(a.p);
       case 'w': {
         var v = wWert(a.e);
-        if (!v.istQ()) throw new Fehler('Eine Wurzel aus einem Wurzelterm ist hier nicht vorgesehen', 0);
+        if (!v.istQ()) throw new Fehler(v.pi ? 'Eine Wurzel aus π ist hier nicht vorgesehen' : 'Eine Wurzel aus einem Wurzelterm ist hier nicht vorgesehen', 0);
         if (v.q().n < 0) throw new Fehler('Aus einer negativen Zahl gibt es keine Quadratwurzel', 0);
         return GW.Wsqrt(v.q());
       }
@@ -523,7 +542,7 @@
       if (grund) return;
       if (e.k === 'par') return monom(e.e, imNenner);
       if (e.k === 'neg') return monom(e.e, imNenner);
-      if (e.k === 'n') return;
+      if (e.k === 'n' || e.k === 'pi') return;
       if (e.k === 'pow') { if (enthaeltW(e.b)) grund = 'potenz'; return; }
       if (e.k === 'w') {
         if (imNenner) { grund = 'nenner'; return; }
@@ -539,7 +558,7 @@
       if (e.k === 'add') { e.it.forEach(function (x) { monom(x.e, imNenner); }); return; }
     }
     function enthaeltW(e) { return anzW(e) > 0; }
-    function anzW(e) { if (e.k === 'w') return 1; if (e.k === 'n') return 0; if (e.k === 'par' || e.k === 'neg') return anzW(e.e); if (e.k === 'pow') return anzW(e.b); return e.it.reduce(function (s, x) { return s + anzW(x.e); }, 0); }
+    function anzW(e) { if (e.k === 'w') return 1; if (e.k === 'n' || e.k === 'pi') return 0; if (e.k === 'par' || e.k === 'neg') return anzW(e.e); if (e.k === 'pow') return anzW(e.b); return e.it.reduce(function (s, x) { return s + anzW(x.e); }, 0); }
     monom(ast, false);
     if (!grund) { var nr = 0; (function zaehle(e) { if (e.k === 'par' || e.k === 'neg') return zaehle(e.e); if (e.k === 'add') return e.it.forEach(function (x) { zaehle(x.e); }); if (!anzW(e)) nr++; })(ast); if (nr > 1) grund = 'doppelt'; }
     return grund;
@@ -547,6 +566,7 @@
   GW.wAstHTML = function (e) {   // Vorschau beim Tippen
     switch (e.k) {
       case 'n': return e.txt.replace('.', ',');
+      case 'pi': return 'π';
       case 'par': return '(' + GW.wAstHTML(e.e) + ')';
       case 'neg': return MINUS + GW.wAstHTML(e.e);
       case 'w': return GW.wurzel(e.e.k === 'par' ? GW.wAstHTML(e.e.e) : GW.wAstHTML(e.e));
@@ -554,7 +574,15 @@
       case 'add': return e.it.map(function (x, i) { return (x.neg ? (i ? ' ' + MINUS + ' ' : MINUS) : (i ? ' + ' : '')) + GW.wAstHTML(x.e); }).join('');
       case 'mul': {
         if (e.it.length === 2 && e.it[1].div && !e.it[0].div) return GW.frac(GW.wAstHTML(e.it[0].e.k === 'par' ? e.it[0].e.e : e.it[0].e), GW.wAstHTML(e.it[1].e.k === 'par' ? e.it[1].e.e : e.it[1].e));
-        return e.it.map(function (x, i) { return (i ? (x.div ? ' : ' : x.impl ? '' : ' · ') : '') + GW.wAstHTML(x.e); }).join('');
+        var kd = e.it.map(function (x) { return x.div; }).indexOf(true);   // „2π/3“: erst alle Faktoren, dann ein Nenner → Bruch
+        if (kd > 0 && e.it.length === kd + 1) return GW.frac(e.it.slice(0, kd).map(function (x, i) { return (i ? (x.impl ? '' : ' · ') : '') + GW.wAstHTML(x.e); }).join(''), GW.wAstHTML(e.it[kd].e.k === 'par' ? e.it[kd].e.e : e.it[kd].e));
+        var teile = [];   // sonst jeden Quotienten einzeln als Bruch: „4/3π“ → ⁴⁄₃ π
+        e.it.forEach(function (x, i) {
+          var h = GW.wAstHTML(x.div && x.e.k === 'par' ? x.e.e : x.e);
+          if (x.div && teile.length) { var l = teile.pop(), le = e.it[i - 1].e; teile.push({ s: l.s, h: GW.frac(le.k === 'par' && !e.it[i - 1].div ? GW.wAstHTML(le.e) : l.h, h) }); }
+          else teile.push({ s: i ? (x.impl ? '' : ' · ') : '', h: h });
+        });
+        return teile.map(function (t) { return t.s + t.h; }).join('');
       }
     }
     return '';
@@ -616,9 +644,16 @@
 
   /* ---------- Funktionsgraphen im Koordinatensystem (quadratische und Potenzfunktionen) ----------
      o = { fs: [function (x) → y], x0, x1, y0, y1 (ganzzahlig), S (px je Einheit), schritt (Beschriftung), pkt: [[x, y]], label }
-     Kurven als <polyline class="gr" points="…"> in Pixeln; der Prüfer rechnet sie über die Achsen (class="ax") zurück. */
+     Kurven als <polyline class="gr" points="…"> in Pixeln; der Prüfer rechnet sie über die Achsen (class="ax") zurück.
+     Paket 14 (Sinus): o.piTeil = n → ein Kästchen auf der x-Achse ist π/n, Beschriftung in Vielfachen von π (data-pi="n"),
+     o.xSchritt = Beschriftung jedes wievielten Kästchens; fs bekommen den echten x-Wert, x0/x1/pkt zählen in Kästchen. */
+  function piLab(i, n) {   // i · π/n als Text: „π/2“, „π“, „3π/2“, „−π“
+    var g = GW.ggt(Math.abs(i), n), z = Math.abs(i) / g, d = n / g;
+    return (i < 0 ? MINUS : '') + (z === 1 ? '' : z) + 'π' + (d === 1 ? '' : '/' + d);
+  }
+  GW.piLab = piLab;
   GW.svgKS = function (o) {
-    var x0 = o.x0, x1 = o.x1, y0 = o.y0, y1 = o.y1, S = o.S || 22, st = o.schritt || 2, g = '', i;
+    var x0 = o.x0, x1 = o.x1, y0 = o.y0, y1 = o.y1, S = o.S || 22, st = o.schritt || 2, g = '', i, xu = o.piTeil ? Math.PI / o.piTeil : 1, xst = o.xSchritt || st;
     var B = (x1 - x0) * S, H = (y1 - y0) * S;
     function X(x) { return ((x - x0) * S).toFixed(1); } function Y(y) { return ((y1 - y) * S).toFixed(1); }
     for (i = x0; i <= x1; i++) g += '<line x1="' + X(i) + '" y1="0" x2="' + X(i) + '" y2="' + H + '" class="gl"/>';
@@ -627,19 +662,19 @@
     g += '<line x1="0" y1="' + oy + '" x2="' + B + '" y2="' + oy + '" class="ax"/><line x1="' + ox + '" y1="0" x2="' + ox + '" y2="' + H + '" class="ax"/>';
     g += '<path d="M' + (B - 8) + ' ' + (oy - 5) + 'L' + B + ' ' + oy + 'L' + (B - 8) + ' ' + (+oy + 5) + 'M' + (ox - 5) + ' 8L' + ox + ' 0L' + (+ox + 5) + ' 8" class="ax" fill="none"/>';
     g += '<text x="' + (B - 10) + '" y="' + (+oy + 18) + '" class="lb">x</text><text x="' + (+ox + 8) + '" y="14" class="lb">y</text>';
-    for (i = x0 + 1; i < x1; i++) if (i && i % st === 0) g += '<text x="' + X(i) + '" y="' + (+oy + 16) + '" class="nb" text-anchor="middle">' + (i < 0 ? MINUS : '') + Math.abs(i) + '</text>';
+    for (i = x0 + 1; i < x1; i++) if (i && i % xst === 0 && (!o.piTeil || i <= x1 - 2)) g += '<text x="' + X(i) + '" y="' + (+oy + 16) + '" class="nb" text-anchor="middle">' + (o.piTeil ? piLab(i, o.piTeil) : (i < 0 ? MINUS : '') + Math.abs(i)) + '</text>';
     for (i = y0 + 1; i < y1; i++) if (i && i % st === 0) g += '<text x="' + (ox - 5) + '" y="' + (+Y(i) + 4) + '" class="nb" text-anchor="end">' + (i < 0 ? MINUS : '') + Math.abs(i) + '</text>';
     (o.fs || []).forEach(function (f) {
       var seg = [], n = Math.round((x1 - x0) * 20);
       var flush = function () { if (seg.length > 1) g += '<polyline points="' + seg.join(' ') + '" class="gr" fill="none"/>'; seg = []; };
       for (var k = 0; k <= n; k++) {
-        var x = x0 + k * (x1 - x0) / n, y = f(x);
+        var x = x0 + k * (x1 - x0) / n, y = f(x * xu);
         if (y >= y0 - 0.5 && y <= y1 + 0.5) seg.push(X(x) + ',' + Y(Math.max(y0 - 0.5, Math.min(y1 + 0.5, y)))); else flush();
       }
       flush();
     });
     (o.pkt || []).forEach(function (q) { g += '<circle cx="' + X(q[0]) + '" cy="' + Y(q[1]) + '" r="5" class="pt"/>'; });
-    return '<svg class="ks" viewBox="0 0 ' + B + ' ' + H + '" role="img" aria-label="' + (o.label || 'Graph im Koordinatensystem') + '">' + g + '</svg>';
+    return '<svg class="ks"' + (o.piTeil ? ' data-pi="' + o.piTeil + '"' : '') + ' viewBox="0 0 ' + B + ' ' + H + '" role="img" aria-label="' + (o.label || 'Graph im Koordinatensystem') + '">' + g + '</svg>';
   };
 
   /* ---------- Klassen-Code ---------- */

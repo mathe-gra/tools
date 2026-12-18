@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-18.14
+**Grundwissen-Trainer Jgst. 10 – Paket 14: Sinus- und Kosinusfunktion (10 neue Aufgabentypen) und π-Eingabe**
+- M10 LB 3 (nr 156–165): Gradmaß ↔ Bogenmaß, Sinus- und Kosinuswerte am Einheitskreis (Skizze), Zurückführen großer und negativer Winkel, alle Winkel zu einem Wert in [0; 2π[, Amplitude/Periode/Wertebereich/Verschiebung aus dem Term (auch Riesenrad), Term aus dem Graphen ablesen, Zuordnen Term ↔ Graph, Fehler finden, Wahr/Falsch mit Begründung, Umkehraufgabe (Funktion zu Amplitude, Periode, Mittellinie angeben).
+- Neu: Eingabe mit π (Taste π, auch „pi“): π/3, 2π/3, 1/3π, 60π/180 werden exakt gelesen und als Bruch angezeigt, auch in Lösungsmengen; π und Zahl gemischt gibt einen Hinweis und kostet keinen Versuch. Graphen mit x-Achse in Vielfachen von π.
+- Beamer: Sinusgraph und Einheitskreis (auch Jgst. 9 „Einheitskreis“) stehen rechts neben dem Text, damit Aufgabe und Lösung auf 1280 × 720 passen; Einheitskreis-Skizze: „P“ überdeckt bei 0° und 90° nicht mehr die Achsenbeschriftung.
+- Geprüft: 1000 Zufallsaufgaben je Typ unabhängig mit SymPy nachgerechnet (Graph aus der Skizze zurückgelesen, Perioden und Verschiebungen numerisch), 59 neue Fallen/Schreibweisen, Bedienung 64/64 (neu: π-Taste, Vorschau, Mischeingabe), Geräte inkl. iPhone SE 320 px, Safari iPhone/iPad hell und dunkel, Beamer 1280×720, 9 neue serlo-Links.
+
 ## 2026-12-18.13
 **Technik: Richtig verkabeln – Kabel hinter den Geräten; M32 „Ganzes Pult“: Bildschirm nicht mehr abgeschnitten**
 - Geändert: In „Richtig verkabeln“ laufen die Kabel jetzt hinter den Geräten (vorher quer über Buchsen und Beschriftung, Rückmeldung Luca am iPhone).
