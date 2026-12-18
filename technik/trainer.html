@@ -69,7 +69,7 @@ h1 span{white-space:nowrap;display:inline-block;background:#0e8a9a!important;col
 @media (max-width:760px){.grossk{display:none}}
 html.gross body>*:not(.appnav){zoom:1.35} /* Menüleiste bleibt gleich hoch (Rückmeldung Luca 18.12.2026) */</style>
 <script>try{if(localStorage.getItem('khg-technik-gross')==='1')document.documentElement.classList.add('gross')}catch(e){}</script>
-<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Technik-Trainer Licht &amp; Ton"><meta property="og:description" content="Übungsraum: Licht- und Tonpult üben – mit Sicherheitsregeln"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-18.10">
+<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Technik-Trainer Licht &amp; Ton"><meta property="og:description" content="Übungsraum: Licht- und Tonpult üben – mit Sicherheitsregeln"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-18.12">
 <style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head>
 <body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
 <nav class="appnav" aria-label="Bereiche"><a href="index.html" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb" aria-current="page">Trainer</a><a href="m32.html" class="ueb">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a><a href="anfrage.html" class="lkr">Anfragen</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;function f(){n.classList.toggle('mehr',n.scrollLeft+n.clientWidth<n.scrollWidth-24)}f();n.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);addEventListener('load',f);addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
@@ -192,6 +192,17 @@ main.band{padding-top:6px}
 .story{padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--tape) 8%,var(--case));border:1px solid color-mix(in srgb,var(--tape) 35%,var(--line));margin:0 0 10px;max-width:75ch}
 .story b{display:block;font:700 15px "Barlow Condensed",sans-serif;color:var(--tape);margin-bottom:2px}
 .console{container-type:inline-size}@container (min-width:620px){.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}}
+.vk-top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 8px}.vk-anw{margin:0;flex:1 1 240px}.vk-pic{padding:8px}.vk-svg{width:100%;height:auto;max-height:52vh;display:block}
+@media (max-width:620px){.vk-svg{max-height:none}}
+.vk-hit{cursor:pointer;outline:none}.vk-hit.tgt{stroke:var(--warm);stroke-width:2;stroke-dasharray:4 3}.vk-hit.over,.vk-hit:focus-visible{stroke:var(--warm);stroke-width:3}.vk-hit.nope{animation:vkshake .4s}.vk-plug{cursor:pointer}
+@keyframes vkshake{0%,100%{transform:translate(0,0)}25%{transform:translate(-3px,0)}75%{transform:translate(3px,0)}}
+.vk-tray{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px 14px;margin-top:10px}.vk-cab{font-size:14px}.vk-ends{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.vk-end{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:4px 10px 4px 4px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:600;text-align:left;touch-action:none;line-height:1.15}.vk-end small{font-weight:500;color:var(--mute)}
+.vk-end.sel{border-color:var(--warm);box-shadow:0 0 0 3px color-mix(in srgb,var(--warm) 40%,transparent)}.vk-end.steckt{opacity:.6;border-style:dashed;touch-action:auto}.vk-mini{width:44px;height:44px;flex:none}.vk-mini svg{width:100%;height:100%;display:block}
+.vk-ghost{position:fixed;width:52px;height:52px;margin:-26px 0 0 -26px;z-index:99;pointer-events:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}.vk-ghost svg{width:100%;height:100%}
+.head h2 .teil{font-size:14px;font-weight:600;color:var(--mute);margin-left:8px}
+.merk{background:var(--well);border-left:6px solid var(--tape);border-radius:10px;padding:10px 14px;margin:0 0 12px}.merk h4{margin:0 0 6px}.merk ul{margin:0;padding-left:18px}.merk li{margin:3px 0}
+
 @media(min-width:1200px){.simgrid.epfit{grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr)!important}.simR .console{grid-column:1/-1}.simgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start}.simL{position:sticky;top:12px}.simR .dev{margin-top:0}.simL .pic svg{max-height:42vh;width:auto;margin:0 auto}}
 .chip.dmxc{background:#e5007d}.nd.dmxn{border-color:#e5007d;box-shadow:inset 0 -4px 0 #e5007d}.flow .ar.dmx{font-size:0;width:30px;height:7px;padding:0;border-radius:4px;background:#e5007d;box-shadow:0 0 0 1px rgba(0,0,0,.25)}.sk.dmxin{border-color:#e5007d;box-shadow:inset 6px 0 0 #e5007d}
 .el60 .scr.eos{height:auto;display:block;padding:8px 10px;font-size:16px}
@@ -268,7 +279,7 @@ label.t input{width:22px;height:22px;accent-color:var(--tape)}
   </div>
 </section>
 
-<script src="element.js"></script><script src="abzeichen.js"></script>
+<script src="element.js"></script><script src="verkabeln.js"></script><script src="abzeichen.js"></script>
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -291,7 +302,7 @@ const FACE={
 };
 const PLUGS={
  xlr3:{n:'XLR 3-polig',hint:'Zähl die Pins – und schau auf die Verriegelung oben.',info:'Für Mikrofone, Funkempfänger und neue DMX-Geräte (Moving Heads, SlimBANK).'},
- xlr5:{n:'XLR 5-polig',hint:'Zähl die Pins ganz genau.',info:'Bei euch für DMX an der festen Verkabelung: Element und Wandfeld „DMX Dimmer“. DMX-Kabel sind bei euch pink markiert.'},
+ xlr5:{n:'XLR 5-polig',hint:'Zähl die Pins ganz genau.',info:'Bei euch für DMX an der festen Verkabelung: Element und Wandfeld „DMX Dimmer“. DMX-Kabel sind bei euch pink oder orange markiert.'},
  klinke:{n:'Klinke (6,3 mm)',hint:'Das ist kein runder Stecker mit Pins, sondern ein Stift mit Ringen.',info:'Für Instrumente, Kopfhörer und Line-Signale. Ein Ring = mono (Instrument), zwei Ringe = stereo oder symmetrisch (Kopfhörer, Line).'},
  speakon:{n:'Speakon',hint:'Man sieht keine Pins, dafür eine Drehverriegelung.',info:'Lautsprecherkabel von der Endstufe (Crown) zur passiven Box.'},
  powercon:{n:'powerCON (blau)',hint:'Achte auf die Farbe.',info:'Strom für Moving Heads und LED-Scheinwerfer, wird beim Einstecken gedreht.'},
@@ -508,7 +519,8 @@ const STEPS=[
  mc('Die Boxen stehen 40 m vom AMP-Case entfernt. Was ist besser?','Das AMP-Case nah an die Boxen stellen und das Signal (XLR) lang machen',[['40 m Lautsprecherkabel verlegen','Auf langen Lautsprecherkabeln geht Leistung verloren – die Boxen werden leiser, der Bass schwächer.'],['Zwei Lautsprecherkabel zusammenstecken','Das ändert nichts – das Kabel bleibt zu lang.']],'Lieber das Signal lang machen als das Lautsprecherkabel.'),
  mc('Der Beamer hängt 25 m weit weg. Das HDMI-Kabel zeigt nur ein schwarzes Bild. Warum?','Normales HDMI schafft nur etwa 10 m – aktives Kabel oder HDMI-Extender nehmen',[['Der Beamer ist kaputt','Erst das Kabel prüfen: Mit einem kurzen Kabel geht es meist sofort.'],['HDMI-Stecker falsch herum','HDMI passt nur in eine Richtung.']],'Bei langen Bildwegen: aktives HDMI-Kabel oder Extender über Netzwerkkabel.'),
  mc('Was gehört an den DMX-Ausgang des letzten Geräts einer Kette?','Ein DMX-Abschlusswiderstand (Terminator, 120 Ω)',[['Nichts, offen lassen','Ohne Abschluss wird das Signal am Ende zurückgeworfen und die Lampen flackern.'],['Ein Kabel zurück zum Pult','DMX ist eine Linie mit Anfang und Ende, kein Ring.']],'Fachbegriff: Abschlusswiderstand, 120 Ω zwischen Pin 2 und 3. Im Handel heißt er „DMX-Terminator“.'),
- mc('Du brauchst einen Adapter von 5- auf 3-polig für DMX. Was muss stimmen?','Pin 1, 2 und 3 sind durchverbunden, 4 und 5 sind frei',[['Egal, Hauptsache er passt','Falsch belegte Adapter sind eine der häufigsten Ursachen dafür, dass ein Gerät nicht reagiert.'],['Alle 5 Pins sind zusammengelötet','Dann wäre das Signal kurzgeschlossen.']],'Am besten nur beschriftete DMX-Adapter benutzen.')]},
+ mc('Du brauchst einen Adapter von 5- auf 3-polig für DMX. Was muss stimmen?','Pin 1, 2 und 3 sind durchverbunden, 4 und 5 sind frei',[['Egal, Hauptsache er passt','Falsch belegte Adapter sind eine der häufigsten Ursachen dafür, dass ein Gerät nicht reagiert.'],['Alle 5 Pins sind zusammengelötet','Dann wäre das Signal kurzgeschlossen.']],'Am besten nur beschriftete DMX-Adapter benutzen.')],
+ part2:{t:'Richtig verkabeln',need:5,pool:VK.POOL,make:VK.neu,intro:'Jetzt an euren echten Geräten: Stifte = männlich, Löcher = weiblich – Stifte passen nur in Löcher. Licht (DMX): Stifte-Ende ins OUT, Loch-Ende ins IN. Ton: Loch-Ende ans Mikro. Strom: blau = Power In, grau = Power Out, Farbe an Farbe. Passt es nicht: Kabel umdrehen, nicht drücken.'}},
 {t:'Signal, Lautsprecher oder Strom?',s:'Signal/Strom',need:6,intro:'Wichtig für die Sicherheit: Was transportiert dieses Kabel?',
  pool:[['Mikrofonkabel (XLR)','s'],['DMX-Kabel','s'],['Netzwerkkabel M32 ↔ Stagebox','s'],['HDMI-Kabel','s'],['Klinkenkabel von der Gitarre','s'],['Speakon von der Endstufe zur Box','l'],['powerCON zum Moving Head','n'],['Schuko-Verlängerung','n'],['CEE rot (Starkstrom)','n']],
  make:([name,k])=>{const L={s:'Signal (Ton/Steuerung)',l:'Lautsprecher-Leistung',n:'Netzstrom'};const W={s:'Hier läuft nur ein schwaches Signal, das Informationen trägt (Ton oder Steuerdaten).',l:'Hinter der Endstufe läuft verstärkte Leistung für die Box. Das ist kein Signal mehr.',n:'Hier liegt Netzspannung an. Mit Respekt behandeln, nie beschädigt benutzen.'};return{kind:'mc',q:`${name}: Was läuft da durch?`,info:W[k]+(k==='n'?' Arbeiten an Verteiler und CEE nur mit Lehrkraft.':''),opts:Object.keys(L).map(x=>x===k?{t:L[x],ok:true}:{t:L[x],why:'Überleg nochmal: '+W[k].split('.')[0].replace('Hier läuft','Läuft hier').replace('Hinter der Endstufe läuft','Läuft hinter der Endstufe').replace('Hier liegt','Liegt hier')+'?'})}}},
@@ -617,6 +629,7 @@ try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(Object.assign({},P,{n:STEPS.length})))}catch(e){}};
 const unlocked=i=>P.teacher||i===0||P.done.includes(i-1);
 let cur=0;for(let i=0;i<STEPS.length;i++){if(unlocked(i))cur=i;if(!P.done.includes(i))break}
+if(location.hash==='#verkabeln'){cur=1;window.__vkStart=true}
 
 const strip=document.getElementById('strip'),stage=document.getElementById('stage');
 const ICO=['<circle cx="12" cy="12" r="8"/><circle cx="9" cy="10.5" r="1.1"/><circle cx="15" cy="10.5" r="1.1"/><circle cx="12" cy="15.5" r="1.1"/>','<rect x="1.5" y="4" width="6" height="8" rx="1.5"/><rect x="16.5" y="12" width="6" height="8" rx="1.5"/><path d="M4.5 12v3c0 4 15-6 15-3"/>','<path d="M2 12h4l2.5-6 5 12 2.5-6h6"/>','<rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4.5M9 21.5h6"/>','<rect x="1.5" y="14" width="7" height="6" rx="1.2"/><path d="M8.5 17h4v-9h2"/><path d="M14.5 5.5l5-2v8l-5-2z"/><path d="M19.5 6l3-1.5M19.5 9l3 1.5" opacity=".7"/>','<rect x="1.5" y="8.5" width="5" height="5" rx="1"/><rect x="9.5" y="8.5" width="5" height="5" rx="1"/><rect x="17.5" y="8.5" width="5" height="5" rx="1"/><path d="M6.5 11h3M14.5 11h3"/><path d="M4 13.5v3M12 13.5v3M20 13.5v3" opacity=".6"/><path d="M2.5 19.5h19" opacity=".6"/>','<circle cx="4" cy="5" r="1.6"/><circle cx="4" cy="12" r="1.6"/><circle cx="4" cy="19" r="1.6"/><circle cx="20" cy="5" r="1.6"/><circle cx="20" cy="12" r="1.6"/><circle cx="20" cy="19" r="1.6"/><path d="M5.6 5L18.4 12M5.6 12L18.4 19M5.6 19L18.4 5"/>','<path d="M9 17h6M10 20.5h4"/><path d="M8.5 14a5 5 0 1 1 7 0c-.8.7-1 1.6-1 3h-5c0-1.4-.2-2.3-1-3z"/><path d="M12 1.5v1.5M3.5 9H2M22 9h-1.5M5.5 3.5l1 1M18.5 3.5l-1 1"/>','<path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>','<rect x="8" y="8" width="7" height="13" rx="2.5"/><path d="M11.5 8V3.5M11.5 3.5l3-2" /><path d="M10.5 12h2"/>','<path d="M2 20h20M4 20V8h16v12"/><path d="M4 8l2-4h12l2 4"/><path d="M9 20v-5h6v5"/>','<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l6 6"/>'];
@@ -642,8 +655,10 @@ function aimSvg(t){
  <line x1="${tx.toFixed(1)}" y1="${ty.toFixed(1)}" x2="${mx}" y2="${my}" stroke="#9a9aa3" stroke-width="7" stroke-linecap="round"/><circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="11" fill="#c9c9cf"/>
  <text x="${mx}" y="218" fill="#a9a5b3" font-size="13" text-anchor="middle" font-family="Barlow,sans-serif">Draufsicht · rosa Fläche = dort nimmt das Mikro auf</text></svg>`}
 function quizRun(si){
- const my=++RUN;const s=STEPS[si];let ok=0,queue=[],task=null,tries=0,solved=false,picked=[];
+ const my=++RUN;const s0=STEPS[si],parts=[s0].concat(s0.part2?[s0.part2]:[]);let pi=(s0.part2&&window.__vkStart)?1:0;window.__vkStart=false;let s=Object.assign({},s0,parts[pi]);
+ let ok=0,queue=[],task=null,tries=0,solved=false,picked=[];
  const refill=()=>{queue=shuffle(s.pool.map((_,i)=>i))};
+ const last=()=>pi>=parts.length-1;
  function next(focus){tries=0;solved=false;picked=[];
   if(s.gen)task=s.gen();else{if(!queue.length)refill();const i=queue.shift(),raw=s.pool[i];task=s.make?s.make(raw):{...raw};task._i=i;
    if(task.kind==='mc')task.opts=shuffle(task.opts.map(({st,...o})=>o));if(task.kind==='order')task.deck=shuffle(task.items.map((_,k)=>k));if(task.kind==='aim'){task={...raw,_i:i,a:pick([110,-120,160,-70,90]),d:Math.round(raw.dmax*.85)}}}
@@ -653,6 +668,7 @@ function quizRun(si){
  function body(){
   if(task.kind==='mc')return`<div class="opts">${task.opts.map((o,i)=>`<button class="opt${o.st?' '+o.st:''}" data-o="${i}" ${solved||o.st?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>`;
   if(task.kind==='num')return`<div class="row"><input class="num" id="numIn" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Antwort" ${solved?'disabled':''}><button class="btn" data-a="chk" ${solved?'disabled':''}>Prüfen</button></div>`;
+  if(task.kind==='verk')return VK.body(task,solved);
   if(task.kind==='aim')return`<div class="pic aim" id="aimfig">${aimSvg(task)}</div>
   <div class="fad"><label for="aimA">Richtung</label><input type="range" id="aimA" min="-180" max="180" step="5" value="${task.a}" ${solved?'disabled':''}><output id="aimAo">${task.a}°</output></div>
   <div class="fad"><label for="aimD">Abstand</label><input type="range" id="aimD" min="1" max="${task.dmax}" step="1" value="${task.d}" ${solved?'disabled':''}><output id="aimDo">${task.d} cm</output></div>
@@ -662,21 +678,25 @@ function quizRun(si){
   <div class="row"><button class="btn" data-a="chkord" ${picked.length<task.items.length||solved?'disabled':''}>Prüfen</button></div>`}
  let fb='',fbc='';
  function draw(){
-  if(ok>=s.need){setHTML(stage,`<div class="head"><h2>${esc(s.t)}</h2>${prog()}</div><div class="done-box"><h3>Geschafft!</h3><p>Du hast „${esc(s.t)}“ erledigt.</p>${window.KHGABZ?KHGABZ.neu('t'+si):''}${s.diaDone?`<div class="dia" style="text-align:left"><h4>Merke: Schaubild</h4>${DIAG[s.diaDone]()}</div>`:''}<div class="row" style="justify-content:center">${si<STEPS.length-1?`<button class="btn" data-a="nextstep">Weiter zu Schritt ${si+2}</button>`:'<strong>Alle Schritte erledigt – du bist bereit fürs Technik-Team.</strong>'}<button class="btn ghost" data-a="again">Nochmal üben</button></div></div>`);return}
-  setHTML(stage,`<div class="head"><h2>${si+1} · ${esc(s.t)}</h2>${prog()}</div><p class="intro">${esc(s.intro)}</p>${s.strat?STRAT:''}${s.dia?`<details class="dia"><summary>Schaubild</summary>${DIAG[s.dia]()}</details>`:''}
+  if(ok>=s.need&&!last()){setHTML(stage,`<div class="head"><h2>${si+1} · ${esc(s.t)}</h2>${prog()}</div><div class="done-box"><h3>Teil ${pi+1} geschafft!</h3><p>Weiter geht es mit <b>${esc(parts[pi+1].t)}</b> – da steckst du selbst an euren Geräten.</p><div class="row" style="justify-content:center"><button class="btn" data-a="nextpart">Weiter: ${esc(parts[pi+1].t)}</button></div></div>`);return}
+  if(ok>=s.need){setHTML(stage,`<div class="head"><h2>${esc(s.t)}</h2>${prog()}</div><div class="done-box"><h3>Geschafft!</h3><p>Du hast „${esc(parts.length>1?parts.map(x=>x.t).join('“ und „'):s.t)}“ erledigt.</p>${window.KHGABZ?KHGABZ.neu('t'+si):''}${s.diaDone?`<div class="dia" style="text-align:left"><h4>Merke: Schaubild</h4>${DIAG[s.diaDone]()}</div>`:''}<div class="row" style="justify-content:center">${si<STEPS.length-1?`<button class="btn" data-a="nextstep">Weiter zu Schritt ${si+2}</button>`:'<strong>Alle Schritte erledigt – du bist bereit fürs Technik-Team.</strong>'}<button class="btn ghost" data-a="again">Nochmal üben</button></div></div>`);return}
+  setHTML(stage,`<div class="head"><h2>${si+1} · ${esc(s.t)}${parts.length>1?` <small class="teil">Teil ${pi+1} von ${parts.length}</small>`:''}</h2>${prog()}</div><p class="intro">${esc(s.intro)}</p>${s.strat?STRAT:''}${s.dia?`<details class="dia"><summary>Schaubild</summary>${DIAG[s.dia]()}</details>`:''}
   <p class="q">${esc(task.q)}</p>${task.views?task.views:task.svg?`<div class="face" aria-hidden="true">${task.svg}</div>`:''}${body()}
   <div class="fb ${fbc}" id="fb">${fb}</div>${solved?`<div class="row"><button class="btn" data-a="next" id="nextBtn">${ok>=s.need?'Fertig':'Nächste Aufgabe'}</button></div>`:''}`);
   if(solved){const n=document.getElementById('nextBtn');n&&n.focus({preventScroll:true})}}
  function win(){solved=true;if(tries===0)ok++;else if(!s.gen)queue.push(task._i);
-  if(ok>=s.need)complete(si);
+  if(ok>=s.need&&last())complete(si);
   fb=`<strong>Richtig!</strong> ${esc(task.info||'')}${tries>0?' <em>(Diese Aufgabe kommt später nochmal – zählt nur ohne Fehler.)</em>':''}`;fbc='ok';draw()}
  function lose(msg){tries++;fb=msg;fbc='bad';draw()}
  function onClick(e){
-  if(my!==RUN)return;const b=e.target.closest('button');if(!b||!stage.contains(b)||b.disabled)return;
+  if(my!==RUN)return;const v=e.target.closest('[data-vk]');if(v&&task&&task.kind==='verk'&&!solved){if(VK.swallow())return;vk(VK.click(task,v));return}
+  const b=e.target.closest('button');if(!b||!stage.contains(b)||b.disabled)return;
   if(b.dataset.a==='nextstep'){cur=si+1;open();return}
-  if(b.dataset.a==='again'){ok=0;fb='';fbc='';refill();next();return}
-  if(b.dataset.a==='next'){fb='';fbc='';if(ok>=s.need){complete(si);draw();return}next(true);return}
+  if(b.dataset.a==='again'){ok=0;fb='';fbc='';pi=0;s=Object.assign({},s0,parts[0]);refill();next();return}
+  if(b.dataset.a==='nextpart'){pi++;s=Object.assign({},s0,parts[pi]);ok=0;fb='';fbc='';refill();next(true);return}
+  if(b.dataset.a==='next'){fb='';fbc='';if(ok>=s.need){if(last())complete(si);draw();return}next(true);return}
   if(solved)return;
+  if(task.kind==='verk'&&b.dataset.a==='chkvk'){const r=VK.check(task);if(r.ok)win();else lose(esc(r.msg));return}
   if(b.dataset.o!=null){const o=task.opts[+b.dataset.o];if(o.ok){o.st='good';win()}else{o.st='wrong';lose(esc(o.why||'Leider falsch.'))}return}
   if(b.dataset.pk!=null){picked.push(+b.dataset.pk);fb='';fbc='';draw();const n=stage.querySelector('.chip:not(.weg)');(n||stage.querySelector('[data-a=chkord]')).focus({preventScroll:true});return}
   if(b.dataset.un!=null){picked.splice(+b.dataset.un,1);draw();return}
@@ -687,6 +707,10 @@ function quizRun(si){
    if(task.mon&&off>=135)lose(`Die Rückseite zeigt zum ${esc(task.src)}, die Vorderseite auf die ${esc(task.mon)}. Das pfeift! Dreh das Mikro um.`);
    else if(off>task.aMax)lose(`Das Mikro zeigt am ${esc(task.src)} vorbei. Eine Niere nimmt vorn am meisten auf – richte die Vorderseite genau auf die Schallquelle.`);
    else if(task.d<task.dMin)lose(esc(task.close));else if(task.d>task.dMax)lose(esc(task.far));else win()}}
+ function vk(r){if(!r)return;if(r.click){vk(VK.click(task,r.click));return}if(r.drop){vk(VK.drop(task,r.end,r.sock));return}
+  if(r.msg!=null){fb=esc(r.msg);fbc=r.c||'info'}else if(r.redraw&&fbc!=='ok'){fb='';fbc=''}
+  if(r.redraw||r.msg!=null)draw();
+  if(r.shake){const h=stage.querySelector(`[data-vk="sock"][data-s="${r.shake}"]`);if(h){h.classList.add('nope');setTimeout(()=>h.classList.remove('nope'),500)}}}
  function onInput(e){if(my!==RUN||task.kind!=='aim'||solved)return;if(e.target.id==='aimA'){task.a=+e.target.value;document.getElementById('aimAo').textContent=task.a+'°'}
   else if(e.target.id==='aimD'){task.d=+e.target.value;document.getElementById('aimDo').textContent=task.d+' cm'}else return;document.getElementById('aimfig').innerHTML=aimSvg(task)}
  function checkNum(){const inp=document.getElementById('numIn');if(!inp||solved)return;let v=inp.value.trim().replace(/^d\s*/i,'');
@@ -697,6 +721,8 @@ function quizRun(si){
  function onKey(e){if(my!==RUN)return;if(e.key==='Enter'&&e.target.id==='numIn'){e.preventDefault();checkNum()}}
  stage.addEventListener('click',onClick);stage.addEventListener('keydown',onKey);stage.addEventListener('input',onInput);
  if(!s.gen)refill();next();
+ if(!window.__vkInst){window.__vkInst=true;VK.install(stage,r=>{if(my===window.__vkRun&&task&&task.kind==='verk'&&!solved)window.__vkCb(r)})}
+ window.__vkRun=my;window.__vkCb=vk;
  return{stop(){stage.removeEventListener('click',onClick);stage.removeEventListener('keydown',onKey);stage.removeEventListener('input',onInput)}}
 }
 
@@ -763,7 +789,7 @@ const LICHT={
    <div class="tray">${loose.length?loose.map(k=>`<button class="chip${s.sel===k?' sel':''}" data-a="plug" data-v="${k}">Stecker ${PN[k]}</button>`).join(''):'<em>Alle Stecker stecken. Bildschirm und Element bleiben immer stecken – beim Ausschalten nur „Bühne innen“ ziehen (auf die Buchse tippen).</em>'}</div></div>
   <div class="box"><h3>DMX-Wandfeld & Schlüsselschalter</h3><div class="socks">${[['A','DMX A Reserve'],['B','DMX B von Regie'],['D','DMX Dimmer']].map(([k,l])=>`<button class="sk${s.dmx===k?' full dmxin':''}${tgtD?' tgt':''}" data-a="dsock" data-v="${k}"><b>${l}</b>${s.dmx===k?'DMX-Kabel steckt':'leer'}</button>`).join('')}</div>
    <div class="tray">${s.dmx?'':`<button class="chip dmxc${s.sel==='dmx'?' sel':''}" data-a="cable" data-v="dmx">DMX-Kabel vom Element</button>`}</div>
-   <p class="note" style="margin:4px 0 0">DMX-Kabel sind bei uns pink markiert.</p>
+   <p class="note" style="margin:4px 0 0">DMX-Kabel sind bei uns pink oder orange markiert.</p>
    <div class="row"><button class="tog${s.key?' on':''}" data-a="key">Schlüsselschalter „Dimmer“: ${s.key?'I':'0'}</button></div></div>
   <div class="box console el60"><h3>Lichtpult ETC Element 60</h3><p class="note" style="margin:0 0 6px">Kein eingebauter Bildschirm – der Monitor hängt am Stromverteiler und bleibt normalerweise eingesteckt.</p>
    <div id="mon">${this.mon(s)}</div>
@@ -1084,7 +1110,7 @@ window.__TS={TS,get state(){return ts}};
  const tabs=[['stecker','Stecker'],['aufbau','Standard-Aufbauten'],['cases','AMP-Cases & DMX'],['wege','Signalwege'],['begriffe','Begriffe A–Z'],['regeln','Sicherheitsregeln']];
  const DT=[['ton','Signalweg Ton'],['licht','Signalweg Licht'],['weiche','Frequenzweiche'],['dmx','DMX-Adressen'],['patch','Patch am Element'],['phantom','Phantomspeisung 48 V'],['di','DI-Box'],['niere','Richtcharakteristik Niere'],['feedback','Rückkopplung']];
  const part={
-  stecker:()=>`<p>Merke: <b>Stifte = männlich</b>, <b>Löcher = weiblich</b>. Beim Ton kommt das Signal aus dem männlichen Stecker; bei DMX ist der Ausgang weiblich. <span class="note">Stecker antippen für Bild und Erklärung.</span></p><div class="plugref">${Object.keys(PLUGS).map(k=>`<details class="plugcard"><summary><h4>${esc(PLUGS[k].n)}</h4></summary><p>${esc(PLUGS[k].info)}</p>${views(k,true)}${MF[k]?views(k,false):''}${MFI[k]?`<p>${esc(MFI[k])}</p>`:''}</details>`).join('')}</div>
+  stecker:()=>`<div class="merk"><h4>Merkregel: Richtig verkabeln</h4><ul><li><b>Stifte = männlich, Löcher = weiblich. Stifte passen nur in Löcher.</b></li><li><b>Licht (DMX):</b> Das Signal läuft von <b>OUT nach IN</b>. Am Gerät ist <b>IN = Stifte, OUT = Löcher</b>. Das Kabel steckt mit dem <b>Stifte-Ende im OUT</b> (Pult bzw. vorheriger Spot) und mit dem <b>Loch-Ende im IN</b> des nächsten Spots.</li><li><b>Ton:</b> umgekehrt – das <b>Loch-Ende kommt ans Mikro</b>, das Stifte-Ende ins Pult, in die Snake oder ins Ton-Feld.</li><li><b>Strom (powerCON):</b> blau = Power In (Strom rein), grau = Power Out (weiter zum nächsten Gerät). Farbe an Farbe.</li><li>Passt es nicht? <b>Kabel umdrehen, nicht drücken.</b></li></ul><p class="note">DMX-Kabel sind bei uns pink oder orange markiert (3-polig meist orange, 5-polig pink). <a href="trainer.html#verkabeln">Üben: Richtig verkabeln</a></p></div><p><span class="note">Stecker antippen für Bild und Erklärung.</span></p><div class="plugref">${Object.keys(PLUGS).map(k=>`<details class="plugcard"><summary><h4>${esc(PLUGS[k].n)}</h4></summary><p>${esc(PLUGS[k].info)}</p>${views(k,true)}${MF[k]?views(k,false):''}${MFI[k]?`<p>${esc(MFI[k])}</p>`:''}</details>`).join('')}</div>
 <details class="refsec"><summary>Wie lang darf ein Kabel sein?</summary><p>Zu lange Kabel kosten Signal: Ton wird leiser und rauscht oder brummt, Bild bleibt schwarz, Licht flackert. Richtwerte:</p>
 <table class="reftab"><tr><th>Kabel</th><th>Höchstens etwa</th><th>Was passiert sonst / Lösung</th></tr>
 <tr><td>XLR Mikrofon / Line (symmetrisch)</td><td>100 m</td><td>Rauschen, Brummen. Lange Wege lieber über die Stagebox.</td></tr>
@@ -1133,6 +1159,7 @@ window.__TS={TS,get state(){return ts}};
 })();
 window.__T={lexFind,DIAG,STEPS,LICHT,TON,QLC,dmxTask,get P(){return P},get cur(){return cur}};
 open();
+addEventListener('hashchange',()=>{if(location.hash!=='#verkabeln')return;cur=1;window.__vkStart=true;open();const r=document.getElementById('ref');if(r)r.open=false;stage.scrollIntoView({block:'start'});scrollBy(0,-60)});
 }
 </script>
 <script>(function(){function go(){var h=location.hash;
