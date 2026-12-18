@@ -45,10 +45,10 @@
       { lb: '7.1', titel: 'Trigonometrie am rechtwinkligen Dreieck', typen: ['o1', 'o2', 'o3', 'o4', 'of', 'ou'] },
       { lb: '7.2', titel: 'Einheitskreis, Sinus- und Kosinussatz', typen: ['o5', 'o6'] } ] },
     { jg: 10, lbs: [
-      { lb: '1', titel: 'Exponentielles Wachstum und Logarithmus', typen: [], plan: ['Logarithmus'] },
+      { lb: '1', titel: 'Exponentielles Wachstum und Logarithmus', typen: ['x1', 'x2', 'x3', 'x4', 'x5', 'x6', 'xz', 'xf', 'xe', 'xu'] },
       { lb: '2', titel: 'Zusammengesetzte Zufallsexperimente', typen: [] },
       { lb: '3', titel: 'Sinus- und Kosinusfunktion', typen: [], plan: ['Sinus- und Kosinuswerte am Einheitskreis'] },
-      { lb: '4', titel: 'Ganzrationale Funktionen', typen: [] },
+      { lb: '4', titel: 'Ganzrationale Funktionen', typen: ['i1', 'i2', 'i3', 'i4', 'i5', 'iz', 'if', 'ie', 'iu'] },
       { lb: '5', titel: 'Raumgeometrie', typen: [] } ] },
     { jg: 11, lbs: [
       { lb: '1', titel: 'Spezielle Eigenschaften von Funktionen', typen: [] },

@@ -24,7 +24,8 @@
       6: { '1.1': ['I'], '1.2': ['I'], '1.3': ['II'], '1.4': ['III'], '1.5': ['VI'], '2.1': ['IV'], '2.2': ['V'], '3': ['VII'] },
       7: { '1.1': ['I'], '1.2': ['II'], '2': ['III', 'IV'], '3': ['V'], '4': ['VI'], '5': ['VII'] },
       8: { '1': ['I'], '2': ['II'], '3': ['III'], '4': ['IV'], '5': ['V'], '6': ['VI'], '7': ['VII'] },
-      9: { '1': ['I'], '2': ['II', 'III'], '3': ['IV'], '4': ['V'], '5': ['VI'], '6': ['VII'], '7': ['VIII'], '7.1': ['VIII'], '7.2': ['VIII'] }
+      9: { '1': ['I'], '2': ['II', 'III'], '3': ['IV'], '4': ['V'], '5': ['VI'], '6': ['VII'], '7': ['VIII'], '7.1': ['VIII'], '7.2': ['VIII'] },
+      10: { '1': ['I'], '2': ['II'], '3': ['III'], '4': ['IV'], '5': ['V'] }
     },
     /* Aufgabentyp → [Jgst., Kapitel] */
     typ: {
@@ -56,7 +57,10 @@
       n1: [9, 'VI'], n2: [9, 'VI'], n3: [9, 'VI'], n4: [9, 'VI'], nf: [9, 'VI'],
       u1: [9, 'IV'], u2: [9, 'IV'], u3: [9, 'IV'], uz: [9, 'IV'], uf: [9, 'IV'], ue: [9, 'IV'],
       h1: [9, 'V'], h2: [9, 'V'], h3: [9, 'V'], hf: [9, 'V'], he: [9, 'V'],
-      o1: [9, 'VIII'], o2: [9, 'VIII'], o3: [9, 'VIII'], o4: [9, 'VIII'], of: [9, 'VIII'], ou: [9, 'VIII'], o5: [9, 'VIII'], o6: [9, 'VIII']
+      o1: [9, 'VIII'], o2: [9, 'VIII'], o3: [9, 'VIII'], o4: [9, 'VIII'], of: [9, 'VIII'], ou: [9, 'VIII'], o5: [9, 'VIII'], o6: [9, 'VIII'],
+      /* Themen-Ausbau Jgst. 10: Exponentielles Wachstum (LB 1), Ganzrationale Funktionen (LB 4) */
+      x1: [10, 'I'], x2: [10, 'I'], x3: [10, 'I'], x4: [10, 'I'], x5: [10, 'I'], x6: [10, 'I'], xz: [10, 'I'], xf: [10, 'I'], xe: [10, 'I'], xu: [10, 'I'],
+      i1: [10, 'IV'], i2: [10, 'IV'], i3: [10, 'IV'], i4: [10, 'IV'], i5: [10, 'IV'], iz: [10, 'IV'], 'if': [10, 'IV'], ie: [10, 'IV'], iu: [10, 'IV']
     }
   };
   /* Heft-Kapitel eines Lernbereichs: [[Kap., Titel, Seite], …] oder null */

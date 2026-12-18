@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-18.10
+**Grundwissen-Trainer Jgst. 10 – Paket 12: Exponentialfunktion/Logarithmus und ganzrationale Funktionen (19 neue Aufgabentypen)**
+- M10 LB 1 (nr 128–137): Wachstumsfaktor und Prozentsatz, linear oder exponentiell (Tabelle fortsetzen), Exponentialfunktion aufstellen (Text, Prozent, zwei Punkte), Logarithmus im Kopf (auch Brüche, Wurzeln, lg), Exponentialgleichungen (Exponentenvergleich; Lösung als Logarithmus auswählen), Halbwertszeit/Verdopplungszeit, Zuordnen Term ↔ Graph, Fehler finden, Wahr/Falsch mit Begründung, Umkehraufgabe (Funktion mit Eigenschaften angeben).
+- M10 LB 4 (nr 138–146): Verhalten an den Rändern, Nullstellen mit Vielfachheit (schneiden/berühren), Gleichungen durch Ausklammern, biquadratische Gleichungen (Substitution), Symmetrie, Zuordnen Term ↔ Graph, Fehler finden, Wahr/Falsch mit Begründung, Umkehraufgabe (Funktionsterm frei eingeben).
+- Alle Aufgaben ohne Taschenrechner lösbar; gezielte Tipps für typische Fehler (Prozentsatz statt Faktor, durch x geteilt, Rücksubstitution vergessen …); LehrplanPLUS-Anker, Heft-Kapitel und serlo-Links (21 neue, alle erreichbar).
+- Geprüft: 1000 Zufallsaufgaben je Typ unabhängig mit SymPy nachgerechnet (`tests/grundwissen.py`, neue Prüfer x1–xu, i1–iu), 25 neue Fallen/Schreibweisen, Bedienung 61/61, Geräte, Safari (WebKit) iPhone/iPad hell und dunkel, Beamer 1280×720.
+
 ## 2026-12-18.9
 **Technik-Team – Snakes für Bands, Stagebox-Standort**
 - Trainer, Nachschlagen „Aufbau“: Konzert/Band mit Snakes (kleine Multicores): Mikros und DIs der Band in die Snakes auf der Bühne, die Snakes zur Stagebox im Lager. Neuer Begriff „Snake (Multicore)“ in der Begriffssuche.
