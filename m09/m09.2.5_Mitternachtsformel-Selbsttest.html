@@ -277,7 +277,7 @@ function newTask(){
   show(1);clearMarks();drawGraph(false);
   $('lx1').innerHTML='<i>x</i><sub>1</sub> =';$('lx2').style.display=$('ix2').style.display='';$('kb').classList.remove('on');$('ix1').classList.remove('wide');$('ix2').classList.remove('wide');$('res').classList.remove('on');$('pv1').innerHTML=$('pv2').innerHTML='';$('res').innerHTML='';
   $('cL').checked=false;$('sol').classList.remove('show');renderHelp();
-  $('levinfo').textContent={1:'Level 1: a = 1, zwei ganzzahlige Lösungen',2:'Level 2: a ≠ 1, zwei, eine oder keine Lösung',3:'Level 3: erst auf die allgemeine Form bringen',4:'Level 4: Lösungen als Bruch oder mit Wurzel – exakt mit √ oder auf zwei Nachkommastellen gerundet',5:'Level 5: Koeffizienten als Dezimalzahl oder Bruch – Tipp: erst mit 10 bzw. dem Nenner multiplizieren'}[lev];
+  $('levinfo').textContent={1:'Level 1: a = 1, zwei ganzzahlige Lösungen',2:'Level 2: a ≠ 1, zwei, eine oder keine Lösung',3:'Level 3: erst auf die allgemeine Form bringen',4:'Level 4: Lösungen als Bruch oder mit Wurzel – exakt mit √ oder auf mindestens zwei Nachkommastellen gerundet',5:'Level 5: Koeffizienten als Dezimalzahl oder Bruch – Tipp: erst mit 10 bzw. dem Nenner multiplizieren'}[lev];
   $('s0').style.fontWeight=(lev===3||lev===5)?'800':'600';
   $('check').disabled=false;
 }
@@ -321,7 +321,7 @@ function check(){
     mark($('iNb'),o1);mark($('iND'),o2);mark($('iDen'),o3);
     if(o1&&o2&&o3){lock(['iNb','iND','iDen']);
       var n2=T.roots.length;$('lx2').style.display=$('ix2').style.display=n2===2?'':'none';$('lx1').innerHTML=n2===1?'<i>x</i> =':'<i>x</i><sub>1</sub> =';
-      $('ix1').classList.toggle('wide',irr());$('ix2').classList.toggle('wide',irr());$('xnote').innerHTML=irr()?'Mit der Eingabehilfe exakt, z. B. (3+√5)/2 oder 1−√2, oder auf zwei Nachkommastellen gerundet, z. B. 2,62. Enter = prüfen.':'Brüche als 1/2 oder Dezimalzahl mit Komma. Enter = prüfen.';weiter(5)}
+      $('ix1').classList.toggle('wide',irr());$('ix2').classList.toggle('wide',irr());$('xnote').innerHTML=irr()?'Mit der Eingabehilfe exakt, z. B. (3+√5)/2 oder 1−√2, oder auf mindestens zwei Nachkommastellen gerundet, z. B. 2,62 (die volle Anzeige des Taschenrechners zählt auch). Enter = prüfen.':'Brüche als 1/2 oder Dezimalzahl mit Komma. Enter = prüfen.';weiter(5)}
     else falsch('Einsetzen prüfen: oben −b und D, unten 2a – jeweils als Zahl.');
   }else if(step===5){
     var n3=T.roots.length,ok;

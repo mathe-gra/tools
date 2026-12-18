@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta name="robots" content="noindex, noai, noimageai"><meta name="tdm-reservation" content="1"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>(function(){try{if(!('scrollRestoration' in history)||location.hash)return;history.scrollRestoration='manual';var k='khg-pos:'+location.pathname+location.search;addEventListener('pagehide',function(){try{sessionStorage.setItem(k,String(Math.round(scrollY)))}catch(e){}});var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!n||(n.type!=='reload'&&n.type!=='back_forward'))return;var y=+sessionStorage.getItem(k)||0;if(!y)return;var d=document.documentElement;d.style.visibility='hidden';function an(){d.style.visibility=''}setTimeout(an,1500);document.addEventListener('DOMContentLoaded',function(){scrollTo(0,y);an()})}catch(e){}})()</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roulette – Erwartungswert simulieren</title>
+<style>
+/* VOICE: Spieltisch im Klassenzimmer – edel, aber sachlich genug für Mathematik.
+   IDEA: ein echter europäischer Roulettekessel (37 Fächer, Original-Zahlenfolge), der sich dreht; die Kugel läuft gegenläufig, fällt und springt über die Stege.
+   PICTURE: Kessel schräg von oben auf grünem Filz, darunter das Tableau mit Jeton; rechts der laufende Mittelwert.
+   COLOUR and TYPE: Filzgrün, Mahagoni, Elfenbein, Rot/Schwarz wie am Kessel; Source Serif 4 für Titel und Zahlen, Source Sans 3 für alles andere.
+   LAYOUT: Tisch links, Auswertung rechts; unter 900px gestapelt; danach Vergleich aller Wetten und „Verdoppeln“. */
+:root{color-scheme:light dark;
+--bg:#f4efe4;--ink:#1d2620;--mut:#5b6359;
+--felt:#1f6b45;--felt2:#145133;--wood:#6b2f18;
+--ivory:#f6efdc;--gold:#e7c35a;--red:#c0392b;--card:#fffaf0;--line:#d9cfbb}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141a16;--ink:#ece6d8;--mut:#a9b0a6;--felt:#1a5a3a;--felt2:#103a25;--wood:#4e2210;--red:#ff6b5b;--card:#1d241f;--line:#33402f}}
+:root[data-theme=dark]{--bg:#141a16;--ink:#ece6d8;--mut:#a9b0a6;--felt:#1a5a3a;--felt2:#103a25;--wood:#4e2210;--red:#ff6b5b;--card:#1d241f;--line:#33402f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(32px,5vw,48px)/1.05 "Source Serif 4",Georgia,serif;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mut);margin:0;max-width:72ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;margin-top:18px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.table{background:radial-gradient(ellipse at 50% 28%,var(--felt),var(--felt2));border:12px solid var(--wood);border-radius:28px;padding:14px;color:var(--ivory);box-shadow:inset 0 0 40px #0006,0 8px 24px #0003}
+@media(max-width:520px){.table{border-width:8px;padding:10px;border-radius:20px}}
+.wheelbox{position:relative;max-width:520px;margin:0 auto}
+#wheel{width:100%;display:block;cursor:pointer;touch-action:manipulation}
+.view{position:absolute;top:0;right:0}
+.result{display:flex;align-items:center;justify-content:center;gap:12px;min-height:58px;margin-top:4px;text-align:center}
+.ball{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;font:700 24px/1 "Source Serif 4",Georgia,serif;color:#fff;box-shadow:inset 0 0 0 3px #f6efdcaa,0 3px 8px #0006;flex:none}
+.ball.r{background:#b3201e}.ball.s{background:#1b1b1b}.ball.g{background:#0d7a3e}
+.result .txt{font-weight:700;font-size:18px;text-align:left;line-height:1.25}
+.result .txt small{display:block;font-weight:400;font-size:14px;opacity:.9}
+.win{color:var(--gold)}.lose{color:#ffb4a8}
+.perm{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;min-height:26px;margin-top:6px}
+.perm span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 12px/1 "Source Sans 3",sans-serif;color:#fff}
+.perm .r{background:#b3201e}.perm .s{background:#1b1b1b;box-shadow:inset 0 0 0 1px #fff4}.perm .g{background:#0d7a3e}
+h2{font-size:15px;margin:14px 0 8px;font-weight:700;letter-spacing:.01em}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;justify-content:center}
+.ctrl button,.btn{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--ivory);color:#1d2620;font:700 15px inherit;cursor:pointer}
+.ctrl button:disabled{opacity:.5;cursor:default}
+.ctrl .ghost,.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.ctrl .main{background:var(--gold);color:#2a1d08;min-width:120px}
+button:focus-visible,.tab .f:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.seg{display:inline-flex;border:2px solid #f6efdc66;border-radius:10px;overflow:hidden;background:#0003}
+.seg button{border:0;background:transparent;color:var(--ivory);font:600 13px/1 inherit;padding:8px 10px;min-height:36px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ivory);color:var(--felt2)}
+.tab{width:100%;display:block;user-select:none;-webkit-user-select:none}
+.tab .f{cursor:pointer;outline:none}
+.tab .f rect{stroke:#f6efdcb0;stroke-width:1.2}
+.tab .f:hover rect{filter:brightness(1.25)}
+.tab .f.cov rect{stroke:var(--gold);stroke-width:2.4}
+.tab .f.cov.on rect{stroke-width:3.5}
+.tab text{fill:#fff;font-family:"Source Serif 4",Georgia,serif;font-weight:700;pointer-events:none;dominant-baseline:central;text-anchor:middle}
+.tab text.s{font-family:"Source Sans 3",sans-serif;font-weight:600}
+.tab .chip{transition:transform .45s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
+.opt{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:10px;font-size:14px}
+.opt label{display:inline-flex;gap:8px;align-items:center;min-height:36px;cursor:pointer}
+.opt input{width:20px;height:20px;accent-color:var(--gold)}
+.rules{font-size:14px;opacity:.95;margin:8px 0 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat b{display:block;font-size:clamp(21px,3.2vw,29px);line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat span{font-size:13px;color:var(--mut)}
+.neg{color:var(--red)}
+.fig{position:relative;height:220px;margin-top:10px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig.small{height:150px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:var(--mut);font-weight:600}
+.theo{display:none}.show .theo{display:table-cell}
+.ew{display:none;margin-top:8px;font-weight:700}.show .ew{display:block}
+.task{margin-top:20px}
+.task ol{margin:6px 0 0;padding-left:22px}.task li{margin:4px 0}
+.scroll{overflow-x:auto}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.mg .row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:8px 0}
+.mg select{font:inherit;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px}
+.mg .ctrl{justify-content:flex-start}
+.mg .ctrl button{background:var(--felt);color:#fff}
+.mg .stats{margin-top:10px}
+svg text{font-family:"Source Sans 3",sans-serif}
+p,li,.rules{text-wrap:pretty}h1,h2{text-wrap:balance}
+@media(max-width:420px){.stats{gap:6px}.stat span{font-size:12px}.stat b{font-size:17px}}
+</style><link rel="stylesheet" href="../fonts/fonts.css">
+<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Roulette · Mathe 12"><meta property="og:description" content="Drehender Kessel mit Kugel: Wetten auf dem Tableau, viele Spiele simulieren, Erwartungswert und Strategie „Verdoppeln“"><meta property="og:image" content="https://mathe-gra.github.io/tools/logo/og-m.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><link rel="apple-touch-icon" href="../logo/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../logo/favicon-32.png"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head><body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript><div id="mgbar" role="navigation" aria-label="Übersicht und Teilen"><a class="mgb mgf" href="./" aria-label="Zur Übersicht Mathe 12" title="Zur Übersicht Mathe 12"><img src="../logo/fach-m.svg" alt="">Mathe 12</a><button type="button" class="sh mgb" data-u="https://mathe-gra.github.io/tools/k/12r/" data-q="../k/12r/qr.png" data-t="Roulette" aria-label="Roulette teilen" title="Teilen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Teilen</button></div><style>#mgbar{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:none;margin:0;padding:6px max(2vw,10px) 0;box-sizing:border-box;position:relative;z-index:5;color:inherit}.mgb{display:inline-flex!important;align-items:center;justify-content:center;width:34px;height:34px;min-height:34px;padding:0!important;font-size:0!important;line-height:0!important;color:inherit!important;background:rgba(127,127,127,.16)!important;border:0!important;border-radius:50%!important;text-decoration:none!important;cursor:pointer;margin:0!important;box-shadow:none!important;opacity:.85}.mgb:hover,.mgb:focus-visible{opacity:1;background:rgba(127,127,127,.28)!important}.mgb:focus-visible{outline:2px solid currentColor;outline-offset:2px}.mgb svg{width:18px!important;height:18px!important}.mgf{background:none!important;opacity:1}.mgf img{width:34px;height:34px;display:block}.mgf:hover,.mgf:focus-visible{background:none!important;filter:brightness(1.12)}@media print{#mgbar{display:none!important}}</style>
+<main class="band"><div class="wrap">
+<h1>Roulette</h1>
+<p class="sub">Europäisches Roulette: 37 Fächer (0 bis 36), 1 € Einsatz pro Spiel. Wählen Sie eine Wette auf dem Tableau, drehen Sie den Kessel oder simulieren Sie viele Spiele – und beobachten Sie, wohin sich der mittlere Gewinn bewegt.</p>
+
+<div class="grid">
+<section class="table" aria-label="Spieltisch">
+  <div class="wheelbox">
+    <canvas id="wheel" role="img" aria-label="Roulettekessel"></canvas>
+    <span class="seg view" id="view" role="group" aria-label="Ansicht"><button data-v="s" aria-pressed="true">schräg</button><button data-v="o" aria-pressed="false">von oben</button></span>
+  </div>
+  <div class="result" id="last" aria-live="polite"><span class="txt">Noch kein Spiel<small>Tippen Sie auf „Drehen“ oder auf den Kessel.</small></span></div>
+  <div class="perm" id="perm" aria-label="Letzte Zahlen"></div>
+  <div class="ctrl">
+    <button class="main" id="spin">Drehen</button><button data-n="10">10 Spiele</button><button data-n="100">100</button><button data-n="10000">10 000</button>
+    <button class="ghost" id="reset">Zurücksetzen</button>
+  </div>
+  <h2>Wette wählen <span style="font-weight:400;opacity:.85">– auf ein Feld tippen</span></h2>
+  <svg class="tab" id="tab" role="group" aria-label="Tableau mit Wettfeldern"></svg>
+  <p class="rules" id="rules"></p>
+  <div class="opt">
+    <label><input type="checkbox" id="partage"> La-Partage-Regel: Bei 0 bekommen Wetten auf einfache Chancen (Rot, Gerade, 1–18 …) den halben Einsatz zurück</label>
+    <label><input type="checkbox" id="ton"> Ton</label>
+  </div>
+</section>
+
+<section class="panel" id="out">
+  <div class="stats">
+    <div class="stat"><b id="sN">0</b><span>Spiele</span></div>
+    <div class="stat"><b id="sSum">0,00 €</b><span>Gesamtgewinn</span></div>
+    <div class="stat"><b id="sMean">–</b><span>Gewinn pro Spiel (Mittel)</span></div>
+  </div>
+  <div class="fig"><svg id="chart" role="img" aria-label="Mittlerer Gewinn pro Spiel in Abhängigkeit von der Anzahl der Spiele"></svg></div>
+  <h2 style="margin-top:14px">Häufigkeiten des Gewinns G</h2>
+  <div class="scroll"><table><thead><tr><th>Gewinn g</th><th>absolut</th><th>relativ</th><th class="theo">P(G = g)</th></tr></thead><tbody id="freq"></tbody></table></div>
+  <div class="ew" id="ew"></div>
+  <h2 style="margin-top:16px">Wie oft kam jede Zahl?</h2>
+  <div class="fig small"><svg id="hist" role="img" aria-label="Relative Häufigkeit der Zahlen 0 bis 36"></svg></div>
+  <div class="ctrl" style="justify-content:flex-start"><button class="btn ghost" id="reveal" aria-pressed="false">Theorie aufdecken</button></div>
+</section>
+</div>
+
+<section class="panel task">
+  <h2 style="margin-top:0">Arbeitsauftrag</h2>
+  <ol>
+    <li>Tippen Sie vorab: Ist es günstiger, auf eine einzelne Zahl (Auszahlung 35 : 1) oder auf Rot (1 : 1) zu setzen?</li>
+    <li>Simulieren Sie für beide Wetten je 10 000 Spiele. Notieren Sie den mittleren Gewinn pro Spiel. Was fällt beim Diagramm auf, wenn Sie mehrmals neu starten?</li>
+    <li>Stellen Sie für beide Wetten die Wahrscheinlichkeitsverteilung des Gewinns G auf und berechnen Sie E(G). Vergleichen Sie mit der Simulation.</li>
+    <li>Begründen Sie, warum jede Wette denselben Erwartungswert hat. Welche Auszahlung bei einer einzelnen Zahl wäre fair?</li>
+    <li>Die Wetten unterscheiden sich trotzdem: Berechnen Sie die Standardabweichung σ für „eine Zahl“ und für „Rot“ und erklären Sie damit den Verlauf der Diagramme.</li>
+    <li>Untersuchen Sie unten die Strategie „Verdoppeln“. Warum gewinnen viele Spieler und trotzdem verliert man im Mittel?</li>
+  </ol>
+</section>
+
+<section class="panel task">
+  <h2 style="margin-top:0">Alle Wetten im Vergleich</h2>
+  <p class="note" style="margin-top:0">Je 100 000 simulierte Spiele pro Wette, 1 € Einsatz.</p>
+  <div class="ctrl" style="justify-content:flex-start"><button class="btn" id="cmp" style="background:var(--felt);color:#fff">Alle Wetten simulieren</button></div>
+  <div class="scroll"><table><thead><tr><th>Wette</th><th>Auszahlung</th><th>mittlerer Gewinn</th><th class="theo">E(G)</th><th class="theo">σ</th></tr></thead><tbody id="cmpT"><tr><td colspan="3" style="text-align:left;color:var(--mut)">Noch nicht simuliert</td></tr></tbody></table></div>
+</section>
+
+<section class="panel task mg">
+  <h2 style="margin-top:0">Strategie „Verdoppeln“ – ein sicheres System?</h2>
+  <p style="margin:0">Man setzt 1 € auf Rot. Nach jedem Verlust verdoppelt man den Einsatz, nach einem Gewinn beginnt man wieder mit 1 €. Jede gewonnene Serie bringt genau 1 € Gewinn – solange das Geld reicht. Reicht es für den nächsten Einsatz nicht mehr, setzt man den Rest. Ist alles weg, ist Schluss.</p>
+  <div class="row">
+    <label>Startkapital <select id="mgK"><option value="100">100 €</option><option value="1000" selected>1 000 €</option><option value="10000">10 000 €</option></select></label>
+    <label>Spiele je Person <select id="mgN"><option value="100">100</option><option value="500" selected>500</option><option value="2000">2 000</option></select></label>
+  </div>
+  <div class="ctrl"><button id="mgGo">1 000 Personen spielen lassen</button></div>
+  <div id="mgOut" hidden>
+    <div class="stats">
+      <div class="stat"><b id="mgWin">–</b><span>mit Gewinn</span></div>
+      <div class="stat"><b id="mgMean">–</b><span>Endergebnis im Mittel</span></div>
+      <div class="stat"><b id="mgBust">–</b><span>pleite</span></div>
+    </div>
+    <div class="fig small"><svg id="mgHist" role="img" aria-label="Verteilung der Endergebnisse"></svg></div>
+    <p class="note" id="mgNote"></p>
+    <p class="ew" id="mgTheo"></p>
+  </div>
+</section>
+<p class="note">Reine Simulation ohne Geld. Glücksspiel ist erst ab 18 erlaubt; Hilfe bei Glücksspielproblemen gibt es z. B. unter check-dein-spiel.de. Die Zufallszahlen stammen aus dem Zufallsgenerator des Browsers (crypto); jede Zahl hat die Wahrscheinlichkeit 1/37. Der Kessel zeigt immer das echte Ergebnis.</p>
+</div></main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=(x,d=2)=>x.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const eur=(x,d=2)=>(x<0?'−':x>0?'+':'')+fmt(Math.abs(x),d)+' €';
+const TAU=Math.PI*2;
+/* Europäischer Kessel, Zahlenfolge im Uhrzeigersinn ab 0 */
+const ORDER=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+const RED=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
+const col=n=>n===0?'g':RED.has(n)?'r':'s';
+const colName={g:'Grün',r:'Rot',s:'Schwarz'};
+const POS=[];ORDER.forEach((n,k)=>POS[n]=k);
+const SEG=TAU/37;
+
+/* ---------- Zufall: gleichverteilt auf 0..36 (crypto, ohne Verzerrung) ---------- */
+const LIM=Math.floor(4294967296/37)*37;const rbuf=new Uint32Array(4096);let rpos=rbuf.length;
+function rnd37(){for(;;){if(rpos>=rbuf.length){crypto.getRandomValues(rbuf);rpos=0}const v=rbuf[rpos++];if(v<LIM)return v%37}}
+
+/* ---------- Wetten ---------- */
+const range=(a,b)=>{const r=[];for(let i=a;i<=b;i++)r.push(i);return r};
+const BETS={};
+function addBet(id,name,nums,pay,einfach,lab){BETS[id]={id,name,nums:new Set(nums),k:nums.length,pay,einfach,lab:lab||name}}
+for(let n=0;n<=36;n++)addBet('z'+n,'Zahl '+n,[n],35,false,String(n));
+addBet('rot','Rot',[...RED],1,true);
+addBet('schwarz','Schwarz',range(1,36).filter(n=>!RED.has(n)),1,true);
+addBet('gerade','Gerade',range(1,36).filter(n=>n%2===0),1,true);
+addBet('ungerade','Ungerade',range(1,36).filter(n=>n%2),1,true);
+addBet('manque','1–18 (Manque)',range(1,18),1,true,'1–18');
+addBet('passe','19–36 (Passe)',range(19,36),1,true,'19–36');
+addBet('d1','1. Dutzend (1–12)',range(1,12),2,false,'1. Dutzend');
+addBet('d2','2. Dutzend (13–24)',range(13,24),2,false,'2. Dutzend');
+addBet('d3','3. Dutzend (25–36)',range(25,36),2,false,'3. Dutzend');
+for(let c=1;c<=3;c++)addBet('k'+c,c+'. Kolonne ('+c+', '+(c+3)+', '+(c+6)+', …)',range(0,11).map(i=>3*i+c),2,false,'2 : 1');
+let partage=false;
+const gain=(b,n)=>b.nums.has(n)?b.pay:(n===0&&b.einfach&&partage)?-0.5:-1;
+function dist(b){const m=new Map();for(let n=0;n<=36;n++){const g=gain(b,n);m.set(g,(m.get(g)||0)+1)}return [...m].sort((x,y)=>y[0]-x[0])}
+const EG=b=>dist(b).reduce((a,[g,c])=>a+g*c,0)/37;
+const SD=b=>{const e=EG(b);return Math.sqrt(dist(b).reduce((a,[g,c])=>a+(g-e)**2*c,0)/37)};
+const EGtext=b=>{const z=dist(b).reduce((a,[g,c])=>a+g*c,0);return (z<0?'−':'')+fmtFrac(Math.abs(z),37)};
+function fmtFrac(z,n){if(z===0)return '0';if(Math.abs(z%1)>1e-9){return fmtFrac(z*2,n*2)}const g=(a,b)=>b?g(b,a%b):a;const d=g(z,n);return (z/d)+'/'+(n/d)}
+
+let bet=BETS.rot,st;
+const reset=()=>{st={n:0,sum:0,cnt:new Map(),pts:[],hz:new Array(37).fill(0),perm:[]};render()};
+function record(n){const g=gain(bet,n);st.n++;st.sum+=g;st.cnt.set(g,(st.cnt.get(g)||0)+1);st.hz[n]++;st.perm.push(n);if(st.perm.length>14)st.perm.shift();
+  if(st.n<=300||st.n%Math.ceil(st.n/300)===0)st.pts.push([st.n,st.sum/st.n]);return g}
+
+/* ---------- Kessel zeichnen ---------- */
+const cv=$('wheel'),ctx=cv.getContext('2d');
+let view='s',E=0,S=1,C=0,R=100,CX=0,CY=0,W=0,H=0,dpr=1;
+let base=null,over=null,rot=null;   // Ebenen: unten (fest), Rand (fest, über der Kugel), Zahlenkranz (dreht sich)
+const RW=0.665;                      // Außenradius des drehenden Teils
+const Z_RIM=0.06,Z_WHEEL=-0.09;
+function zs(r){if(r>=0.92)return Z_RIM;if(r>=0.82)return 0;if(r>=RW)return -0.08*(0.82-r)/(0.82-RW);if(r>=0.44)return Z_WHEEL;return Z_WHEEL+0.07*Math.min(1,(0.44-r)/0.32)}
+function proj(r,a,z){return [CX+R*r*Math.cos(a),CY+R*(r*Math.sin(a)*S-z*C)]}
+function layout(){
+  const w=cv.clientWidth||cv.parentNode.clientWidth||320;dpr=Math.min(2,window.devicePixelRatio||1);
+  E=view==='s'?54*Math.PI/180:Math.PI/2;S=Math.sin(E);C=Math.cos(E);
+  const top=S+Z_RIM*C+0.035,bot=S+0.26*C+0.04;
+  const wl=w*dpr;R=wl/2.08;W=Math.round(wl);H=Math.round(R*(top+bot));
+  cv.width=W;cv.height=H;cv.style.height=(H/dpr)+'px';CX=W/2;CY=R*top;
+  buildLayers();draw();
+}
+function mk(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function ellipse(g,r,z){g.beginPath();g.ellipse(CX,CY-R*z*C,R*r,R*r*S,0,0,TAU)}
+function buildLayers(){
+  /* unten: Innenwand, Kugelbahn, Kessel-Schräge, Rauten */
+  base=mk(W,H);let g=base.getContext('2d');
+  // Schatten des Kessels auf dem Filz
+  g.save();g.fillStyle='rgba(0,0,0,.35)';g.filter='blur('+Math.round(R*0.04)+'px)';g.beginPath();g.ellipse(CX,CY+R*0.24*C+R*0.03,R*1.01,R*1.01*S,0,0,TAU);g.fill();g.restore();
+  // Innenwand (sichtbar auf der Rückseite)
+  ellipse(g,0.92,Z_RIM);g.fillStyle='#2a120a';g.fill();
+  // Kugelbahn: poliertes Holz
+  ellipse(g,0.92,0);let lg=g.createLinearGradient(CX-R,CY-R*S,CX+R,CY+R*S);lg.addColorStop(0,'#8a4a26');lg.addColorStop(.45,'#5a2a14');lg.addColorStop(1,'#3a170a');g.fillStyle=lg;g.fill();
+  // Glanzstreifen auf der Bahn
+  g.save();ellipse(g,0.915,0);g.clip();g.globalCompositeOperation='lighter';const sh=g.createRadialGradient(CX-R*0.45,CY-R*0.55*S,0,CX-R*0.45,CY-R*0.55*S,R*0.8);sh.addColorStop(0,'rgba(255,220,180,.28)');sh.addColorStop(1,'rgba(255,220,180,0)');g.fillStyle=sh;g.fillRect(0,0,W,H);g.restore();
+  // Kante Bahn → Schräge
+  ellipse(g,0.82,0);g.strokeStyle='rgba(255,230,190,.35)';g.lineWidth=Math.max(1,R*0.006);g.stroke();
+  // Schräge (dunkel lackiert)
+  ellipse(g,0.82,0);const bg=g.createRadialGradient(CX,CY-R*0.04*C,R*RW,CX,CY-R*0.04*C,R*0.82);bg.addColorStop(0,'#0e0907');bg.addColorStop(1,'#2b1a12');g.fillStyle=bg;g.fill();
+  // Rauten (Ablenker), 8 Stück, abwechselnd längs und quer
+  for(let i=0;i<8;i++){const a=-Math.PI/2+i*TAU/8+TAU/16,z=-0.04,r0=0.745;const L=i%2?0.045:0.028,Wd=i%2?0.016:0.03;
+    const p=[proj(r0+L,a,z),proj(r0,a+Wd/r0,z),proj(r0-L,a,z),proj(r0,a-Wd/r0,z)];
+    g.beginPath();p.forEach(([x,y],j)=>j?g.lineTo(x,y):g.moveTo(x,y));g.closePath();
+    const dg=g.createLinearGradient(p[3][0],p[0][1],p[1][0],p[2][1]);dg.addColorStop(0,'#fafafa');dg.addColorStop(.5,'#9ea4aa');dg.addColorStop(1,'#e6e9ec');g.fillStyle=dg;g.fill();g.strokeStyle='#555';g.lineWidth=Math.max(.5,R*0.002);g.stroke()}
+  /* über der Kugel: Holzrand oben und Seitenwand vorn */
+  over=mk(W,H);g=over.getContext('2d');
+  if(C>0.01){g.beginPath();g.ellipse(CX,CY-R*Z_RIM*C,R,R*S,0,0,Math.PI);g.ellipse(CX,CY+R*0.24*C,R,R*S,0,Math.PI,0,true);g.closePath();
+    const sg=g.createLinearGradient(CX-R,0,CX+R,0);sg.addColorStop(0,'#2a0f06');sg.addColorStop(.35,'#6b2f18');sg.addColorStop(.55,'#7d3a1d');sg.addColorStop(1,'#260d05');g.fillStyle=sg;g.fill();
+    // Zierleiste
+    g.beginPath();g.ellipse(CX,CY+R*0.08*C,R*1.001,R*S*1.001,0,0.02,Math.PI-0.02);g.strokeStyle='rgba(231,195,90,.55)';g.lineWidth=Math.max(1,R*0.008);g.stroke()}
+  g.beginPath();g.ellipse(CX,CY-R*Z_RIM*C,R,R*S,0,0,TAU);g.ellipse(CX,CY-R*Z_RIM*C,R*0.92,R*0.92*S,0,0,TAU,true);
+  const rg=g.createLinearGradient(CX-R,CY-R*S,CX+R,CY+R*S);rg.addColorStop(0,'#9a5530');rg.addColorStop(.5,'#6b2f18');rg.addColorStop(1,'#3e170a');g.fillStyle=rg;g.fill('evenodd');
+  g.beginPath();g.ellipse(CX,CY-R*Z_RIM*C,R*0.962,R*0.962*S,0,0,TAU);g.strokeStyle='rgba(231,195,90,.6)';g.lineWidth=Math.max(1,R*0.006);g.stroke();
+  /* drehender Teil (Draufsicht, wird beim Zeichnen gestaucht) */
+  const D=Math.ceil(2*RW*R)+4;rot=mk(D,D);g=rot.getContext('2d');const c=D/2,r=R;
+  const ring=(r1,r2,a1,a2,fill)=>{g.beginPath();g.arc(c,c,r*r2,a1,a2);g.arc(c,c,r*r1,a2,a1,true);g.closePath();g.fillStyle=fill;g.fill()};
+  // goldener Außenring
+  g.beginPath();g.arc(c,c,r*RW,0,TAU);g.fillStyle='#b8902f';g.fill();
+  const CR={r:'#b3201e',s:'#161616',g:'#0d7a3e'},CP={r:'#8e1714',s:'#0c0c0c',g:'#0a5f30'};
+  ORDER.forEach((n,k)=>{const a=-Math.PI/2+k*SEG-SEG/2;ring(0.555,RW-0.008,a,a+SEG,CR[col(n)]);ring(0.445,0.552,a,a+SEG,CP[col(n)])});
+  // Pocket-Schatten (Tiefe)
+  const pg=g.createRadialGradient(c,c,r*0.445,c,c,r*0.552);pg.addColorStop(0,'rgba(0,0,0,.55)');pg.addColorStop(.5,'rgba(0,0,0,0)');pg.addColorStop(1,'rgba(0,0,0,.35)');g.beginPath();g.arc(c,c,r*0.552,0,TAU);g.arc(c,c,r*0.445,0,TAU,true);g.fillStyle=pg;g.fill('evenodd');
+  // Trennlinien und Stege
+  g.lineCap='round';
+  for(let k=0;k<37;k++){const a=-Math.PI/2+k*SEG-SEG/2,co=Math.cos(a),si=Math.sin(a);
+    g.beginPath();g.moveTo(c+co*r*0.555,c+si*r*0.555);g.lineTo(c+co*r*(RW-0.008),c+si*r*(RW-0.008));g.strokeStyle='#d8b65a';g.lineWidth=Math.max(1,r*0.004);g.stroke();
+    g.beginPath();g.moveTo(c+co*r*0.445,c+si*r*0.445);g.lineTo(c+co*r*0.555,c+si*r*0.555);g.strokeStyle='#c9ced3';g.lineWidth=Math.max(1.2,r*0.009);g.stroke();
+    g.beginPath();g.moveTo(c+co*r*0.45,c+si*r*0.45);g.lineTo(c+co*r*0.55,c+si*r*0.55);g.strokeStyle='#ffffff';g.lineWidth=Math.max(.6,r*0.003);g.stroke()}
+  [[0.555,'#e8e8e8',0.007],[0.445,'#bfc4c9',0.01],[RW-0.008,'#d8b65a',0.004]].forEach(([q,s,w])=>{g.beginPath();g.arc(c,c,r*q,0,TAU);g.strokeStyle=s;g.lineWidth=Math.max(1,r*w);g.stroke()});
+  // Zahlen
+  g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font='700 '+Math.round(r*0.058)+'px "Source Serif 4",Georgia,serif';
+  ORDER.forEach((n,k)=>{const a=-Math.PI/2+k*SEG;g.save();g.translate(c+Math.cos(a)*r*0.607,c+Math.sin(a)*r*0.607);g.rotate(a+Math.PI/2);g.fillText(n,0,0);g.restore()});
+  // Konus: Holz mit Einlagen
+  const cg=g.createRadialGradient(c,c,r*0.05,c,c,r*0.445);cg.addColorStop(0,'#a55e32');cg.addColorStop(.6,'#7a3c1c');cg.addColorStop(1,'#4a200d');g.beginPath();g.arc(c,c,r*0.44,0,TAU);g.fillStyle=cg;g.fill();
+  for(let i=0;i<4;i++){const a=i*TAU/4;g.save();g.translate(c,c);g.rotate(a);g.beginPath();g.moveTo(r*0.12,0);g.quadraticCurveTo(r*0.27,-r*0.05,r*0.40,0);g.quadraticCurveTo(r*0.27,r*0.05,r*0.12,0);g.fillStyle='#d9b45c';g.globalAlpha=.85;g.fill();g.restore()}
+  g.globalAlpha=1;g.beginPath();g.arc(c,c,r*0.12,0,TAU);const mg=g.createRadialGradient(c-r*0.03,c-r*0.03,0,c,c,r*0.12);mg.addColorStop(0,'#fafafa');mg.addColorStop(1,'#8d949b');g.fillStyle=mg;g.fill();
+}
+/* Zustand der Animation */
+let thW=0,ball=null,hiN=null,trail=[];   // ball = {r,a,h} in Weltkoordinaten (a = Winkel auf dem Bildschirm, Radiant)
+function draw(){
+  if(!base)return;ctx.clearRect(0,0,W,H);ctx.drawImage(base,0,0);
+  // drehender Kranz
+  const D=rot.width;ctx.save();ctx.translate(CX,CY-R*Z_WHEEL*C);ctx.scale(1,S);ctx.rotate(thW);ctx.drawImage(rot,-D/2,-D/2);
+  if(hiN!=null){const a=-Math.PI/2+POS[hiN]*SEG;ctx.beginPath();ctx.arc(0,0,R*(RW-0.008),a-SEG/2,a+SEG/2);ctx.arc(0,0,R*0.445,a+SEG/2,a-SEG/2,true);ctx.closePath();ctx.strokeStyle='#ffe27a';ctx.lineWidth=Math.max(2,R*0.012);ctx.shadowColor='#ffd84a';ctx.shadowBlur=R*0.04;ctx.stroke()}
+  ctx.restore();
+  // Glanz über dem Kranz (Licht bleibt fest)
+  ctx.save();ctx.beginPath();ctx.ellipse(CX,CY-R*Z_WHEEL*C,R*RW,R*RW*S,0,0,TAU);ctx.clip();const gl=ctx.createRadialGradient(CX-R*0.25,CY-R*0.3*S,0,CX-R*0.25,CY-R*0.3*S,R*0.7);gl.addColorStop(0,'rgba(255,255,255,.16)');gl.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=gl;ctx.fillRect(0,0,W,H);
+  // Schatten am Rand des Kranzes (Kessel liegt tiefer als die Bahn)
+  ctx.translate(CX,CY-R*Z_WHEEL*C);ctx.scale(1,S);const eg=ctx.createRadialGradient(0,0,R*0.58,0,0,R*RW);eg.addColorStop(0,'rgba(0,0,0,0)');eg.addColorStop(1,'rgba(0,0,0,.35)');ctx.fillStyle=eg;ctx.fillRect(-R,-R,2*R,2*R);ctx.restore();
+  drawTurret();
+  if(ball)drawBall();
+  ctx.drawImage(over,0,0);
+}
+function drawTurret(){
+  const z0=-0.02,zt=0.075,za=0.06,L=0.17;
+  const items=[];for(let i=0;i<4;i++){const a=thW+i*Math.PI/2-Math.PI/4;items.push({a,y:Math.sin(a)})}
+  const [hx,hy]=proj(0,0,z0),[tx,ty]=proj(0,0,zt),[ax,ay]=proj(0,0,za);
+  const arm=it=>{const [ex,ey]=proj(L,it.a,za);const gr=ctx.createLinearGradient(ax,ay-R*0.02,ax,ay+R*0.02);gr.addColorStop(0,'#ffffff');gr.addColorStop(1,'#7e868d');
+    ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(ex,ey);ctx.strokeStyle='#5d646b';ctx.lineWidth=R*0.026;ctx.lineCap='round';ctx.stroke();ctx.strokeStyle=gr;ctx.lineWidth=R*0.016;ctx.stroke();
+    const kr=R*0.026;const kg=ctx.createRadialGradient(ex-kr*0.35,ey-kr*0.4,kr*0.1,ex,ey,kr);kg.addColorStop(0,'#fff');kg.addColorStop(.5,'#c7ccd1');kg.addColorStop(1,'#6b7278');ctx.beginPath();ctx.arc(ex,ey,kr,0,TAU);ctx.fillStyle=kg;ctx.fill()};
+  // Sockel
+  ctx.beginPath();ctx.ellipse(hx,hy,R*0.07,R*0.07*S,0,0,TAU);ctx.fillStyle='#6f767c';ctx.fill();
+  items.filter(i=>i.y<0).forEach(arm);
+  // Säule
+  if(C>0.01){const pg=ctx.createLinearGradient(hx-R*0.03,0,hx+R*0.03,0);pg.addColorStop(0,'#7e868d');pg.addColorStop(.4,'#ffffff');pg.addColorStop(1,'#5d646b');ctx.fillStyle=pg;ctx.fillRect(hx-R*0.028,ty,R*0.056,hy-ty)}
+  const kg=ctx.createRadialGradient(tx-R*0.015,ty-R*0.02,R*0.005,tx,ty,R*0.045);kg.addColorStop(0,'#fff');kg.addColorStop(.6,'#c3c8cd');kg.addColorStop(1,'#666d73');ctx.beginPath();ctx.arc(tx,ty,R*0.042,0,TAU);ctx.fillStyle=kg;ctx.fill();
+  items.filter(i=>i.y>=0).forEach(arm);
+}
+const BR=0.029;
+function drawBall(){
+  const b=ball,zsur=zs(b.r),br=R*BR;
+  // Bewegungsunschärfe: blasse Vorgänger
+  trail.forEach((p,i)=>{const [x,y]=proj(p.r,p.a,zs(p.r)+BR+p.h);ctx.beginPath();ctx.arc(x,y,br*0.92,0,TAU);ctx.fillStyle='rgba(255,255,255,'+(0.06*(i+1))+')';ctx.fill()});
+  const [sx,sy]=proj(b.r,b.a,zsur);const off=(0.004+b.h*0.6)*R;
+  ctx.beginPath();ctx.ellipse(sx+off*0.6,sy+off*0.5*S,br*(1+b.h*6),br*S*(1+b.h*6),0,0,TAU);ctx.fillStyle='rgba(0,0,0,'+Math.max(0.12,0.45-b.h*6)+')';ctx.fill();
+  const [x,y]=proj(b.r,b.a,zsur+BR+b.h);const rr=br*(1+(C<0.01?b.h*5:0));
+  const gr=ctx.createRadialGradient(x-rr*0.38,y-rr*0.42,rr*0.05,x,y,rr);gr.addColorStop(0,'#ffffff');gr.addColorStop(.35,'#f1f1ee');gr.addColorStop(.8,'#b9bcbf');gr.addColorStop(1,'#7f8387');
+  ctx.beginPath();ctx.arc(x,y,rr,0,TAU);ctx.fillStyle=gr;ctx.fill();
+  ctx.beginPath();ctx.arc(x-rr*0.36,y-rr*0.4,rr*0.17,0,TAU);ctx.fillStyle='rgba(255,255,255,.95)';ctx.fill();
+}
+
+/* ---------- Wurf: Bahn der Kugel vorausberechnen, Ergebnis steht vorher fest ---------- */
+const DT=1/120;let anim=null;
+function plan(n){
+  const u=Math.random;
+  const Wsp=0.9+0.35*u();
+  const TA=2.4+0.9*u(),TB=1.05+0.2*u(),TC=1.7+0.6*u(),T=TA+TB+TC,TE=T+5.5;
+  const B0=10.5+3*u(),Bc=5.2+0.6*u(),Bb=Bc*0.78;
+  const wOm=t=>{let w=Wsp*Math.min(1,t/0.5)*Math.exp(-t/25);if(t>T){const q=Math.min(1,(t-T)/(TE-T));w=Wsp*Math.exp(-T/25)*(1-q)*(1-q)}return w};
+  const hops=[],nh=3+Math.floor(u()*3);let hs=TA+TB,hh=0.034+0.012*u();
+  // Rautentreffer beim Abstieg
+  const tDef=TA+TB*(0.45+0.3*u());
+  hops.push([tDef,0.17,0.018+0.01*u()]);
+  for(let i=0;i<nh;i++){const d=0.32*Math.pow(0.72,i)+0.04;hops.push([hs,d,hh]);hs+=d;hh*=0.5}
+  const n2=Math.ceil(TE/DT)+1,thw=new Float32Array(n2),thb=new Float32Array(n2),rb=new Float32Array(n2),hb=new Float32Array(n2);
+  let w=thW,b=0,wT=0;
+  for(let i=0;i<n2;i++){const t=i*DT;thw[i]=w;
+    let om,r;
+    if(t<TA){om=-(B0+(Bc-B0)*t/TA);r=0.875+0.006*Math.sin(t*7)}
+    else if(t<TA+TB){const q=(t-TA)/TB;om=-(Bc+(Bb-Bc)*q);r=0.875-(0.875-RW-0.005)*q*q}
+    else if(t<T){const q=(t-TA-TB)/TC;if(!wT)wT=wOm(T);om=-Bb+(wT+Bb)*q;r=q<0.25?RW+0.005-(RW+0.005-0.555)*(q/0.25):0.555-0.055*(1-Math.pow(1-(q-0.25)/0.75,2))}
+    else{om=wOm(t);r=0.5}
+    thb[i]=b;rb[i]=r;
+    let h=0;for(const [s,d,ht] of hops)if(t>=s&&t<s+d){const q=(t-s)/d;h=Math.max(h,4*ht*q*(1-q))}
+    hb[i]=h;w+=wOm(t)*DT;b+=om*DT}
+  // Endwinkel der Kugel relativ zum Kranz muss das Fach n treffen → Startwinkel der Kugel festlegen
+  const iT=Math.round(T/DT);
+  const target=-Math.PI/2+POS[n]*SEG+thw[iT];
+  const b0=target-thb[iT];
+  // Wackeln im Fach (endet genau bei 0)
+  for(let i=0;i<n2;i++){const t=i*DT;let j=0;if(t>TA+TB&&t<T){const q=(t-TA-TB)/TC;j=0.05*Math.sin(TAU*2.2*q)*(1-q)*(1-q)}
+    thb[i]=t<T?b0+thb[i]+j:target+thw[i]-thw[iT]}
+  return {n,thw,thb,rb,hb,T,TE,hops,iT,n2}
+}
+let busy=false;
+function spin(){
+  if(busy){if(anim&&!anim.done){anim.t0-=Math.max(0,anim.p.T-(performance.now()-anim.t0)/1000)*1000}return}
+  const n=rnd37();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ball={r:0.5,a:-Math.PI/2+POS[n]*SEG+thW,h:0};finish(n);draw();return}
+  busy=true;setBtns();snd.start();
+  anim={p:plan(n),t0:performance.now(),done:false,last:-1};hiN=null;showWait();requestAnimationFrame(step);
+}
+function step(now){
+  const A=anim,p=A.p;let t=(now-A.t0)/1000;if(t>p.TE)t=p.TE;
+  const i=Math.min(p.n2-1,Math.floor(t/DT)),f=t/DT-i,j=Math.min(p.n2-1,i+1);
+  thW=p.thw[i]+(p.thw[j]-p.thw[i])*f;
+  const a=p.thb[i]+(p.thb[j]-p.thb[i])*f,r=p.rb[i]+(p.rb[j]-p.rb[i])*f,h=p.hb[i]+(p.hb[j]-p.hb[i])*f;
+  const sp=i>0?Math.abs(p.thb[i]-p.thb[i-1])/DT:0;
+  if(ball&&sp>4&&t<p.T){trail.push({...ball});if(trail.length>3)trail.shift()}else trail.length=0;
+  ball={r,a,h};
+  snd.update(t<p.T?Math.min(1,sp*r/9):0,t<p.T&&r<0.7);
+  for(const [s] of p.hops)if(A.last<s&&t>=s)snd.click(0.7);A.last=t;
+  if(!A.done&&t>=p.T){A.done=true;trail.length=0;snd.click(1);finish(p.n)}
+  draw();
+  if(t<p.TE)requestAnimationFrame(step);else{snd.stop();}
+}
+function finish(n){const g=record(n);hiN=n;busy=false;setBtns();showLast(n,g);render()}
+function setBtns(){document.querySelectorAll('[data-n],#reset').forEach(b=>b.disabled=busy);$('spin').textContent=busy?'Schneller':'Drehen'}
+function showWait(){$('last').innerHTML='<span class="txt">Die Kugel läuft …<small>Nichts geht mehr.</small></span>'}
+function showLast(n,g,many){const c=col(n);
+  const prop=n===0?'Zero':`${colName[c]} · ${n%2?'Ungerade':'Gerade'} · ${n<=18?'1–18':'19–36'}`;
+  $('last').innerHTML=`<span class="ball ${c}">${n}</span><span class="txt">${many?'Letzte Zahl: ':''}${prop}<small class="${g>0?'win':'lose'}">${many?'Gesamt '+eur(many,2):'Gewinn '+eur(g,g%1?2:0)}</small></span>`;
+  $('perm').innerHTML=st.perm.slice().reverse().map(x=>`<span class="${col(x)}">${x}</span>`).join('');
+  $('wheel').setAttribute('aria-label','Roulettekessel, die Kugel liegt in Fach '+n);
+}
+function playMany(k){if(busy)return;const s0=st.sum;let n=0;for(let i=0;i<k;i++){n=rnd37();record(n)}
+  hiN=n;ball={r:0.5,a:-Math.PI/2+POS[n]*SEG+thW,h:0};trail.length=0;draw();showLast(n,0,st.sum-s0||-0);render()}
+
+/* ---------- Ton (selbst erzeugt, standardmäßig aus) ---------- */
+const snd={ac:null,g:null,f:null,src:null,on:false,
+  ensure(){if(this.ac)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const ac=this.ac=new A();
+    const len=ac.sampleRate*2,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);let last=0;for(let i=0;i<len;i++){last=0.97*last+0.03*(Math.random()*2-1);d[i]=last*6}
+    this.buf=buf;this.f=ac.createBiquadFilter();this.f.type='bandpass';this.f.Q.value=0.8;this.g=ac.createGain();this.g.gain.value=0;this.f.connect(this.g).connect(ac.destination)},
+  start(){if(!this.on)return;this.ensure();if(!this.ac)return;if(this.ac.state!=='running')this.ac.resume();this.stop();const s=this.src=this.ac.createBufferSource();s.buffer=this.buf;s.loop=true;s.connect(this.f);s.start()},
+  update(v,rough){if(!this.src)return;const t=this.ac.currentTime;this.g.gain.setTargetAtTime(0.35*v,t,0.05);this.f.frequency.setTargetAtTime(rough?900:300+700*v,t,0.05)},
+  click(a){if(!this.on||!this.ac)return;const ac=this.ac,t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=2400+Math.random()*1600;g.gain.setValueAtTime(0.25*a,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.05);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+0.06)},
+  stop(){if(this.src){try{this.src.stop()}catch(e){}this.src=null}if(this.g)this.g.gain.value=0}};
+$('ton').addEventListener('change',e=>{snd.on=e.target.checked;if(snd.on){snd.ensure();snd.ac&&snd.ac.resume()}else snd.stop()});
+
+/* ---------- Tableau ---------- */
+let tabV=null;
+function fields(vert){
+  const F=[];const u=1;
+  if(!vert){const ch=1;
+    F.push({id:'z0',x:0,y:0,w:u,h:3*ch,t:'0',c:'g'});
+    for(let c=1;c<=12;c++)for(let r=0;r<3;r++){const n=3*c-r;F.push({id:'z'+n,x:c,y:r,w:u,h:ch,t:String(n),c:col(n)})}
+    for(let k=1;k<=3;k++)F.push({id:'k'+k,x:13,y:3-k,w:u,h:ch,t:'2:1',c:'f',sm:1});
+    for(let d=0;d<3;d++)F.push({id:'d'+(d+1),x:1+4*d,y:3,w:4,h:0.8,t:(d+1)+'. Dutzend',c:'f',sm:1});
+    ['manque','gerade','rot','schwarz','ungerade','passe'].forEach((id,i)=>F.push({id,x:1+2*i,y:3.8,w:2,h:0.8,t:BETS[id].lab,c:id==='rot'?'r':id==='schwarz'?'s':'f',sm:1}));
+    return {F,vw:14,vh:4.6}}
+  const ch=0.62;
+  F.push({id:'z0',x:0,y:0,w:3,h:ch,t:'0',c:'g'});
+  for(let r=1;r<=12;r++)for(let c=0;c<3;c++){const n=3*(r-1)+c+1;F.push({id:'z'+n,x:c,y:r*ch,w:1,h:ch,t:String(n),c:col(n)})}
+  for(let k=1;k<=3;k++)F.push({id:'k'+k,x:k-1,y:13*ch,w:1,h:ch,t:'2:1',c:'f',sm:1});
+  for(let d=0;d<3;d++)F.push({id:'d'+(d+1),x:3,y:ch+4*ch*d,w:0.9,h:4*ch,t:(d+1)+'. Dtz.',c:'f',sm:1,vt:1});
+  ['manque','gerade','rot','schwarz','ungerade','passe'].forEach((id,i)=>F.push({id,x:3.9,y:ch+2*ch*i,w:0.9,h:2*ch,t:BETS[id].lab,c:id==='rot'?'r':id==='schwarz'?'s':'f',sm:1,vt:1}));
+  return {F,vw:4.8,vh:14*ch}
+}
+const FILL={g:'#0d7a3e',r:'#b3201e',s:'#161616',f:'rgba(0,0,0,.14)'};
+let FL=[];
+function buildTab(){
+  const svg=$('tab'),vert=(svg.parentNode.clientWidth)<470;if(vert===tabV&&FL.length)return markTab();tabV=vert;
+  const {F,vw,vh}=fields(vert);FL=F;const k=100,pad=4;
+  svg.setAttribute('viewBox',`${-pad} ${-pad} ${vw*k+2*pad} ${vh*k+2*pad}`);
+  svg.innerHTML=F.map((f,i)=>{const cx=(f.x+f.w/2)*k,cy=(f.y+f.h/2)*k;const fs=f.sm?(vert?22:24):(vert?30:36);
+    const tx=(f.id==='rot'||f.id==='schwarz')?`<path d="M${cx} ${cy-f.h*k*0.28}L${cx+(vert?f.w*k*0.3:f.w*k*0.2)} ${cy}L${cx} ${cy+f.h*k*0.28}L${cx-(vert?f.w*k*0.3:f.w*k*0.2)} ${cy}Z" fill="${f.id==='rot'?'#d22a26':'#0b0b0b'}" stroke="#f6efdc" stroke-width="2" pointer-events="none"/>`
+      :`<text class="${f.sm?'s':''}" x="${cx}" y="${cy}" font-size="${fs}"${f.vt?` transform="rotate(-90 ${cx} ${cy})"`:''}>${f.t}</text>`;
+    const lab=BETS[f.id].name+', Auszahlung '+BETS[f.id].pay+' : 1';
+    return `<g class="f" data-id="${f.id}" tabindex="0" role="button" aria-label="${lab}"><rect x="${f.x*k}" y="${f.y*k}" width="${f.w*k}" height="${f.h*k}" fill="${FILL[f.c]}" rx="${f.id==='z0'?(vert?40:30):3}"/>${tx}</g>`}).join('')+
+    `<g class="chip" id="chip"><circle cx="3" cy="5" r="30" fill="#0007"/><circle r="30" fill="#e7c35a" stroke="#7a5a12" stroke-width="1.5"/><circle r="25" fill="none" stroke="#7d1512" stroke-width="7" stroke-dasharray="7 6.1"/><circle r="18" fill="#b3201e" stroke="#f2d36b" stroke-width="2"/><text y="1" font-size="17" style="fill:#fff3c4">1 €</text></g>`;
+  markTab();
+}
+function markTab(){const svg=$('tab');svg.querySelectorAll('.f').forEach(g=>{const id=g.dataset.id;const b=BETS[id];const cov=id===bet.id||(id[0]==='z'&&bet.nums.has(+id.slice(1)));g.classList.toggle('cov',cov);g.classList.toggle('on',id===bet.id);g.setAttribute('aria-pressed',id===bet.id)});
+  const f=FL.find(f=>f.id===bet.id);if(f){const k=100;$('chip').setAttribute('transform',`translate(${(f.x+f.w/2)*k} ${(f.y+f.h/2)*k})`);$('chip').style.transform=''}
+  const nn=bet.k;$('rules').innerHTML=`<b>${bet.name}</b>: ${nn===1?'eine Zahl':nn+' Zahlen'}, Auszahlung ${bet.pay} : 1 – bei Treffer +${bet.pay} €, sonst ist der Einsatz verloren${bet.einfach?(partage?'; bei 0 kommt die Hälfte zurück (−0,50 €)':'; auch bei 0'):''}.`}
+function pick(id){if(busy||!BETS[id])return;bet=BETS[id];markTab();reset();showIdle()}
+function showIdle(){if(!st.n)$('last').innerHTML='<span class="txt">Wette: '+bet.name+'<small>Tippen Sie auf „Drehen“ oder auf den Kessel.</small></span>';$('perm').innerHTML=''}
+$('tab').addEventListener('click',e=>{const g=e.target.closest('.f');if(g)pick(g.dataset.id)});
+$('tab').addEventListener('keydown',e=>{const g=e.target.closest('.f');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.id)}});
+
+/* ---------- Auswertung ---------- */
+function render(){
+  $('sN').textContent=st.n.toLocaleString('de-DE');
+  $('sSum').textContent=eur(st.sum,2);$('sSum').classList.toggle('neg',st.sum<0);
+  $('sMean').textContent=st.n?eur(st.sum/st.n,3):'–';$('sMean').classList.toggle('neg',st.n&&st.sum<0);
+  $('freq').innerHTML=dist(bet).map(([g,c])=>{const a=st.cnt.get(g)||0;return `<tr><td>${eur(g,g%1?2:0)}</td><td>${a.toLocaleString('de-DE')}</td><td>${st.n?fmt(a/st.n,4):'–'}</td><td class="theo">${fmtFrac(c,37)} ≈ ${fmt(c/37,4)}</td></tr>`}).join('');
+  const e=EG(bet);$('ew').innerHTML=`E(G) = ${EGtext(bet)} € ≈ ${eur(e,4)} pro Spiel · σ ≈ ${fmt(SD(bet),2)} €`;
+  chart();hist();
+}
+function chart(){
+  const svg=$('chart'),w=svg.clientWidth||400,h=svg.clientHeight||220,L=48,Rr=10,T=10,B=28;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  const show=document.body.classList.contains('show'),e=EG(bet);
+  const pts=st.pts.concat(st.n&&(!st.pts.length||st.pts[st.pts.length-1][0]!==st.n)?[[st.n,st.sum/st.n]]:[]);
+  const nmax=Math.max(10,st.n),lx=Math.log10(nmax);
+  let ymax=Math.max(0.2,...pts.filter(p=>p[0]>=Math.min(10,st.n)).map(p=>Math.abs(p[1])));ymax=Math.min(bet.pay,Math.ceil(ymax*10)/10);
+  const X=n=>L+(w-L-Rr)*Math.log10(n)/lx,Y=v=>T+(h-T-B)*(1-(v+ymax)/(2*ymax));
+  let s=`<line x1="${L}" x2="${w-Rr}" y1="${Y(0)}" y2="${Y(0)}" stroke="currentColor" opacity=".35"/>`;
+  [-ymax,-ymax/2,ymax/2,ymax].forEach(v=>s+=`<text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".7">${fmt(v,v*10%1?2:1)}</text><line x1="${L}" x2="${w-Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity=".08"/>`);
+  s+=`<text x="${L-6}" y="${Y(0)+4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".7">0</text>`;
+  for(let k=0;k<=lx;k++){const n=10**k;s+=`<text x="${X(n)}" y="${h-8}" text-anchor="${k===0?'start':k>=Math.floor(lx)&&X(n)>w-Rr-20?'end':'middle'}" font-size="11" fill="currentColor" opacity=".7">${n.toLocaleString('de-DE')}</text>`}
+  if(show)s+=`<line x1="${L}" x2="${w-Rr}" y1="${Y(e)}" y2="${Y(e)}" stroke="#c9a227" stroke-width="2" stroke-dasharray="6 4"/><text x="${w-Rr}" y="${Y(e)-6}" text-anchor="end" font-size="12" fill="#b08a10" font-weight="700">E(G) ≈ ${fmt(e,3)}</text>`;
+  if(pts.length)s+=`<polyline fill="none" stroke="var(--felt)" stroke-width="2" points="${pts.map(([n,v])=>X(n).toFixed(1)+','+Y(Math.max(-ymax,Math.min(ymax,v))).toFixed(1)).join(' ')}"/>`;
+  s+=`<text x="${L}" y="${h-8}" font-size="11" fill="currentColor" opacity="0">.</text><text x="${w-Rr}" y="${h-20}" text-anchor="end" font-size="11" fill="currentColor" opacity=".6">Spiele (log. Skala)</text>`;
+  svg.innerHTML=s}
+function hist(){
+  const svg=$('hist'),w=svg.clientWidth||400,h=svg.clientHeight||150,L=34,Rr=6,T=8,B=20;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  const mx=Math.max(0.06,...st.hz.map(c=>st.n?c/st.n:0));const bw=(w-L-Rr)/37,Y=v=>T+(h-T-B)*(1-v/mx);
+  let s='';const stp=mx>0.3?0.2:mx>0.12?0.05:0.02;[0,1,2,3,4,5,6].map(i=>i*stp).filter(v=>v<=mx+1e-9).forEach(v=>s+=`<line x1="${L}" x2="${w-Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity=".1"/><text x="${L-4}" y="${Y(v)+4}" text-anchor="end" font-size="10" fill="currentColor" opacity=".7">${fmt(v,2)}</text>`);
+  for(let n=0;n<=36;n++){const v=st.n?st.hz[n]/st.n:0;s+=`<rect x="${L+n*bw+0.5}" y="${Y(v)}" width="${Math.max(1,bw-1)}" height="${Y(0)-Y(v)}" fill="${n===0?'#0d7a3e':RED.has(n)?'#b3201e':'#3a3a3a'}"/>`;if(n%6===0)s+=`<text x="${L+(n+0.5)*bw}" y="${h-5}" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">${n}</text>`}
+  s+=`<line x1="${L}" x2="${w-Rr}" y1="${Y(1/37)}" y2="${Y(1/37)}" stroke="#c9a227" stroke-width="2" stroke-dasharray="5 4"/><text x="${w-Rr}" y="${Y(1/37)-4}" text-anchor="end" font-size="11" fill="#b08a10" font-weight="700">1/37</text>`;
+  svg.innerHTML=s}
+
+/* ---------- Vergleich aller Wetten ---------- */
+$('cmp').addEventListener('click',()=>{const list=['z17','rot','gerade','manque','d1','k1'];
+  const rows=list.map(id=>{const b=BETS[id];let s=0;for(let i=0;i<1e5;i++)s+=gain(b,rnd37());return {b,m:s/1e5}});
+  $('cmpT').innerHTML=rows.map(r=>`<tr><td>${r.b.id==='z17'?'eine Zahl (z. B. 17)':r.b.name}</td><td>${r.b.pay} : 1</td><td class="${r.m<0?'neg':''}">${eur(r.m,4)}</td><td class="theo">${EGtext(r.b)} ≈ ${eur(EG(r.b),4)}</td><td class="theo">${fmt(SD(r.b),2)} €</td></tr>`).join('')});
+
+/* ---------- Verdoppeln ---------- */
+$('mgGo').addEventListener('click',()=>{
+  const K=+$('mgK').value,N=+$('mgN').value,P=1000,res=[];let bust=0,stakes=0;
+  for(let p=0;p<P;p++){let k=K,e=1;for(let i=0;i<N&&k>0;i++){const s=Math.min(e,k);stakes+=s;const n=rnd37();if(RED.has(n)){k+=s;e=1}else{k-=s;e*=2}}if(k<=0)bust++;res.push(k-K)}
+  const win=res.filter(x=>x>0).length,mean=res.reduce((a,b)=>a+b,0)/P;
+  $('mgOut').hidden=false;$('mgWin').textContent=Math.round(100*win/P)+' %';$('mgMean').textContent=eur(mean,2);$('mgMean').classList.toggle('neg',mean<0);$('mgBust').textContent=Math.round(100*bust/P)+' %';
+  const best=Math.max(...res),worst=Math.min(...res);
+  $('mgNote').textContent=`Bester Spieler: ${eur(best,0)}, schlechtester: ${eur(worst,0)}. Jede Person hat im Mittel ${fmt(stakes/P,0)} € eingesetzt.`;
+  $('mgTheo').textContent=`Theorie: Jeder einzelne Einsatz hat E = −1/37 pro Euro. Erwartetes Endergebnis ≈ −(1/37) · ${fmt(stakes/P,0)} € ≈ ${eur(-stakes/P/37,2)} – viele kleine Gewinne, wenige große Verluste.`;
+  const svg=$('mgHist'),w=svg.clientWidth||400,h=svg.clientHeight||150,L=10,Rr=10,T=8,B=22;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  const lo=worst,hi=Math.max(best,1),nb=24,bwv=(hi-lo)/nb||1,cnt=new Array(nb).fill(0);res.forEach(x=>cnt[Math.min(nb-1,Math.floor((x-lo)/bwv))]++);
+  const mx=Math.max(...cnt),bw=(w-L-Rr)/nb;let s='';
+  cnt.forEach((c,i)=>{const hh=(h-T-B)*c/mx;const mid=lo+(i+0.5)*bwv;s+=`<rect x="${L+i*bw+1}" y="${h-B-hh}" width="${bw-2}" height="${hh}" fill="${mid<0?'#b3201e':'#1f6b45'}"/>`});
+  s+=`<text x="${L}" y="${h-6}" font-size="11" fill="currentColor" opacity=".75">${eur(lo,0)}</text><text x="${w-Rr}" y="${h-6}" text-anchor="end" font-size="11" fill="currentColor" opacity=".75">${eur(hi,0)}</text>`;
+  const x0=L+(0-lo)/bwv*bw;if(x0>L&&x0<w-Rr)s+=`<line x1="${x0}" x2="${x0}" y1="${T}" y2="${h-B}" stroke="currentColor" stroke-dasharray="3 3" opacity=".6"/><text x="${x0}" y="${h-6}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".75">0</text>`;
+  svg.innerHTML=s});
+
+/* ---------- Bedienung ---------- */
+$('spin').addEventListener('click',spin);cv.addEventListener('click',spin);
+document.querySelectorAll('[data-n]').forEach(b=>b.addEventListener('click',()=>playMany(+b.dataset.n)));
+$('reset').addEventListener('click',()=>{reset();hiN=null;draw();showIdle()});
+$('reveal').addEventListener('click',e=>{const on=document.body.classList.toggle('show');e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'Theorie verbergen':'Theorie aufdecken';render()});
+$('partage').addEventListener('change',e=>{partage=e.target.checked;markTab();reset();showIdle()});
+$('view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;$('view').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));layout()});
+let rw=0;const ro=new ResizeObserver(()=>{const w=cv.clientWidth;if(w&&w!==rw){rw=w;layout()}buildTab();render()});ro.observe(document.body);
+ball={r:0.5,a:-Math.PI/2+thW,h:0};
+window.ROULETTE={plan,POS,SEG,ORDER,rel:()=>ball&&(((ball.a-thW+Math.PI/2)%TAU+TAU)%TAU),state:()=>st,spin,busy:()=>busy};
+reset();buildTab();showIdle();layout();
+if(document.fonts)document.fonts.load('700 20px "Source Serif 4"').then(()=>{buildLayers();draw()}).catch(()=>{});
+}
+</script>
+<dialog id="shbox" aria-labelledby="shT"><div class="shc"><button type="button" class="shx" aria-label="Schließen">✕</button><h2 id="shT"></h2><p class="shs">Diesen Link oder QR-Code weitergeben.</p><img id="shQ" alt="QR-Code" width="220" height="220"><p class="shh">QR-Code am iPad gedrückt halten → „In Fotos sichern“ oder „Kopieren“.</p><p class="shl" id="shL"></p><div class="shb"><button type="button" id="shC">Link kopieren</button><button type="button" id="shN" hidden>Teilen …</button></div><p class="shm" id="shM" role="status"></p></div></dialog>
+<style>.sh{position:relative;z-index:2;display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:11.5px;font-weight:700;color:#4f5664;border:1px solid #d9d3c7;border-radius:6px;padding:0 8px;min-height:26px;background:#faf8f4;cursor:pointer}.sh svg{width:13px;height:13px}.shi{padding:0 7px;min-width:30px;justify-content:center}.shi svg{width:15px;height:15px}.sh:hover{border-color:var(--c,#174C86);color:var(--c,#174C86)}.shp{font-size:14px;min-height:40px;padding:0 14px;border-radius:999px}.shp svg{width:16px;height:16px}.pshare{display:flex;justify-content:flex-end;margin:14px 0 -6px}
+#shbox{font:16px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;background:rgba(20,24,34,.55);z-index:9999;align-items:center;justify-content:center;padding:16px;color:inherit}#shbox[open]{display:flex}#shbox::backdrop{background:transparent}.shc{position:relative;background:#fff;color:#1f2430;max-width:420px;width:100%;border-radius:18px;padding:22px 22px 18px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.3)}.shc h2{font-size:19px;margin:0 30px 2px;display:block}.shs{margin:0 0 12px;color:#5a6270;font-size:14px}#shQ{width:min(220px,60vw);height:auto;display:block;margin:0 auto}.shh{margin:6px 0 0;font-size:12.5px;color:#5a6270}@media(hover:hover) and (pointer:fine){.shh{display:none}}.shl{font-family:ui-monospace,Menlo,monospace;font-size:15px;word-break:break-all;margin:10px 0}.shb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.shb button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid var(--c,#174C86);background:var(--c,#174C86);color:#fff;cursor:pointer}.shb #shN{background:#fff;color:var(--c,#174C86)}.shx{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;background:none;font-size:20px;cursor:pointer;color:#5a6270}.shm{min-height:20px;margin:8px 0 0;font-size:14px;color:#1d7a3e;font-weight:600}</style>
+<script>(function(){var box=document.getElementById('shbox'),cur=null,last=null;function $(i){return document.getElementById(i)}
+document.addEventListener('click',function(e){var b=e.target.closest('.sh');if(!b)return;e.preventDefault();e.stopPropagation();last=b;cur={u:b.dataset.u,t:b.dataset.t};$('shT').textContent=cur.t;$('shQ').src=b.dataset.q;$('shQ').alt='QR-Code: '+cur.t;$('shL').textContent=cur.u.replace(/^https:\/\//,'').replace(/\/$/,'');$('shM').textContent='';$('shN').hidden=!navigator.share;if(box.showModal)box.showModal();else box.setAttribute('open','');$('shC').focus()},true);
+/* Standard-Element <dialog> (Code-Prüfung Nr. 15): Esc, Fokus und gesperrter Hintergrund kommen vom Browser */
+function zu(){if(box.close)box.close();else{box.removeAttribute('open');if(last)last.focus()}}box.addEventListener('close',function(){if(last)last.focus()});box.addEventListener('click',function(e){if(e.target===box||e.target.closest('.shx'))zu()});if(!box.showModal)document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.hasAttribute('open'))zu()});
+$('shC').addEventListener('click',function(){var u=cur.u;function ok(){$('shM').textContent='Link kopiert.'}function no(){$('shM').textContent='Kopieren nicht möglich – Link oben markieren.'}try{navigator.clipboard.writeText(u).then(ok,no)}catch(x){no()}});
+$('shN').addEventListener('click',function(){try{navigator.share({title:cur.t,url:cur.u}).catch(function(){})}catch(x){}});})();</script><p id="mg-lizenz" style="clear:both;margin:24px auto 96px;padding:0 12px;max-width:900px;text-align:center;font:13px/1.5 system-ui,-apple-system,sans-serif;opacity:.75">© mathe-gra · <a href="../lizenz.html" style="color:inherit">CC BY-NC-SA 4.0</a> · <a href="../impressum.html" style="color:inherit">Impressum</a> · <a href="../datenschutz.html" style="color:inherit">Datenschutz</a></p></body></html>

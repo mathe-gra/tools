@@ -2,6 +2,27 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-18.4
+**Mathe 12 – neues Tool: Roulette (III.1, neben Chuck-a-Luck)**
+- Europäischer Roulettekessel mit 37 Fächern in der echten Zahlenfolge, schräg von oben (oder „von oben“ zum Ablesen). Der Kessel dreht sich, die Kugel läuft gegenläufig auf der Bahn, wird langsamer, trifft eine Raute, springt über die Stege und bleibt im Fach liegen; danach dreht sie mit dem Kessel aus. Das Ergebnis wird vorher gleichverteilt gezogen (Zufallsgenerator des Browsers) und die Bahn so berechnet, dass die Kugel genau in diesem Fach landet – der Kessel zeigt immer das echte Ergebnis. „Schneller“ springt zur Landung.
+- Wetten auf dem Tableau (am Handy senkrecht): eine Zahl (35 : 1), Rot/Schwarz, Gerade/Ungerade, 1–18/19–36, Dutzende und Kolonnen (2 : 1), wahlweise mit La-Partage-Regel. 10, 100 oder 10 000 Spiele auf einmal.
+- Auswertung: Gesamtgewinn, mittlerer Gewinn mit Verlauf (logarithmische Achse), Häufigkeiten von G, Häufigkeit jeder Zahl mit 1/37-Linie, „Theorie aufdecken“ mit E(G) und σ; Vergleich aller Wetten (je 100 000 Spiele) und Strategie „Verdoppeln“ mit 1 000 simulierten Personen. Arbeitsauftrag in Sie-Form.
+- Ton (Kugelrollen und Klicken, selbst erzeugt) nur auf Wunsch, standardmäßig aus. Nichts wird gespeichert, keine Verbindung nach außen.
+- Geprüft: 370 berechnete Würfe landen alle im gezogenen Fach; Drehen, „Schneller“, Tableau und alle Knöpfe in Safari/WebKit auf iPhone, iPhone SE und iPad ohne Fehler und ohne seitliches Scrollen; Gerätetest (6 Geräte) ok.
+
+## 2026-12-18.3
+**Rundungshinweis: volle Taschenrechner-Anzeige zählt auch**
+- Varianz üben (M12): Hinweis oben lautet jetzt „gerundet auf mindestens drei Nachkommastellen – die volle Anzeige des Taschenrechners zählt auch; exakte Brüche wie 7/12 sind ebenfalls richtig“. Die Prüfung war schon so (Abweichung bis 0,0005), nur der Text sagte es nicht.
+- Mitternachtsformel-Selbsttest (M9), Level 4: „auf mindestens zwei Nachkommastellen gerundet“, mit demselben Zusatz zur Taschenrechner-Anzeige.
+- Geprüft: 120 Zufallsaufgaben der Varianz-Übung (μ, Var, σ) – volle Anzeige und drei Stellen richtig, zwei Stellen falsch mit Rundungshinweis.
+
+## 2026-12-18.2
+**Grundwissen-Trainer – Jgst. 9: Trigonometrie (Paket 11, letztes Paket für die 9)**
+- 8 neue Aufgabentypen (nr 120–127) für LehrplanPLUS M9 LB 7: Sinus, Kosinus und Tangens als Seitenverhältnis benennen, Seite mit gegebenem sin/cos/tan berechnen, exakte Werte bei 0°, 30°, 45°, 60°, 90° (mit √-Eingabe), Zusammenhänge (sin α)² + (cos α)² = 1, cos α = sin(90° − α) und tan = sin : cos, Fehler finden, Einheitskreis (Vorzeichen, zweiter Winkel, alle Winkel bis 360°), „Welcher Satz passt?“ (Sinussatz, Kosinussatz, Pythagoras) und eine Knobelaufgabe (Dreieck zu gegebenem sin/cos/tan angeben). Alles ohne Taschenrechner, mit Tipps zu typischen Fehlern, Lösungsweg, Heft-Verweis (Kap. VIII), serlo-Links und LehrplanPLUS-Bezug (LB 7.1 und 7.2).
+- Dreiecke maßstäblich mit rechtem Winkel an wechselnder Ecke und markiertem Winkel; Einheitskreis mit Punkt P. Der Test misst jede Skizze nach.
+- Beamer: Passt eine Aufgabe mit Skizze und Lösung nicht auf 1280×720, wird die Skizze schrittweise kleiner (bis 30 % der Höhe). Damit scrollen jetzt auch ältere Bild-Aufgaben (z. B. Pythagoras, Strahlensatz) nicht mehr.
+- Geprüft: 8 000 neue Aufgaben unabhängig nachgerechnet, 19 typische Fehler mit gezieltem Tipp, 61 Bedien-Prüfungen, iPhone SE und iPad (Safari/WebKit), Beamer 1280×720, alle 126 serlo-Links erreichbar.
+
 ## 2026-12-18.1
 **Grundwissen-Trainer – Schwierigkeit für Schüler: einfach / mittel / knifflig**
 - In der Schüler-Ansicht unter „Selbst üben“ drei Knöpfe „einfach“, „mittel“, „knifflig“ (= Anforderungsbereich I, II, III). Zu Beginn sind alle drei an; mindestens einer bleibt immer an. Die Wahl bleibt auf dem Gerät gespeichert und steht im Link (`s=III`).
