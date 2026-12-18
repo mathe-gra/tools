@@ -123,7 +123,7 @@ noscript div{margin:12px;padding:14px 16px;border:2px solid #c82323;border-radiu
       <div class="kb" id="kb" role="group" aria-label="Eingabehilfe">
         <button type="button" data-ins="−" aria-label="minus">−</button><button type="button" class="kx" data-ins="/" aria-label="Bruchstrich">/</button><button type="button" class="ki" data-ins="√" aria-label="Wurzelzeichen">√</button><button type="button" class="ki" data-ins="(">(</button><button type="button" class="ki" data-ins=")">)</button><button type="button" class="ki" data-ins="+">+</button><button type="button" data-del="1" aria-label="Zeichen löschen">⌫</button>
       </div>
-      <p class="note" id="xnote">Brüche als 1/2 oder Dezimalzahl mit Komma. Enter = prüfen.</p>
+      <p class="note" id="xnote">Brüche als 1/2 oder Dezimalzahl mit Komma (wenn nötig auf mindestens zwei Nachkommastellen gerundet). Enter = prüfen.</p>
     </div>
     <p class="res m" id="res"></p>
 
@@ -261,6 +261,14 @@ function texPV(src){ // Eingabe als Formel anzeigen: a/b als Bruch, √ über Za
 function updPV(id){var v=$(id).value,pv=$('pv'+id.slice(-1));pv.innerHTML=/[√\/(]|sqrt|wurzel/i.test(v)?texPV(v):''}
 var ex=function(x,y){return x!==null&&!isNaN(x)&&Math.abs(x-y)<1e-6*Math.max(1,Math.abs(y))};
 var near=function(x,y){return x!==null&&!isNaN(x)&&Math.abs(x-y)<0.011};
+/* Rundung (Luca 18.12.2026): exakt oder richtig gerundet auf mindestens zwei Nachkommastellen; die volle TR-Anzeige zählt */
+function dezStellen(raw){var s=(raw||'').trim().replace(/[−–]/g,'-').replace(/\s+/g,'');var m=s.match(/^[+-]?\d*[.,](\d+)$/);return m?m[1].length:(/^[+-]?\d+$/.test(s)?0:-1)}
+function rund(x,y,raw){if(x===null||isNaN(x))return false;if(ex(x,y)||Math.abs(x-Math.round(y*100)/100)<1e-9)return true;var k=dezStellen(raw);return k>=2&&Math.abs(x-y)<=0.5*Math.pow(10,-k)+1e-9*Math.max(1,Math.abs(y))}
+function rundHinweis(){var f=['ix1','ix2'].filter(function(id){var e=$(id);return e&&!e.hidden&&e.offsetParent!==null&&e.value.trim()!==''});
+  for(var j=0;j<f.length;j++){var raw=$(f[j]).value,x=parse(raw);if(x===null||isNaN(x)||dezStellen(raw)<0)continue;
+    var gut=T.roots.some(function(r){return rund(x,r,raw)}),nah=T.roots.some(function(r){return Math.abs(x-r)<0.06});
+    if(!gut&&nah)return dezStellen(raw)<2?'Fast – auf mindestens zwei Nachkommastellen runden (oder exakt angeben, z. B. mit √).':'Fast – die letzte Stelle ist nicht richtig gerundet. Ab 5 wird aufgerundet, z. B. 2,618… → 2,62.'}
+  return ''}
 function mark(el,ok){el.classList.remove('ok','no');if(ok!==null)el.classList.add(ok?'ok':'no')}
 function clearMarks(){['ia','ib','ic','iD','iNb','iND','iDen','ix1','ix2'].forEach(function(i){mark($(i),null)});$('nb').classList.remove('ok','no');$('msg').textContent='';$('msg').className='msg'}
 var step=1,sgn=1,fehler=false,fertig=false,lastIn='ix1';
@@ -321,15 +329,15 @@ function check(){
     mark($('iNb'),o1);mark($('iND'),o2);mark($('iDen'),o3);
     if(o1&&o2&&o3){lock(['iNb','iND','iDen']);
       var n2=T.roots.length;$('lx2').style.display=$('ix2').style.display=n2===2?'':'none';$('lx1').innerHTML=n2===1?'<i>x</i> =':'<i>x</i><sub>1</sub> =';
-      $('ix1').classList.toggle('wide',irr());$('ix2').classList.toggle('wide',irr());$('xnote').innerHTML=irr()?'Mit der Eingabehilfe exakt, z. B. (3+√5)/2 oder 1−√2, oder auf mindestens zwei Nachkommastellen gerundet, z. B. 2,62 (die volle Anzeige des Taschenrechners zählt auch). Enter = prüfen.':'Brüche als 1/2 oder Dezimalzahl mit Komma. Enter = prüfen.';weiter(5)}
+      $('ix1').classList.toggle('wide',irr());$('ix2').classList.toggle('wide',irr());$('xnote').innerHTML=irr()?'Mit der Eingabehilfe exakt, z. B. (3+√5)/2 oder 1−√2, oder auf mindestens zwei Nachkommastellen gerundet, z. B. 2,62 (die volle Anzeige des Taschenrechners zählt auch). Enter = prüfen.':'Brüche als 1/2 oder Dezimalzahl mit Komma (wenn nötig auf mindestens zwei Nachkommastellen gerundet). Enter = prüfen.';weiter(5)}
     else falsch('Einsetzen prüfen: oben −b und D, unten 2a – jeweils als Zahl.');
   }else if(step===5){
     var n3=T.roots.length,ok;
-    if(n3===1){var x=parse($('ix1').value);ok=near(x,T.roots[0]);mark($('ix1'),ok)}
+    if(n3===1){var x=parse($('ix1').value);ok=rund(x,T.roots[0],$('ix1').value);mark($('ix1'),ok)}
     else{var x1=parse($('ix1').value),x2=parse($('ix2').value);
-      var g1=near(x1,T.roots[0])||near(x1,T.roots[1]),g2=(near(x2,T.roots[0])||near(x2,T.roots[1]))&&!near(x1,x2);
+      var r1=$('ix1').value,r2=$('ix2').value,g1=rund(x1,T.roots[0],r1)||rund(x1,T.roots[1],r1),g2=(rund(x2,T.roots[0],r2)||rund(x2,T.roots[1],r2))&&!near(x1,x2);
       mark($('ix1'),g1);mark($('ix2'),g2);ok=g1&&g2}
-    if(ok){lock(['ix1','ix2']);fertigMachen()}else falsch('Lösungen prüfen: einmal mit +, einmal mit − rechnen und kürzen.');
+    if(ok){lock(['ix1','ix2']);fertigMachen()}else falsch(rundHinweis()||'Lösungen prüfen: einmal mit +, einmal mit − rechnen und kürzen.');
   }
 }
 function updScore(){$('sc').textContent='Richtig: '+stat.r+' von '+stat.n;$('se').textContent='Serie: '+stat.s;$('be').textContent='Bestwert: '+stat.b;

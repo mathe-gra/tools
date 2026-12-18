@@ -160,7 +160,7 @@ table.stt{border-collapse:collapse;width:100%;table-layout:fixed;overflow-wrap:b
         <span class="m lab" id="lx1"><i>x</i><sub>1</sub> =</span><span class="fw"><input class="in" id="ix1" inputmode="decimal" autocomplete="off" aria-describedby="pv1"><span class="pv m" id="pv1" aria-live="polite"></span></span>
         <span class="m lab" id="lx2"><i>x</i><sub>2</sub> =</span><span class="fw"><input class="in" id="ix2" inputmode="decimal" autocomplete="off" aria-describedby="pv2"><span class="pv m" id="pv2" aria-live="polite"></span></span>
       </div>
-      <p class="note" id="xnote" style="margin:0">Brüche als 1/2, Wurzeln mit √ (z. B. √5). Enter = prüfen.</p>
+      <p class="note" id="xnote" style="margin:0">Brüche als 1/2, Wurzeln mit √ (z. B. √5) oder Dezimalzahl, gerundet auf mindestens zwei Nachkommastellen. Enter = prüfen.</p>
     </div>
     <div class="kb" id="kb" role="group" aria-label="Eingabehilfe">
       <button type="button" data-ins="−" aria-label="minus">−</button><button type="button" class="kx" data-ins="/" aria-label="Bruchstrich">/</button><button type="button" class="kx" data-ins="√" aria-label="Wurzelzeichen">√</button><button type="button" class="ki" data-ins="(">(</button><button type="button" class="ki" data-ins=")">)</button><button type="button" class="ki" data-ins="+">+</button><button type="button" data-del="1" aria-label="Zeichen löschen">⌫</button>
@@ -257,6 +257,14 @@ function texPV(src){ // Eingabe als Formel anzeigen: a/b als Bruch, √ über Za
 function updPV(id){var v=$(id).value,pv=$('pv'+id.slice(-1));pv.innerHTML=/[√\/(]|sqrt|wurzel/i.test(v)?texPV(v):''}
 var ex=function(x,y){return x!==null&&!isNaN(x)&&Math.abs(x-y)<1e-6*Math.max(1,Math.abs(y))};
 var near=function(x,y){return x!==null&&!isNaN(x)&&Math.abs(x-y)<0.011};
+/* Rundung (Luca 18.12.2026): exakt oder richtig gerundet auf mindestens zwei Nachkommastellen; die volle TR-Anzeige zählt */
+function dezStellen(raw){var s=(raw||'').trim().replace(/[−–]/g,'-').replace(/\s+/g,'');var m=s.match(/^[+-]?\d*[.,](\d+)$/);return m?m[1].length:(/^[+-]?\d+$/.test(s)?0:-1)}
+function rund(x,y,raw){if(x===null||isNaN(x))return false;if(ex(x,y)||Math.abs(x-Math.round(y*100)/100)<1e-9)return true;var k=dezStellen(raw);return k>=2&&Math.abs(x-y)<=0.5*Math.pow(10,-k)+1e-9*Math.max(1,Math.abs(y))}
+function rundHinweis(){var f=['ix1','ix2'].filter(function(id){var e=$(id);return e&&!e.hidden&&e.offsetParent!==null&&e.value.trim()!==''});
+  for(var j=0;j<f.length;j++){var raw=$(f[j]).value,x=parse(raw);if(x===null||isNaN(x)||dezStellen(raw)<0)continue;
+    var gut=T.roots.some(function(r){return rund(x,r,raw)}),nah=T.roots.some(function(r){return Math.abs(x-r)<0.06});
+    if(!gut&&nah)return dezStellen(raw)<2?'Fast – auf mindestens zwei Nachkommastellen runden (oder exakt angeben, z. B. mit √).':'Fast – die letzte Stelle ist nicht richtig gerundet. Ab 5 wird aufgerundet, z. B. 2,618… → 2,62.'}
+  return ''}
 function mark(el,ok){el.classList.remove('ok','no');if(ok!==null)el.classList.add(ok?'ok':'no')}
 function isRat(v){for(var q=1;q<=120;q++)if(Math.abs(v*q-Math.round(v*q))<1e-7)return true;return false}
 function drawGraph(show){
@@ -398,9 +406,9 @@ function check(){
     var oN=nSel===n;$('nb').classList.add(oN?'ok':'no');if(!oN){falsch(strat==='wurz'?'x² = positive Zahl: zwei Lösungen, = 0: eine, negativ: keine.':'D > 0 zwei, D = 0 eine, D < 0 keine Lösung.');return}
     [].forEach.call($('nb').children,function(b){b.disabled=true});if(n===0){si=pfad.length;fertigMachen()}else weiter()}
   else if(st==='x'){var n3=T.roots.length,ok2;
-    if(n3===1){var x=parse($('ix1').value);ok2=near(x,T.roots[0]);mark($('ix1'),ok2)}
-    else{var x1=parse($('ix1').value),x2=parse($('ix2').value);var g1=near(x1,T.roots[0])||near(x1,T.roots[1]),g2=(near(x2,T.roots[0])||near(x2,T.roots[1]))&&!near(x1,x2);mark($('ix1'),g1);mark($('ix2'),g2);ok2=g1&&g2}
-    if(ok2){lock(['ix1','ix2']);weiter()}else falsch(strat==='wurz'?'Wurzel ziehen – an ± denken.':strat==='vieta'?'Zwei Zahlen mit dieser Summe und diesem Produkt suchen.':'Lösungen prüfen.');}
+    if(n3===1){var x=parse($('ix1').value);ok2=rund(x,T.roots[0],$('ix1').value);mark($('ix1'),ok2)}
+    else{var x1=parse($('ix1').value),x2=parse($('ix2').value);var r1=$('ix1').value,r2=$('ix2').value,g1=rund(x1,T.roots[0],r1)||rund(x1,T.roots[1],r1),g2=(rund(x2,T.roots[0],r2)||rund(x2,T.roots[1],r2))&&!near(x1,x2);mark($('ix1'),g1);mark($('ix2'),g2);ok2=g1&&g2}
+    if(ok2){lock(['ix1','ix2']);weiter()}else falsch(rundHinweis()||(strat==='wurz'?'Wurzel ziehen – an ± denken.':strat==='vieta'?'Zwei Zahlen mit dieser Summe und diesem Produkt suchen.':'Lösungen prüfen.'));}
 }
 function updScore(){$('sc').textContent='Richtig: '+stat.r+' von '+stat.n;$('se').textContent='Serie: '+stat.s;$('be').textContent='Bestwert: '+stat.b;
   var s=stars[lev];$('stars').innerHTML='★'.repeat(s)+'<span class="e">'+'★'.repeat(5-s)+'</span>'}

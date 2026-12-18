@@ -1,7 +1,7 @@
 /* Grundwissen-Trainer – Satz des Pythagoras (Themen-Ausbau Paket 8, M9 LB 6).
    LehrplanPLUS 9 LB 6: Satz und Umkehrung unterscheiden, Berechnungen an rechtwinkligen Dreiecken, Anwendungen mit Skizzen.
    Typen nr 89–94: y1 fehlende Seite aus Skizze, y2 rechtwinklig? (Umkehrung), y3 Anwendungen, yf Fehler finden,
-   ye Entscheiden, yu Umkehraufgabe. Ergebnisse exakt mit Wurzel (Feldart „wurzel“) oder gerundet (mind. 1 Nachkommastelle).
+   ye Entscheiden, yu Umkehraufgabe. Ergebnisse exakt mit Wurzel (Feldart „wurzel“) oder richtig gerundet (mind. 2 Nachkommastellen, Luca 18.12.2026).
    Skizzen maßstäblich: rechter Winkel mit Viertelkreis-Markierung, Beschriftung als <text x y> (Prüfer liest zurück).
    Code: MIT · mathe-gra (GRA) */
 (function (G) {
@@ -51,10 +51,12 @@
   GW.svgRechtwinklig = dreieck;
   function ergFeld(vor, nach) { return { id: 'a', art: 'wurzel', vor: vor || 'x =', nach: nach || 'cm' }; }
   function pruefL(w, soll, fallen, tipp) {
-    var r = GW.pruefWurzel(w, soll, { dez: true });
+    var r = GW.pruefWurzel(w, soll, { dez: 2 });
     if (r.ungueltig || r.ok) return r;
     for (var i = 0; i < fallen.length; i++) if (fallen[i][0] && r.w.eq(fallen[i][0])) return { ok: false, tipp: fallen[i][1] };
-    if (r.dez === 0 && !soll.istQ() && Math.abs(r.w.val() - soll.val()) < 0.5) return { ok: false, tipp: 'Fast – das Ergebnis ist keine ganze Zahl. Exakt mit Wurzel angeben (z. B. ' + rad('34') + ') oder auf mindestens eine Nachkommastelle runden.' };
+    if (r.dez === 0 && !soll.istQ() && Math.abs(r.w.val() - soll.val()) < 0.5) return { ok: false, tipp: 'Fast – das Ergebnis ist keine ganze Zahl. Exakt mit Wurzel angeben (z. B. ' + rad('34') + ') oder auf zwei Nachkommastellen runden.' };
+    if (r.dez === 1 && !soll.istQ() && Math.abs(r.w.val() - soll.val()) < 0.1) return { ok: false, tipp: 'Fast – auf zwei Nachkommastellen runden (oder exakt mit Wurzel angeben).' };
+    if (r.dez >= 2 && !soll.istQ() && Math.abs(r.w.val() - soll.val()) < 0.02) return { ok: false, tipp: 'Fast – die letzte Stelle ist nicht richtig gerundet. Ab 5 wird aufgerundet, z. B. 5,8309… → 5,83.' };
     return { ok: false, tipp: tipp };
   }
   function koll(soll, fallen) { return fallen.some(function (f) { return f[0] && f[0].eq(soll); }); }
@@ -78,7 +80,7 @@
       weg = [gl, 'x = ' + rad(d) + (wH(soll) !== rad(d) ? ' = ' + wH(soll) : '') + ' cm' + (soll.istQ() ? '' : ' ≈ ' + z(Math.round(soll.val() * 100) / 100) + ' cm')];
     }
     return {
-      frage: 'Die Länge x berechnen (exakt mit Wurzel oder auf zwei Nachkommastellen gerundet):', term: '', bild: dreieck(p.a, p.b, lab, p), felder: [ergFeld()], tipp: tipp,
+      frage: 'Die Länge x berechnen (exakt mit Wurzel oder auf mindestens zwei Nachkommastellen gerundet):', term: '', bild: dreieck(p.a, p.b, lab, p), felder: [ergFeld()], tipp: tipp,
       pruefe: function (w) { return pruefL(w.a, soll, fallen, tipp); },
       loesung: 'x = ' + wH(soll) + ' cm' + (soll.istQ() ? '' : ' ≈ ' + z(Math.round(soll.val() * 100) / 100) + ' cm'), weg: weg, muster: { a: GW.wText(soll) }, sig: 'y1|' + JSON.stringify(p), daten: p, fallenW: fallen
     };
@@ -174,7 +176,7 @@
     }
     var e = nach === 'm' ? ' m' : ' cm';
     return {
-      frage: frage + ' (exakt oder auf zwei Nachkommastellen gerundet)', term: '', satz: true, felder: [ergFeld(vor, nach)], tipp: tipp,
+      frage: frage + ' (exakt oder auf mindestens zwei Nachkommastellen gerundet)', term: '', satz: true, felder: [ergFeld(vor, nach)], tipp: tipp,
       pruefe: function (w) { return pruefL(w.a, soll, fallen, tipp); },
       loesung: vor + ' ' + wH(soll) + e + (soll.istQ() ? '' : ' ≈ ' + z(Math.round(soll.val() * 100) / 100) + e), weg: weg, muster: { a: GW.wText(soll) }, sig: 'y3|' + JSON.stringify(p), daten: p, fallenW: fallen
     };

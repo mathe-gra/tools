@@ -317,7 +317,7 @@ function newTask(){T=gen(level);helpRows=0;helpUsed=false;countedThis=false;okF.
 const near=(a,b,tol=1e-9)=>Math.abs(a-b)<=tol;
 function dens(){ /* mögliche „n“ beim TR: Hauptnenner der P, 100, 1000 */
   const L=T.ps.reduce((a,p)=>a*p.d/gcd(a,p.d),1);return [...new Set([L,100,1000])]}
-function check(field,s){
+function check(field,s,raw){
   const mu=val(T.mu),vr=val(T.vr),sg=T.sig,ex2=val(T.ex2);
   const xs=T.xs.map(val),ps=T.ps.map(val),n=xs.length;
   const S=f=>xs.reduce((a,x,i)=>a+f(x,ps[i]),0);
@@ -369,11 +369,14 @@ function check(field,s){
       [vrS!=null&&vrS>=0&&!near(vrS,vr,5e-4)?Math.sqrt(vrS):NaN,'Wurzel aus Ihrem Wert für Var(X) – prüfen Sie zuerst die Varianz.']];
     if(s<0)return ['bad','σ ist nie negativ.'];
   }
-  if(near(s,exact,5e-4+1e-9)||near(s,r3(exact),1e-9))return ['ok','Richtig.'];
+  /* richtig: exakt (auch als Bruch) oder richtig gerundet auf mindestens drei Nachkommastellen; die volle TR-Anzeige zählt (Luca 18.12.2026) */
+  const km=String(raw||'').trim().replace(/−/g,'-').replace(/\s+/g,'').replace(/[gG²]+$/,'').match(/^[+-]?\d*[.,](\d+)$/),k=km?km[1].length:0;
+  if(near(s,exact,1e-9*Math.max(1,Math.abs(exact)))||(k>=3&&near(s,exact,.5*10**-k+1e-9*Math.max(1,Math.abs(exact))))||near(s,r3(exact),1e-9))return ['ok','Richtig.'];  /* 2,53 für 2,530: Nullen am Ende dürfen fehlen */
   /* zu grob gerundet oder abgeschnitten (1–3 Nachkommastellen) */
-  for(const k of [0,1,2,3]){const f=10**k;if(k===0&&Math.abs(exact)<1)continue;if(near(s,Math.round(exact*f)/f,1e-9)||near(s,Math.trunc(exact*f)/f,1e-9))return ['bad','Richtig gerechnet, aber nicht korrekt auf drei Nachkommastellen gerundet.']}
+  for(const k of [0,1,2,3]){const f=10**k;if(k===0&&Math.abs(exact)<1)continue;if(near(s,Math.round(exact*f)/f,1e-9)||near(s,Math.trunc(exact*f)/f,1e-9))return ['bad','Richtig gerechnet, aber nicht richtig gerundet: auf mindestens drei Nachkommastellen runden – ab 5 wird aufgerundet.']}
+  if(near(s,exact,5e-4+1e-9))return ['bad','Richtig gerechnet, aber nicht richtig gerundet: auf mindestens drei Nachkommastellen runden – ab 5 wird aufgerundet.'];
   for(const [c,msg] of cands){if(isFinite(c)&&msg&&(near(s,c,5e-4+1e-9)||near(s,r3(c),1e-9)||near(s,Math.round(c*100)/100,1e-9)))return ['bad',msg]}
-  if(near(s,exact,5e-3))return ['bad','Richtig gerechnet, aber nicht korrekt auf drei Nachkommastellen gerundet.'];
+  if(near(s,exact,5e-3))return ['bad','Richtig gerechnet, aber nicht richtig gerundet: auf mindestens drei Nachkommastellen runden – ab 5 wird aufgerundet.'];
   if(near(s,exact,Math.max(.05,Math.abs(exact)*.02)))return ['bad','Knapp daneben – vermutlich ein Rechen- oder Rundungsfehler in einem Zwischenschritt. Rechnen Sie mit exakten Werten weiter und runden Sie erst am Ende.'];
   return ['bad','Noch nicht richtig. Nutzen Sie das Tabellenschema unten und prüfen Sie jede Spalte.'];
 }
@@ -385,7 +388,7 @@ function runCheck(){
     if(!raw){inp.className='';fb.textContent='';fb.className='fb';okF[f]=false;continue}
     any=true;const s=parse(raw);
     if(s==null){inp.className='bad';fb.textContent='Eingabe nicht lesbar. Erlaubt sind Dezimalzahlen mit Komma (z. B. 1,375), negative Zahlen und Brüche wie 7/12.';fb.className='fb bad';okF[f]=false;continue}
-    const [st,msg]=check(f,s);inp.className=st;fb.textContent=msg;fb.className='fb '+st;okF[f]=st==='ok'}
+    const [st,msg]=check(f,s,raw);inp.className=st;fb.textContent=msg;fb.className='fb '+st;okF[f]=st==='ok'}
   if(!any){$('fMu').textContent='Bitte zuerst einen Wert eintragen.';$('fMu').className='fb bad';return}
   const need=['mu','v','s'].concat(T.miss>=0?['P']:[]);
   if(need.every(f=>okF[f])){
