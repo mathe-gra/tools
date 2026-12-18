@@ -3,7 +3,10 @@
    Regel: Stifte = männlich, Löcher = weiblich. Stifte passen nur in Löcher.
    DMX: IN = Stifte, OUT = Löcher → Stifte-Ende ins OUT, Loch-Ende ins IN. Ton: Loch-Ende ans Mikro.
    powerCON: blau = Power In, grau = Power Out, Farbe an Farbe. Speakon: ohne Geschlecht, drehen und verriegeln.
-   3-polige DMX-Kabel sind bei uns orange, 5-polige pink markiert (Luca 18.12.2026; es gibt beide Farben). */
+   3-polige DMX-Kabel sind bei uns orange, 5-polige pink markiert (Luca 18.12.2026; es gibt beide Farben).
+   Teil 3 „Ton“ (O-10, 18.12.2026): Stagebox im Lager ↔ feste Netzwerkleitung ↔ M32 (AES50), Stagebox-Ausgänge → AMP-Case,
+   Top und Bass an eigenen Ausgängen (ELX118 passiv ohne Weiche, NL4 nur parallel), Monitor, DI-Box. Stagebox, AMP-Case-Rückseite
+   und ELX118 sind noch ohne Schulfoto gezeichnet (Hersteller-Standard) – nach den Fotos (L-11) angleichen. */
 window.VK=(function(){
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const F='font-family="Barlow,system-ui,sans-serif"';
@@ -19,6 +22,9 @@ function sockSvg(k,g){
   return`<circle r="17" fill="#c9c9cf" stroke="#6f6e78"/><circle r="13" fill="${g==='m'?'#2a2930':'#3b3a42'}"/>`+xp(n).map(([x,y])=>g==='m'?pin(x,y,r):hole(x,y,r)).join('')+(g==='f'?`<rect x="-7" y="16" width="14" height="7" rx="1.5" fill="#d23434"/><text y="21.5" font-size="4.6" fill="#fff" text-anchor="middle" font-weight="700" ${F}>PUSH</text>`:'')}
  if(k==='pc'){const c=g==='blau'?BLUE:'#b9b9c0';return`<circle r="17" fill="${c}" stroke="#55545c"/><circle r="10" fill="#141318"/><path d="M-3 -10h6v5h-6z" fill="${c}"/><circle r="4" fill="#2a2930"/>`}
  if(k==='spk'){return`<circle r="17" fill="#2b2a31" stroke="#55545c"/><circle r="11" fill="#45444c"/><circle r="5.5" fill="#0b0b0f"/><rect x="-4" y="-19" width="8" height="5" rx="1" fill="#c9c9cf"/>`}
+ if(k==='rj45'){return`<rect x="-15" y="-13" width="30" height="26" rx="4" fill="#c9c9cf" stroke="#6f6e78"/><rect x="-10" y="-8" width="20" height="15" rx="1.5" fill="#0b0b0f"/>${[-6,-3,0,3,6].map(x=>`<rect x="${x-1}" y="-7" width="1.6" height="4" fill="#e6c25c"/>`).join('')}<rect x="-4" y="7" width="8" height="3" fill="#0b0b0f"/>`}
+ if(k==='klinke'){return`<circle r="15" fill="#c9c9cf" stroke="#6f6e78"/><circle r="9" fill="#55545c"/><circle r="4" fill="#000"/>`}
+ if(k==='mini'){return`<circle r="9" fill="#9a9aa3" stroke="#55545c"/><circle r="3" fill="#000"/>`}
  if(k==='schuko'){return`<circle r="18" fill="#ecebe8" stroke="#aaa"/><circle cx="-7" r="3.2" fill="#111"/><circle cx="7" r="3.2" fill="#111"/><rect x="-3" y="-17" width="6" height="4" fill="#9a9aa3"/><rect x="-3" y="13" width="6" height="4" fill="#9a9aa3"/>`}
  return''}
 /* ---------- Kabelende (Stirnseite, 44×44) ---------- */
@@ -27,12 +33,15 @@ function endSvg(e,col){
  if(e.k==='xlr3'||e.k==='xlr5'){const n=e.k==='xlr3'?3:5,r=n===3?2.6:2.1;b=`<circle cx="22" cy="22" r="17" fill="#c9c9cf" stroke="#6f6e78"/><circle cx="22" cy="22" r="13" fill="${e.g==='m'?'#2a2930':'#3b3a42'}"/>`+xp(n).map(([x,y])=>e.g==='m'?pin(22+x,22+y,r):hole(22+x,22+y,r)).join('')+(e.g==='f'?`<rect x="18" y="4" width="8" height="5" rx="1" fill="#55545c"/>`:`<rect x="19" y="5" width="6" height="4" fill="#55545c"/>`)}
  else if(e.k==='pc'){const c=e.g==='blau'?BLUE:'#b9b9c0';b=`<circle cx="22" cy="22" r="17" fill="${c}" stroke="#55545c"/><circle cx="22" cy="22" r="10" fill="#141318"/>${[[-5,-3],[5,-3],[0,5]].map(([x,y])=>pin(22+x,22+y,2.2)).join('')}`}
  else if(e.k==='spk'){b=`<circle cx="22" cy="22" r="17" fill="#2f6bff" stroke="#55545c"/><circle cx="22" cy="22" r="11" fill="#141318"/><circle cx="22" cy="22" r="4" fill="#2a2930"/><rect x="18" y="3" width="8" height="5" rx="1" fill="#e6e6ea"/>`}
+ else if(e.k==='rj45'){b=`<rect x="8" y="10" width="28" height="26" rx="3" fill="#8fb3d9" stroke="#55545c"/><rect x="12" y="14" width="20" height="13" rx="1" fill="#dfe7f0"/>${[15,19,23,27].map(x=>`<rect x="${x}" y="15" width="2" height="5" fill="#e6c25c"/>`).join('')}<rect x="17" y="30" width="10" height="5" fill="#55545c"/>`}
+ else if(e.k==='klinke'){b=`<circle cx="22" cy="22" r="17" fill="#2a2930" stroke="#55545c"/><circle cx="22" cy="22" r="7" fill="#c9c9cf"/><circle cx="22" cy="22" r="3" fill="#8a8992"/>`}
+ else if(e.k==='mini'){b=`<circle cx="22" cy="22" r="12" fill="#2a2930" stroke="#55545c"/><circle cx="22" cy="22" r="4.5" fill="#c9c9cf"/><circle cx="22" cy="22" r="2" fill="#8a8992"/>`}
  else if(e.k==='schuko'){b=`<circle cx="22" cy="22" r="17" fill="#2a2930" stroke="#55545c"/>${pin(15,22,3.4)}${pin(29,22,3.4)}<rect x="19" y="4" width="6" height="4" fill="#9a9aa3"/><rect x="19" y="36" width="6" height="4" fill="#9a9aa3"/>`}
  const ring=col?`<circle cx="22" cy="22" r="20.5" fill="none" stroke="${col}" stroke-width="3"/>`:'';
  return`<svg viewBox="0 0 44 44" aria-hidden="true">${ring}${b}</svg>`}
 /* Beschriftung in zwei Zeilen („DMX Out 5-pol“ → „DMX Out“ / „5-pol“), damit sich Nachbarn nicht überlagern */
 const lab2=(lab,y,ink)=>{const i=lab.lastIndexOf(' ');const z=i>0&&lab.length>8?[lab.slice(0,i),lab.slice(i+1)]:[lab];return`<text y="${y}" font-size="7.5" fill="${ink}" text-anchor="middle" font-weight="600" ${F}>${z.map((t,j)=>`<tspan x="0" dy="${j?8:0}">${esc(t)}</tspan>`).join('')}</text>`};
-const endName=e=>e.k==='spk'?'Speakon':e.k==='schuko'?'Schuko-Stecker':e.k==='pc'?`powerCON ${e.g}`:`${GN[e.g]}-Ende`;
+const endName=e=>e.k==='rj45'?'RJ45-Stecker':e.k==='klinke'?'Klinke 6,3 mm':e.k==='mini'?'Miniklinke 3,5 mm':e.k==='spk'?'Speakon':e.k==='schuko'?'Schuko-Stecker':e.k==='pc'?`powerCON ${e.g}`:`${GN[e.g]}-Ende`;
 
 /* ---------- Geräte: Maße und Buchsen (lokale Koordinaten) ---------- */
 const DEV={
@@ -54,7 +63,26 @@ const DEV={
  amp:{w:160,h:100,t:'AMP-Case (Endstufe)',socks:[['a','spk','','Out A (links)',110,46]],
   draw:()=>`<rect x="4" y="8" width="152" height="84" rx="8" fill="#1d1c22" stroke="#55545c"/><rect x="14" y="20" width="60" height="58" rx="3" fill="#26252c" stroke="#45444c"/><text x="44" y="40" font-size="7" fill="#a9a5b3" text-anchor="middle" ${F}>Crown</text><circle cx="30" cy="58" r="7" fill="#141318" stroke="#9a9aa3"/><circle cx="58" cy="58" r="7" fill="#141318" stroke="#9a9aa3"/><text x="44" y="74" font-size="6" fill="#a9a5b3" text-anchor="middle" ${F}>Regler</text>`},
  box:{w:160,h:110,t:'Box EV ELX112',socks:[['a','spk','','Speakon 1',55,44],['b','spk','','Speakon 2',105,44]],
-  draw:()=>`<rect x="4" y="4" width="152" height="102" rx="8" fill="#1d1c22" stroke="#55545c"/><rect x="20" y="14" width="120" height="76" rx="6" fill="#26252c"/><text x="80" y="82" font-size="6.5" fill="#a9a5b3" text-anchor="middle" ${F}>1± parallel · 2± pass through</text><text x="80" y="98" font-size="7" fill="#c9c9cf" text-anchor="middle" font-weight="700" ${F}>Electro-Voice ELX112</text>`}
+  draw:()=>`<rect x="4" y="4" width="152" height="102" rx="8" fill="#1d1c22" stroke="#55545c"/><rect x="20" y="14" width="120" height="72" rx="6" fill="#26252c"/><text x="80" y="95" font-size="6.5" fill="#a9a5b3" text-anchor="middle" ${F}>1± parallel · 2± pass through</text><text x="80" y="104" font-size="7" fill="#c9c9cf" text-anchor="middle" font-weight="700" ${F}>Electro-Voice ELX112</text>`},
+ /* Teil 3 Ton – ohne Schulfoto: Stagebox (Midas DL, DL16/DL32 offen, L-3), AMP-Case-Rückseite, ELX118 */
+ sb:{w:340,h:110,t:'Stagebox',socks:[['i1','xlr3','f','In 1',28,40],['i2','xlr3','f','In 2',70,40],['o1','xlr3','m','Out 1 (L)',124,40],['o2','xlr3','m','Out 2 (R)',166,40],['o3','xlr3','m','Out 3 (Mon)',208,40],['aesA','rj45','','AES50 A',262,40],['aesB','rj45','','AES50 B',306,40]],
+  draw:()=>`<rect x="2" y="4" width="336" height="102" rx="6" fill="#1d1c22" stroke="#55545c"/><line x1="97" y1="14" x2="97" y2="84" stroke="#45444c"/><line x1="234" y1="14" x2="234" y2="84" stroke="#45444c"/><text x="49" y="98" font-size="7" fill="#a9a5b3" text-anchor="middle" ${F}>Eingänge</text><text x="166" y="98" font-size="7" fill="#a9a5b3" text-anchor="middle" ${F}>Ausgänge</text><text x="284" y="98" font-size="7" fill="#a9a5b3" text-anchor="middle" ${F}>zum Pult</text>`},
+ dosebue:{w:110,h:100,t:'Netzwerkdose Bühne',socks:[['p','rj45','','Port 1',55,46]],
+  draw:()=>`<rect x="14" y="8" width="82" height="84" rx="5" fill="#f3f1ee" stroke="#bbb"/><text x="55" y="22" font-size="8" fill="#17161b" text-anchor="middle" font-weight="700" ${F}>1 Bühne 2</text>`,ink:'#17161b'},
+ dosereg:{w:110,h:100,t:'Netzwerkdose Regie',socks:[['p','rj45','','Port 1',55,46]],
+  draw:()=>`<rect x="14" y="8" width="82" height="84" rx="5" fill="#f3f1ee" stroke="#bbb"/><text x="55" y="22" font-size="8" fill="#17161b" text-anchor="middle" font-weight="700" ${F}>2 Bühne 1</text>`,ink:'#17161b'},
+ m32r:{w:250,h:100,t:'M32 (Rückseite)',socks:[['aesA','rj45','','AES50 A',34,44],['aesB','rj45','','AES50 B',88,44],['eth','rj45','','Ethernet',150,44],['ultra','rj45','','Ultranet',210,44]],
+  draw:()=>`<rect x="2" y="6" width="246" height="88" rx="6" fill="#26252c" stroke="#55545c"/><line x1="119" y1="16" x2="119" y2="80" stroke="#45444c"/><text x="125" y="90" font-size="7" fill="#c9c9cf" text-anchor="middle" font-weight="700" ${F}>Midas M32</text>`},
+ ampmid:{w:290,h:110,t:'AMP-Case MID (Rückseite)',socks:[['inA','xlr3','f','In A (L)',34,40],['inB','xlr3','f','In B (R)',80,40],['top','spk','','Out Top',196,42],['bass','spk','','Out Bass',250,42]],
+  draw:()=>`<rect x="2" y="4" width="286" height="102" rx="8" fill="#1d1c22" stroke="#55545c"/><line x1="114" y1="14" x2="114" y2="86" stroke="#45444c"/><circle cx="140" cy="34" r="7" fill="#141318" stroke="#9a9aa3"/><circle cx="140" cy="58" r="7" fill="#141318" stroke="#9a9aa3"/><text x="140" y="78" font-size="6" fill="#a9a5b3" text-anchor="middle" ${F}>Regler</text><text x="57" y="98" font-size="7" fill="#a9a5b3" text-anchor="middle" ${F}>Signal rein (XLR)</text><text x="223" y="98" font-size="7" fill="#a9a5b3" text-anchor="middle" ${F}>zu den Boxen (Speakon)</text>`},
+ sub:{w:160,h:110,t:'Bass EV ELX118',socks:[['a','spk','','Speakon 1',55,44],['b','spk','','Speakon 2',105,44]],
+  draw:()=>`<rect x="4" y="4" width="152" height="102" rx="8" fill="#1d1c22" stroke="#55545c"/><rect x="20" y="14" width="120" height="72" rx="6" fill="#26252c"/><text x="80" y="95" font-size="6.5" fill="#a9a5b3" text-anchor="middle" ${F}>parallel · keine Weiche</text><text x="80" y="104" font-size="7" fill="#c9c9cf" text-anchor="middle" font-weight="700" ${F}>Electro-Voice ELX118</text>`},
+ aktiv:{w:160,h:100,t:'Aktivbox (Monitor)',socks:[['in','xlr3','f','Input',50,44],['link','xlr3','m','Link Out',110,44]],
+  draw:()=>`<rect x="4" y="4" width="152" height="92" rx="8" fill="#1d1c22" stroke="#55545c"/><text x="80" y="88" font-size="6.5" fill="#a9a5b3" text-anchor="middle" ${F}>Verstärker eingebaut · Strom steckt</text>`},
+ laptop:{w:150,h:90,t:'Laptop',socks:[['kh','mini','','Kopfhörer',122,52]],
+  draw:()=>`<rect x="14" y="10" width="86" height="56" rx="4" fill="#3b3a42" stroke="#6f6e78"/><rect x="20" y="16" width="74" height="44" fill="#141318"/><path d="M4 66h106l-6 14H10z" fill="#55545c"/>`},
+ di:{w:210,h:96,t:'DI-Box',socks:[['in','klinke','','Input',36,44],['thru','klinke','','Thru',84,44],['out','xlr3','m','Out (XLR)',168,44]],
+  draw:()=>`<rect x="4" y="8" width="202" height="80" rx="6" fill="#3b3a42" stroke="#6f6e78"/><rect x="117" y="30" width="16" height="9" rx="2" fill="#141318" stroke="#9a9aa3"/><text x="125" y="50" font-size="5.5" fill="#c9c9cf" text-anchor="middle" ${F}>Ground Lift</text>`}
 };
 
 /* ---------- Aufgaben ---------- */
@@ -65,7 +93,9 @@ const C={
  term:(id)=>({id,n:'Terminator (Abschlusswiderstand)',col:null,ends:[{k:'xlr3',g:'m'}]}),
  pclink:(id)=>({id,n:'powerCON-Verbindungskabel',col:null,ends:[{k:'pc',g:'grau'},{k:'pc',g:'blau'}]}),
  schukopc:(id)=>({id,n:'Schuko auf powerCON',col:null,ends:[{k:'schuko',g:'m'},{k:'pc',g:'blau'}]}),
- spk:(id)=>({id,n:'Speakon-Kabel',col:null,ends:[{k:'spk',g:''},{k:'spk',g:''}]})
+ spk:(id)=>({id,n:'Speakon-Kabel',col:null,ends:[{k:'spk',g:''},{k:'spk',g:''}]}),
+ cat:(id)=>({id,n:'Netzwerkkabel (Cat5e)',col:null,ends:[{k:'rj45',g:''},{k:'rj45',g:''}]}),
+ jack:(id)=>({id,n:'Klinkenkabel (Mini auf 6,3 mm)',col:null,ends:[{k:'mini',g:''},{k:'klinke',g:''}]})
 };
 const TASKS=[
  {id:'kette',q:'Licht: Verbinde das DMX-Interface mit Moving Head 1, dann weiter zu Moving Head 2. Am Ende der Kette kommt der Terminator.',
@@ -97,7 +127,42 @@ const TASKS=[
   devs:[['sd','steckdose','Steckdose'],['mh1','mh','Moving Head 1'],['mh2','mh','Moving Head 2']],cables:[C.schukopc('S'),C.pclink('L')],lamps:['mh1','mh2'],
   pre:{'S.0':'sd.s','S.1':'mh2.pin','L.0':'mh1.pout'},
   info:'Das Steckdosen-Kabel steckte im falschen Spot, und das Verbindungskabel hing am Power Out eines Geräts ohne Strom. Erst Spot 1 versorgen, dann von dessen Power Out weiter.',
-  check:s=>stromCheck(s,['mh1','mh2'])}
+  check:s=>stromCheck(s,['mh1','mh2'])},
+ /* ---------- Teil 3: Ton (grp:'ton') ---------- */
+ {id:'aes50',grp:'ton',q:'Ton: Die Stagebox steht im Lager, das M32 in der Regie. Verbinde beide über die feste Netzwerkleitung.',
+  devs:[['sb','sb','Stagebox'],['db','dosebue','Dose Bühne'],['dr','dosereg','Dose Regie'],['m32','m32r','M32']],cables:[C.cat('N'),C.cat('K')],lamps:['m32'],
+  info:'AES50 überträgt alle Kanäle über ein einziges Netzwerkkabel: Stagebox AES50 A → Dose „1 Bühne 2“ → feste Leitung → Dose „2 Bühne 1“ → M32 AES50 A. Ethernet ist nur für Fernsteuerung (Laptop, iPad), Ultranet für Kopfhörer-Mixer. RJ45 hat kein Geschlecht – beide Enden sind gleich.',
+  check:s=>aesCheck(s)},
+ {id:'sbmikro',grp:'ton',q:'Ton: Schließe das Mikrofon an die Stagebox an (Eingang 1 oder 2).',
+  devs:[['mic','mikro','Mikrofon'],['sb','sb','Stagebox']],cables:[C.xlr('M')],lamps:['sb'],
+  info:'Wie am Ton-Feld: Das Loch-Ende kommt ans Mikro, das Stifte-Ende in einen Eingang (Löcher). Die Ausgänge der Stagebox haben Stifte – da passt das Stifte-Ende gar nicht.',
+  check:s=>{const e=s.at('mic.x');if(!e)return{ok:false,msg:'Am Mikro steckt noch nichts. Stifte oder Löcher am Mikro?'};const o=s.other(e);if(!o)return{ok:false,msg:'Das andere Ende hängt noch in der Luft.'};if(!/^sb\.i/.test(o))return{ok:false,msg:'Am Pult kommt nichts an: Das Mikro gehört in einen Eingang (In 1 oder 2).'};s.lit.sb=true;return{ok:true}}},
+ {id:'endstufe',grp:'ton',q:'Ton: Verbinde die Stagebox mit dem AMP-Case: Out 1 = Saal links, Out 2 = Saal rechts. (Vorher: Regler am AMP-Case auf 0.)',
+  devs:[['sb','sb','Stagebox'],['amp','ampmid','AMP-Case MID']],cables:[C.xlr('L'),C.xlr('R')],lamps:['amp'],
+  info:'Die Ausgänge der Stagebox haben Stifte, die Eingänge der Endstufe Löcher: Loch-Ende an die Stagebox, Stifte-Ende ins AMP-Case. Links an In A, rechts an In B. Welcher Ausgang was führt, legt am echten Pult die Szene fest – hier gilt Out 1/2 = Saal, Out 3 = Monitor. Erst einstecken, dann die Regler langsam hochdrehen.',
+  check:s=>ampCheck(s)},
+ {id:'topbass',grp:'ton',q:'Ton: Schließe Top (ELX112) und Bass (ELX118) an das AMP-Case an.',
+  devs:[['amp','ampmid','AMP-Case MID'],['top','box','Top'],['sub','sub','Bass']],cables:[C.spk('T'),C.spk('B')],lamps:['top','sub'],
+  info:'Der ELX118 ist ein passiver Bass ohne eingebaute Frequenzweiche: Seine zwei Speakon-Buchsen sind nur parallel. Die Trennung in hohe und tiefe Töne macht das AMP-Case – deshalb bekommt der Top den Top-Ausgang und der Bass den Bass-Ausgang. Am echten AMP-Case kann die Beschriftung anders lauten (z. B. Kanal A/B) – schau aufs Schild.',
+  check:s=>tbCheck(s)},
+ {id:'monitor',grp:'ton',q:'Ton: Die Band braucht einen Monitor auf der Bühne. Schließe die Aktivbox an den Monitor-Ausgang der Stagebox an.',
+  devs:[['sb','sb','Stagebox'],['mon','aktiv','Monitor']],cables:[C.xlr('X')],lamps:['mon'],
+  info:'Eine Aktivbox hat den Verstärker eingebaut: Sie bekommt das Signal per XLR, nicht per Speakon. Loch-Ende an den Stagebox-Ausgang, Stifte-Ende in „Input“. „Link Out“ reicht das Signal an eine zweite Box weiter.',
+  check:s=>{const e=s.at('mon.in');if(!e){if(s.at('mon.link'))return{ok:false,msg:'Der Monitor bleibt stumm: „Link Out“ ist ein Ausgang zur nächsten Box. Das Signal gehört in „Input“.'};return{ok:false,msg:'Am Monitor steckt noch nichts in „Input“.'}}const o=s.other(e);if(!o)return{ok:false,msg:'Das andere Ende hängt noch in der Luft.'};if(o==='sb.o1'||o==='sb.o2')return{ok:false,msg:'Auf dem Monitor läuft jetzt der Saal-Ton (Out 1/2). Die Band braucht ihren eigenen Mix: Out 3 (Mon).'};if(o!=='sb.o3')return{ok:false,msg:'Der Monitor bekommt kein Signal: Er gehört an Out 3 (Mon) der Stagebox.'};s.lit.mon=true;return{ok:true}}},
+ {id:'di',grp:'ton',q:'Ton: Der Laptop soll Musik über die Anlage spielen. Verbinde ihn über die DI-Box mit der Stagebox.',
+  devs:[['lap','laptop','Laptop'],['di','di','DI-Box'],['sb','sb','Stagebox']],cables:[C.jack('J'),C.xlr('X')],lamps:['sb'],
+  info:'Laptop und Instrumente geben ein unsymmetrisches Signal (Klinke) – das brummt auf langen Kabeln. Die DI-Box macht daraus ein symmetrisches XLR-Signal für lange Wege: Klinke in „Input“, XLR-Ausgang (Stifte) → Loch-Ende, Stifte-Ende in einen Eingang der Stagebox. Brummt es trotzdem: Ground Lift drücken.',
+  check:s=>diCheck(s)},
+ {id:'f_ton',grp:'ton',q:'Fehler: Links kommt Ton, rechts bleibt stumm. Finde den Fehler und steck um.',
+  devs:[['sb','sb','Stagebox'],['amp','ampmid','AMP-Case MID']],cables:[C.xlr('L'),C.xlr('R')],lamps:['amp'],
+  pre:{'L.1':'sb.o1','L.0':'amp.inA','R.1':'sb.o3','R.0':'amp.inB'},
+  info:'Das Kabel für rechts steckte an Out 3 – das ist der Monitor-Ausgang. Rechts gehört an Out 2. Immer den Weg vom Eingang der Endstufe zurück zur Quelle verfolgen.',
+  check:s=>ampCheck(s)},
+ {id:'f_netz',grp:'ton',q:'Fehler: Am M32 kommt von der Stagebox nichts an (keine Pegel). Finde den Fehler und steck um.',
+  devs:[['sb','sb','Stagebox'],['db','dosebue','Dose Bühne'],['dr','dosereg','Dose Regie'],['m32','m32r','M32']],cables:[C.cat('N'),C.cat('K')],lamps:['m32'],
+  pre:{'N.0':'sb.aesA','N.1':'db.p','K.0':'dr.p','K.1':'m32.eth'},
+  info:'Das Kabel steckte am M32 im Ethernet-Port. Der sieht genauso aus, ist aber nur für die Fernsteuerung. Die Stagebox braucht AES50 A.',
+  check:s=>aesCheck(s)}
 ];
 function dmxCheck(s,start,chain,term){
  let sock=start,seen=[];
@@ -122,6 +187,48 @@ function spkCheck(s){
  if(!s.lit.b1)return{ok:false,msg:'Box 1 bleibt stumm: Sie hängt nicht am AMP-Case.'};
  if(!s.lit.b2)return{ok:false,msg:'Box 2 bleibt stumm: Steck sie in die zweite Buchse von Box 1 – die reicht das Signal weiter (Pass Through).'};
  return{ok:true}}
+
+const DOSE={'db.p':'dr.p','dr.p':'db.p'}; /* feste Leitung zwischen den Dosen */
+function aesCheck(s){
+ const start=s.at('sb.aesA')?'sb.aesA':s.at('sb.aesB')?'sb.aesB':null;
+ if(!start)return{ok:false,msg:'An der Stagebox steckt noch nichts. Das Pult-Signal läuft über AES50.'};
+ if(start==='sb.aesB')return{ok:false,msg:'Nimm an der Stagebox AES50 A. Über B wird nur eine zweite Stagebox angehängt.'};
+ let o=s.other(s.at(start)),dose=false;if(!o)return{ok:false,msg:'Das Netzwerkkabel an der Stagebox hängt mit dem anderen Ende in der Luft.'};
+ if(DOSE[o]){dose=true;const e2=s.at(DOSE[o]);if(!e2)return{ok:false,msg:'Die Stagebox steckt in der Dose – aber an der anderen Dose der festen Leitung fehlt noch das Kabel zum Pult.'};o=s.other(e2);if(!o)return{ok:false,msg:'Das Kabel an der zweiten Dose hängt in der Luft.'}}
+ if(!dose)return{ok:false,msg:'Die Stagebox steht im Lager, das Pult in der Regie – so lang ist kein Kabel. Nimm die feste Leitung: Dose „1 Bühne 2“ → Dose „2 Bühne 1“.'};
+ if(o==='m32.eth')return{ok:false,msg:'Am M32 kommt nichts an: „Ethernet“ ist nur für die Fernsteuerung (Laptop, iPad). Die Stagebox gehört an AES50 A.'};
+ if(o==='m32.ultra')return{ok:false,msg:'„Ultranet“ ist für Kopfhörer-Mixer der Musiker, nicht für die Stagebox. Nimm AES50 A.'};
+ if(o==='m32.aesB')return{ok:false,msg:'Fast: Die Stagebox gehört am M32 an AES50 A – B ist für eine zweite Stagebox.'};
+ if(o!=='m32.aesA')return{ok:false,msg:'Am M32 kommt nichts an. Folge dem Netzwerkkabel von der Stagebox bis zum Pult.'};
+ s.lit.m32=true;return{ok:true}}
+function ampCheck(s){
+ const src=sock=>{const e=s.at(sock);if(!e)return null;return s.other(e)||'luft'};
+ const a=src('amp.inA'),b=src('amp.inB');
+ if(!a&&!b)return{ok:false,msg:'Am AMP-Case steckt noch nichts. Die Endstufe hat Eingänge mit Löchern – welches Ende passt?'};
+ if(a==='luft'||b==='luft')return{ok:false,msg:'Ein Kabel hängt mit dem anderen Ende in der Luft.'};
+ if(a==='sb.o2'&&b==='sb.o1')return{ok:false,msg:'Links und rechts sind vertauscht: Out 1 (L) gehört an In A (L), Out 2 (R) an In B (R).'};
+ if(a==='sb.o3'||b==='sb.o3')return{ok:false,msg:`${a==='sb.o3'?'Links':'Rechts'} läuft der Monitor-Mix (Out 3) statt des Saal-Tons. ${a==='sb.o3'?'Links = Out 1.':'Rechts = Out 2.'}`};
+ if(a!=='sb.o1')return{ok:false,msg:'Links bleibt stumm: In A (L) braucht Out 1 (L).'};
+ if(b!=='sb.o2')return{ok:false,msg:'Rechts bleibt stumm: In B (R) braucht Out 2 (R).'};
+ s.lit.amp=true;return{ok:true}}
+function tbCheck(s){
+ /* woher bekommt eine Box ihr Signal? (auch über die zweite Buchse einer anderen Box) */
+ const src=(d,seen=[])=>{for(const k of ['a','b']){const e=s.at(d+'.'+k);if(!e)continue;const o=s.other(e);if(!o)continue;const [od,op]=o.split('.');if(od==='amp')return op;if(od!==d&&!seen.includes(od)){const r=src(od,seen.concat(d));if(r)return r}}return null};
+ const t=src('top'),b=src('sub');if(t==='top')s.lit.top=true;if(b==='bass')s.lit.sub=true;
+ if(!t&&!b)return{ok:false,msg:'Beide Boxen sind stumm: Noch hängt keine am AMP-Case.'};
+ if(t==='bass')return{ok:false,msg:'Der Top klingt dumpf: Er hängt am Bass-Ausgang (oder über die Buchse des Basses daran) und bekommt nur tiefe Töne. Der Top braucht „Out Top“.'};
+ if(b==='top')return{ok:false,msg:'Der Bass hängt am Top-Ausgang: Er bekommt die hohen Töne, das klingt schlecht und kann ihm schaden. Der Bass braucht „Out Bass“.'};
+ if(!t)return{ok:false,msg:'Der Top bleibt stumm: Er hängt nicht am AMP-Case.'};
+ if(!b)return{ok:false,msg:'Der Bass bleibt stumm: Er hängt nicht am AMP-Case.'};
+ return{ok:true}}
+function diCheck(s){
+ const j=s.at('lap.kh');if(!j)return{ok:false,msg:'Am Laptop steckt noch nichts. Der Laptop hat eine kleine Kopfhörer-Buchse (Miniklinke).'};
+ const jo=s.other(j);if(!jo)return{ok:false,msg:'Das Klinkenkabel hängt mit dem großen Ende in der Luft.'};
+ if(jo==='di.thru')return{ok:false,msg:'„Thru“ gibt das Signal nur weiter (z. B. zum Gitarrenverstärker). Der Laptop gehört in „Input“.'};
+ const x=s.at('di.out');if(!x)return{ok:false,msg:'Aus der DI-Box geht noch nichts weg: Am XLR-Ausgang (Stifte) fehlt das Kabel zur Stagebox.'};
+ const xo=s.other(x);if(!xo)return{ok:false,msg:'Das XLR-Kabel hängt mit dem anderen Ende in der Luft.'};
+ if(!/^sb\.i/.test(xo))return{ok:false,msg:'Am Pult kommt nichts an: Die DI-Box gehört in einen Eingang der Stagebox (In 1 oder 2).'};
+ s.lit.sb=true;return{ok:true}}
 
 /* ---------- Zustand ---------- */
 function neu(raw){
@@ -169,12 +276,12 @@ function svg(s){
   return`<text x="${it.x}" y="${it.y-6}" font-size="11" fill="#f1eff4" font-weight="700" ${F}>${esc(it.name)}${s.checked&&s.lamps.includes(it.id)?(lit?' · an':' · aus'):''}</text>${lamp}<g transform="translate(${it.x} ${it.y})${rot?` rotate(180 ${d.w/2} ${d.h/2})`:''}">${d.draw()}</g><g transform="translate(${it.x} ${it.y})">${socks}</g>`}).join('');
  /* gesteckte Enden + Kabel: Leitungen hinter den Geräten (Rückmeldung Luca 18.12.: Kabel liefen quer über die Beschriftung), Stecker davor */
  let LINES='';const cab=s.cables.map(c=>{const ps=c.ends.map((e,i)=>s.conn[c.id+'.'+i]?sockPos(L,s.conn[c.id+'.'+i]):null);
-  const col=c.col||(c.ends[0].k==='spk'?'#2f6bff':c.ends[0].k==='pc'?'#45444c':'#2a2930');
+  const col=c.col||(c.ends[0].k==='spk'?'#2f6bff':c.ends[0].k==='pc'?'#45444c':c.ends[0].k==='rj45'?'#8fb3d9':'#2a2930');
   let line='';
   if(ps[0]&&ps[1]){const [a,b]=ps,dy=L.H-6;line=`<path d="M${a.x} ${a.y} C${a.x} ${dy},${b.x} ${dy},${b.x} ${b.y}" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round" opacity=".6"/><path d="M${a.x} ${a.y} C${a.x} ${dy},${b.x} ${dy},${b.x} ${b.y}" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`}
   else ps.forEach(p=>{if(p)line+=`<path d="M${p.x} ${p.y} C${p.x} ${p.y+30},${p.x+14} ${p.y+34},${p.x+16} ${p.y+40}" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`});
   if(line)LINES+=`<g pointer-events="none">${line}</g>`;
-  const heads=ps.map((p,i)=>{if(!p)return'';const e=c.ends[i],ec=e.k==='pc'?(e.g==='blau'?BLUE:'#b9b9c0'):e.k==='spk'?'#2f6bff':'#55545c';
+  const heads=ps.map((p,i)=>{if(!p)return'';const e=c.ends[i],ec=e.k==='pc'?(e.g==='blau'?BLUE:'#b9b9c0'):e.k==='spk'?'#2f6bff':e.k==='rj45'?'#5d86b3':'#55545c';
    return`<g transform="translate(${p.x} ${p.y})" class="vk-plug" data-vk="sock" data-s="${s.conn[c.id+'.'+i]}"><circle r="14" fill="${ec}" stroke="#111" stroke-width="1.5"/>${c.col?`<circle r="11" fill="none" stroke="${c.col}" stroke-width="3"/>`:''}<circle r="7" fill="#1d1c22"/><text y="3.5" font-size="9" fill="#fff" text-anchor="middle" font-weight="700" ${F}>${esc(c.id)}</text></g>`}).join('');
   return heads}).join('');
  return`<svg viewBox="0 0 ${L.W} ${L.H}" class="vk-svg" role="img" aria-label="Geräte mit Buchsen">${LINES}${parts}${cab}</svg>`}
@@ -222,6 +329,6 @@ function install(stage,cb){
  stage.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const h=e.target.closest&&e.target.closest('[data-vk="sock"]');if(h){e.preventDefault();cb({click:h})}});
  addEventListener('resize',()=>{const w=stage.clientWidth<620?'v':'h';if(w!==LAYOUT){LAYOUT=w;cb({redraw:true})}});
  LAYOUT=stage.clientWidth<620?'v':'h'}
-const POOL=TASKS.map(t=>({kind:'verk',vk:t.id}));
-return{POOL,TASKS,neu,body,click,drop,check,install,endSvg,sockSvg,fits,swallow(){const v=SWALLOW;SWALLOW=false;return v},get layout(){return LAYOUT},set layout(v){LAYOUT=v}}
+const POOL=TASKS.filter(t=>!t.grp).map(t=>({kind:'verk',vk:t.id})),POOL_TON=TASKS.filter(t=>t.grp==='ton').map(t=>({kind:'verk',vk:t.id}));
+return{POOL,POOL_TON,TASKS,neu,body,click,drop,check,install,endSvg,sockSvg,fits,swallow(){const v=SWALLOW;SWALLOW=false;return v},get layout(){return LAYOUT},set layout(v){LAYOUT=v}}
 })();
