@@ -52,6 +52,13 @@
       '5': { a: '217170', ke: 'Den Verlauf und die Symmetrie der Graphen von a · xⁿ abhängig von a und n beschreiben; mit der allgemeinen (n-ten) Wurzel Gleichungen der Form xⁿ = c lösen und die Anzahl der Lösungen mit einer Skizze begründen; Potenzen mit rationalen Exponenten als Wurzeln verstehen, beide Schreibweisen ineinander umwandeln und Produkte und Quotienten mit den Potenzgesetzen zusammenfassen.' },
       '6': { a: '217150', ke: 'Satz des Pythagoras beweisen und von seiner Umkehrung unterscheiden; fehlende Seiten in rechtwinkligen Dreiecken flexibel berechnen; Anwendungsaufgaben (z. B. Diagonalen, Höhen, Abstände) mit dem Satz und seiner Umkehrung lösen und mit Skizzen erläutern.' },
       '7': { a: '217160', ke: 'Seitenverhältnisse im rechtwinkligen Dreieck als Sinus, Kosinus und Tangens eines spitzen Winkels deuten und damit Seiten und Winkel berechnen; Zusammenhänge wie (sin α)² + (cos α)² = 1 begründen; Sinus und Kosinus am Einheitskreis bis 360° veranschaulichen; Sinus- und Kosinussatz anwenden.' }, '7.1': { a: '217159', ke: 'Erkennen, dass im rechtwinkligen Dreieck ein Seitenverhältnis die Winkel festlegt; die Verhältnisse als Sinus, Kosinus und Tangens des zugehörigen spitzen Winkels benennen und flexibel für Berechnungen nutzen; die Zusammenhänge (sin α)² + (cos α)² = 1 sowie cos α = sin(90° − α) und sin α = cos(90° − α) begründen; Anwendungsaufgaben mit Skizze rechnerisch lösen.' }, '7.2': { a: '217163', ke: 'Sinus- und Kosinuswerte für Winkel von 0° bis 360° am Einheitskreis veranschaulichen und das Vorzeichen sicher bestimmen; alle Winkel zu einem gegebenen Sinus- oder Kosinuswert angeben und negative Taschenrechnerwinkel richtig deuten; Sinus- und Kosinussatz anwenden und den Satz des Pythagoras als Sonderfall des Kosinussatzes deuten.' }
+    },
+    10: {
+      '1': { a: '218856', ke: 'Exponentielle Zu- und Abnahme beschreiben und von linearem Wachstum abgrenzen; an Termen b · aˣ den Graphen (y-Achsenabschnitt, Asymptote, Monotonie) beschreiben; den Logarithmus als Exponenten verstehen und in einfachen Fällen ohne Taschenrechner bestimmen; einfache Exponentialgleichungen lösen; Wachstums- und Zerfallsvorgänge modellieren und das Modell kritisch beurteilen.' },
+      '2': { a: '218841', ke: 'Zusammengesetzte Zufallsexperimente mit Baumdiagrammen strukturieren, auch als Urnenmodell; Pfadregeln plausibel machen und anwenden; Wahrscheinlichkeiten, die man noch nicht berechnen kann, durch Simulation schätzen und berechnete Werte durch Simulation überprüfen; π mit der Monte-Carlo-Methode annähern.' },
+      '3': { a: '218844', ke: 'Winkel im Bogenmaß angeben und zwischen Grad- und Bogenmaß wechseln; Sinus- und Kosinuswerte zwischen 0 und 2π am Einheitskreis veranschaulichen (Vorzeichen), Winkel zu gegebenen Werten bestimmen, Werte für größere und negative Winkel zurückführen; die Graphen von Sinus und Kosinus herleiten und die Wirkung der Parameter in a · sin(b(x + c)) + d beschreiben; Graph und Term ineinander übersetzen; periodische Vorgänge modellieren.' },
+      '4': { a: '218864', ke: 'Ganzrationale Funktionen als Summen von Potenzfunktionen verstehen; das Verhalten an den Rändern am Term begründen; Nullstellen und ihre Vielfachheit bestimmen (auch durch Ausklammern und Substitution bei biquadratischen Gleichungen) und damit den Graphen skizzieren; vom Graphen auf Grad und Term schließen; Achsen- und Punktsymmetrie am Term prüfen.' },
+      '5': { a: '218853', ke: 'Pyramide und Kegel im Schrägbild und Netz darstellen und mit Fachbegriffen beschreiben; Zylinder, Kegel und Kugel als Rotationskörper deuten; die Formeln für Oberfläche und Volumen von Kegel, Pyramide und Kugel plausibel machen (u. a. Cavalieri); Volumina, Oberflächen, Längen und Winkel auch in Sachzusammenhängen berechnen, mit Pythagoras, Trigonometrie und Strahlensatz.' }
     }
   };
   var S = 'https://de.serlo.org/mathe/';
@@ -110,7 +117,18 @@
     wurzS: ['Aufgaben zum Schätzen von Quadratwurzeln', S + '281060/aufgaben-zum-schaetzen-von-quadratwurzeln'], reell: ['Reelle Zahlen', S + '84842/reelle-zahlen'],
     pyth: ['Satz des Pythagoras', S + '1515/satz-des-pythagoras'], pythU: ['Kehrsatz des Satzes des Pythagoras', S + '169702/kehrsatz-des-satz-des-pythagoras'],
     pythB: ['Beispielrechnungen mit dem Satz des Pythagoras', S + '59467/beispielrechnungen-mit-dem-satz-des-pythagoras'], pythA: ['Aufgaben zur Satzgruppe des Pythagoras', S + '30678/aufgaben-zur-satzgruppe-des-pythagoras'],
-    null: ['Nullstellen berechnen', S + '1531/nullstellen-berechnen'], nullA: ['Aufgaben zu Nullstellen und Achsenschnittpunkten', S + '26396/aufgaben-zu-linearen-funktionen-nullstellen-achsenschnittpunkten-ua']
+    null: ['Nullstellen berechnen', S + '1531/nullstellen-berechnen'], nullA: ['Aufgaben zu Nullstellen und Achsenschnittpunkten', S + '26396/aufgaben-zu-linearen-funktionen-nullstellen-achsenschnittpunkten-ua'],
+    /* Jgst. 10 (Paket 12, 18.12.2026) */
+    expF: ['Exponentialfunktion', S + '2143/exponentialfunktion'], expW: ['Exponentielles Wachstum', S + '2035/exponentielles-wachstum'], wachZ: ['Wachstum und Zerfall', S + '65943/wachstum-und-zerfall'],
+    expG: ['Funktionsgraphen der Exponentialfunktionen', S + '65945/funktionsgraphen-der-exponentialfunktionen'], expLin: ['Unterschied exponentielles, quadratisches und lineares Wachstum', S + '65948/unterschied-exponentielles-quadratisches-und-lineares-wachstum'],
+    expA: ['Aufgaben zu Exponentialfunktionen', S + '58876/aufgaben-zu-exponentialfunktionen'], expWA: ['Aufgaben zum exponentiellen Wachstum', S + '78869/aufgaben-zum-exponentiellen-wachstum'],
+    log: ['Rechnen mit Logarithmus', S + '1551/rechnen-mit-logarithmus'], logA: ['Aufgaben zum Rechnen mit Logarithmen', S + '23768/aufgaben-zum-rechnen-mit-logarithmen'],
+    expGl: ['Exponentialgleichung', S + '2003/exponentialgleichung'], expGlA: ['Aufgaben zu Exponential- und Logarithmusgleichungen', S + '26262/aufgaben-zu-exponential-und-logarithmusgleichungen'],
+    ganzF: ['Ganzrationale Funktionen (Polynomfunktionen)', S + '51369/ganzrationale-funktionen-polynomfunktionen'], ganzG: ['Graphen ganzrationaler Funktionen', S + '51512/graphen-ganzrationaler-funktionen'],
+    ganzN: ['Berechnungsmethoden – Nullstellen von Polynomfunktionen', S + '51979/berechnungsmethoden-nullstellen-von-polynomfunktionen'], vielf: ['Vielfachheit von Nullstellen', S + '53852/vielfachheit-von-nullstellen'],
+    vielfA: ['Aufgaben zur Vielfachheit von Nullstellen', S + '273164/aufgaben-zur-vielfachheit-von-nullstellen'], ganzA: ['Aufgaben zur Polynomfunktion', S + '26405/aufgaben-zur-polynomfunktion'],
+    subst: ['Substitution', S + '1857/substitution'], substA: ['Aufgaben zur Bestimmung von Nullstellen mittels Substitution', S + '122106/aufgaben-zur-bestimmung-von-nullstellen-mittels-substitution'],
+    symG: ['Symmetrie von Graphen', S + '1745/symmetrie-von-graphen'], symGA: ['Aufgaben zur Symmetrie von Graphen', S + '26411/aufgaben-zur-symmetrie-von-graphen']
   };
   GW.serloAlle = K;
   GW.serlo = {
@@ -138,6 +156,8 @@
     o1: [K.trigD, K.kath], o2: [K.trigD, K.sct], o3: [K.sct, K.ekreis], o4: [K.trigBez, K.sct], of: [K.trigD, K.kath], ou: [K.trigD, K.sct], o5: [K.ekreis, K.ekreisB], o6: [K.sinKos, K.sinKosA],
     n1: [K.potF, K.potFA], n2: [K.nWz, K.nWzA], n3: [K.nWz, K.nWzA], n4: [K.potG, K.potGA, K.nWz], nf: [K.nWz, K.potG],
     s1: [K.wurz, K.wurzS, K.wurzV], s2: [K.wurzR, K.wurzA], s3: [K.wurzR, K.wurzN], s4: [K.wurzR, K.wurzT], sf: [K.wurzR, K.wurzA, K.wurzT], se: [K.wurz, K.reell, K.wurzV], su: [K.wurzR, K.wurzA],
-    y1: [K.pyth, K.pythB, K.pythA], y2: [K.pythU, K.pyth], y3: [K.pythB, K.pythA], yf: [K.pyth, K.pythB], ye: [K.pythU, K.pyth], yu: [K.pyth, K.pythA]
+    y1: [K.pyth, K.pythB, K.pythA], y2: [K.pythU, K.pyth], y3: [K.pythB, K.pythA], yf: [K.pyth, K.pythB], ye: [K.pythU, K.pyth], yu: [K.pyth, K.pythA],
+    x1: [K.wachZ, K.expW], x2: [K.expLin, K.expW], x3: [K.expW, K.expWA, K.expA], x4: [K.log, K.logA], x5: [K.expGl, K.expGlA], x6: [K.wachZ, K.expWA], xz: [K.expG, K.expF], xf: [K.expGl, K.wachZ], xe: [K.expF, K.log], xu: [K.expG, K.expA],
+    i1: [K.ganzG, K.ganzF], i2: [K.vielf, K.vielfA], i3: [K.ganzN, K.ganzA], i4: [K.subst, K.substA], i5: [K.symG, K.symGA], iz: [K.ganzG, K.vielf], 'if': [K.ganzN, K.substA], ie: [K.ganzF, K.symG], iu: [K.vielf, K.ganzA]
   };
 })(typeof window !== 'undefined' ? window : globalThis);
