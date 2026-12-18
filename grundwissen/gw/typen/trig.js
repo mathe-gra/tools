@@ -300,7 +300,9 @@
     s += '<line class="st" x1="' + cx + '" y1="' + cy + '" x2="' + px + '" y2="' + py + '"/>';
     var Rb = 26, gross = g > 180 ? 1 : 0;
     s += '<path class="wb" d="M' + cx + ' ' + cy + 'L' + (cx + Rb) + ' ' + cy + 'A' + Rb + ' ' + Rb + ' 0 ' + gross + ' 0 ' + r1(cx + Rb * Math.cos(t)) + ' ' + r1(cy - Rb * Math.sin(t)) + 'Z"/>';
-    s += '<circle class="pk" data-p="P" cx="' + px + '" cy="' + py + '" r="4"/><text class="pn" x="' + r1(px + (Math.cos(t) >= 0 ? 12 : -12)) + '" y="' + r1(py + (Math.sin(t) >= 0 ? -8 : 20)) + '" text-anchor="' + (Math.cos(t) >= 0 ? 'start' : 'end') + '">P</text>';
+    var lx = r1(px + (Math.cos(t) >= 0 ? 12 : -12)), ly = r1(py + (Math.sin(t) >= 0 ? -8 : 20)), la = Math.cos(t) >= 0 ? 'start' : 'end', gn = ((g % 360) + 360) % 360;
+    if (gn === 90) { lx = r1(px + 10); ly = r1(py + 18); } else if (gn === 0) { lx = r1(px - 6); ly = r1(py - 10); la = 'end'; }   // nicht auf der Achsenbeschriftung x bzw. y
+    s += '<circle class="pk" data-p="P" cx="' + px + '" cy="' + py + '" r="4"/><text class="pn" x="' + lx + '" y="' + ly + '" text-anchor="' + la + '">P</text>';
     s += '<text x="' + (cx + R + 4) + '" y="' + (cy + 20) + '">1</text><text x="' + (cx - 7) + '" y="' + (cy - R + 18) + '" text-anchor="end">1</text>';
     s += '<text x="' + (cx + R + 26) + '" y="' + (cy - 6) + '" text-anchor="end"><tspan font-style="italic">x</tspan></text><text x="' + (cx + 8) + '" y="' + (cy - R - 14) + '"><tspan font-style="italic">y</tspan></text>';
     return '<svg class="fg" data-o="' + cx + ',' + cy + ',' + R + '" viewBox="0 0 ' + bw + ' ' + bh + '" role="img" aria-label="Einheitskreis mit dem Punkt P zum Winkel ' + g + '°">' + s + '</svg>';

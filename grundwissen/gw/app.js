@@ -283,7 +283,7 @@
     }
     var im = GROB ? ' inputmode="none"' : (f.art === 'term' || f.art === 'gleichung' || f.art === 'wurzel' || (f.art === 'menge' && f.mehr) ? '' : ' inputmode="decimal"');
     var inp = '<input id="f_' + f.id + '" data-art="' + f.art + '" data-id="' + f.id + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"' + im + ' aria-label="' + (f.vor ? txt(f.vor) : f.art === 'gleichung' ? 'Gleichung' : 'Antwort') + '">';
-    if (f.art === 'menge') return '<div class="feld menge' + (f.mehr ? ' breit' : '') + '"><span class="vor">L = {</span>' + inp + '<span class="nach">}</span></div>' + (f.mehr ? '<p class="mengeHin">Mehrere Lösungen mit ; trennen, z. B. 3; ' + M + '3</p>' : '') +
+    if (f.art === 'menge') return '<div class="feld menge' + (f.mehr ? ' breit' : '') + '"><span class="vor">L = {</span>' + inp + '<span class="nach">}</span></div>' + (f.mehr ? '<p class="mengeHin">Mehrere Lösungen mit ; trennen, z. B. ' + (f.pi ? 'π/6; 5π/6' : '3; ' + M + '3') + '</p>' : '') +
       '<div class="mengeKn" role="group" aria-label="Sonderfälle"><button type="button" data-m="LEER" aria-pressed="false">keine Lösung: L = { }</button>' + (f.ohneAlle ? '' : '<button type="button" data-m="ALLE" aria-pressed="false">alle Zahlen: L = ' + (f.reell ? 'ℝ' : 'ℚ') + '</button>') + '</div>';
     return '<label class="feld' + (f.art === 'term' || f.art === 'gleichung' || (f.art === 'wurzel' && !f.schmal) ? ' breit' : '') + '">' + (f.vor ? '<span class="vor">' + f.vor + '</span>' : '') + inp + (f.nach ? '<span class="nach">' + f.nach + '</span>' : '') + '</label>';
   }
@@ -322,7 +322,7 @@
   function ohneZusatz(f, v) {
     var t = GW.norm(v), m;
     if ((m = /^[a-zA-Z][a-zA-Z0-9₀-₉]*\s*=\s*(\S.*)$/.exec(t))) t = m[1];
-    if ((m = /^(.*[\d)])\s*([A-Za-zÄÖÜäöüµ€°][^]*)$/.exec(t)) && !/^(sqrt|wurzel)/i.test(m[2])) {
+    if ((m = /^(.*[\dπ)])\s*([A-Za-zÄÖÜäöüµ€°][^]*)$/.exec(t)) && !/^(sqrt|wurzel|pi)/i.test(m[2])) {
       var soll = f.nach ? einheitNorm(txt(f.nach)) : '';
       if (soll && einheitNorm(m[2]) === soll) t = m[1];
       else if (soll) EINHEIT = { ist: m[2].trim(), soll: txt(f.nach) };
@@ -372,8 +372,8 @@
     if (art === 'term' || art === 'gleichung') {
       var vs = f.vars || ['x'];
       rows = [['7', '8', '9', '+', M, '⌫'], ['4', '5', '6', '·', '/', '←'], ['1', '2', '3', '(', ')', '→'], (art === 'gleichung' ? ['0', ','].concat(vs).concat(['²', '=']) : ['0', ','].concat(vs).concat(['²', '^'])).slice(0, 6), ['✓']];
-    } else if (art === 'menge' && f.mehr) rows = [['7', '8', '9', ';', M, '⌫'], ['4', '5', '6', '/', '√', '←'], ['1', '2', '3', '(', ')', '→'], ['0', ',', '±', '✓']];
-    else if (art === 'wurzel') rows = [['7', '8', '9', '+', M, '⌫'], ['4', '5', '6', '·', '/', '←'], ['1', '2', '3', '(', ')', '→'], ['0', ',', '√', '²', '✓']];
+    } else if (art === 'menge' && f.mehr) rows = [['7', '8', '9', ';', M, '⌫'], ['4', '5', '6', '/', '√', '←'], ['1', '2', '3', '(', ')', '→'], ['0', ','].concat(f.pi ? ['π'] : []).concat(['±', '✓'])];
+    else if (art === 'wurzel') rows = [['7', '8', '9', '+', M, '⌫'], ['4', '5', '6', '·', '/', '←'], ['1', '2', '3', '(', ')', '→'], ['0', ','].concat(f.pi ? ['π', '√'] : ['√', '²']).concat(['✓'])];   // f.pi: Bogenmaß, Volumen mit π (Jgst. 10)
     else rows = [['7', '8', '9', '/', '⌫'], ['4', '5', '6', M, '←'], ['1', '2', '3', ',', '→'], ['0'].concat(art === 'bruch' ? ['␣'] : []).concat(['✓'])];
     $('tastatur').hidden = false;
     $('tastatur').innerHTML = rows.map(function (r) {

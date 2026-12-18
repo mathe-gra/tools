@@ -125,6 +125,9 @@
     expF: ['Exponentialfunktion', S + '2143/exponentialfunktion'], expW: ['Exponentielles Wachstum', S + '2035/exponentielles-wachstum'], wachZ: ['Wachstum und Zerfall', S + '65943/wachstum-und-zerfall'],
     expG: ['Funktionsgraphen der Exponentialfunktionen', S + '65945/funktionsgraphen-der-exponentialfunktionen'], expLin: ['Unterschied exponentielles, quadratisches und lineares Wachstum', S + '65948/unterschied-exponentielles-quadratisches-und-lineares-wachstum'],
     expA: ['Aufgaben zu Exponentialfunktionen', S + '58876/aufgaben-zu-exponentialfunktionen'], expWA: ['Aufgaben zum exponentiellen Wachstum', S + '78869/aufgaben-zum-exponentiellen-wachstum'],
+    bogen: ['Bogenmaß', S + '1963/bogenmass'], sinKosE: ['Sinus und Kosinus am Einheitskreis', S + '46013/sinus-und-kosinus-am-einheitskreis'], ekreisA: ['Aufgaben zum Sinus und Kosinus am Einheitskreis', S + '78866/aufgaben-zum-sinus-und-kosinus-am-einheitskreis'],
+    sinF: ['Sinusfunktion und Kosinusfunktion', S + '1909/sinusfunktion-und-kosinusfunktion'], periode: ['Periode (einer Funktion)', S + '2113/periode-einer-funktion'], amp: ['Amplitude und Ruhelage der trigonometrischen Funktionen', S + '1569/amplitude-und-ruhelage-der-trigonometrischen-funktionen'],
+    sinV: ['Verschieben und Strecken von trigonometrischen Funktionen', S + '54038/verschieben-und-strecken-von-trigonometrischen-funktionen'], sinA: ['Aufgaben zur allgemeinen Sinusfunktion', S + '112676/aufgaben-zur-allgemeinen-sinusfunktion'], sinE: ['Aufgaben zur Entstehung der allgemeinen Sinusfunktion', S + '145399/aufgaben-zur-entstehung-der-allgemeinen-sinusfunktion'],
     log: ['Rechnen mit Logarithmus', S + '1551/rechnen-mit-logarithmus'], logA: ['Aufgaben zum Rechnen mit Logarithmen', S + '23768/aufgaben-zum-rechnen-mit-logarithmen'],
     expGl: ['Exponentialgleichung', S + '2003/exponentialgleichung'], expGlA: ['Aufgaben zu Exponential- und Logarithmusgleichungen', S + '26262/aufgaben-zu-exponential-und-logarithmusgleichungen'],
     ganzF: ['Ganzrationale Funktionen (Polynomfunktionen)', S + '51369/ganzrationale-funktionen-polynomfunktionen'], ganzG: ['Graphen ganzrationaler Funktionen', S + '51512/graphen-ganzrationaler-funktionen'],
@@ -161,6 +164,7 @@
     s1: [K.wurz, K.wurzS, K.wurzV], s2: [K.wurzR, K.wurzA], s3: [K.wurzR, K.wurzN], s4: [K.wurzR, K.wurzT], sf: [K.wurzR, K.wurzA, K.wurzT], se: [K.wurz, K.reell, K.wurzV], su: [K.wurzR, K.wurzA],
     y1: [K.pyth, K.pythB, K.pythA], y2: [K.pythU, K.pyth], y3: [K.pythB, K.pythA], yf: [K.pyth, K.pythB], ye: [K.pythU, K.pyth], yu: [K.pyth, K.pythA],
     x1: [K.wachZ, K.expW], x2: [K.expLin, K.expW], x3: [K.expW, K.expWA, K.expA], x4: [K.log, K.logA], x5: [K.expGl, K.expGlA], x6: [K.wachZ, K.expWA], xz: [K.expG, K.expF], xf: [K.expGl, K.wachZ], xe: [K.expF, K.log], xu: [K.expG, K.expA],
+    c1: [K.bogen, K.ekreisB], c2: [K.sinKosE, K.ekreisA], c3: [K.ekreis, K.ekreisA], c4: [K.sinKosE, K.ekreisA], c5: [K.sinV, K.periode], c6: [K.amp, K.sinA], cz: [K.sinF, K.sinV], cf: [K.sinV, K.periode], ce: [K.sinF, K.trigBez], cu: [K.sinE, K.sinA],
     z1: [K.baum, K.zusA], z2: [K.baum, K.zusA], z3: [K.urne, K.zusA], z4: [K.ereig, K.wktA], z5: [K.ggZ, K.simZ], zz: [K.baum, K.ereig], zf: [K.baum, K.urne], ze: [K.baum, K.wktA], zu: [K.urne, K.zusA],
     i1: [K.ganzG, K.ganzF], i2: [K.vielf, K.vielfA], i3: [K.ganzN, K.ganzA], i4: [K.subst, K.substA], i5: [K.symG, K.symGA], iz: [K.ganzG, K.vielf], 'if': [K.ganzN, K.substA], ie: [K.ganzF, K.symG], iu: [K.vielf, K.ganzA]
   };
