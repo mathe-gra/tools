@@ -1,4 +1,4 @@
-/* Grundwissen-Trainer – Jgst. 10 LB 5: Fortführung der Raumgeometrie (Paket 15, 12/2026)
+/* Grundwissen-Trainer – Jgst. 10 LB 5: Fortführung der Raumgeometrie (Paket 15, 12/2026); Jgst. 8 LB 7 Kreis und Zylinder (Paket 15a: j1–j4)
    m1 Fachbegriffe am Schrägbild, mz Zuordnen Netz ↔ Körper, m2 Volumen Pyramide und Kegel, m3 Oberfläche Kegel,
    m4 Kugel, m5 Längen im Körper, m6 Kegelnetz (Mittelpunktswinkel), m7 Zusammengesetzte Körper, mf Fehler finden,
    me Entscheiden + Begründen, mu Umkehraufgabe. Ohne Taschenrechner: Maße so gewählt, dass Ergebnisse exakt bleiben
@@ -670,6 +670,179 @@
         var p = { v: r.pick(['k', 'k', 'z', 'p']), r0: r.int(2, 6), h0: r.int(2, 9) };
         if (p.v !== 'z' && (p.r0 * p.r0 * p.h0) % 3) continue;
         return mu(p);
+      }
+    } });
+  /* ===== Paket 15a: Jgst. 8 LB 7 – Kreis und Zylinder (j1 Kreis, j2 Kreisteile, j3 Zylindervolumen, j4 Zylinderoberfläche) =====
+     Ohne Taschenrechner: Ergebnisse exakt als Vielfaches von π (Taste π). Skizzen maßstäblich wie oben. */
+  function kreisBild(r, o) {
+    o = o || {}; var L = o.lab || {}, Mi = [0, 0], R = [r, 0], Li = [-r, 0], p = [{ t: 'kreis', cls: 'fl', c: Mi, r: r }];
+    if (L.d) { p.push({ t: 'line', cls: 'st', a: Li, b: R }, { t: 'dot', cls: 'pk', c: Mi, r: 2.5 }, lab(L.d, 'd', Mi, 0, -8, 'm')); }
+    else { p.push({ t: 'line', cls: 'st', a: Mi, b: R }, { t: 'dot', cls: 'pk', c: Mi, r: 2.5 }); if (L.r) p.push(lab(L.r, 'r', mitte(Mi, R), 0, -8, 'm')); }
+    return svg(p, { k: 'kreis', pkt: { M: Mi, R: R }, W: 170, H: 170, aria: o.aria || 'Kreis', attr: ' data-o="k"' });
+  }
+  function antG(al) { var a = al, b = 360, t; while (b) { t = a % b; a = b; b = t; } return al === 360 ? '1' : fr(al / a, 360 / a); }   // Anteil α/360° gekürzt
+  function sektorBild(r, al, L) {
+    var c = [0, 0], a1 = 90 - al / 2, a2 = 90 + al / 2, p = [];
+    function pt(w) { return [r * Math.cos(w * Math.PI / 180), r * Math.sin(w * Math.PI / 180)]; }
+    p.push({ t: 'kreis', cls: 'vd', c: c, r: r }, { t: 'sek', cls: 'fl', c: c, r: r, a1: a1, a2: a2 });
+    p.push({ t: 'bogen', cls: 'ra', c: c, r: 20, p1: pt(a1), p2: pt(a2), gross: al > 180 }, { t: 'dot', cls: 'pk', c: c, r: 2.5 });
+    if (L.r) { var sg = al > 180 ? -1 : 1, nx = sg * Math.sin(a1 * Math.PI / 180), ny = sg * Math.cos(a1 * Math.PI / 180);   // Normale (Bildschirm-y nach unten): bis 180° nach außen, sonst in den Sektor
+      p.push(lab(L.r, 'r', mitte(c, pt(a1)), r1(12 * nx), r1(12 * ny + 5), nx >= 0.2 ? '' : nx <= -0.2 ? 'e' : 'm')); }
+    if (L.al) p.push(al >= 90 ? lab(L.al, 'al', [0, (al < 150 ? 0.62 : 0.42) * r], 0, 4, 'm') : lab(L.al, 'al', c, 0, 26, 'm'));
+    if (L.b) p.push(lab(L.b, 'b', pt(90), 0, -8, 'm'));
+    return svg(p, { k: 'sektor', pkt: { M: c, A: pt(a1), B: pt(a2) }, W: 190, H: 190, bh: 250, aria: 'Kreissektor mit Radius r und Mittelpunktswinkel α; der Rest des Kreises gestrichelt', attr: ' data-o="k"' });
+  }
+  function ringBild(R, r, L) {
+    var c = [0, 0], p = [{ t: 'd', cls: 'fl', att: ' fill-rule="evenodd"', pts: [[-R, -R], [R, R]], seg: [['M', [-R, 0]], ['A', R, R, 1, 0, [R, 0]], ['A', R, R, 1, 0, [-R, 0]], ['M', [-r, 0]], ['A', r, r, 1, 0, [r, 0]], ['A', r, r, 1, 0, [-r, 0]], ['Z']] }];
+    var w = 150 * Math.PI / 180, Ra = [R * Math.cos(w), R * Math.sin(w)];
+    p.push({ t: 'dot', cls: 'pk', c: c, r: 2.5 }, { t: 'line', cls: 'st', a: c, b: [r, 0] }, { t: 'line', cls: 'st', a: c, b: Ra });
+    p.push(lab(L.r, 'r', [r / 2, 0], 0, -5, 'm'), lab(L.R, 'R', [(R + r) / 2 * Math.cos(w), (R + r) / 2 * Math.sin(w)], 5, -8, 'm'));
+    return svg(p, { k: 'ring', pkt: { M: c, I: [r, 0], A: Ra }, W: 180, H: 180, aria: 'Kreisring mit Außenradius R und Innenradius r', attr: ' data-o="k"' });
+  }
+  function zylBild(r, h, o) {
+    o = o || {}; var L = o.lab || {}, z0 = zylPrims(r, h, { lab: { h: L.h }, hKey: 'h' }), p = z0.p, M1 = [0, h], L1 = [-r, h], R1 = [r, h], oben = [0, h + 0.35 * r];
+    p.push({ t: 'line', cls: 'st', a: L.d ? L1 : M1, b: R1 }, { t: 'dot', cls: 'pk', c: M1, r: 2.5 });
+    if (L.d) p.push(lab(L.d, 'd', oben, 0, -7, 'm')); else if (L.r) p.push(lab(L.r, 'r', [r / 2, oben[1]], 0, -7, 'm'));
+    return svg(p, { k: 'zyl', pkt: z0.pkt, W: 230, aria: o.aria || 'Schrägbild eines Zylinders', attr: ' data-o="k"' });
+  }
+  function zylNetzBild(r, h, L) {   // Mantel-Rechteck (Länge 2πr) mit Grund- und Deckkreis
+    var u = 2 * Math.PI * r, p = [];
+    p.push({ t: 'poly', cls: 'fl', pts: [[0, 0], [u, 0], [u, h], [0, h]] }, { t: 'kreis', cls: 'fl f2', c: [u / 2, h + r], r: r }, { t: 'kreis', cls: 'fl f2', c: [u / 2, -r], r: r });
+    p.push({ t: 'line', cls: 'st', a: [u / 2, -r], b: [u / 2 + r, -r] }, { t: 'dot', cls: 'pk', c: [u / 2, -r], r: 2.5 });
+    p.push(lab(L.r, 'r', [u / 2 + r, -r], 8, 5, ''), lab(L.h, 'h', [u, h / 2], 8, 5, ''), lab(L.u, 'u', [u / 2, 0], 0, -9, 'm'));
+    return svg(p, { k: 'zylnetz', pkt: { A: [0, 0], B: [u, 0], C: [u, h], K: [u / 2, -r], R: [u / 2 + r, -r] }, bw: 390, bh: 260, W: 300, H: 220, aria: 'Netz eines Zylinders: Rechteck (Mantel) mit Höhe h, oben und unten je ein Kreis mit Radius r', attr: ' data-o="k"' });
+  }
+  function piErg(id, p, soll, fallen, tipp, feld, frage, term, bild, weg) {
+    return { frage: frage, term: term || '', bild: bild, felder: [feld], tipp: tipp, pruefe: function (w) { return pruefPi(w.a, soll, fallen, tipp); },
+      loesung: feld.vor + ' ' + wH(soll) + ' ' + feld.nach, weg: weg, muster: { a: wT(soll) }, sig: id + '|' + JSON.stringify(p), daten: p, fallenW: fallen };
+  }
+  function zahlErg(id, p, soll, fallen, tipp, feld, frage, term, bild, weg) {
+    return { frage: frage, term: term || '', bild: bild, felder: [feld], tipp: tipp,
+      pruefe: function (w) { var e = GW.pruefZahl(w.a, Q(soll)); if (e.ungueltig || e.ok) return e; for (var i = 0; i < fallen.length; i++) if (fallen[i][0] && W(e.z.q).eq(fallen[i][0])) return { ok: false, tipp: fallen[i][1] }; return { ok: false, tipp: tipp }; },
+      loesung: feld.vor + ' ' + z(soll) + (feld.nach === '°' ? '' : ' ') + feld.nach, weg: weg, muster: { a: String(soll) }, sig: id + '|' + JSON.stringify(p), daten: p, fallenW: fallen };
+  }
+
+  /* ===== j1 – Umfang und Flächeninhalt des Kreises (M8 LB 7) – p = { v: 'U'|'Ud'|'A'|'Ad'|'rU'|'rA', r } ===== */
+  function j1(p) {
+    var r = p.r, d = 2 * r, U = Wp(d), A = Wp(r * r), mitD = p.v === 'Ud' || p.v === 'Ad', bild = kreisBild(r, { lab: mitD ? { d: 'd = ' + cm(d) } : { r: p.v[0] === 'r' ? 'r = ?' : 'r = ' + cm(r) }, aria: mitD ? 'Kreis mit Durchmesser ' + cm(d) : p.v[0] === 'r' ? 'Kreis, Radius r gesucht' : 'Kreis mit Radius ' + cm(r) });
+    if (p.v === 'U' || p.v === 'Ud') {
+      var f = [[A, 'Das ist der Flächeninhalt (π · r²). Gesucht ist der Umfang: u = 2 · π · r.'], [Wp(r), 'u = 2 · π · r – die 2 fehlt (oder: u = π · d).']];
+      if (p.v === 'Ud') f = [[Wp(2 * d), 'Mit dem Durchmesser gilt u = π · d (2 · r = d schon enthalten).'], [Wp(r * r), 'Das ist der Flächeninhalt. Gesucht ist der Umfang: u = π · d.'], [Wp(d * d), 'Gesucht ist der Umfang: u = π · d, nicht π · d².']];
+      return piErg('j1', p, U, f, 'u = 2 · π · r = π · d.', piFeld('a', '<i>u</i> =', 'cm'), 'Den Umfang des Kreises berechnen (exakt mit π):', '', bild,
+        p.v === 'Ud' ? ['u = π · d = π · ' + d + ' cm = ' + wH(U) + ' cm' + ungef(U, 'cm')] : ['u = 2 · π · r = 2 · π · ' + r + ' cm = ' + wH(U) + ' cm' + ungef(U, 'cm')]);
+    }
+    if (p.v === 'A' || p.v === 'Ad') {
+      var g = [[U, 'Das ist der Umfang (2 · π · r). Gesucht ist der Flächeninhalt: A = π · r².'], [Wp(2 * r * r), 'A = π · r², nicht 2 · π · r².']];
+      if (p.v === 'Ad') g.push([Wp(d * d), 'In die Formel kommt der Radius: r = ' + d + ' cm : 2 = ' + r + ' cm.']);
+      return piErg('j1', p, A, g, 'A = π · r² (r² = r · r).', piFeld('a', '<i>A</i> =', 'cm²'), 'Den Flächeninhalt des Kreises berechnen (exakt mit π):', '', bild,
+        (p.v === 'Ad' ? ['r = ' + d + ' cm : 2 = ' + r + ' cm'] : []).concat(['A = π · r² = π · ' + r + '² cm² = ' + wH(A) + ' cm²' + ungef(A, 'cm²')]));
+    }
+    if (p.v === 'rU') return zahlErg('j1', p, r, [[W(d), 'Das ist der Durchmesser (u : π). Gesucht ist der Radius: r = u : (2π).'], [W(r * r), 'Aus dem Umfang: r = u : (2π), keine Wurzel nötig.']],
+      'u = 2 · π · r nach r auflösen: r = u : (2π).', { id: 'a', art: 'zahl', vor: '<i>r</i> =', nach: 'cm' }, 'Ein Kreis hat diesen Umfang. Seinen Radius berechnen:', '<i>u</i> = ' + wH(U) + ' cm', bild,
+      ['2 · π · r = ' + wH(U) + ' cm | : 2π', 'r = ' + r + ' cm']);
+    return zahlErg('j1', p, r, [[W(r * r), 'Das ist r². Noch die Wurzel ziehen.'], [W(d), 'Das ist der Durchmesser. Gesucht ist der Radius.'], [W(Q(r * r, 2)), 'Durch π teilen, nicht durch 2π: A = π · r².']],
+      'A = π · r² nach r auflösen: r² = A : π, dann die Wurzel ziehen.', { id: 'a', art: 'zahl', vor: '<i>r</i> =', nach: 'cm' }, 'Ein Kreis hat diesen Flächeninhalt. Seinen Radius berechnen:', '<i>A</i> = ' + wH(A) + ' cm²', bild,
+      ['π · r² = ' + wH(A) + ' cm² | : π', 'r² = ' + r * r, 'r = ' + r + ' cm (denn ' + r + '² = ' + r * r + ')']);
+  }
+  GW.typ({ id: 'j1', op: 'berechnen', afb: 'I', k: ['K5'], fehler: ['Umfang- und Flächenformel verwechselt', 'Durchmesser statt Radius eingesetzt', 'r² als 2 · r gerechnet'],
+    nr: 177, titel: 'Kreis: Umfang und Flächeninhalt', jg: 8, lb: '7', thema: 'Kreis und Zylinder', make: j1,
+    gen: function (r) {
+      for (;;) {
+        var v = r.pick(['U', 'U', 'Ud', 'A', 'A', 'Ad', 'rU', 'rA']), p = { v: v, r: r.int(v === 'rA' ? 2 : 1, 12) };
+        if (p.r === 1 && v !== 'U') continue;
+        var a = j1(p), s = GW.leseWurzel(a.muster.a).w; if (koll(s, a.fallenW)) continue;
+        return a;
+      }
+    } });
+
+  /* ===== j2 – Kreisteile: Bogen, Sektor, Ring (M8 LB 7) – p = { v: 'b'|'As'|'al'|'ring', r, al, R } ===== */
+  function j2(p) {
+    if (p.v === 'ring') {
+      var R = p.R, r = p.r, A = Wp(R * R - r * r), bild = ringBild(R, r, { R: 'R', r: 'r' });
+      return piErg('j2', p, A, [[Wp((R - r) * (R - r)), '(R − r)² ist nicht R² − r². Erst beide Kreisflächen berechnen, dann subtrahieren.'], [Wp(R * R + r * r), 'Der innere Kreis fehlt – seine Fläche abziehen, nicht addieren.'],
+        [Wp(2 * (R - r)), 'Das ist ein Unterschied von Umfängen. Gesucht ist die Fläche: A = π · R² − π · r².'], [Wp(R * R), 'Das ist der ganze Kreis. Das Loch (innerer Kreis) noch abziehen.']],
+        'Ringfläche = großer Kreis − kleiner Kreis: A = π · R² − π · r².', piFeld('a', '<i>A</i> =', 'cm²'), 'Den Flächeninhalt des Kreisrings berechnen (exakt mit π):', '<i>R</i> = ' + cm(R) + ', <i>r</i> = ' + cm(r), bild,
+        ['A = π · R² − π · r² = π · ' + R * R + ' cm² − π · ' + r * r + ' cm² = ' + wH(A) + ' cm²' + ungef(A, 'cm²')]);
+    }
+    var rr = p.r, al = p.al, b = Wp(Q(al * rr, 180)), As = Wp(Q(al * rr * rr, 360)), ant = antG(al) + ' · ', rL = 'r', rT = '<i>r</i> = ' + cm(rr);
+    if (p.v === 'b') return piErg('j2', p, b, [[As, 'Das ist die Sektorfläche. Gesucht ist die Bogenlänge: b = α/360° · 2 · π · r.'], [Wp(2 * rr), 'Das ist der ganze Umfang. Davon nur den Anteil α/360° nehmen.'], [Wp(Q(al * rr, 360)), 'Beim Bogen 2 · π · r verwenden (Umfang), nicht π · r.']],
+      'Der Bogen ist der Anteil α/360° vom Umfang: b = α/360° · 2 · π · r.', piFeld('a', '<i>b</i> =', 'cm'), 'Die Länge des Kreisbogens b berechnen (exakt mit π):', rT, sektorBild(rr, al, { r: rL, al: 'α = ' + al + '°', b: 'b = ?' }),
+      ['Anteil: α/360° = ' + antG(al), 'b = ' + ant + '2 · π · ' + rr + ' cm = ' + wH(b) + ' cm' + ungef(b, 'cm')]);
+    if (p.v === 'As') return piErg('j2', p, As, [[b, 'Das ist die Bogenlänge. Gesucht ist die Fläche: A = α/360° · π · r².'], [Wp(rr * rr), 'Das ist der ganze Kreis. Davon nur den Anteil α/360° nehmen.'], [Wp(Q(al * rr, 360)), 'Beim Flächeninhalt steht r² (r · r).']],
+      'Der Sektor ist der Anteil α/360° vom ganzen Kreis: A = α/360° · π · r².', piFeld('a', '<i>A</i> =', 'cm²'), 'Den Flächeninhalt des Kreissektors berechnen (exakt mit π):', rT, sektorBild(rr, al, { r: rL, al: 'α = ' + al + '°' }),
+      ['Anteil: α/360° = ' + antG(al), 'A = ' + ant + 'π · ' + rr + '² cm² = ' + wH(As) + ' cm²' + ungef(As, 'cm²')]);
+    return zahlErg('j2', p, al, [[W(Q(al, 2)), 'Der ganze Umfang ist 2 · π · r. Anteil = b : (2 · π · r), dann · 360°.'], [W(360 - al), 'Das ist der Winkel des restlichen Kreises.']],
+      'Anteil am Umfang: b : (2 · π · r) – dieser Anteil von 360° ist α.', { id: 'a', art: 'zahl', vor: 'α =', nach: '°' }, 'Den Mittelpunktswinkel α des Kreissektors berechnen:', '<i>b</i> = ' + wH(b) + ' cm, ' + rT, sektorBild(rr, al, { r: rL, al: 'α = ?' }),
+      ['Umfang: u = 2 · π · ' + rr + ' cm = ' + wH(Wp(2 * rr)) + ' cm', 'Anteil: b : u = ' + antG(al), 'α = ' + antG(al) + ' · 360° = ' + al + '°']);
+  }
+  GW.typ({ id: 'j2', op: 'berechnen', afb: 'II', k: ['K4', 'K5'], fehler: ['Anteil α/360° vergessen', 'Bogenlänge und Sektorfläche verwechselt', '(R − r)² statt R² − r² beim Kreisring'],
+    nr: 178, titel: 'Kreisteile: Bogen, Sektor, Ring', jg: 8, lb: '7', thema: 'Kreis und Zylinder', make: j2,
+    gen: function (r) {
+      for (;;) {
+        var v = r.pick(['b', 'b', 'As', 'As', 'al', 'ring']), p = { v: v };
+        if (v === 'ring') { p.R = r.int(3, 10); p.r = r.int(1, p.R - 1); if (3 * p.r < p.R) continue; }
+        else {
+          p.al = r.pick([30, 45, 60, 72, 90, 120, 135, 144, 150, 180, 216, 240, 270, 300]); p.r = r.int(2, 12);
+          if (v === 'As' ? (p.al * p.r * p.r) % 180 : (p.al * p.r) % 90) continue;
+        }
+        var a = j2(p), s = GW.leseWurzel(a.muster.a).w; if (koll(s, a.fallenW)) continue;
+        return a;
+      }
+    } });
+
+  /* ===== j3 – Volumen des Zylinders (M8 LB 7) – p = { v: 'V'|'Vd'|'h', r, h } ===== */
+  function j3(p) {
+    var r = p.r, h = p.h, d = 2 * r, V = Wp(r * r * h);
+    if (p.v === 'h') return zahlErg('j3', p, h, [[W(r * h), 'Durch die Grundfläche π · r² teilen (r² = ' + r * r + '), nicht durch π · r.'], [W(r * r * h * 2), 'Teilen statt malnehmen: h = V : (π · r²).']].filter(function (f) { return !f[0].eq(W(h)); }),
+      'V = G · h mit G = π · r². Also h = V : (π · r²).', { id: 'a', art: 'zahl', vor: '<i>h</i> =', nach: 'cm' }, 'Ein Zylinder hat dieses Volumen. Seine Höhe berechnen:', '<i>V</i> = ' + wH(V) + ' cm³',
+      zylBild(r, h, { lab: { r: 'r = ' + cm(r), h: 'h = ?' }, aria: 'Zylinder mit Radius ' + cm(r) + ', Höhe h gesucht' }),
+      ['Grundfläche: G = π · ' + r + '² cm² = ' + wH(Wp(r * r)) + ' cm²', 'h = V : G = ' + wH(V) + ' : ' + wH(Wp(r * r)) + ' = ' + h + ' cm']);
+    var f = [[Wp(2 * r * h), 'Das ist der Mantel (2 · π · r · h). Gesucht ist das Volumen: V = π · r² · h.'], [Wp(r * h), 'Beim Volumen steht r² (Grundfläche π · r²).'], [Wp(Q(r * r * h, 3)), 'Kein Drittel: V = G · h wie beim Prisma.']];
+    if (p.v === 'Vd') f.push([Wp(d * d * h), 'In die Formel kommt der Radius: r = ' + d + ' cm : 2.']);
+    return piErg('j3', p, V, f, 'V = G · h = π · r² · h.', piFeld('a', '<i>V</i> =', 'cm³'), 'Das Volumen des Zylinders berechnen (exakt mit π):', '',
+      zylBild(r, h, { lab: p.v === 'Vd' ? { d: 'd = ' + cm(d), h: 'h = ' + cm(h) } : { r: 'r = ' + cm(r), h: 'h = ' + cm(h) }, aria: 'Zylinder mit ' + (p.v === 'Vd' ? 'Durchmesser ' + cm(d) : 'Radius ' + cm(r)) + ' und Höhe ' + cm(h) }),
+      (p.v === 'Vd' ? ['r = ' + d + ' cm : 2 = ' + r + ' cm'] : []).concat(['V = π · r² · h = π · ' + r + '² · ' + h + ' cm³ = ' + wH(V) + ' cm³' + ungef(V, 'cm³')]));
+  }
+  GW.typ({ id: 'j3', op: 'berechnen', afb: 'I', k: ['K5'], fehler: ['π · r · h statt π · r² · h', 'Durchmesser statt Radius eingesetzt', 'Volumen mit Mantelfläche verwechselt'],
+    nr: 179, titel: 'Zylinder: Volumen', jg: 8, lb: '7', thema: 'Kreis und Zylinder', make: j3,
+    gen: function (r) {
+      for (;;) {
+        var v = r.pick(['V', 'V', 'Vd', 'h']), p = { v: v, r: r.int(1, 8), h: r.int(2, 15) };
+        if (p.h < 0.5 * p.r || p.h > 4 * p.r) continue;
+        if (v === 'h' && p.r === 1) continue;
+        var a = j3(p), s = GW.leseWurzel(a.muster.a).w; if (koll(s, a.fallenW)) continue;
+        return a;
+      }
+    } });
+
+  /* ===== j4 – Mantel und Oberfläche des Zylinders (M8 LB 7) – p = { v: 'M'|'O'|'Od'|'oD'|'u', r, h } ===== */
+  function j4(p) {
+    var r = p.r, h = p.h, d = 2 * r, M_ = Wp(2 * r * h), G2 = Wp(2 * r * r), O = Wp(2 * r * r + 2 * r * h), bild;
+    if (p.v === 'u') return piErg('j4', p, Wp(2 * r), [[Wp(r), 'Die Länge ist der ganze Umfang des Kreises: 2 · π · r.'], [Wp(r * r), 'Das ist die Kreisfläche. Das Rechteck wird um den Kreis gewickelt – seine Länge ist der Umfang.'], [W(h), 'Das ist die Höhe (die andere Seite des Rechtecks).']],
+      'Das Rechteck wird um den Grundkreis gewickelt: Seine Länge ist der Kreisumfang.', piFeld('a', 'Länge =', 'cm'), 'Im Netz des Zylinders: Wie lang muss das Rechteck (der Mantel) sein? (exakt mit π)', '',
+      zylNetzBild(r, h, { r: 'r = ' + cm(r), h: 'h = ' + cm(h), u: 'Länge = ?' }), ['Die Rechtecklänge ist der Umfang des Grundkreises: u = 2 · π · ' + r + ' cm = ' + wH(Wp(2 * r)) + ' cm' + ungef(Wp(2 * r), 'cm')]);
+    bild = zylBild(r, h, { lab: p.v === 'Od' ? { d: 'd = ' + cm(d), h: 'h = ' + cm(h) } : { r: 'r = ' + cm(r), h: 'h = ' + cm(h) }, aria: 'Zylinder mit ' + (p.v === 'Od' ? 'Durchmesser ' + cm(d) : 'Radius ' + cm(r)) + ' und Höhe ' + cm(h) });
+    if (p.v === 'M') return piErg('j4', p, M_, [[Wp(r * h), 'Der Mantel ist ein Rechteck: Umfang 2 · π · r mal Höhe. Die 2 fehlt.'], [Wp(r * r * h), 'Das ist das Volumen. Gesucht ist der Mantel: M = 2 · π · r · h.'], [O, 'Das ist die ganze Oberfläche. Gesucht ist nur der Mantel.']],
+      'Der Mantel ist ein Rechteck: Länge = Umfang 2 · π · r, Breite = Höhe h.', piFeld('a', '<i>M</i> =', 'cm²'), 'Den Flächeninhalt des Mantels berechnen (exakt mit π):', '', bild,
+      ['M = 2 · π · r · h = 2 · π · ' + r + ' · ' + h + ' cm² = ' + wH(M_) + ' cm²' + ungef(M_, 'cm²')]);
+    var ohne = p.v === 'oD', soll = ohne ? Wp(r * r + 2 * r * h) : O;
+    var f = [[M_, 'Das ist nur der Mantel. ' + (ohne ? 'Der Boden fehlt noch.' : 'Die beiden Kreise (Boden und Deckel) fehlen noch.')], [Wp(r * r * h), 'Das ist das Volumen. Gesucht ist die Oberfläche.'], [Wp(2 * r * r + r * h), 'Der Mantel ist 2 · π · r · h (Umfang mal Höhe), nicht π · r · h.']];
+    if (ohne) f.push([O, 'Ohne Deckel: nur ein Kreis (der Boden), nicht zwei.']); else f.push([Wp(r * r + 2 * r * h), 'Zwei Kreise: Boden und Deckel, also 2 · π · r².']);
+    if (p.v === 'Od') f.push([Wp(2 * d * d + 2 * d * h), 'In die Formel kommt der Radius: r = ' + d + ' cm : 2.']);
+    return piErg('j4', p, soll, f, ohne ? 'Oberfläche ohne Deckel = Boden + Mantel = π · r² + 2 · π · r · h.' : 'O = 2 · G + M = 2 · π · r² + 2 · π · r · h.', piFeld('a', '<i>O</i> =', 'cm²'),
+      ohne ? 'Eine Dose ohne Deckel hat diese Maße. Ihre Oberfläche (Boden und Mantel) berechnen (exakt mit π):' : 'Die Oberfläche des Zylinders berechnen (exakt mit π):', '', bild,
+      (p.v === 'Od' ? ['r = ' + d + ' cm : 2 = ' + r + ' cm'] : []).concat([(ohne ? 'Boden: π · ' + r + '² = ' + wH(Wp(r * r)) : 'Boden und Deckel: 2 · π · ' + r + '² = ' + wH(G2)) + ' cm²', 'Mantel: 2 · π · ' + r + ' · ' + h + ' = ' + wH(M_) + ' cm²',
+        'O = ' + wH(ohne ? Wp(r * r) : G2) + ' cm² + ' + wH(M_) + ' cm² = ' + wH(soll) + ' cm²' + ungef(soll, 'cm²')]));
+  }
+  GW.typ({ id: 'j4', op: 'berechnen', afb: 'II', k: ['K4', 'K5'], fehler: ['Nur einen Kreis (oder keinen) zum Mantel addiert', 'Mantel als π · r · h statt 2 · π · r · h', 'Mantel-Rechteck: Länge ist der Umfang, nicht der Radius'],
+    nr: 180, titel: 'Zylinder: Mantel und Oberfläche', jg: 8, lb: '7', thema: 'Kreis und Zylinder', make: j4,
+    gen: function (r) {
+      for (;;) {
+        var v = r.pick(['M', 'O', 'O', 'Od', 'oD', 'u']), p = { v: v, r: r.int(1, 8), h: r.int(2, 12) };
+        if (p.h < 0.5 * p.r || p.h > 4 * p.r) continue;
+        if (v === 'u' && (p.h < 2 * p.r || p.h > 3.5 * p.r)) continue;
+        var a = j4(p), s = GW.leseWurzel(a.muster.a).w; if (koll(s, a.fallenW)) continue;
+        return a;
       }
     } });
 })(typeof window !== 'undefined' ? window : globalThis);

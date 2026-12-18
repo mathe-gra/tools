@@ -681,6 +681,9 @@
   // Version 1 (Kern, Build .28): Version 01 (2 Bit) · Rundenlänge 10? (1 Bit) · Startwert (15 Bit) · Bitmaske der Aufgabentypen (nach fester Nummer nr)
   // Version 2 (Ausbau 2):      Version 10 (2 Bit) · Anzahl − 1 (5 Bit, 1–32) · gestaffelt I→II→III (1 Bit) · Startwert (15 Bit) · Bitmaske
   // Version 3 (Jgst. 9, 12/2026): Version 11, sonst wie 2, dazu kleinste nr − 1 (7 Bit); die Bitmaske beginnt bei dieser nr (kürzer bei hohen nr)
+  // Version 4 (Jgst. 8 Kreis/Zylinder mit nr 177+, 12/2026): Version 00, sonst wie 2, dann Anzahl der Blöcke − 1 (5 Bit) und je Block
+  //   Art (1 Bit: 0 = Bereich, 1 = Maske), erste nr − 1 und Länge − 1 (je 9 Bit), bei Maske danach je nr ein Bit. Der Kodierer wählt die
+  //   kürzeste Einteilung (z. B. Jgst. 5–8 = Bereich 1–81 und Bereich 177–180); Lücken zwischen Blöcken kosten nichts.
   // Base32 ohne verwechselbare Zeichen (kein 0/O, 1/I), plus Prüfzeichen gegen Tippfehler. Alte Codes (Version 1) bleiben lesbar
   // und ergeben dieselben Aufgaben wie vorher (ungestaffelt, 5 oder 10 Aufgaben).
   var ALPH = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
@@ -692,21 +695,40 @@
     enc: function (o) {
       var bits, i;
       if (o.v === undefined) {   // automatisch: Version 3, wenn kürzer (nur Typen mit hohen Nummern, z. B. Jgst. 9), sonst Version 2
-        var c2 = GW.code.enc(Object.assign({}, o, { v: 2 })), c3 = GW.code.enc(Object.assign({}, o, { v: 3 }));
-        return c3.length < c2.length ? c3 : c2;
+        var c2 = GW.code.enc(Object.assign({}, o, { v: 2 })), c3 = GW.code.enc(Object.assign({}, o, { v: 3 })), c = c3.length < c2.length ? c3 : c2;
+        var c4 = GW.code.bloecke(o.nrs).length <= 32 ? GW.code.enc(Object.assign({}, o, { v: 4 })) : null;
+        return c4 && c4.length < c.length ? c4 : c;
       }
       var min = Math.min.apply(null, o.nrs.concat([1]).filter(function (x) { return x > 0; })), start = 1;
       if (o.v === 1) bits = [0, 1, o.n === 10 ? 1 : 0];
-      else { bits = o.v === 3 ? [1, 1] : [1, 0]; for (i = 4; i >= 0; i--) bits.push(((o.n - 1) >> i) & 1); bits.push(o.st === false ? 0 : 1); }
+      else { bits = o.v === 4 ? [0, 0] : o.v === 3 ? [1, 1] : [1, 0]; for (i = 4; i >= 0; i--) bits.push(((o.n - 1) >> i) & 1); bits.push(o.st === false ? 0 : 1); }
       for (i = 14; i >= 0; i--) bits.push((o.seed >> i) & 1);
       if (o.v === 3) { start = Math.min.apply(null, o.nrs); if (start > 128) start = 128; for (i = 6; i >= 0; i--) bits.push(((start - 1) >> i) & 1); }
-      var max = Math.max.apply(null, o.nrs.concat([0]));
-      for (i = start; i <= max; i++) bits.push(o.nrs.indexOf(i) >= 0 ? 1 : 0);
+      function zahl(x, k) { for (var j = k - 1; j >= 0; j--) bits.push((x >> j) & 1); }
+      if (o.v === 4) { var bl = GW.code.bloecke(o.nrs); zahl(bl.length - 1, 5); bl.forEach(function (b) { bits.push(b.m ? 1 : 0); zahl(b.a - 1, 9); zahl(b.e - b.a, 9); if (b.m) for (var x = b.a; x <= b.e; x++) bits.push(o.nrs.indexOf(x) >= 0 ? 1 : 0); }); }
+      else { var max = Math.max.apply(null, o.nrs.concat([0])); for (i = start; i <= max; i++) bits.push(o.nrs.indexOf(i) >= 0 ? 1 : 0); }
       while (bits.length % 5) bits.push(0);
       var s = '', sum = 7;
       for (i = 0; i < bits.length; i += 5) { var v = bits[i] * 16 + bits[i + 1] * 8 + bits[i + 2] * 4 + bits[i + 3] * 2 + bits[i + 4]; s += ALPH[v]; sum = (sum * 31 + v * gew(i / 5)) % 32; }
       s += ALPH[sum];
       return s.replace(/(.{4})(?=.)/g, '$1-');
+    },
+    bereiche: function (nrs) {   // sortierte zusammenhängende Bereiche [erste, letzte]
+      var a = nrs.slice().sort(function (x, y) { return x - y; }), br = [];
+      a.forEach(function (x) { var l = br[br.length - 1]; if (l && x === l[1] + 1) l[1] = x; else if (!l || x > l[1]) br.push([x, x]); });
+      return br;
+    },
+    bloecke: function (nrs) {   // kürzeste Einteilung in Bereiche/Masken (dynamische Programmierung über die sortierten nr)
+      var a = GW.code.bereiche(nrs), k = a.length, best = [0], wahl = [], i, j;
+      for (i = 1; i <= k; i++) {   // best[i]: Bits für die ersten i Bereiche
+        best[i] = Infinity;
+        for (j = 0; j < i; j++) {
+          var c = best[j] + 19 + (i - j === 1 ? 0 : a[i - 1][1] - a[j][0] + 1);
+          if (c < best[i]) { best[i] = c; wahl[i] = j; }
+        }
+      }
+      var bl = []; for (i = k; i > 0; i = wahl[i]) { j = wahl[i]; bl.unshift({ a: a[j][0], e: a[i - 1][1], m: i - j > 1 }); }
+      return bl;
     },
     dec: function (str) {
       var s = String(str || '').toUpperCase().replace(/[^0-9A-Z]/g, '');   // 0, 1, I, O kommen nicht vor → ungültig
@@ -716,13 +738,26 @@
       if (ALPH[sum] !== s[s.length - 1]) return null;
       var v, n, st, seed = 0, p;
       if (bits[0] === 0 && bits[1] === 1) { v = 1; n = bits[2] ? 10 : 5; st = false; p = 3; }
-      else if (bits[0] === 1) { v = bits[1] ? 3 : 2; n = 0; for (i = 2; i < 7; i++) n = n * 2 + bits[i]; n++; st = !!bits[7]; p = 8; if (n > GW.MAXN) return null; }
+      else if (bits[0] === 1 || (bits[0] === 0 && bits[1] === 0)) { v = bits[0] ? (bits[1] ? 3 : 2) : 4; n = 0; for (i = 2; i < 7; i++) n = n * 2 + bits[i]; n++; st = !!bits[7]; p = 8; if (n > GW.MAXN) return null; }
       else return null;
       for (i = p; i < p + 15; i++) seed = seed * 2 + bits[i];
       var nrs = [], start = 1; p += 15;
       if (v === 3) { if (bits.length < p + 7) return null; start = 0; for (i = p; i < p + 7; i++) start = start * 2 + bits[i]; start++; p += 7; }
-      for (i = p; i < bits.length; i++) if (bits[i]) nrs.push(i - p + start);
-      if (v === 3 && !nrs.length) return null;
+      function lies(k) { var x = 0; for (var j = 0; j < k; j++) x = x * 2 + bits[p + j]; p += k; return x; }
+      if (v === 4) {
+        if (bits.length < p + 5) return null;
+        var anz = lies(5) + 1;
+        for (var b4 = 0; b4 < anz; b4++) {
+          if (bits.length < p + 19) return null;
+          var m4 = bits[p++], a4 = lies(9) + 1, l4 = lies(9);
+          if (m4 && bits.length < p + l4 + 1) return null;
+          for (var x4 = a4; x4 <= a4 + l4; x4++) if ((m4 ? bits[p + x4 - a4] : 1) && nrs.indexOf(x4) < 0) nrs.push(x4);
+          if (m4) p += l4 + 1;
+        }
+        for (i = p; i < bits.length; i++) if (bits[i]) return null;   // Füllbits müssen 0 sein
+        nrs.sort(function (a, b) { return a - b; });
+      } else for (i = p; i < bits.length; i++) if (bits[i]) nrs.push(i - p + start);
+      if ((v === 3 || v === 4) && !nrs.length) return null;
       return { v: v, n: n, st: st, seed: seed, nrs: nrs };
     }
   };
