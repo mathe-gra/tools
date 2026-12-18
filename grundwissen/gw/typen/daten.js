@@ -436,6 +436,7 @@
   var SKAT = 'Aus einem gut gemischten Skatblatt wird eine Karte gezogen (32 Karten: Kreuz, Pik, Herz, Karo mit je 7, 8, 9, 10, Bube, Dame, König, Ass).';
   var SKATE = [['Die Karte ist ein Herz.', 8], ['Die Karte ist ein Ass.', 4], ['Die Karte ist eine Dame oder ein König.', 8], ['Die Karte ist ein Bube, eine Dame oder ein König.', 12], ['Die Karte ist die Herz-Dame.', 1], ['Die Karte ist ein rotes Ass.', 2], ['Die Karte ist kein Herz.', 24]];
   /* Wahrscheinlichkeit lesen: Bruch, Dezimalzahl oder Prozent („25 %“) */
+  GW.pruefP = function (e, soll) { return pruefP(e, soll); };   // auch für Jgst. 9 (ereign.js)
   function pruefP(e, soll) {
     var s = GW.norm(e), pr = /%\s*$/.test(s), r = GW.pruefZahl(s, pr ? soll.mul(Q(100)) : soll);
     if (pr && r.z) r = { ok: r.ok, z: { q: r.z.q.div(Q(100)), art: r.z.art } };

@@ -38,8 +38,8 @@
     { jg: 9, lbs: [
       { lb: '1', titel: 'Quadratwurzeln', typen: ['s1', 's2', 's3', 's4', 'sf', 'se', 'su'] },
       { lb: '2', titel: 'Quadratische Funktionen und Gleichungen', typen: ['k1', 'k2', 'k3', 'kz', 'kf', 'ke', 'ku', 'k4', 'k5'] },
-      { lb: '3', titel: 'Wahrscheinlichkeit verknüpfter Ereignisse', typen: [] },
-      { lb: '4', titel: 'Ähnlichkeit und Strahlensatz', typen: [] },
+      { lb: '3', titel: 'Wahrscheinlichkeit verknüpfter Ereignisse', typen: ['u1', 'u2', 'u3', 'uz', 'uf', 'ue'] },
+      { lb: '4', titel: 'Ähnlichkeit und Strahlensatz', typen: ['h1', 'h2', 'h3', 'hf', 'he'] },
       { lb: '5', titel: 'Potenzfunktionen, Erweiterung des Potenzbegriffs', typen: ['n1', 'n2', 'n3', 'n4', 'nf'] },
       { lb: '6', titel: 'Satz des Pythagoras', typen: ['y1', 'y2', 'y3', 'yf', 'ye', 'yu'] },
       { lb: '7', titel: 'Trigonometrie', typen: [], plan: ['sin, cos, tan im rechtwinkligen Dreieck'] } ] },

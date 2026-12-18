@@ -672,6 +672,7 @@
   function bPassen() {
     var l = $('bLoesung'), A = $('bAufg'), z, zu = function () { return document.documentElement.scrollHeight > innerHeight + 1; };
     A.classList.toggle('kompakt', !!A.dataset.kb);
+    A.classList.remove('ohneOpt');
     if (l.hidden || $('sBeamer').hidden) { l.style.setProperty('--lz', 1); l.classList.remove('zwei'); return; }
     var versuch = function () {
       z = 1; l.style.setProperty('--lz', 1); l.classList.remove('zwei');
@@ -683,6 +684,7 @@
     };
     versuch();
     if (zu() && !A.classList.contains('kompakt')) { A.classList.add('kompakt'); versuch(); }   // dann auch die Aufgabe kleiner (wie bei Bild-Aufgaben)
+    if (zu() && $('bOpt').innerHTML) { A.classList.add('ohneOpt'); versuch(); }   // zuletzt die Auswahlliste ausblenden – die Lösung nennt die richtige Wahl
   }
   window.addEventListener('resize', function () { if (B && !$('sBeamer').hidden) bPassen(); });
   function beamerEnde() {

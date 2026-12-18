@@ -53,7 +53,9 @@
       s1: [9, 'I'], s2: [9, 'I'], s3: [9, 'I'], s4: [9, 'I'], sf: [9, 'I'], se: [9, 'I'], su: [9, 'I'],
       y1: [9, 'VII'], y2: [9, 'VII'], y3: [9, 'VII'], yf: [9, 'VII'], ye: [9, 'VII'], yu: [9, 'VII'],
       k1: [9, 'II'], k2: [9, 'II'], k3: [9, 'II'], kz: [9, 'II'], kf: [9, 'II'], ke: [9, 'II'], ku: [9, 'II'], k4: [9, 'III'], k5: [9, 'III'],
-      n1: [9, 'VI'], n2: [9, 'VI'], n3: [9, 'VI'], n4: [9, 'VI'], nf: [9, 'VI']
+      n1: [9, 'VI'], n2: [9, 'VI'], n3: [9, 'VI'], n4: [9, 'VI'], nf: [9, 'VI'],
+      u1: [9, 'IV'], u2: [9, 'IV'], u3: [9, 'IV'], uz: [9, 'IV'], uf: [9, 'IV'], ue: [9, 'IV'],
+      h1: [9, 'V'], h2: [9, 'V'], h3: [9, 'V'], hf: [9, 'V'], he: [9, 'V']
     }
   };
   /* Heft-Kapitel eines Lernbereichs: [[Kap., Titel, Seite], …] oder null */
