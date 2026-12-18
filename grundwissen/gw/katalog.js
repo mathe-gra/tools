@@ -49,7 +49,7 @@
       { lb: '2', titel: 'Zusammengesetzte Zufallsexperimente', typen: ['z1', 'z2', 'z3', 'z4', 'z5', 'zz', 'zf', 'ze', 'zu'] },
       { lb: '3', titel: 'Sinus- und Kosinusfunktion', typen: ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'cz', 'cf', 'ce', 'cu'] },
       { lb: '4', titel: 'Ganzrationale Funktionen', typen: ['i1', 'i2', 'i3', 'i4', 'i5', 'iz', 'if', 'ie', 'iu'] },
-      { lb: '5', titel: 'Raumgeometrie', typen: [] } ] },
+      { lb: '5', titel: 'Raumgeometrie', typen: ['m1', 'mz', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'mf', 'me', 'mu'] } ] },
     { jg: 11, lbs: [
       { lb: '1', titel: 'Spezielle Eigenschaften von Funktionen', typen: [] },
       { lb: '2', titel: 'Gebrochen-rationale Funktionen: Grenzwerte und Asymptoten', typen: [] },
