@@ -167,17 +167,17 @@ function svg(s){
    return`<g transform="translate(${sx} ${sy})"><g${rot?' transform="rotate(180)"':''}>${sockSvg(k,g)}${lab2(lab,(k==='xlr3'||k==='xlr5')&&g==='f'?33:30,ink)}</g><circle r="24" fill="transparent" class="vk-hit${s.sel&&!full?' tgt':''}${full?' full':''}" data-vk="sock" data-s="${id}" role="button" tabindex="0" aria-label="${esc(it.name)}: ${esc(lab)}${full?' – Stecker steckt, antippen zum Rausziehen':''}"/></g>`}).join('');
   const lit=s.checked&&s.lit[it.id],lamp=s.lamps.includes(it.id)?`<circle cx="${it.x+d.w-10}" cy="${it.y-9}" r="5" fill="${lit?'#ffbf4d':'#3b3a42'}" stroke="${lit?'#ffbf4d':'#6f6e78'}"/>${lit?`<circle cx="${it.x+d.w-10}" cy="${it.y-9}" r="9" fill="#ffbf4d" opacity=".35"/>`:''}`:'';
   return`<text x="${it.x}" y="${it.y-6}" font-size="11" fill="#f1eff4" font-weight="700" ${F}>${esc(it.name)}${s.checked&&s.lamps.includes(it.id)?(lit?' · an':' · aus'):''}</text>${lamp}<g transform="translate(${it.x} ${it.y})${rot?` rotate(180 ${d.w/2} ${d.h/2})`:''}">${d.draw()}</g><g transform="translate(${it.x} ${it.y})">${socks}</g>`}).join('');
- /* gesteckte Enden + Kabel */
- const cab=s.cables.map(c=>{const ps=c.ends.map((e,i)=>s.conn[c.id+'.'+i]?sockPos(L,s.conn[c.id+'.'+i]):null);
+ /* gesteckte Enden + Kabel: Leitungen hinter den Geräten (Rückmeldung Luca 18.12.: Kabel liefen quer über die Beschriftung), Stecker davor */
+ let LINES='';const cab=s.cables.map(c=>{const ps=c.ends.map((e,i)=>s.conn[c.id+'.'+i]?sockPos(L,s.conn[c.id+'.'+i]):null);
   const col=c.col||(c.ends[0].k==='spk'?'#2f6bff':c.ends[0].k==='pc'?'#45444c':'#2a2930');
   let line='';
   if(ps[0]&&ps[1]){const [a,b]=ps,dy=L.H-6;line=`<path d="M${a.x} ${a.y} C${a.x} ${dy},${b.x} ${dy},${b.x} ${b.y}" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round" opacity=".6"/><path d="M${a.x} ${a.y} C${a.x} ${dy},${b.x} ${dy},${b.x} ${b.y}" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`}
   else ps.forEach(p=>{if(p)line+=`<path d="M${p.x} ${p.y} C${p.x} ${p.y+30},${p.x+14} ${p.y+34},${p.x+16} ${p.y+40}" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`});
-  line=line?`<g pointer-events="none">${line}</g>`:'';
+  if(line)LINES+=`<g pointer-events="none">${line}</g>`;
   const heads=ps.map((p,i)=>{if(!p)return'';const e=c.ends[i],ec=e.k==='pc'?(e.g==='blau'?BLUE:'#b9b9c0'):e.k==='spk'?'#2f6bff':'#55545c';
    return`<g transform="translate(${p.x} ${p.y})" class="vk-plug" data-vk="sock" data-s="${s.conn[c.id+'.'+i]}"><circle r="14" fill="${ec}" stroke="#111" stroke-width="1.5"/>${c.col?`<circle r="11" fill="none" stroke="${c.col}" stroke-width="3"/>`:''}<circle r="7" fill="#1d1c22"/><text y="3.5" font-size="9" fill="#fff" text-anchor="middle" font-weight="700" ${F}>${esc(c.id)}</text></g>`}).join('');
-  return line+heads}).join('');
- return`<svg viewBox="0 0 ${L.W} ${L.H}" class="vk-svg" role="img" aria-label="Geräte mit Buchsen">${parts}${cab}</svg>`}
+  return heads}).join('');
+ return`<svg viewBox="0 0 ${L.W} ${L.H}" class="vk-svg" role="img" aria-label="Geräte mit Buchsen">${LINES}${parts}${cab}</svg>`}
 
 function tray(s){
  return s.cables.map(c=>`<div class="vk-cab"><b>${esc(c.id)}</b> ${esc(c.n)}<div class="vk-ends">${c.ends.map((e,i)=>{const id=c.id+'.'+i,w=s.where(id);

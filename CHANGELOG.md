@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-18.13
+**Technik: Richtig verkabeln – Kabel hinter den Geräten; M32 „Ganzes Pult“: Bildschirm nicht mehr abgeschnitten**
+- Geändert: In „Richtig verkabeln“ laufen die Kabel jetzt hinter den Geräten (vorher quer über Buchsen und Beschriftung, Rückmeldung Luca am iPhone).
+- Behoben: Im M32 „Ganzes Pult“ war der Bildschirm bei METERS/HOME unten abgeschnitten (Hinweistext, CLIP); Inhalt kompakter, bei Bedarf scrollbar.
+- Neu in OFFEN/Auftrag: Ton-Verkabelung (Endstufe, Stagebox, Tops, Bass) als O-10.
+
 ## 2026-12-18.12
 **Technik-Trainer: „Richtig verkabeln“ (Schritt 2 „Kabel“, Teil 2) und Merkregel Stecker**
 - Neu: Übung an euren echten Geräten (Moving-Head-Rückseite, DMX-Interface, Element, Wandfeld, Mikro, Ton-Feld, AMP-Case, EV-Box): Kabelenden antippen/ziehen und in Buchsen stecken. Stifte auf Stifte, 3- in 5-pol oder blau in grau rastet nicht ein (Hinweis „Kabel umdrehen“); falsche Buchse wird erst beim Prüfen gemeldet. 7 Aufgaben (DMX-Kette mit Terminator, Strom per powerCON, Element → Wandfeld, Mikro → Ton-Feld, Speakon mit Pass Through, zwei Fehlerbilder), Umschalter „Kopfüber (wie an der Traverse)“. Direktlink `trainer.html#verkabeln`.

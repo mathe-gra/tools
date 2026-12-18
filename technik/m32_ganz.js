@@ -38,9 +38,10 @@ const css=`
 .g32 .pm .led b{height:auto;flex:1}
 .g32 .scrb{flex:0 0 400px;background:#0e0e11;border-color:#5a5865;display:flex;gap:8px;padding:8px}
 .g32 .scrb .scrw{flex:1;display:flex;flex-direction:column;gap:6px}
-.g32 .scrb .scr{flex:1;min-height:0;height:196px;overflow:hidden;border-radius:6px;font-size:12px}
+.g32 .scrb .scr{flex:1;min-height:0;height:196px;overflow:hidden auto;overscroll-behavior:contain;border-radius:6px;font-size:12px}
 .g32 .scrb .scr *{font-size:inherit}
 .g32 .scrb .sbody{height:100%}
+.g32 .scrb .mgr{gap:2px 2px;margin-top:2px}.g32 .scrb .scr .sm{margin-top:2px;line-height:1.15}.g32 .scrb .smm{gap:2px}
 .g32 .scrb .scr .dtop{font-size:13px}
 .g32 .rot{display:flex;justify-content:space-between;align-items:center;gap:4px}
 .g32 .rot .kn{width:40px}.g32 .rot .kd{width:26px;height:26px}.g32 .rot .kd:after{height:8px}
