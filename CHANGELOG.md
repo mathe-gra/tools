@@ -2,6 +2,24 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-18.17
+**Technik-Trainer: „Richtig verkabeln: Ton“ jetzt in Schritt 4 „Signalweg Ton“ (Teil 2)**
+- Geändert: Der Ton-Teil aus Build .15 steht nicht mehr als Teil 3 in Schritt 2 „Kabel“, sondern als Teil 2 in Schritt 4 „Signalweg Ton“ (Wunsch Luca: Schritt 2 war mit 17 Aufgaben zu lang; jetzt 11, Schritt 4 hat 3 + 6). Direktlink `trainer.html#verkabeln-ton` öffnet Schritt 4.
+- Geprüft: `tests/verkabeln.py` (beide Teile, Laptop, iPhone SE 320 px, iPad).
+
+## 2026-12-18.16
+**Mathe 12 – Roulette: Kessel hochwertiger, Kugel plastischer (Wunsch Luca)**
+- Kugel: Elfenbein mit Licht von oben links, Schattenseite, warmem Reflex vom Holz, weichem Glanzlicht und scharfem Glanzpunkt; weicher Schatten mit dunklem Kern unter der Kugel, der beim Springen mitwandert.
+- Kessel: lackiertes Holz mit Maserung, Lichtverlauf und Spiegelreflex auf Rand, Kugelbahn, Schräge und Seitenwand; Goldring, Nabe und Drehkreuz als Metall mit Chromverlauf; feste Lichtreflexe auf den Metallringen (das Licht bleibt stehen, der Kranz dreht sich darunter).
+- Behoben: In Chrome fehlte die Kugel beim Start eines Wurfs für ein Bild (Zeitstempel vor dem Start → Rechenlücke).
+- Nur die Darstellung geändert – Wurf, Wahrscheinlichkeiten und Auswertung unverändert. Geprüft: je 8 Würfe in Safari-Engine und Chrome ohne Fehler, Zeichnen < 0,1 ms je Bild, beide Ansichten (schräg, von oben), Geräte iPhone SE bis Laptop.
+## 2026-12-18.15
+**Technik-Trainer: „Richtig verkabeln: Ton“ (Schritt 2, Teil 3)**
+- Neu: 8 Ton-Aufgaben zum Selbststecken (6 richtig zum Bestehen): Stagebox im Lager über die feste Netzwerkleitung an das M32 (AES50), Mikro an die Stagebox, Stagebox-Ausgänge links/rechts ans AMP-Case, Top und Bass an eigene Ausgänge, Monitor (Aktivbox) am Monitor-Ausgang, Laptop über DI-Box, Fehlerbilder „rechts stumm“ und „Netzwerkkabel im Ethernet-Port“. Neue Stecker: RJ45, Klinke, Miniklinke. Direktlink `trainer.html#verkabeln-ton`, Link auch in Nachschlagen „Stecker“.
+- Hinweis: Stagebox, AMP-Case-Rückseite und Bass ELX118 sind noch nach Hersteller-Standard gezeichnet, werden nach Lucas Fotos angeglichen.
+- Geändert: Feingedrucktes an der EV-Box kollidiert nicht mehr mit den Buchsen-Beschriftungen.
+- Geprüft: `tests/verkabeln.py` (Teil 2 und 3, Laptop, iPhone SE 320 px, iPad; falsche Stecker abgewiesen, logisch falsche Verkabelung beim Prüfen erkannt).
+
 ## 2026-12-18.14
 **Grundwissen-Trainer Jgst. 10 – Paket 14: Sinus- und Kosinusfunktion (10 neue Aufgabentypen) und π-Eingabe**
 - M10 LB 3 (nr 156–165): Gradmaß ↔ Bogenmaß, Sinus- und Kosinuswerte am Einheitskreis (Skizze), Zurückführen großer und negativer Winkel, alle Winkel zu einem Wert in [0; 2π[, Amplitude/Periode/Wertebereich/Verschiebung aus dem Term (auch Riesenrad), Term aus dem Graphen ablesen, Zuordnen Term ↔ Graph, Fehler finden, Wahr/Falsch mit Begründung, Umkehraufgabe (Funktion zu Amplitude, Periode, Mittellinie angeben).
