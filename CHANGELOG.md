@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-18.21
+**Mathe 12 – Roulette: Arme des Drehkreuzes springen nicht mehr (Rückmeldung Luca)**
+- Beim Drehen sprang der Ansatz eines Arms sichtbar, sobald er von hinten nach vorne an der mittleren Kugel vorbeikam: Der Arm begann ein Stück innerhalb der Kugel und wurde hinten verdeckt, vorne aber davor gezeichnet. Jetzt setzt jeder Arm genau auf der Kugeloberfläche an – der Übergang ist stufenlos.
+- Geprüft mit festem Drehwinkel direkt vor und nach dem Übergang: Bildänderung jetzt so groß wie bei jedem anderen gleich großen Drehschritt (vorher zusätzlicher Sprung).
+
 ## 2026-12-18.20
 **Mathe 12 – Roulette: schärfer beim Zoomen, Drehkreuz neu gezeichnet, schnellerer Start, Kugel bleibt im Fach (Rückmeldung Luca)**
 - Schärfe: Der Kessel wird in der Pixeldichte des Geräts gezeichnet (iPhone 3-fach statt bisher höchstens 2-fach) und nach dem Hineinzoomen mit zwei Fingern in höherer Auflösung neu gezeichnet (bis 4-fach, mit Obergrenze für den Speicher).

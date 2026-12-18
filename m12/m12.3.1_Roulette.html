@@ -341,7 +341,7 @@ function drawTurret(){
     ctx.beginPath();ctx.ellipse(x-r*0.36,y-r*0.42,r*0.2,r*0.13,-0.7,0,TAU);ctx.fillStyle='rgba(255,255,255,.95)';ctx.fill()};
   const disc=(x,y,rx,top)=>{const ry=Math.max(rx*S,rx*0.06);ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,TAU);
     const g=ctx.createLinearGradient(x-rx,y-ry,x+rx*0.6,y+ry);g.addColorStop(0,top?'#ffffff':'#c9ced3');g.addColorStop(.45,top?'#d5dade':'#9aa1a7');g.addColorStop(1,'#596066');ctx.fillStyle=g;ctx.fill();ctx.lineWidth=Math.max(.6,R*0.002);ctx.strokeStyle='rgba(40,44,48,.5)';ctx.stroke()};
-  const arm=it=>{const [sx0,sy0]=proj(hr*0.8,it.a,zh),[ex,ey]=proj(L,it.a,zh);const d=Math.hypot(ex-sx0,ey-sy0)||1,nx=-(ey-sy0)/d,ny=(ex-sx0)/d;
+  const arm=it=>{const [sx0,sy0]=proj(hr,it.a,zh)   /* Ansatz genau auf der Nabenoberfläche: vorne/hinten sieht am Übergang gleich aus, kein Sprung */,[ex,ey]=proj(L,it.a,zh);const d=Math.hypot(ex-sx0,ey-sy0)||1,nx=-(ey-sy0)/d,ny=(ex-sx0)/d;
     const w0=R*0.011,w1=R*0.007;const g=ctx.createLinearGradient(sx0+nx*w0,sy0+ny*w0,sx0-nx*w0,sy0-ny*w0);g.addColorStop(0,'#6b7279');g.addColorStop(.35,'#ffffff');g.addColorStop(.6,'#c3c9ce');g.addColorStop(1,'#545b61');
     ctx.beginPath();ctx.moveTo(sx0+nx*w0,sy0+ny*w0);ctx.lineTo(ex+nx*w1,ey+ny*w1);ctx.lineTo(ex-nx*w1,ey-ny*w1);ctx.lineTo(sx0-nx*w0,sy0-ny*w0);ctx.closePath();ctx.fillStyle=g;ctx.fill();ctx.lineWidth=Math.max(.5,R*0.0015);ctx.strokeStyle='rgba(40,44,48,.45)';ctx.stroke();
     sph(ex,ey,R*0.022*(1+0.08*it.y*C))};
@@ -578,7 +578,7 @@ $('view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 let zq=0;if(window.visualViewport)visualViewport.addEventListener('resize',()=>{clearTimeout(zq);zq=setTimeout(()=>{const want=Math.min(4,(window.devicePixelRatio||1)*Math.max(1,visualViewport.scale||1));if(Math.abs(want-dpr)>0.4)layout()},250)});   // nach Pinch-Zoom schärfer neu zeichnen
 let rw=0;const ro=new ResizeObserver(()=>{const w=cv.clientWidth;if(w&&w!==rw){rw=w;layout()}buildTab();render()});ro.observe(document.body);
 ball={r:0.5,a:-Math.PI/2+thW,h:0};
-window.ROULETTE={plan,POS,SEG,ORDER,rel:()=>ball&&(((ball.a-thW+Math.PI/2)%TAU+TAU)%TAU),state:()=>st,spin,busy:()=>busy};
+window.ROULETTE={setW:a=>{thW=a;draw()},plan,POS,SEG,ORDER,rel:()=>ball&&(((ball.a-thW+Math.PI/2)%TAU+TAU)%TAU),state:()=>st,spin,busy:()=>busy};
 reset();buildTab();showIdle();layout();
 if(document.fonts)document.fonts.load('700 20px "Source Serif 4"').then(()=>{buildLayers();draw()}).catch(()=>{});
 }
