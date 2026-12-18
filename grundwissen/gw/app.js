@@ -35,10 +35,29 @@
   function gebaut(jg) { var out = []; KAT.forEach(function (j) { if (jg == null || j.jg === jg) j.lbs.forEach(function (l) { l.typen.forEach(function (t) { if (TYP[t]) out.push(t); }); }); }); return out; }
   function imBereich() { var out = []; KAT.forEach(function (j) { if (j.jg >= A.von && j.jg <= A.bis) out = out.concat(gebaut(j.jg)); }); return out; }
   function filterAktiv() { return LK && (!A.afb.I || !A.afb.II || !A.afb.III || Object.keys(A.kf).some(function (k) { return A.kf[k]; })); }
-  function passt(t) {   // Filter nur in der Lehrkraft-Ansicht
-    if (!LK) return true;
-    var T = TYP[t], ks = Object.keys(A.kf).filter(function (k) { return A.kf[k]; });
-    return A.afb[T.afb] && (!ks.length || T.k.some(function (k) { return ks.indexOf(k) >= 0; }));
+  /* Schwierigkeit (Luca 18.12.2026): Schüler wählen einfach / mittel / knifflig = AFB I / II / III. Gibt es in der Auswahl
+     zur gewählten Stufe keine Aufgabe, kommt die nächstliegende Stufe dazu (lieber leichter) – mit Hinweis. */
+  var STUFEN = ['I', 'II', 'III'], STUFE_NAME = { I: 'einfach', II: 'mittel', III: 'knifflig' };
+  function effAfb() {
+    if (LK) return A.afb;
+    var e = { I: A.afb.I, II: A.afb.II, III: A.afb.III }, basis = imBereich().filter(function (t) { return A.sel[t]; });
+    function treffer() { return basis.some(function (t) { return e[TYP[t].afb]; }); }
+    while (basis.length && !treffer()) {
+      var best = null, bd = 9;
+      STUFEN.forEach(function (s, i) {
+        if (e[s]) return;
+        var d = Math.min.apply(null, STUFEN.map(function (x, j) { return e[x] ? Math.abs(i - j) : 9; }));
+        if (d < bd) { bd = d; best = s; }   // bei Gleichstand die leichtere (kommt zuerst)
+      });
+      if (!best) break; e[best] = true;
+    }
+    return e;
+  }
+  function passt(t) {   // Schwierigkeit in beiden Ansichten, Kompetenz-Filter nur in der Lehrkraft-Ansicht
+    var T = TYP[t], e = effAfb();
+    if (!LK) return !!e[T.afb];
+    var ks = Object.keys(A.kf).filter(function (k) { return A.kf[k]; });
+    return e[T.afb] && (!ks.length || T.k.some(function (k) { return ks.indexOf(k) >= 0; }));
   }
   function gewaehlt() { return imBereich().filter(function (t) { return A.sel[t] && passt(t); }); }
   function alleWaehlen(an) { imBereich().forEach(function (t) { A.sel[t] = an; }); }
@@ -58,9 +77,10 @@
     return o;
   }
   function schreibHash() {
-    var t = gewaehlt(), alleT = imBereich().filter(passt), h = 'j=' + A.von + '-' + A.bis + (t.length === alleT.length && !filterAktiv() ? '' : '&t=' + t.join(',')) + (A.n === 5 ? '' : '&n=' + A.n);
+    var t = gewaehlt(), alleT = imBereich().filter(passt), stS = STUFEN.filter(function (x) { return A.afb[x]; }), roh = imBereich().filter(function (x) { return A.sel[x]; });
+    var h = 'j=' + A.von + '-' + A.bis + (t.length === alleT.length && !filterAktiv() ? '' : '&t=' + t.join(',')) + (A.n === 5 ? '' : '&n=' + A.n) + (LK || stS.length === 3 ? '' : '&s=' + stS.join('.'));
     try { history.replaceState(null, '', '#' + h); } catch (e) {}
-    SP.schreib('auswahl', { von: A.von, bis: A.bis, t: t, n: A.n, st: A.st });
+    SP.schreib('auswahl', { von: A.von, bis: A.bis, t: roh, n: A.n, st: A.st, afb: A.afb });
   }
   function clamp(v) { v = parseInt(v, 10); return isNaN(v) ? 5 : Math.max(5, Math.min(13, v)); }
 
@@ -99,7 +119,13 @@
     $('nEigen').value = A.n === 5 || A.n === 10 ? '' : A.n;
     $('nEigen').classList.toggle('an', A.n !== 5 && A.n !== 10);
     $('staffel').checked = A.st;
-    alle('#filter [data-afb]').forEach(function (b) { b.setAttribute('aria-pressed', A.afb[b.dataset.afb] ? 'true' : 'false'); });
+    alle('#filter [data-afb], #susStufe [data-afb]').forEach(function (b) { b.setAttribute('aria-pressed', A.afb[b.dataset.afb] ? 'true' : 'false'); });
+    var eA = effAfb(), dazu = STUFEN.filter(function (x) { return eA[x] && !A.afb[x]; }), sh = $('stufeHin');
+    if (!LK && dazu.length) {
+      var gw = STUFEN.filter(function (x) { return A.afb[x]; }).map(function (x) { return '„' + STUFE_NAME[x] + '“'; }).join(' und ');
+      sh.textContent = 'Zu ' + gw + ' gibt es in dieser Auswahl noch keine Aufgaben. Geübt wird deshalb auch ' + dazu.map(function (x) { return '„' + STUFE_NAME[x] + '“'; }).join(' und ') + '.';
+      sh.hidden = false;
+    } else sh.hidden = true;
     alle('#filter [data-k]').forEach(function (b) { b.setAttribute('aria-pressed', A.kf[b.dataset.k] ? 'true' : 'false'); });
     $('filterHin').hidden = !filterAktiv();
     // M1 (17.12.2026): ehrlicher Hinweis, solange es für höhere Jahrgangsstufen noch keine Aufgaben gibt
@@ -159,9 +185,11 @@
   $('rundenl').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; A.n = +b.dataset.n; zeichneAuswahl(); });
   $('nEigen').addEventListener('change', function () { if (this.value === '') return; A.n = nGueltig(this.value); zeichneAuswahl(); });
   $('staffel').addEventListener('change', function () { A.st = this.checked; schreibHash(); });
+  function stufeKlick(b) { A.afb[b.dataset.afb] = !A.afb[b.dataset.afb]; if (!A.afb.I && !A.afb.II && !A.afb.III) A.afb[b.dataset.afb] = true; }
+  $('susStufe').addEventListener('click', function (e) { var b = e.target.closest('button[data-afb]'); if (!b) return; stufeKlick(b); zeichneAuswahl(); });
   $('filter').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.afb) { A.afb[b.dataset.afb] = !A.afb[b.dataset.afb]; if (!A.afb.I && !A.afb.II && !A.afb.III) A.afb[b.dataset.afb] = true; }
+    if (b.dataset.afb) stufeKlick(b);
     if (b.dataset.k) A.kf[b.dataset.k] = !A.kf[b.dataset.k];
     if (b.id === 'filterAus') { A.afb = { I: true, II: true, III: true }; A.kf = {}; }
     zeichneAuswahl();
@@ -751,8 +779,10 @@
       A.von = clamp(m[1]); A.bis = clamp(m[2] ? m[2] : m[1]); if (A.von > A.bis) { var x = A.von; A.von = A.bis; A.bis = x; }
       if (h.t) h.t.split(',').forEach(function (t) { if (TYP[t]) A.sel[t] = true; }); else alleWaehlen(true);
       if (h.n) A.n = nGueltig(h.n);
+      if (h.s) { var st = {}; h.s.split('.').forEach(function (x) { if (STUFE_NAME[x]) st[x] = true; }); if (st.I || st.II || st.III) A.afb = { I: !!st.I, II: !!st.II, III: !!st.III }; }
     } else if (s) {
       A.von = clamp(s.von); A.bis = clamp(s.bis); (s.t || []).forEach(function (t) { if (TYP[t]) A.sel[t] = true; }); A.n = nGueltig(s.n || 5); A.st = s.st !== false;
+      if (s.afb && (s.afb.I || s.afb.II || s.afb.III)) A.afb = { I: !!s.afb.I, II: !!s.afb.II, III: !!s.afb.III };
     } else alleWaehlen(true);
     if (SP.lies('schmier', false)) $('schmier').open = true;
     ansicht(LK);
