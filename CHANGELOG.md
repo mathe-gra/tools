@@ -2,6 +2,17 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-18.9
+**Technik-Team – Snakes für Bands, Stagebox-Standort**
+- Trainer, Nachschlagen „Aufbau“: Konzert/Band mit Snakes (kleine Multicores): Mikros und DIs der Band in die Snakes auf der Bühne, die Snakes zur Stagebox im Lager. Neuer Begriff „Snake (Multicore)“ in der Begriffssuche.
+- Stagebox steht im Lager rechts neben der Bühne (Signalweg und Begriff waren noch „auf der Bühne“). Hinweis auf die festen XLR-Leitungen 1–16 zwischen Bühne und Regie, die wegen der Stagebox zurzeit nicht genutzt werden.
+
+## 2026-12-18.8
+**Technik-Team – Menüleiste überall gleich hoch**
+- Mit „Groß“ (Fehler finden, Trainer, M32-Kurs) wurde bisher auch die Menüleiste um ein Drittel größer. Jetzt wird nur der Inhalt größer, die Leiste bleibt wie auf allen anderen Seiten.
+- Spickzettel: Menüleiste war 2 px höher und das Logo größer als auf den anderen Seiten – angeglichen.
+- Geprüft: neue Prüfung `tests/menue_hoehe.py` (alle 7 Seiten, mit und ohne „Groß“, Laptop, iPad, Handy).
+
 ## 2026-12-18.7
 **Richtig runden: Prüfung streng nach Rundungsregel (Varianz, Mitternachtsformel, Lösungsstrategie, Grundwissen-Pythagoras)**
 - Richtig ist jetzt nur ein exakter Wert (Bruch, √) oder ein richtig gerundeter Wert mit mindestens der verlangten Zahl an Nachkommastellen; die volle Taschenrechner-Anzeige zählt weiter, fehlende Nullen am Ende (2,53 für 2,530) auch.
