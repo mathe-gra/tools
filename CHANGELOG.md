@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-19.1
+**Technik-Trainer: Mikrofon-Bildtafel**
+- Neu: Schritt 8 „Mikrofone“ hat statt des Schaubilds eine Bildtafel mit 8 Mikrofon-Typen (dynamisches Gesangsmikro, Funk-Handsender, Kondensator Groß- und Kleinmembran, Headset, Ansteckmikro, Grenzfläche, Piezo-Tonabnehmer), je mit Zeichnung, Stromversorgung (keine, 48 V Phantom, Batterie), Richtwirkung und Einsatz; darunter Phantomspeisung-Regel und das Nieren-Schaubild. Auch in Nachschlagen → Signalwege.
+- Zeichnungen allgemein (keine Schulfotos, keine Marken), Hintergrund hell – auch im Dunkelmodus gut erkennbar.
+- Geprüft: Schritt 8 auf iPhone SE 320 px (hell), iPad (dunkel), Laptop – kein Querscrollen, keine Skriptfehler.
+
 ## 2026-12-18.22
 **Grundwissen-Trainer Jgst. 8 – Paket 15a: Kreis und Zylinder (4 neue Aufgabentypen) und kürzerer Klassen-Code**
 - M8 LB 7 (nr 177–180): Umfang und Flächeninhalt des Kreises (auch aus dem Durchmesser und rückwärts zum Radius), Kreisteile (Bogenlänge, Sektorfläche, Mittelpunktswinkel, Kreisring), Volumen des Zylinders (auch Höhe rückwärts), Mantel und Oberfläche des Zylinders (auch Dose ohne Deckel, Rechtecklänge im Netz). Ergebnisse exakt mit π, ohne Taschenrechner; Tipps für typische Fehler (Umfang/Fläche verwechselt, Durchmesser eingesetzt, Anteil α/360° vergessen, (R − r)² statt R² − r², ein Kreis zu wenig bei der Oberfläche). 4 neue serlo-Links.
