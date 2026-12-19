@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-19.3
+**M32-Kurs: Hörbeispiele in der Fehlersuche verständlich**
+- Geändert (Rückmeldung Luca: „Man hört den Erlkönig versetzt und die Ode – da versteht man nicht, was man tun muss“): In der „Veranstaltung“ liefen bisher alle Quellen gleichzeitig (zwei Sprecher mit demselben Gedicht fast zeitgleich, dazu Funk Hand und die Ode). Jetzt kommen sie nacheinander dran wie bei einer echten Lesung, in Schleife (etwa 1 Minute): Headset 1 liest → Headset 2 liest → Funk Hand liest → Musik (Gesang + Chor).
+- Neu: „Jetzt dran: …“ unter dem Hören-Knopf zeigt live, wer gerade zu hören sein müsste. Ist dort Stille oder klingt es anders, ist das der Fehler.
+- Die Antworten der Hörfragen nennen jetzt den Abschnitt, z. B. „Bei ‚Headset 1‘ ist es still, alles andere ist da“ statt „die erste Sprecherstimme fehlt“.
+- Geprüft: `tests/fallbeispiele.py` (alle 8 Störungen: gestörter Kanal wirklich stumm/leise/verzerrt, nach dem Beheben wieder da), Ablauf offline gerendert (Abschnitte 0–11 s, 12–26 s, 27–44 s, 45–61 s), „Jetzt dran“ läuft synchron mit (iPhone-Breite, dunkel).
+
 ## 2026-12-19.2
 **Grundwissen-Trainer: kurze Klassen-Codes (meist 9–10 Zeichen)**
 - Wunsch Luca („Gehen auch kürzere Codes?“): Wählt die Lehrkraft ganze Jahrgangsstufen oder Lernbereiche (auch mit Filter AFB/Kompetenz), beschreibt der Code nur diese Auswahl statt jedes einzelnen Aufgabentyps. Beispiele: Jgst. 8 `9LFJ-96SA-2`, Jgst. 5–8 und 5–10 je 10 Zeichen (vorher 15–25). Nur bei einzeln an- oder abgewählten Typen bleibt der längere Code.
