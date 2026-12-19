@@ -2,6 +2,14 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-19.5
+**Technik-Trainer: QLC+-Ansicht mit Reitern wie im echten Programm (Schritt 8, Pult „QLC+ am Laptop“)**
+- Neu: Unten Reiter „Virtuelle Konsole“ (Show fahren, wie bisher), „Simple Desk“ und „Eingänge/Ausgänge“.
+- Eingänge/Ausgänge wie in eurer Datei khg_licht_basis.qxw: Universum 1 „Main Universe“ (Moving Lights, LED-Bars, Nebel) → HID „Nodle U1“, Universum 2 (Dimmer: Decke 1–4, Bühne #7/#8/#9) → DMX USB „FT232R“. Beim Öffnen der Datei stellt QLC+ das selbst ein; ein Interface kann nur ein Universum ausgeben.
+- Simple Desk: einzelne DMX-Kanäle direkt (0–255) mit Lampennamen und „→ was rausgeht“, auch im Bearbeiten-Modus; „Universum zurücksetzen“. Beim Ausschalten müssen alle Simple-Desk-Werte zurück sein.
+- Neue Störung „Ausgänge vertauscht“; die Störung „kein Ausgang“ wird jetzt im Reiter Eingänge/Ausgänge behoben. „Tasten erklären“ kennt die neuen Reiter, den Ausgang-Haken und die Simple-Desk-Regler.
+- Geprüft: neuer Test `tests/qlc_ansicht.py` (Aufbau, Simple Desk, Ausschalten, beide Ausgangs-Störungen; Laptop, iPhone SE 320 px, iPad, kein Querscrollen), `tests/tasten_licht.py` (Laptop, 320 px).
+
 ## 2026-12-19.4
 **Technik: Aufsicht-Verweis, keine Lager-/Schlüsselangaben, Foto unseres Tonpults**
 - Geändert (Luca, M3): Sicherheitsregeln → Organisation nennen jetzt kurz die Versammlungsstättenverordnung Bayern (§ 40, verlinkt) für die Aufsicht bei Auf- und Abbau – mehr nicht.
