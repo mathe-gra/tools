@@ -14,7 +14,7 @@ KI-generiert und vom Autor erstellt sind: Logo, Banner, die Illustrationen im Zi
 Verlinkt (nicht eingebunden) werden: ISB Bayern (Abituraufgaben), abiturloesung.de und serlo.org (Lösungen), geogebra.org, singingbanana.com (Würfel nach James Grime).
 Der Abitur-Katalog enthält nur eigene Kurzbeschreibungen der Aufgaben, keine Aufgabentexte.
 Angaben zum Lambacher Schweizer (Kapitel, Abschnitte, Seiten) dienen nur der Orientierung; „Lambacher Schweizer“ ist ein Titel des Ernst Klett Verlags. Dieses Angebot steht in keiner Verbindung zum Verlag.
-Das Foto der Mehrzweckhalle im Bereich Technik-Team ist eine eigene Aufnahme (ohne Personen). Gerätenamen (Midas, ETC, Crown u. a.) dienen nur der Beschreibung der Anlage. Die Sicherheitsregeln sind eigene Zusammenfassungen; DGUV, sichere-schule.de und die Versammlungsstättenverordnung Bayern werden nur verlinkt.
+Das Foto der Mehrzweckhalle und das Foto des Tonpults (`technik/m32_foto_*.jpg`) im Bereich Technik-Team sind eigene Aufnahmen (ohne Personen, ohne Ortsdaten). Gerätenamen (Midas, ETC, Crown u. a.) dienen nur der Beschreibung der Anlage. Die Sicherheitsregeln sind eigene Zusammenfassungen; DGUV, sichere-schule.de und die Versammlungsstättenverordnung Bayern werden nur verlinkt.
 
 ## Notenvorlagen der Klassiker-Hörbeispiele
 
