@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-19.4
+**Technik: Aufsicht-Verweis, keine Lager-/Schlüsselangaben, Foto unseres Tonpults**
+- Geändert (Luca, M3): Sicherheitsregeln → Organisation nennen jetzt kurz die Versammlungsstättenverordnung Bayern (§ 40, verlinkt) für die Aufsicht bei Auf- und Abbau – mehr nicht.
+- Geändert (Luca, M4): Keine öffentlichen Angaben mehr zu Lagerort und Schlüsseln. „Willkommen“ → Orte: statt „Schlüssel im Sekretariat“ jetzt „Schlüssel, Geräte und wer was freigibt: Frag die Team-Leitung.“ „Im Lager rechts neben der Bühne“ heißt überall nur noch „neben der Bühne“ (Willkommen, Trainer mit Aufbauplänen und Nachschlagen, Richtig verkabeln).
+- Neu (Luca): In „Tonpult erkunden“ zeigt der Knopf „📷 Echtes Pult“ ein Foto unseres M32 von oben (eigene Aufnahme, zugeschnitten, ohne Personen und ohne Ortsdaten, 94 KB am Handy, 239 KB groß). Lizenzseite und THIRD_PARTY.md ergänzt.
+- Geprüft: Build mit Prüfung, Richtig verkabeln, Menüleiste, Orchester, Ganzes Pult, Gerätetest (Android, Laptop), Foto-Knopf an iPhone-, iPad- und Laptop-Größe ohne seitliches Scrollen und ohne Fehler (WebKit gibt es in der Cloud nicht – am iPhone/iPad bitte kurz ansehen).
+
 ## 2026-12-19.3
 **M32-Kurs: Hörbeispiele in der Fehlersuche verständlich**
 - Geändert (Rückmeldung Luca: „Man hört den Erlkönig versetzt und die Ode – da versteht man nicht, was man tun muss“): In der „Veranstaltung“ liefen bisher alle Quellen gleichzeitig (zwei Sprecher mit demselben Gedicht fast zeitgleich, dazu Funk Hand und die Ode). Jetzt kommen sie nacheinander dran wie bei einer echten Lesung, in Schleife (etwa 1 Minute): Headset 1 liest → Headset 2 liest → Funk Hand liest → Musik (Gesang + Chor).

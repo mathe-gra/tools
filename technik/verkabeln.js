@@ -4,7 +4,7 @@
    DMX: IN = Stifte, OUT = Löcher → Stifte-Ende ins OUT, Loch-Ende ins IN. Ton: Loch-Ende ans Mikro.
    powerCON: blau = Power In, grau = Power Out, Farbe an Farbe. Speakon: ohne Geschlecht, drehen und verriegeln.
    3-polige DMX-Kabel sind bei uns orange, 5-polige pink markiert (Luca 18.12.2026; es gibt beide Farben).
-   Teil 3 „Ton“ (O-10, 18.12.2026): Stagebox im Lager ↔ feste Netzwerkleitung ↔ M32 (AES50), Stagebox-Ausgänge → AMP-Case,
+   Teil 3 „Ton“ (O-10, 18.12.2026): Stagebox neben der Bühne ↔ feste Netzwerkleitung ↔ M32 (AES50), Stagebox-Ausgänge → AMP-Case,
    Top und Bass an eigenen Ausgängen (ELX118 passiv ohne Weiche, NL4 nur parallel), Monitor, DI-Box. Stagebox, AMP-Case-Rückseite
    und ELX118 sind noch ohne Schulfoto gezeichnet (Hersteller-Standard) – nach den Fotos (L-11) angleichen. */
 window.VK=(function(){
@@ -129,7 +129,7 @@ const TASKS=[
   info:'Das Steckdosen-Kabel steckte im falschen Spot, und das Verbindungskabel hing am Power Out eines Geräts ohne Strom. Erst Spot 1 versorgen, dann von dessen Power Out weiter.',
   check:s=>stromCheck(s,['mh1','mh2'])},
  /* ---------- Teil 3: Ton (grp:'ton') ---------- */
- {id:'aes50',grp:'ton',q:'Ton: Die Stagebox steht im Lager, das M32 in der Regie. Verbinde beide über die feste Netzwerkleitung.',
+ {id:'aes50',grp:'ton',q:'Ton: Die Stagebox steht neben der Bühne, das M32 in der Regie. Verbinde beide über die feste Netzwerkleitung.',
   devs:[['sb','sb','Stagebox'],['db','dosebue','Dose Bühne'],['dr','dosereg','Dose Regie'],['m32','m32r','M32']],cables:[C.cat('N'),C.cat('K')],lamps:['m32'],
   info:'AES50 überträgt alle Kanäle über ein einziges Netzwerkkabel: Stagebox AES50 A → Dose „1 Bühne 2“ → feste Leitung → Dose „2 Bühne 1“ → M32 AES50 A. Ethernet ist nur für Fernsteuerung (Laptop, iPad), Ultranet für Kopfhörer-Mixer. RJ45 hat kein Geschlecht – beide Enden sind gleich.',
   check:s=>aesCheck(s)},
@@ -195,7 +195,7 @@ function aesCheck(s){
  if(start==='sb.aesB')return{ok:false,msg:'Nimm an der Stagebox AES50 A. Über B wird nur eine zweite Stagebox angehängt.'};
  let o=s.other(s.at(start)),dose=false;if(!o)return{ok:false,msg:'Das Netzwerkkabel an der Stagebox hängt mit dem anderen Ende in der Luft.'};
  if(DOSE[o]){dose=true;const e2=s.at(DOSE[o]);if(!e2)return{ok:false,msg:'Die Stagebox steckt in der Dose – aber an der anderen Dose der festen Leitung fehlt noch das Kabel zum Pult.'};o=s.other(e2);if(!o)return{ok:false,msg:'Das Kabel an der zweiten Dose hängt in der Luft.'}}
- if(!dose)return{ok:false,msg:'Die Stagebox steht im Lager, das Pult in der Regie – so lang ist kein Kabel. Nimm die feste Leitung: Dose „1 Bühne 2“ → Dose „2 Bühne 1“.'};
+ if(!dose)return{ok:false,msg:'Die Stagebox steht neben der Bühne, das Pult in der Regie – so lang ist kein Kabel. Nimm die feste Leitung: Dose „1 Bühne 2“ → Dose „2 Bühne 1“.'};
  if(o==='m32.eth')return{ok:false,msg:'Am M32 kommt nichts an: „Ethernet“ ist nur für die Fernsteuerung (Laptop, iPad). Die Stagebox gehört an AES50 A.'};
  if(o==='m32.ultra')return{ok:false,msg:'„Ultranet“ ist für Kopfhörer-Mixer der Musiker, nicht für die Stagebox. Nimm AES50 A.'};
  if(o==='m32.aesB')return{ok:false,msg:'Fast: Die Stagebox gehört am M32 an AES50 A – B ist für eine zweite Stagebox.'};
