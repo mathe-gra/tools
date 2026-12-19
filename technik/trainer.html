@@ -69,7 +69,7 @@ h1 span{white-space:nowrap;display:inline-block;background:#0e8a9a!important;col
 @media (max-width:760px){.grossk{display:none}}
 html.gross body>*:not(.appnav){zoom:1.35} /* Menüleiste bleibt gleich hoch (Rückmeldung Luca 18.12.2026) */</style>
 <script>try{if(localStorage.getItem('khg-technik-gross')==='1')document.documentElement.classList.add('gross')}catch(e){}</script>
-<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Technik-Trainer Licht &amp; Ton"><meta property="og:description" content="Übungsraum: Licht- und Tonpult üben – mit Sicherheitsregeln"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-19.4">
+<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Technik-Trainer Licht &amp; Ton"><meta property="og:description" content="Übungsraum: Licht- und Tonpult üben – mit Sicherheitsregeln"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-19.5">
 <style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head>
 <body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
 <nav class="appnav" aria-label="Bereiche"><a href="index.html" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb" aria-current="page">Trainer</a><a href="m32.html" class="ueb">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a><a href="anfrage.html" class="lkr">Anfragen</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;function f(){n.classList.toggle('mehr',n.scrollLeft+n.clientWidth<n.scrollWidth-24)}f();n.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);addEventListener('load',f);addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
@@ -264,6 +264,12 @@ label.t input{width:22px;height:22px;accent-color:var(--tape)}
 .note{font-size:13px;color:var(--mute);margin:8px 0 0}
 .erklc{position:sticky;top:58px;z-index:6;margin:0 0 10px;padding:10px 14px;border-radius:12px;background:var(--well);border-left:6px solid #0e8a9a;box-shadow:0 4px 12px rgba(0,0,0,.18)}.erklc h3{margin:0 0 4px;font-size:18px}.erklc p{margin:4px 0}.erklc .ach{color:#b3261e}
 /* schmal: Erklärkarte als feste Karte unten, damit wechselnd lange Texte das Pult nicht verschieben */@media(max-width:1199px){.erklc{position:fixed;top:auto;left:8px;right:8px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:23;margin:0;max-height:40vh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.35)}.simR.erk-on{padding-bottom:calc(40vh + 90px)}}.erk-on .erk-hl{outline:3px solid #ff4fa3;outline-offset:2px}.erk-on input[type=range]{pointer-events:none}.erk-on .vf{cursor:help}
+.qtabs{display:flex;flex-wrap:wrap;gap:2px;margin-top:8px;border-top:2px solid #3a3842;padding-top:4px}.qtab{flex:1 1 0;min-width:0;min-height:44px;padding:6px 4px;border:1px solid #45444c;border-radius:0 0 8px 8px;background:#26252c;color:#f1eff4;font:600 14px/1.15 inherit;cursor:pointer;overflow-wrap:anywhere}.qtab.on{background:#2f6bff;color:#fff;border-color:#2f6bff}
+.qwin{margin:6px 0}.qtit{margin:0 0 6px;font:700 16px "Barlow Condensed",sans-serif;color:#8fd3ff}.qiog{display:grid;grid-template-columns:minmax(150px,1fr) 2fr;gap:8px}@media(max-width:560px){.qiog{grid-template-columns:1fr}}
+.qunis{display:flex;flex-direction:column;gap:6px}.qun{text-align:left;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#26252c;color:#f1eff4;border-color:#45444c;cursor:pointer;display:flex;flex-direction:column;gap:2px}.qun.on{outline:3px solid #2f6bff}.qun small{color:#b9b6c2}
+.qiot{width:100%;border-collapse:collapse;font-size:14px}.qiot th,.qiot td{border-bottom:1px solid #45444c;padding:4px 6px;text-align:left;vertical-align:middle}.qiot em{color:#ff6b6b;font-style:normal}
+.qchk{min-width:44px;min-height:40px;font-size:22px;border:1px solid #6f6e78;border-radius:8px;background:#141318;color:#f1eff4;cursor:pointer}.qchk.on{background:#2f6bff;color:#fff}
+.sdesk{display:flex;gap:6px;overflow-x:auto;padding:6px 2px 8px}.sdf{flex:0 0 52px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;text-align:center}.sdf input{writing-mode:vertical-lr;direction:rtl;width:30px;height:130px}.sdf b{font-size:14px}.sdf small{min-height:2.4em;line-height:1.2;color:#b9b6c2}.sdf i{font-style:normal;color:#b9b6c2}
 .pultsw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.pultsw span{font-weight:700}.qio{margin:8px 0;display:flex;flex-direction:column;gap:6px}.qvc.aus{opacity:.45}.cues{margin:4px 0;padding-left:0;list-style:none}.cues li{padding:6px 10px;border-radius:8px;margin:3px 0;background:var(--well);font-size:14px}.cues li.cur{background:color-mix(in srgb,var(--ok) 26%,var(--case));outline:2px solid var(--ok)}
 </style>
 <button id="toTop" type="button" aria-label="Nach oben" title="Nach oben" hidden>↑</button>
@@ -904,18 +910,36 @@ const TON={
 /* ---------- QLC+ am Laptop (Interface + DMX-Splitter, getrennt vom Element) ---------- */
 const QCUES=[['Einlass','Bühne 40 %, Washs blau',40,'Blau'],['Auftritt','Bühne 100 %, Washs pink',100,'Pink'],['Applaus','Bühne 100 %, Washs weiß',100,'Weiß']];
 const QCOL={Pink:'#ff3d9a',Blau:'#2f6bff',Rot:'#ff3030',Weiß:'#f4f4ff',Grün:'#2fd36b'};
+/* Ausgänge wie in eurer Datei khg_licht_basis.qxw: Main Universe → HID „Nodle U1“, Universe 2 (Dimmer) → DMX USB „FT232R“ */
+const QMAP={1:'hid',2:'dmxusb'};
+const QDEV=[['dmxusb','DMX USB','FT232R USB UART (S/N: B002NQZZ)',1],['hid','HID','DMXControl Projects e.V. Nodle U1',1],['artnet','ArtNet','127.0.0.1 (Loopback)',0],['e131','E1.31','127.0.0.1 (Loopback)',0],['loop','Loopback','Loopback 1',0]];
+const QUNI={1:['Main Universe','Moving Lights (Spots, Washs), LED-Bars, Nebel'],2:['Universe 2','Dimmer: Decke 1–4, Bühne #7, #8, #9']};
+/* Kanalnamen (DMX-Kanal = Adresse in der Datei + 1) */
+const QKAN={2:{1:'Decke 1',2:'Decke 2',3:'Decke 3',4:'Decke 4',7:'Bühne L #7',8:'Bühne R #8',9:'Bühne M #9'},1:{1:'AF-250',2:'Nebel L',3:'Nebel R'}};
+function QIO(s){const u=s.ioU;return`<div class="qwin"><p class="qtit">Eingänge/Ausgänge</p><div class="qiog"><div class="qunis" role="group" aria-label="Universum">${[1,2].map(n=>`<button type="button" class="qun${u===n?' on':''}" data-a="iou" data-v="${n}"><b>${n} · ${QUNI[n][0]}</b><small>${QUNI[n][1]}</small><small>Ausgang: ${s.out[n]?QDEV.find(d=>d[0]===s.out[n])[1]:'– keiner –'}</small></button>`).join('')}</div>
+ <table class="qiot"><thead><tr><th>Plugin</th><th>Gerät</th><th>Ausgang</th></tr></thead><tbody>${QDEV.map(([k,pl,dev,usb])=>`<tr><td>${pl}</td><td>${dev}${usb&&!s.plug.usb?' <em>– nicht gefunden</em>':''}</td><td><button type="button" class="qchk${s.out[u]===k?' on':''}" data-a="out" data-v="${k}" aria-pressed="${s.out[u]===k}" aria-label="Ausgang ${pl} für Universum ${u}">${s.out[u]===k?'☑':'☐'}</button></td></tr>`).join('')}</tbody></table></div>
+ <p class="note">Ein Universum = 512 DMX-Kanäle. Jedes Universum braucht genau einen Ausgang. Beim Öffnen eurer Datei stellt QLC+ das selbst ein – hier nur bei Störungen nachsehen.</p></div>`}
+function QSD(s){const u=s.sdU,n=u===2?12:6,ist=QLC.lamps(s),aus=k=>{const K=QKAN[u][k];if(!K)return 0;const m={'Decke':ist.deck,'Bühne L #7':ist.bl,'Bühne R #8':ist.br,'Bühne M #9':ist.bm,'Nebel L':ist.fog,'Nebel R':ist.fog}[K.startsWith('Decke')?'Decke':K];return Math.round((m||0)*2.55)};
+ return`<div class="qwin"><p class="qtit">Simple Desk</p><div class="row" style="margin-top:0"><span>Universum:</span>${[1,2].map(x=>`<button type="button" class="tog${u===x?' on':''}" data-a="sdu" data-v="${x}">${x} · ${QUNI[x][0]}</button>`).join('')}<button type="button" class="tog red" data-a="sdreset">Universum zurücksetzen</button></div>
+ <div class="sdesk">${Array.from({length:n},(_,i)=>i+1).map(k=>{const val=s.sd[u+':'+k]||0;return`<div class="sdf"><output>${val}</output><input type="range" min="0" max="255" step="5" value="${val}" data-r="sd${u}:${k}" aria-label="Kanal ${k}${QKAN[u][k]?' '+QKAN[u][k]:''}"><b>${k}</b><small>${QKAN[u][k]||'–'}</small><i title="was gerade rausgeht">→ ${aus(k)}</i></div>`}).join('')}</div>
+ <p class="note">Simple Desk schaltet einzelne DMX-Kanäle direkt (0–255) – ohne Show, auch im Bearbeiten-Modus. Nur zum Testen einer Lampe. Danach immer „Universum zurücksetzen“, sonst bleibt die Lampe an.${u===1?' Die Moving Lights liegen ab Kanal 150 – die steuerst du über die Virtuelle Konsole.':''}</p></div>`}
 const QLC={
  goal:'Starte QLC+ mit der KHG-Datei und fahr die Show: Cue-Liste SHOW bis Cue 2 „Auftritt“ (Bühne hell, Washs pink). Zieh zusätzlich die Deckenstrahler auf mindestens 50 %.',
- init(on){return{plug:{netz:on,usb:on,split:on},lap:on,app:on,file:on,outOn:on,run:on,bo:false,cue:on?1:-1,deck:on?60:0,bl:0,bm:0,br:0,wo:null,fog:0,sel:null,ask:false}},
- ok(s){return s.plug.netz&&s.lap&&s.app&&s.file&&s.outOn&&s.plug.usb&&s.plug.split&&s.run&&!s.bo},
- lamps(s){const ok=this.ok(s),c=s.cue>=0?QCUES[s.cue]:null,stg=c?c[2]:0,col=s.wo||(c?c[3]:null),f=v=>ok?v:0;
-  return{bl:f(Math.max(stg,s.bl)),bm:f(Math.max(stg,s.bm)),br:f(Math.max(stg,s.br)),deck:f(s.deck),wash:ok&&col&&col!=='Schwarz'?100:0,col:col||'',fog:f(s.fog)}},
+ init(on){return{plug:{netz:on,usb:on,split:on},lap:on,app:on,file:on,out:on?{...QMAP}:{1:null,2:null},run:on,bo:false,cue:on?1:-1,deck:on?60:0,bl:0,bm:0,br:0,wo:null,fog:0,sel:null,ask:false,tab:'vc',ioU:1,sdU:2,sd:{}}},
+ basis(s){return s.plug.netz&&s.lap&&s.app&&s.file&&s.plug.usb&&s.plug.split&&!s.bo},
+ ok(s){return this.basis(s)&&s.out[1]===QMAP[1]&&s.out[2]===QMAP[2]&&s.run},
+ lamps(s){const b=this.basis(s),d2=b&&s.out[2]===QMAP[2],u1=b&&s.out[1]===QMAP[1],vc=s.run,c=vc&&s.cue>=0?QCUES[s.cue]:null,stg=c?c[2]:0,col=vc?(s.wo||(c?c[3]:null)):null,
+   sd=(u,k)=>Math.round((s.sd[u+':'+k]||0)/2.55),v=x=>vc?x:0,dim=x=>d2?x:0;
+  return{bl:dim(Math.max(stg,v(s.bl),sd(2,7))),bm:dim(Math.max(stg,v(s.bm),sd(2,9))),br:dim(Math.max(stg,v(s.br),sd(2,8))),deck:dim(Math.max(v(s.deck),sd(2,1),sd(2,2),sd(2,3),sd(2,4))),
+   wash:u1&&col&&col!=='Schwarz'?100:0,col:col||'',fog:u1?Math.max(v(s.fog),sd(1,2),sd(1,3)):0}},
+ sdAn(s){return Object.values(s.sd).some(x=>x>0)},
  goalOn(s){const l=this.lamps(s);return s.cue===1&&l.bl>0&&l.bm>0&&l.br>0&&l.deck>=50&&l.wash>0&&l.col==='Pink'},
- goalOff(s){return!s.lap&&!s.plug.split&&s.cue<0&&!s.deck&&!s.bl&&!s.bm&&!s.br},
- checks(s){return[[s.plug.split,'DMX-Splitter','Der DMX-Splitter am Bühnenrand braucht Strom – sonst geht kein Signal zu den Lampen.'],[s.plug.usb,'Laptop','USB-Kabel vom DMX-Interface in den Laptop stecken.'],[s.plug.netz,'Laptop','Netzteil des Laptops einstecken – bei leerem Akku geht er mitten in der Show aus.'],[s.lap,'Laptop','Laptop einschalten.'],[s.app,'QLC+','QLC+ starten.'],[s.file,'QLC+','Die KHG-Datei öffnen (khg_licht_basis.qxw).'],[s.outOn,'QLC+ Eingänge/Ausgänge','Unter „Eingänge/Ausgänge“ beim Universum 1 den Haken „Ausgang“ beim DMX-Interface setzen.'],[s.run,'QLC+','Oben auf ▶ (Betrieb) schalten – im Bearbeiten-Modus reagieren die Knöpfe nicht.'],[!s.bo,'QLC+','BLACKOUT ist an – ausschalten.'],[s.cue===1,'Cue-Liste SHOW','In der Cue-Liste SHOW mit „Go“ bis Cue 2 „Auftritt“ weiterschalten.'],[s.deck>=50,'Deckenstrahler','Regler „Decke“ auf mindestens 50 % ziehen.'],[!s.wo||s.wo==='Pink','Moving Washs','Bei den Washs ist eine Farbtaste gedrückt, die die Cue überschreibt – Taste nochmal antippen.']].filter(c=>!c[0])},
- offChecks(s){return[[s.cue<0,'Cue-Liste SHOW','Cue-Liste mit ■ Stop beenden.'],[!(s.deck||s.bl||s.bm||s.br),'Regler','Alle Regler runter.'],[!s.app,'QLC+','QLC+ beenden (Datei nicht verändert speichern).'],[!s.lap,'Laptop','Laptop herunterfahren.'],[!s.plug.split,'DMX-Splitter','Splitter vom Strom nehmen.']].filter(c=>!c[0])},
+ goalOff(s){return!s.lap&&!s.plug.split&&s.cue<0&&!s.deck&&!s.bl&&!s.bm&&!s.br&&!this.sdAn(s)},
+ checks(s){return[[s.plug.split,'DMX-Splitter','Der DMX-Splitter am Bühnenrand braucht Strom – sonst geht kein Signal zu den Lampen.'],[s.plug.usb,'Laptop','USB-Kabel vom DMX-Interface in den Laptop stecken.'],[s.plug.netz,'Laptop','Netzteil des Laptops einstecken – bei leerem Akku geht er mitten in der Show aus.'],[s.lap,'Laptop','Laptop einschalten.'],[s.app,'QLC+','QLC+ starten.'],[s.file,'QLC+','Die KHG-Datei öffnen (khg_licht_basis.qxw).'],[s.out[1]===QMAP[1],'QLC+ Eingänge/Ausgänge','Reiter „Eingänge/Ausgänge“: Universum 1 („Main Universe“, Moving Lights und Nebel) braucht als Ausgang „HID – Nodle U1“.'],[s.out[2]===QMAP[2],'QLC+ Eingänge/Ausgänge','Reiter „Eingänge/Ausgänge“: Universum 2 (Dimmer: Decke und Bühnenstrahler) braucht als Ausgang „DMX USB – FT232R“.'],[s.run,'QLC+','Oben auf ▶ (Betrieb) schalten – im Bearbeiten-Modus reagieren die Knöpfe nicht.'],[!s.bo,'QLC+','BLACKOUT ist an – ausschalten.'],[s.cue===1,'Cue-Liste SHOW','In der Cue-Liste SHOW mit „Go“ bis Cue 2 „Auftritt“ weiterschalten.'],[s.deck>=50,'Deckenstrahler','Regler „Decke“ auf mindestens 50 % ziehen.'],[!s.wo||s.wo==='Pink','Moving Washs','Bei den Washs ist eine Farbtaste gedrückt, die die Cue überschreibt – Taste nochmal antippen.']].filter(c=>!c[0])},
+ offChecks(s){return[[s.cue<0,'Cue-Liste SHOW','Cue-Liste mit ■ Stop beenden.'],[!this.sdAn(s),'QLC+ Simple Desk','Im Reiter „Simple Desk“ stehen noch Kanäle oben. „Universum zurücksetzen“ drücken (bei beiden Universen).'],[!(s.deck||s.bl||s.bm||s.br),'Regler','Alle Regler runter.'],[!s.app,'QLC+','QLC+ beenden (Datei nicht verändert speichern).'],[!s.lap,'Laptop','Laptop herunterfahren.'],[!s.plug.split,'DMX-Splitter','Splitter vom Strom nehmen.']].filter(c=>!c[0])},
  faults:[
-  ['out','Laptop läuft, QLC+ zeigt die Show, die Regler stehen oben – trotzdem ist alles dunkel.',s=>{s.outOn=false}],
+  ['out','Laptop läuft, QLC+ zeigt die Show, die Regler stehen oben – trotzdem ist alles dunkel.',s=>{s.out={1:null,2:null}}],
+  ['tausch','Die Show läuft, aber alles bleibt dunkel. In QLC+ sieht alles normal aus.',s=>{s.out={1:QMAP[2],2:QMAP[1]}}],
   ['run','Die Regie ruft „Weiter!“, aber „Go“ reagiert nicht, und das Licht ist aus.',s=>{s.run=false}],
   ['usb','QLC+ meldet: DMX-Interface nicht gefunden. Alles dunkel.',s=>{s.plug.usb=false}],
   ['split','Alles dunkel, in QLC+ sieht alles normal aus.',s=>{s.plug.split=false}],
@@ -928,9 +952,13 @@ const QLC={
   if(!s.lap)return{msg:'Der Laptop ist aus.'};
   if(a==='app'){if(!s.app){s.app=true;s.file=false;s.run=false;return}if(off&&(s.cue>=0||s.deck||s.bl||s.bm||s.br))return{msg:'Erst die Cue-Liste stoppen und alle Regler runter – sonst bleibt das Licht beim Beenden einfach stehen oder geht schlagartig aus.'};s.app=false;s.file=false;s.run=false;s.cue=-1;return}
   if(!s.app)return{msg:'QLC+ ist noch nicht gestartet.'};
-  if(a==='file'){s.file=true;return}
+  if(a==='file'){s.file=true;s.out={...QMAP};return}
   if(!s.file)return{msg:'Zuerst die KHG-Datei öffnen – sonst gibt es keine Bedienoberfläche.'};
-  if(a==='out'){s.outOn=!s.outOn;return}
+  if(a==='qtab'){s.tab=v;return}
+  if(a==='iou'){s.ioU=+v;return}
+  if(a==='out'){const u=s.ioU;if(s.out[u]===v){s.out[u]=null;return}const o=u===1?2:1;if(s.out[o]===v)return{msg:'Dieses Interface ist schon Ausgang von Universum '+o+'. Ein Gerät kann nur ein Universum ausgeben – dort zuerst den Haken entfernen.',info:true};s.out[u]=v;return}
+  if(a==='sdu'){s.sdU=+v;return}
+  if(a==='sdreset'){for(const k in s.sd)if(k.startsWith(s.sdU+':'))delete s.sd[k];return}
   if(a==='mode'){s.run=!s.run;if(!s.run)s.cue=-1;return}
   if(a==='qbo'){s.bo=!s.bo;return}
   if(!s.run)return{msg:'QLC+ steht im Bearbeiten-Modus (✎). Oben auf ▶ Betrieb schalten, dann reagieren Knöpfe und Regler.'};
@@ -939,7 +967,7 @@ const QLC={
   if(a==='stop'){s.cue=-1;return}
   if(a==='wcol'){s.wo=s.wo===v?null:v;return}
   if(a==='fog'){s.fog=+v;return}},
- slide(s,k,v){if(!s.lap||!s.app||!s.file||!s.run){return}s[k]=v},
+ slide(s,k,v){if(!s.lap||!s.app||!s.file)return;if(k.startsWith('sd')){const x=k.slice(2);if(v>0)s.sd[x]=v;else delete s.sd[x];return}if(!s.run)return;s[k]=v},
  panel(s){const pl=(k,lab)=>`<button class="sk${s.plug[k]?' full':''}" data-a="qplug" data-v="${k}"><b>${lab}</b>${s.plug[k]?'steckt':'leer'}</button>`;
   const vcOn=s.lap&&s.app&&s.file&&s.run;
   const fad=(k,lab)=>`<div class="fad"><label for="f-${k}">${lab}</label><input type="range" id="f-${k}" min="0" max="100" step="5" value="${s[k]}" data-r="${k}"${vcOn?'':' disabled'}><output id="o-${k}">${s[k]}</output></div>`;
@@ -949,12 +977,12 @@ const QLC={
   else if(!s.file)app=`<div class="scr">QLC+ · leer</div><div class="row"><button class="tog" data-a="file">Datei öffnen: khg_licht_basis.qxw</button><button class="tog" data-a="app">QLC+ beenden</button></div>`;
   else app=`<div class="scr">QLC+ · khg_licht_basis.qxw · ${s.run?'▶ Betrieb':'✎ Bearbeiten'}${s.bo?' <span class="bo">BLACKOUT</span>':''}</div>
    <div class="row" style="margin-top:0"><button class="tog${s.run?' on':''}" data-a="mode">${s.run?'▶ Betrieb':'✎ Bearbeiten'}</button><button class="tog red${s.bo?' on':''}" data-a="qbo">BLACKOUT</button><button class="tog" data-a="app">QLC+ beenden</button></div>
-   <div class="qio"><b>Eingänge/Ausgänge · Universum 1</b><button class="tog${s.outOn?' on':''}" data-a="out">${s.outOn?'☑':'☐'} Ausgang: DMX-Interface (USB)${s.plug.usb?'':' – nicht gefunden'}</button></div>
-   <div class="qvc${vcOn?'':' aus'}"><p class="tape">SHOW · Cue-Liste</p><ol class="cues">${QCUES.map((c,i)=>`<li class="${i===s.cue?'cur':''}"><b>${i+1} ${c[0]}</b> – ${c[1]}</li>`).join('')}</ol>
+   ${s.tab==='io'?QIO(s):s.tab==='sd'?QSD(s):`<div class="qvc${vcOn?'':' aus'}"><p class="tape">SHOW · Cue-Liste</p><ol class="cues">${QCUES.map((c,i)=>`<li class="${i===s.cue?'cur':''}"><b>${i+1} ${c[0]}</b> – ${c[1]}</li>`).join('')}</ol>
     <div class="row" style="margin-top:4px"><button class="tog" data-a="back">◀ Zurück</button><button class="tog on" data-a="go">Go ▶ (Weiter)</button><button class="tog" data-a="stop">■ Stop</button></div>
     <p class="tape">Dimmer</p>${fad('deck','Decke (alle 4)')}${fad('bl','Bühne L #7')}${fad('bm','Bühne M #9')}${fad('br','Bühne R #8')}
     <p class="tape">Moving Washs · Farbe</p><div class="row" style="margin-top:0">${['Pink','Blau','Rot','Weiß','Schwarz'].map(c=>`<button class="tog${s.wo===c?' on':''}" data-a="wcol" data-v="${c}">${c==='Schwarz'?'BLACK':c}</button>`).join('')}</div>
-    <p class="tape">Nebel</p><div class="row" style="margin-top:0">${[0,25,50].map(v=>`<button class="tog${s.fog===v?' on':''}" data-a="fog" data-v="${v}">${v?v+' %':'OFF'}</button>`).join('')}</div></div>`;
+    <p class="tape">Nebel</p><div class="row" style="margin-top:0">${[0,25,50].map(v=>`<button class="tog${s.fog===v?' on':''}" data-a="fog" data-v="${v}">${v?v+' %':'OFF'}</button>`).join('')}</div></div>`}
+   <div class="qtabs" role="tablist">${[['vc','Virtuelle Konsole'],['sd','Simple Desk'],['io','Eingänge/Ausgänge']].map(([k,t])=>`<button type="button" class="qtab${s.tab===k?' on':''}" role="tab" aria-selected="${s.tab===k}" data-a="qtab" data-v="${k}">${t}</button>`).join('')}</div>`;
   return`<div class="dev"><div class="box"><h3>Laptop, Interface & Splitter</h3><div class="socks">${pl('netz','Laptop-Netzteil')}${pl('usb','USB DMX-Interface')}${pl('split','Strom DMX-Splitter')}</div>
    <p class="note">Weg: Laptop → USB → DMX-Interface → DMX-Splitter → Lampen. Getrennt vom Element.</p></div>
    <div class="box console"><h3>Laptop mit QLC+</h3><div class="row" style="margin-top:0"><button class="tog${s.lap?' on':''}" data-a="lap">⏻ Laptop</button></div>${app}</div></div>`},
@@ -967,11 +995,13 @@ const QLC={
   <rect x="60" y="150" width="480" height="60" fill="#cfd3e0" opacity="${a(l.fog*.35)}"/><rect x="60" y="200" width="480" height="10" fill="#2b2833"/></svg>`},
  stat(s){const l=this.lamps(s);return`<span>Bühne: ${l.bm>0?'hell':'dunkel'}</span><span>Decke: ${l.deck>0?l.deck+' %':'aus'}</span><span>Washs: ${l.wash?l.col:'dunkel'}</span><span>Cue: ${s.cue>=0?(s.cue+1)+' '+QCUES[s.cue][0]:'–'}</span>`}
 };
+window.__QLC=QLC; /* für tests/qlc_ansicht.py */
 const QSTORY={build:'Bandabend, Samstag 18 Uhr. Das Licht läuft heute über den Laptop mit QLC+. Die Regie: „Erst Einlass-Licht, wenn die Band rauskommt, auf ‚Weiter‘ – und mach die Decke halb an.“',
  off:'23:00 Uhr, die Band ist fertig. Du fährst die Lichtanlage in der richtigen Reihenfolge herunter.',
  out:'Am Nachmittag wurde der Laptop für eine Präsentation benutzt und QLC+ neu eingerichtet. Jetzt bleibt alles dunkel.',
  run:'Jemand hat in der Pause in QLC+ „nur schnell“ einen Knopf verschoben.',
  usb:'Beim Kabelaufräumen ist jemand am Laptop hängen geblieben.',
+ tausch:'In der Pause wurde „nur kurz“ in QLC+ bei den Eingängen/Ausgängen etwas ausprobiert.',
  split:'Die Reinigungskräfte haben am Bühnenrand eine Steckdose gebraucht.',
  bo:'Ein Schüler hat beim Warten am Laptop herumgetippt.',
  col:'Die Regie: „Die Washs sind aus! Eben waren sie noch pink.“',
@@ -988,13 +1018,18 @@ const QERK={lap:['⏻ Laptop','Schaltet den Licht-Laptop ein und aus. Erst Lapto
  file:['Show-Datei öffnen','Lädt eure vorbereitete Datei khg_licht_basis.qxw mit allen Lampen, Fadern und Cues. Ohne Datei weiß QLC+ nicht, welche Lampen es gibt.'],
  mode:['Betrieb / Bearbeiten','QLC+ hat zwei Modi: ✎ Bearbeiten (Show umbauen) und ▶ Betrieb (Show fahren). Fader und Knöpfe der Show reagieren nur im Betrieb.','Bei der Veranstaltung immer ▶ Betrieb.'],
  qbo:['BLACKOUT','Schaltet alle Lampen sofort dunkel. Nochmal drücken: Licht kommt zurück.','Ist alles dunkel: Steht oben BLACKOUT?'],
- out:['Ausgang: DMX-Interface','In „Eingänge/Ausgänge“ wird festgelegt, wohin QLC+ das Licht schickt. Der Haken beim DMX-Interface muss gesetzt sein, sonst geht nichts raus.'],
+ out:['Ausgang-Haken','In „Eingänge/Ausgänge“ legst du für jedes Universum fest, über welches Interface QLC+ das Licht schickt. Bei euch: Universum 1 → HID Nodle U1, Universum 2 (Dimmer) → DMX USB FT232R. Ohne Haken oder vertauscht bleibt alles dunkel.','Eure Datei stellt das beim Öffnen selbst ein – nur bei Störungen ändern.'],
+ qtab:['Reiter','Wie im echten QLC+ unten: Virtuelle Konsole (Show fahren), Simple Desk (einzelne Kanäle testen), Eingänge/Ausgänge (welches Interface welches Universum ausgibt).'],
+ iou:['Universum wählen','Ein Universum sind 512 DMX-Kanäle. Bei euch: 1 = Moving Lights, LED-Bars, Nebel; 2 = Dimmer für Decke und Bühnenstrahler. Rechts siehst du dann, welcher Ausgang angehakt ist.'],
+ sdu:['Universum im Simple Desk','Wählt, welche 512 Kanäle die Regler im Simple Desk zeigen.'],
+ sdreset:['Universum zurücksetzen','Stellt alle Simple-Desk-Regler dieses Universums auf 0 zurück. Danach steuert wieder nur die Show.','Vor dem Ausschalten immer zurücksetzen – sonst bleibt eine Lampe an.'],
+ sdfad:['Simple-Desk-Regler','Ein Regler = ein DMX-Kanal, Wert 0–255. Unten steht, welche Lampe dort hängt, und „→“ zeigt, was gerade wirklich rausgeht. Gut zum Testen: Geht Decke 1 an, ist Kabel und Dimmer in Ordnung.'],
  go:['Go ▶','Startet die nächste Lichtstimmung der Cue-Liste (z. B. Einlass → Show).'],back:['◀ Zurück','Geht in der Cue-Liste eine Stimmung zurück.'],stop:['■ Stop','Hält die Cue-Liste an. Danach steuern nur noch die Fader.'],
  cues:['Cue-Liste','Vorbereitete Lichtstimmungen in der richtigen Reihenfolge. Die aktuelle ist hervorgehoben.'],
  qfad:['Dimmer-Fader','Helligkeit der Decke und der drei Bühnenstrahler (die Nummern zeigen die Lampe). Schieben = heller.'],
  wcol:['Moving Washs: Farbe','Färbt die beiden Moving Washs. BLACK macht sie dunkel. Nochmal tippen hebt die Farbe auf.'],
  fog:['Nebel','Nebelmaschine aus, 25 % oder 50 %. Nebel nur als Ausnahme und nach Absprache (Rauchmelder!).','Nebel nie ohne Absprache einschalten.']};
-function erklKeyQ(t){const f=t.closest('.fad');if(f)return'qfad';if(t.closest('.cues'))return'cues';const b=t.closest('[data-a]');if(!b||!b.closest('.dev'))return null;const a=b.dataset.a;return a==='qplug'?'qplug:'+b.dataset.v:QERK[a]?a:null}
+function erklKeyQ(t){if(t.closest('.sdf'))return'sdfad';const f=t.closest('.fad');if(f)return'qfad';if(t.closest('.cues'))return'cues';const b=t.closest('[data-a]');if(!b||!b.closest('.dev'))return null;const a=b.dataset.a;return a==='qplug'?'qplug:'+b.dataset.v:QERK[a]?a:null}
 function erklCard(Q){const e=ERKK?(Q?QERK[ERKK]:EP.erk(ERKK)):null;
  return`<div class="erklc${e?' show':''}" id="erklc" aria-live="polite">${e?`<h3>${esc(e[0])}</h3><p>${esc(e[1])}</p>${e[2]?`<p class="ach"><b>Achtung:</b> ${esc(e[2])}</p>`:''}`:`<h3>ⓘ Tasten erklären</h3><p>Tippe auf eine Taste, einen Fader oder ${Q?'einen Knopf in QLC+':'den Monitor'}. Hier steht dann, was er macht. Zum Schalten „Tasten erklären“ wieder ausschalten.</p>`}</div>`}
 stage.addEventListener('click',e=>{if(!ERKL||cur!==7)return;const t=e.target;if(!t.closest||!t.closest('.simR')||t.closest('.erklc'))return;
@@ -1040,7 +1075,7 @@ function simRun(si){
   const r=S.act(st,a,b.dataset.v,phases[pi]);msg='';mc='';
   if(r&&r.hard){hard=r.hard;draw();return}if(r&&r.msg){msg=esc(r.msg);mc=r.info?'info':'bad'}
   evalGoal();draw()}
- function onInput(e){if(my!==RUN)return;const r=e.target.closest('[data-r]');if(!r||hard||won)return;const k=r.dataset.r,v=+r.value;S.slide(st,k,v);const o=document.getElementById('o-'+k);if(o)o.textContent=v;refresh();
+ function onInput(e){if(my!==RUN)return;const r=e.target.closest('[data-r]');if(!r||hard||won)return;const k=r.dataset.r,v=+r.value;S.slide(st,k,v);const o=document.getElementById('o-'+k)||(r.parentElement&&r.parentElement.querySelector('output'));if(o)o.textContent=v;refresh();
   const ph=phases[pi];if(ph==='off'?S.goalOff(st):S.goalOn(st)){evalGoal();draw()}}
  stage.addEventListener('click',onClick);stage.addEventListener('input',onInput);start();
  return{stop(){stage.removeEventListener('click',onClick);stage.removeEventListener('input',onInput)}}
