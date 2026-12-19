@@ -684,6 +684,11 @@
   // Version 4 (Jgst. 8 Kreis/Zylinder mit nr 177+, 12/2026): Version 00, sonst wie 2, dann Anzahl der Blöcke − 1 (5 Bit) und je Block
   //   Art (1 Bit: 0 = Bereich, 1 = Maske), erste nr − 1 und Länge − 1 (je 9 Bit), bei Maske danach je nr ein Bit. Der Kodierer wählt die
   //   kürzeste Einteilung (z. B. Jgst. 5–8 = Bereich 1–81 und Bereich 177–180); Lücken zwischen Blöcken kosten nichts.
+  // Version 5 (Wunsch Luca 19.12.2026 „Gehen auch kürzere Codes?“): Rahmen wie Version 4 mit Anzahl-Feld 31 (sonst ungültig, MAXN 30) als
+  //   Kennung, dann Anzahl − 1 (5 Bit), gestaffelt (1), Startwert (15); Auswahl nach Lehrplan: erste Jgst. − 5 und Spanne (je 4 Bit), je Jgst.
+  //   1 Bit „ganze Jgst.“ oder 0 + je Lernbereich 1 Bit (Reihenfolge wie GW.katalog), dann 1 Bit Filter (+ AFB I/II/III 3 Bit + K1–K6 6 Bit).
+  //   Gemeint sind alle gebauten Typen dieser Lernbereiche zum Stand des Trainers – für die laufende Stunde gedacht (kommen später Typen
+  //   dazu, liefert ein alter Code andere Aufgaben). Typisch 9–10 Zeichen; nur bei einzeln an-/abgewählten Typen gelten Version 2–4.
   // Base32 ohne verwechselbare Zeichen (kein 0/O, 1/I), plus Prüfzeichen gegen Tippfehler. Alte Codes (Version 1) bleiben lesbar
   // und ergeben dieselben Aufgaben wie vorher (ungestaffelt, 5 oder 10 Aufgaben).
   var ALPH = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
@@ -697,16 +702,30 @@
       if (o.v === undefined) {   // automatisch: Version 3, wenn kürzer (nur Typen mit hohen Nummern, z. B. Jgst. 9), sonst Version 2
         var c2 = GW.code.enc(Object.assign({}, o, { v: 2 })), c3 = GW.code.enc(Object.assign({}, o, { v: 3 })), c = c3.length < c2.length ? c3 : c2;
         var c4 = GW.code.bloecke(o.nrs).length <= 32 ? GW.code.enc(Object.assign({}, o, { v: 4 })) : null;
-        return c4 && c4.length < c.length ? c4 : c;
+        if (c4 && c4.length < c.length) c = c4;
+        var c5 = GW.code.lehrplan(o.nrs) ? GW.code.enc(Object.assign({}, o, { v: 5 })) : null;
+        return c5 && c5.length < c.length ? c5 : c;
       }
       var min = Math.min.apply(null, o.nrs.concat([1]).filter(function (x) { return x > 0; })), start = 1;
+      function zahl(x, k) { for (var j = k - 1; j >= 0; j--) bits.push((x >> j) & 1); }
       if (o.v === 1) bits = [0, 1, o.n === 10 ? 1 : 0];
+      else if (o.v === 5) { bits = [0, 0, 1, 1, 1, 1, 0]; zahl(o.n - 1, 5); bits.push(o.st === false ? 0 : 1); }
       else { bits = o.v === 4 ? [0, 0] : o.v === 3 ? [1, 1] : [1, 0]; for (i = 4; i >= 0; i--) bits.push(((o.n - 1) >> i) & 1); bits.push(o.st === false ? 0 : 1); }
       for (i = 14; i >= 0; i--) bits.push((o.seed >> i) & 1);
+      if (o.v === 5) {
+        var L = GW.code.lehrplan(o.nrs), K = GW.katalog;
+        zahl(L.von - 5, 4); zahl(L.bis - L.von, 4);
+        K.forEach(function (j) {
+          if (j.jg < L.von || j.jg > L.bis) return;
+          var m = j.lbs.map(function (l) { return L.lbs.indexOf(j.jg + '|' + l.lb) >= 0 || !l.typen.some(function (t) { return GW.typen[t]; }) ? 1 : 0; });   // leere Lernbereiche zählen als gewählt (tragen nichts bei)
+          if (m.every(function (x) { return x; })) bits.push(1); else { bits.push(0); bits.push.apply(bits, m); }
+        });
+        if (L.afb) { bits.push(1); ['I', 'II', 'III'].forEach(function (a) { bits.push(L.afb.indexOf(a) >= 0 ? 1 : 0); }); ['K1', 'K2', 'K3', 'K4', 'K5', 'K6'].forEach(function (k) { bits.push(L.k.indexOf(k) >= 0 ? 1 : 0); }); }
+        else bits.push(0);
+      }
       if (o.v === 3) { start = Math.min.apply(null, o.nrs); if (start > 128) start = 128; for (i = 6; i >= 0; i--) bits.push(((start - 1) >> i) & 1); }
-      function zahl(x, k) { for (var j = k - 1; j >= 0; j--) bits.push((x >> j) & 1); }
       if (o.v === 4) { var bl = GW.code.bloecke(o.nrs); zahl(bl.length - 1, 5); bl.forEach(function (b) { bits.push(b.m ? 1 : 0); zahl(b.a - 1, 9); zahl(b.e - b.a, 9); if (b.m) for (var x = b.a; x <= b.e; x++) bits.push(o.nrs.indexOf(x) >= 0 ? 1 : 0); }); }
-      else { var max = Math.max.apply(null, o.nrs.concat([0])); for (i = start; i <= max; i++) bits.push(o.nrs.indexOf(i) >= 0 ? 1 : 0); }
+      else if (o.v !== 5) { var max = Math.max.apply(null, o.nrs.concat([0])); for (i = start; i <= max; i++) bits.push(o.nrs.indexOf(i) >= 0 ? 1 : 0); }
       while (bits.length % 5) bits.push(0);
       var s = '', sum = 7;
       for (i = 0; i < bits.length; i += 5) { var v = bits[i] * 16 + bits[i + 1] * 8 + bits[i + 2] * 4 + bits[i + 3] * 2 + bits[i + 4]; s += ALPH[v]; sum = (sum * 31 + v * gew(i / 5)) % 32; }
@@ -717,6 +736,29 @@
       var a = nrs.slice().sort(function (x, y) { return x - y; }), br = [];
       a.forEach(function (x) { var l = br[br.length - 1]; if (l && x === l[1] + 1) l[1] = x; else if (!l || x > l[1]) br.push([x, x]); });
       return br;
+    },
+    ausLehrplan: function (lbs, afb, ks) {   // gebaute Typen der Lernbereiche, gefiltert wie in der Lehrkraft-Ansicht → sortierte nr
+      var out = [];
+      lbs.forEach(function (l) { l.typen.forEach(function (t) { var T = GW.typen[t]; if (!T) return;
+        if (afb && afb.indexOf(T.afb) < 0) return;
+        if (ks && ks.length && !T.k.some(function (k) { return ks.indexOf(k) >= 0; })) return;
+        out.push(T.nr); }); });
+      return out.sort(function (a, b) { return a - b; });
+    },
+    lehrplan: function (nrs) {   // passt die Auswahl genau auf ganze Lernbereiche (+ Filter)? → { von, bis, lbs: ['jg|lb'], afb, k } oder null
+      if (!GW.katalog || !nrs.length) return null;
+      var soll = nrs.slice().sort(function (a, b) { return a - b; }).join(','), lbO = [], keys = [], von = 99, bis = 0;
+      GW.katalog.forEach(function (j) { j.lbs.forEach(function (l) {
+        if (l.typen.some(function (t) { return GW.typen[t] && nrs.indexOf(GW.typen[t].nr) >= 0; })) { lbO.push(l); keys.push(j.jg + '|' + l.lb); von = Math.min(von, j.jg); bis = Math.max(bis, j.jg); }
+      }); });
+      if (!lbO.length || bis - von > 15) return null;
+      if (GW.code.ausLehrplan(lbO, null, null).join(',') === soll) return { von: von, bis: bis, lbs: keys, afb: null, k: [] };
+      var A3 = [['I'], ['II'], ['III'], ['I', 'II'], ['I', 'III'], ['II', 'III'], ['I', 'II', 'III']], KS = ['K1', 'K2', 'K3', 'K4', 'K5', 'K6'];
+      for (var a = 0; a < A3.length; a++) for (var m = 0; m < 64; m++) {
+        var ks = KS.filter(function (k, i) { return m & (1 << i); });
+        if (GW.code.ausLehrplan(lbO, A3[a], ks).join(',') === soll) return { von: von, bis: bis, lbs: keys, afb: A3[a], k: ks };
+      }
+      return null;
     },
     bloecke: function (nrs) {   // kürzeste Einteilung in Bereiche/Masken (dynamische Programmierung über die sortierten nr)
       var a = GW.code.bereiche(nrs), k = a.length, best = [0], wahl = [], i, j;
@@ -738,6 +780,25 @@
       if (ALPH[sum] !== s[s.length - 1]) return null;
       var v, n, st, seed = 0, p;
       if (bits[0] === 0 && bits[1] === 1) { v = 1; n = bits[2] ? 10 : 5; st = false; p = 3; }
+      else if (bits[0] === 0 && bits[1] === 0 && bits.slice(2, 7).join('') === '11110') {   // Version 5
+        if (!GW.katalog || bits.length < 7 + 6 + 15 + 8) return null;
+        p = 7; v = 5; n = 0; for (i = p; i < p + 5; i++) n = n * 2 + bits[i]; n++; st = !!bits[p + 5]; p += 6; if (n > GW.MAXN) return null;
+        for (i = p; i < p + 15; i++) seed = seed * 2 + bits[i]; p += 15;
+        function lies5(k) { var x = 0; for (var j = 0; j < k; j++) { if (p >= bits.length) return -1; x = x * 2 + bits[p++]; } return x; }
+        var von = lies5(4) + 5, bis = von + lies5(4), lbs = [], afb = null, ks = [];
+        if (von < 5 || bis < von) return null;
+        var kat = GW.katalog.filter(function (j) { return j.jg >= von && j.jg <= bis; });
+        if (kat.length !== bis - von + 1) return null;
+        for (var a5 = 0; a5 < kat.length; a5++) {
+          var ganz = lies5(1); if (ganz < 0) return null;
+          for (var b5 = 0; b5 < kat[a5].lbs.length; b5++) { var x5 = ganz ? 1 : lies5(1); if (x5 < 0) return null; if (x5) lbs.push(kat[a5].lbs[b5]); }
+        }
+        var fl = lies5(1); if (fl < 0) return null;
+        if (fl) { afb = []; ['I', 'II', 'III'].forEach(function (x) { if (lies5(1) === 1) afb.push(x); }); ['K1', 'K2', 'K3', 'K4', 'K5', 'K6'].forEach(function (x) { if (lies5(1) === 1) ks.push(x); }); if (p > bits.length || !afb.length) return null; }
+        for (i = p; i < bits.length; i++) if (bits[i]) return null;
+        var nrs5 = GW.code.ausLehrplan(lbs, afb, ks);
+        return nrs5.length ? { v: 5, n: n, st: st, seed: seed, nrs: nrs5 } : null;
+      }
       else if (bits[0] === 1 || (bits[0] === 0 && bits[1] === 0)) { v = bits[0] ? (bits[1] ? 3 : 2) : 4; n = 0; for (i = 2; i < 7; i++) n = n * 2 + bits[i]; n++; st = !!bits[7]; p = 8; if (n > GW.MAXN) return null; }
       else return null;
       for (i = p; i < p + 15; i++) seed = seed * 2 + bits[i];
