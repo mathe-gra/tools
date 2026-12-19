@@ -5,17 +5,22 @@
   function j(k) { try { return JSON.parse(localStorage.getItem(k) || 'null') || {} } catch (e) { return {} } }
   function bis(d, n) { for (var i = 0; i < n; i++) if (d.indexOf(i) < 0) return false; return true }
   function zahl(d, n) { return d.filter(function (i) { return i < n }).length }
+  /* Grundkurs (Luca 19.12.2026) – gleiche Auswahl wie VERT in trainer.html bzw. m32.html: Trainer ohne 6, 7, 10, 11 (Index 5, 6, 9, 10), M32 Lektion 1–6 */
+  var TG = [0, 1, 2, 3, 4, 7, 8, 11], MG = [0, 1, 2, 3, 4, 5];
+  function alle(d, l) { return l.every(function (i) { return d.indexOf(i) >= 0 }) }
+  function von(d, l) { return l.filter(function (i) { return d.indexOf(i) >= 0 }).length }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
 
   /* id, Symbol, Name, Beschreibung, erreicht, Fortschritt, fehlt (Kurztext), Farbe, Link zum Weitermachen */
   function liste() {
     var w = j('khgTechnikWillkommen'), t = j('khg-technik-trainer-v1'), m = j('khg-m32-kurs-v1');
-    var td = t.done || [], md = m.done || [], tn = t.n || 12, mn = m.n || 12, tOk = bis(td, tn);
+    var td = t.done || [], md = m.done || [], tn = t.n || 12, mn = m.n || 12, tOk = alle(td, TG), mOk = alle(md, MG), tAll = bis(td, tn), mAll = bis(md, mn);
     return [
       { id: 'roadie', s: '🎒', n: 'Roadie', b: '„Willkommen im Team“ durchgeklickt', ok: !!w.fertig, p: '', f: 'Willkommen im Team zu Ende klicken', c: '#20a898', href: 'start.html' },
       { id: 'stagehand', s: '🔌', n: 'Stagehand', b: 'Trainer Schritte 1–4: Stecker, Kabel, Signalwege', ok: bis(td, 4), p: zahl(td, 4) + ' von 4', f: 'noch ' + (4 - zahl(td, 4)) + ' Trainer-Schritt' + (4 - zahl(td, 4) === 1 ? '' : 'e'), c: '#3b7ddd', href: 'trainer.html' },
-      { id: 'operator', s: '💡', n: 'Operator', b: 'Alle ' + tn + ' Schritte im Trainer: Licht und Ton selbst schalten', ok: tOk, p: zahl(td, tn) + ' von ' + tn, f: 'noch ' + (tn - zahl(td, tn)) + ' Trainer-Schritt' + (tn - zahl(td, tn) === 1 ? '' : 'e'), c: '#e3a500', href: 'trainer.html' },
-      { id: 'foh', s: '🎚️', n: 'FOH', b: 'Front of House – wer am Abend mischt: Trainer und alle ' + mn + ' Lektionen im M32-Kurs', ok: tOk && bis(md, mn), p: 'M32-Kurs ' + zahl(md, mn) + ' von ' + mn, f: (tOk ? '' : 'Trainer fertig und ') + 'noch ' + (mn - zahl(md, mn)) + ' Lektion' + (mn - zahl(md, mn) === 1 ? '' : 'en') + ' im M32-Kurs', c: '#e0006f', href: tOk ? 'm32.html' : 'trainer.html' }
+      { id: 'operator', s: '💡', n: 'Operator', b: 'Grundkurs im Trainer (' + TG.length + ' Schritte): Licht und Ton selbst schalten', ok: tOk, p: von(td, TG) + ' von ' + TG.length, f: 'noch ' + (TG.length - von(td, TG)) + ' Grundkurs-Schritt' + (TG.length - von(td, TG) === 1 ? '' : 'e') + ' im Trainer', c: '#e3a500', href: 'trainer.html' },
+      { id: 'foh', s: '🎚️', n: 'FOH', b: 'Front of House – wer am Abend mischt: Grundkurs im Trainer und im M32-Kurs (Lektion 1–' + MG.length + ')', ok: tOk && mOk, p: 'M32-Kurs ' + von(md, MG) + ' von ' + MG.length, f: (tOk ? '' : 'Trainer-Grundkurs fertig und ') + 'noch ' + (MG.length - von(md, MG)) + ' Grundkurs-Lektion' + (MG.length - von(md, MG) === 1 ? '' : 'en') + ' im M32-Kurs', c: '#e0006f', href: tOk ? 'm32.html' : 'trainer.html' },
+      { id: 'crewchef', s: '🎖️', n: 'Crew-Chef', b: 'Alles inklusive Vertiefung: alle ' + tn + ' Trainer-Schritte und alle ' + mn + ' M32-Lektionen', ok: tAll && mAll, p: (zahl(td, tn) + zahl(md, mn)) + ' von ' + (tn + mn), f: 'noch ' + ((tn - zahl(td, tn)) + (mn - zahl(md, mn))) + ' Schritte/Lektionen unter „Alles“', c: '#7a3cff', href: tAll ? 'm32.html' : 'trainer.html' }
     ];
   }
   function begonnen() {
