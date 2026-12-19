@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-19.6
+**Technik: Grundkurs / Alles in Trainer und M32-Kurs, neue Stufe „Crew-Chef“, Inhalte geprüft**
+- Neu (Wunsch Luca nach Komplexitäts-Analyse): Umschalter „Grundkurs / Alles“ über der Schritt-Leiste. Grundkurs Trainer = 8 Schritte (Stecker, Kabel, Signal/Strom, Signalweg Ton, Signalweg Licht, Licht schalten nur mit Element, Ton schalten, Fehlersuche), ohne Steck-Teile und ohne QLC+. „Alles“ zeigt wie bisher alle 12 Schritte mit Vertiefung. M32-Kurs: Grundkurs = Lektion 1–6, „Alles“ = 1–12. Voreinstellung Grundkurs; Fortschritt und farbige Schritt-Tasten bleiben beim Umschalten erhalten. Links `#verkabeln`/`#verkabeln-ton` schalten auf „Alles“.
+- Geändert: Stufen – Operator = Grundkurs im Trainer, FOH = Operator + M32 Lektion 1–6, neu „Crew-Chef“ = alles inklusive Vertiefung. Bereits erreichte Stufen bleiben.
+- Korrigiert (Inhaltsprüfung): M32-Kurs Lektion 1 und Lexikon sagten „Main LR geht über Out 15/16 zur Frequenzweiche“ – am KHG geht Main über die Matrix „Buehne L/R“ und AES50 zur Stagebox (Out 1/2), OUT 15/16 ist hinten frei. Stagebox einheitlich „neben der Bühne“. Erklärung „color khg“ bei der LED-Leisten-Aufgabe klarer (Helligkeit auf eigenem Dimmer-Kanal).
+- Geprüft: neuer Test `tests/grundkurs.py` (Schrittzahl, Nummern, Freischalten über ausgeblendete Schritte, Teil 2/QLC+ nur unter „Alles“, Speicher, Stufen; iPhone SE und Laptop, kein Querscrollen), dazu `fallbeispiele`, `verkabeln`, `qlc_ansicht`, `tasten_licht`, `lichtpult`, `ganzes_lichtpult`, `ganzes_pult` grün.
+
 ## 2026-12-19.5
 **Technik-Trainer: QLC+-Ansicht mit Reitern wie im echten Programm (Schritt 8, Pult „QLC+ am Laptop“)**
 - Neu: Unten Reiter „Virtuelle Konsole“ (Show fahren, wie bisher), „Simple Desk“ und „Eingänge/Ausgänge“.
