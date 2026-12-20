@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>(function(){try{if(!('scrollRestoration' in history)||location.hash)return;history.scrollRestoration='manual';var k='khg-pos:'+location.pathname+location.search;addEventListener('pagehide',function(){try{sessionStorage.setItem(k,String(Math.round(scrollY)))}catch(e){}});var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!n||(n.type!=='reload'&&n.type!=='back_forward'))return;var y=+sessionStorage.getItem(k)||0;if(!y)return;var d=document.documentElement;d.style.visibility='hidden';function an(){d.style.visibility=''}setTimeout(an,1500);document.addEventListener('DOMContentLoaded',function(){scrollTo(0,y);an()})}catch(e){}})()</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Geometrie-Tafel – Testseite (Prototyp)</title>
+<meta name="robots" content="noindex, nofollow, noai, noimageai"><meta name="tdm-reservation" content="1">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;font:15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;background:#fff;color:#15181c;
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+#bar{position:fixed;left:0;right:0;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:5px 6px;background:#f1f3f5;border-bottom:1px solid #cfd4da;--pc:#1d5fd1}
+#bar button,.pop button{font:inherit;min-width:40px;height:40px;padding:0 10px;border-radius:10px;border:2px solid #cfd4da;background:#fff;color:#15181c;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+#bar button{padding:0;width:40px}
+#bar button[aria-pressed=true],.pop button[aria-pressed=true]{border-color:#15181c;background:#15181c;color:#fff}
+button.c{padding:0!important;width:40px}
+button.c i{display:block;width:22px;height:22px;border-radius:50%;background:var(--c)}
+#bar button.c[aria-pressed=true],.pop button.c[aria-pressed=true]{background:#fff;color:#15181c;border-color:#15181c;box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px var(--c)}
+#bar button.more{width:46px}button.more i{width:16px;height:16px;border:1px dashed #9aa1a9}button.more[aria-pressed=true] i{border:0}button.more .chev{width:18px;height:18px}
+#bar span.sep{width:1px;height:26px;background:#cfd4da}
+.pop b{width:100%;font-size:14px;color:#5b636c;font-weight:600}
+.pop{position:fixed;z-index:6;align-items:center;max-width:calc(100vw - 12px);display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#fff;border:1px solid #cfd4da;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.pop[hidden]{display:none}
+#pop-col{max-width:min(292px,calc(100vw - 12px))}.free{display:flex;align-items:center;gap:8px;width:100%;font-size:14px;color:#5b636c;font-weight:600}.free input{width:56px;height:40px;padding:0;border:2px solid #cfd4da;border-radius:10px;background:#fff}
+#v-rng{width:170px;height:40px}#v-num{font:inherit;width:74px;height:40px;border:2px solid #cfd4da;border-radius:10px;text-align:right;padding:0 8px}#pop-val{max-width:min(380px,calc(100vw - 12px))}
+.rng{display:flex;align-items:center;gap:8px;width:100%;height:40px}.rng input{flex:1;min-width:120px;height:40px;accent-color:#15181c}.rng output{min-width:58px;text-align:right;font-variant-numeric:tabular-nums}
+#stage{position:fixed;left:0;right:0;bottom:0;top:57px;touch-action:none;background:#e3e6ea;overflow:hidden;cursor:crosshair}
+#paper{position:absolute;background-color:#fff;pointer-events:none}
+#bg{position:absolute;pointer-events:none;display:none}
+#mask{position:absolute;pointer-events:none;box-shadow:0 0 0 9999px #e3e6ea;outline:1px solid #aab1b9;display:none}
+#paper.karo{background-image:linear-gradient(#d5e3f0 1px,transparent 1px),linear-gradient(90deg,#d5e3f0 1px,transparent 1px)}
+canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;transform-origin:0 0}
+#tools text{font-family:system-ui,-apple-system,sans-serif;fill:#1d2a36}
+#erc{position:absolute;left:0;top:0;box-sizing:border-box;border-radius:50%;border:1.5px solid #33363b;background:#ffffff66;box-shadow:0 0 0 1px #fff;pointer-events:none;will-change:transform;z-index:3}
+#hov{position:absolute;left:0;top:0;width:10px;height:10px;box-sizing:border-box;border-radius:50%;border:2px solid #33363b;background:#ffffffaa;pointer-events:none;will-change:transform;z-index:3}
+#stift{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;transform-origin:0 0;will-change:transform;z-index:3}
+#tip{position:fixed;z-index:9;background:#15181c;color:#fff;padding:5px 10px;border-radius:8px;font-size:14px;pointer-events:none;white-space:nowrap}#tip[hidden]{display:none}
+#exp{position:fixed;inset:0;z-index:20;background:#0009;display:flex;align-items:center;justify-content:center;padding:12px}#exp[hidden]{display:none}
+#exp>div{background:#fff;border-radius:14px;padding:14px;max-width:min(720px,100%);max-height:100%;display:flex;flex-direction:column;gap:10px;overflow:auto}
+#exp img{max-width:100%;max-height:60vh;object-fit:contain;border:1px solid #cfd4da;background:#fff;-webkit-touch-callout:default;user-select:auto}
+#exp p{margin:0;font-size:14px;color:#5b636c}#exp span{display:flex;gap:8px;flex-wrap:wrap}#exp a{text-decoration:none}
+#exp button{font:inherit;height:40px;padding:0 14px;border-radius:10px;border:2px solid #cfd4da;background:#fff;color:#15181c;cursor:pointer}
+#hint{position:fixed;left:50%;transform:translateX(-50%);bottom:34px;z-index:7;background:#15181c;color:#fff;padding:8px 14px;border-radius:10px;font-size:15px;pointer-events:none;max-width:calc(100vw - 24px);text-align:center}#hint[hidden]{display:none}
+#pager{position:fixed;right:8px;bottom:6px;z-index:6;display:flex;align-items:center;gap:4px;background:#ffffffee;border:1px solid #c9d1d9;border-radius:10px;padding:3px 5px;font-size:14px}
+#pager button{min-width:40px;height:40px;border:1px solid #c9d1d9;border-radius:8px;background:#fff;font-size:18px;color:#22262b;padding:0 8px}
+#pager button:disabled{opacity:.35}
+#pg-new{font-size:14px!important}
+#pg-lab{padding:0 6px;white-space:nowrap}
+#info{max-width:calc(100% - 270px);position:fixed;left:8px;bottom:6px;z-index:5;font-size:12px;color:#5b636c;background:#ffffffcc;padding:2px 6px;border-radius:6px;pointer-events:none}
+</style><meta name="build" content="2026-12-20.10"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head><body>
+<div id="bar">
+ <button id="b-pencil" aria-label="Bleistift" aria-pressed="true" data-kind="pencil"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/></svg></button>
+ <button id="b-color" aria-label="Farbstift" aria-pressed="false" data-kind="color"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="var(--pc)"/><path d="M4 20l1-5 4 4z" fill="currentColor"/></svg></button>
+ <button id="b-kuli" aria-label="Kuli" aria-pressed="false" data-kind="kuli"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19l2-6 9-9 4 4-9 9z"/><path d="M5 19l1.2-3.6 2.4 2.4z" fill="var(--pc)" stroke="var(--pc)"/><path d="M18 2l4 4M13 7l4 4"/></svg></button>
+ <button id="b-marker" aria-label="Textmarker" aria-pressed="false" data-kind="marker"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12l7-7 4 4-7 7z"/><path d="M10 12l-3 3 4 4 3-3z" fill="var(--mk,#ffd43b)"/><path d="M3 21h7" stroke="var(--mk,#ffd43b)" stroke-width="3"/></svg></button>
+ <button id="b-hand" aria-label="Hand: verschieben, ohne zu zeichnen" aria-pressed="false" data-kind="hand"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V12M14 11.5V6.5a1.5 1.5 0 0 1 3 0V13M17 13V9.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7l-2.7-3.7a1.5 1.5 0 0 1 2.5-1.6L8 14.5"/></svg></button>
+ <span class="sep"></span>
+ <button class="c" data-col="#d62828" style="--c:#d62828" aria-label="Rot" aria-pressed="false"><i></i></button>
+ <button class="c" data-col="#1d5fd1" style="--c:#1d5fd1" aria-label="Blau" aria-pressed="false"><i></i></button>
+ <button class="c" data-col="#1f9d55" style="--c:#1f9d55" aria-label="Grün" aria-pressed="false"><i></i></button>
+ <button class="c" data-col="#15181c" style="--c:#15181c" aria-label="Schwarz" aria-pressed="false"><i></i></button>
+ <button id="b-more" class="c more" style="--c:transparent" aria-label="Weitere Farben und Strich" aria-pressed="false"><i></i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="chev"><path d="M6 9l6 6 6-6"/></svg></button>
+ <button id="b-eraser" aria-label="Radierer" aria-pressed="false" data-kind="eraser"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15l9-9 7 7-6 6H8z"/><path d="M9 10l7 7M8 19h12"/></svg></button>
+ <span class="sep"></span>
+ <button id="b-geo" aria-label="Geodreieck" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h20L12 18z"/><path d="M12 6v4M7 6v2M17 6v2"/></svg></button>
+ <button id="b-comp" aria-label="Zirkel" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M11 7L6 21M13 7l5 14M8 15h8"/></svg></button>
+ <span class="sep"></span>
+ <button id="b-undo" aria-label="Rückgängig"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a5 5 0 0 1 0 10h-2"/></svg></button>
+ <button id="b-redo" aria-label="Wiederholen"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7l5 5-5 5"/><path d="M20 12H10a5 5 0 0 0 0 10h2"/></svg></button>
+ <button id="b-add" aria-label="Arbeitsblatt oder Bild hinzufügen"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><input type="file" id="file" accept="image/*" hidden>
+ <button id="b-exp" aria-label="Als Bild exportieren"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button>
+ <button id="b-menu" aria-label="Mehr" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+<div class="pop" id="pop-col" hidden>
+ <button class="c" data-col="#f08c00" style="--c:#f08c00" aria-label="Orange" aria-pressed="false"><i></i></button>
+ <button class="c" data-col="#8e44ad" style="--c:#8e44ad" aria-label="Violett" aria-pressed="false"><i></i></button>
+ <button class="c" data-col="#0aa5b8" style="--c:#0aa5b8" aria-label="Türkis" aria-pressed="false"><i></i></button>
+ <button class="c" data-col="#8a5a2b" style="--c:#8a5a2b" aria-label="Braun" aria-pressed="false"><i></i></button>
+ <button class="c" data-col="#f2c200" style="--c:#f2c200" aria-label="Gelb" aria-pressed="false"><i></i></button>
+ <button class="c" data-col="#f06595" style="--c:#f06595" aria-label="Rosa" aria-pressed="false"><i></i></button>
+ <button class="c" data-col="#d6336c" style="--c:#d6336c" aria-label="Pink" aria-pressed="false"><i></i></button>
+ <button class="c" data-col="#9b1c1c" style="--c:#9b1c1c" aria-label="Dunkelrot" aria-pressed="false"><i></i></button>
+ <button class="c" data-col="#4dabf7" style="--c:#4dabf7" aria-label="Hellblau" aria-pressed="false"><i></i></button>
+ <button class="c" data-col="#1c3f94" style="--c:#1c3f94" aria-label="Dunkelblau" aria-pressed="false"><i></i></button>
+ <button class="c" data-col="#7ac943" style="--c:#7ac943" aria-label="Hellgrün" aria-pressed="false"><i></i></button>
+ <button class="c" data-col="#1b6e3c" style="--c:#1b6e3c" aria-label="Dunkelgrün" aria-pressed="false"><i></i></button>
+ <button class="c" data-col="#6b7a1f" style="--c:#6b7a1f" aria-label="Oliv" aria-pressed="false"><i></i></button>
+ <button class="c" data-col="#c99a2e" style="--c:#c99a2e" aria-label="Ocker" aria-pressed="false"><i></i></button>
+ <button class="c" data-col="#868e96" style="--c:#868e96" aria-label="Grau" aria-pressed="false"><i></i></button>
+ <button class="c" data-col="#adb5bd" style="--c:#adb5bd" aria-label="Hellgrau" aria-pressed="false"><i></i></button>
+ <label class="free">Eigene Farbe <input type="color" id="c-free" value="#e8590c" aria-label="Eigene Farbe wählen"></label>
+</div>
+<div class="pop" id="pop-pen" hidden>
+ <b id="pen-title">Bleistift</b>
+ <label class="rng">Stärke <input type="range" id="r-w" min="1" max="8" step="1" value="3" aria-label="Strichstärke"><output id="o-w"></output></label>
+ <button id="b-dash" aria-label="Linienart">Linie ——</button>
+ <button id="b-stift" aria-pressed="false" aria-label="Gezeichneten Stift beim Zeichnen anzeigen">Stift anzeigen</button>
+</div>
+<div class="pop" id="pop-mk" hidden>
+ <b>Textmarker</b>
+ <button class="c" data-mk="#ffd43b" style="--c:#ffd43b" aria-label="Gelb" aria-pressed="true"><i></i></button>
+ <button class="c" data-mk="#8ce99a" style="--c:#8ce99a" aria-label="Grün" aria-pressed="false"><i></i></button>
+ <button class="c" data-mk="#ffa8c5" style="--c:#ffa8c5" aria-label="Rosa" aria-pressed="false"><i></i></button>
+ <button class="c" data-mk="#ffc078" style="--c:#ffc078" aria-label="Orange" aria-pressed="false"><i></i></button>
+ <button class="c" data-mk="#74c0fc" style="--c:#74c0fc" aria-label="Blau" aria-pressed="false"><i></i></button>
+ <label class="rng">Stärke <input type="range" id="r-wm" min="1" max="8" step="1" value="4" aria-label="Strichstärke Textmarker"><output id="o-wm"></output></label>
+</div>
+<div class="pop" id="pop-er" hidden>
+ <b>Radierer</b>
+ <button id="b-er-prec" aria-pressed="false">Präzise</button>
+ <button id="b-er-part" aria-pressed="false">Teilstrich</button>
+ <button id="b-er-whole" aria-pressed="true">Ganzer Strich</button>
+ <label class="rng">Größe <input type="range" id="r-er" min="3" max="45" step="1" value="12" aria-label="Größe des Radierers"><output id="o-er"></output></label>
+ <button id="b-clear">Alles löschen</button>
+</div>
+<div class="pop" id="pop-val" hidden><b id="v-title"></b>
+ <button id="v-minus" aria-label="kleiner">−</button><input type="range" id="v-rng" aria-label="Wert einstellen"><button id="v-plus" aria-label="größer">+</button>
+ <input type="text" id="v-num" inputmode="decimal" autocomplete="off" aria-label="Wert als Zahl eingeben"><span id="v-unit"></span>
+</div>
+<div class="pop" id="pop-menu" hidden>
+ <button id="b-finger" aria-pressed="true">Finger zeichnet</button>
+ <button id="b-karo" aria-pressed="true">Karo</button>
+ <button id="b-snap" aria-pressed="true">Einrasten</button>
+ <button id="b-two" aria-label="Geodreieck an zwei Punkte anlegen">Geodreieck an 2 Punkte</button>
+
+ <button id="b-page" aria-label="Untergrund wählen">Blatt: unendlich</button>
+ <button id="b-zoom" aria-label="Zoom zurücksetzen">100 %</button>
+ <p style="margin:8px 4px 2px;font-size:12px;color:#5b636c;max-width:210px">Testseite · Prototyp zum Ausprobieren, noch kein fertiges Werkzeug. Nichts wird gespeichert oder übertragen.<br><a href="../" style="color:inherit">Zur Übungsmaterial-Seite</a> · <a href="../impressum.html" style="color:inherit">Impressum</a> · <a href="../datenschutz.html" style="color:inherit">Datenschutz</a> · <a href="../lizenz.html" style="color:inherit">Lizenz</a></p>
+</div>
+<noscript><div style="padding:16px"><b>Hinweis:</b> Die Geometrie-Tafel braucht JavaScript. Bitte im Browser (z. B. Safari) öffnen – nicht in einer Dateivorschau.</div></noscript>
+<div id="stage">
+ <div id="paper" class="karo"></div><img id="bg" alt="">
+ <canvas id="base"></canvas><canvas id="live"></canvas><canvas id="pred"></canvas>
+ <div id="mask"></div>
+ <svg id="tools" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="met" x1="0" x2="1"><stop offset="0" stop-color="#eceff3"/><stop offset=".45" stop-color="#b6bdc6"/><stop offset="1" stop-color="#868e98"/></linearGradient><radialGradient id="knob" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8b919a"/><stop offset="1" stop-color="#2b2f35"/></radialGradient></defs><g id="view"><g id="geo"></g><g id="comp"></g><circle id="gsn" r="7" fill="none" stroke="#1a9a4a" visibility="hidden"/></g></svg>
+ <div id="hov" style="visibility:hidden"></div><div id="erc" style="visibility:hidden"></div><svg id="stift" xmlns="http://www.w3.org/2000/svg" width="1" height="1" style="visibility:hidden"><path d="M14,-5H96V5H14z" id="st-b" fill="#e2b33c" stroke="#5b4a1c" stroke-width=".8"/><path d="M96,-5h9a2,2 0 0 1 2,2v6a2,2 0 0 1 -2,2h-9z" fill="#c9ccd1" stroke="#555" stroke-width=".8"/><path d="M0,0L14,-5V5z" fill="#f0d9b0" stroke="#5b4a1c" stroke-width=".8" stroke-linejoin="round"/><path d="M0,0L5.2,-1.86V1.86z" id="st-t" fill="#33363b"/></svg>
+</div>
+<div id="tip" hidden></div>
+<div id="exp" hidden><div><b>Export als Bild (PNG)</b><img id="exp-img" alt="Exportiertes Blatt"><p id="exp-txt"></p>
+ <span><button id="exp-share">Teilen</button><a id="exp-dl" download="geometrie-tafel.png"><button type="button">Herunterladen</button></a><button id="exp-x">Schließen</button></span></div></div>
+<div id="info">Bereit</div>
+<div id="pager" role="group" aria-label="Seiten"><button id="pg-prev" aria-label="Vorherige Seite">‹</button><span id="pg-lab">Seite 1 / 1</span><button id="pg-next" aria-label="Nächste Seite">›</button><button id="pg-new" aria-label="Neue Seite">+ Seite</button></div><div id="hint" hidden></div>
+<script>
+{
+const $=id=>document.getElementById(id), stage=$('stage'), NS='http://www.w3.org/2000/svg';
+const S=Math.max(22,Math.min(40,innerWidth/18));            // Pixel pro cm
+const cv={base:$('base'),live:$('live'),pred:$('pred')}, cx={};
+let W=0,H=0,dpr=1,SR=null;
+function size(){
+ const r=stage.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(window.devicePixelRatio||1,2);SR=r;
+ for(const k in cv){cv[k].width=Math.round(W*dpr);cv[k].height=Math.round(H*dpr);
+  cx[k]=cv[k].getContext('2d',{desynchronized:true});cx[k].lineCap='round';cx[k].lineJoin='round'}
+ applyCtx();showView();
+}
+// ---------- Ansicht (Zoom, Verschieben) ----------
+let Z=1,OX=0,OY=0,V0=null,vdirty=false,page=null,pageMode=0,bg=false;
+function clr(c){c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,c.canvas.width,c.canvas.height);c.restore()}
+function applyCtx(){for(const k in cx)cx[k].setTransform(dpr*Z,0,0,dpr*Z,dpr*OX,dpr*OY);vdirty=false;redraw();warm()}
+// Körnung nach Zoom oder Stiftwechsel einmal vorab benutzen, damit der erste Strich nicht hakt
+function warm(){try{grainTile()}catch(_){}}
+function showView(){vNeed=false;showView0()}
+function showView0(){
+ $('view').setAttribute('transform',`translate(${OX},${OY}) scale(${Z})`);
+ const pp=$('paper').style,mk=$('mask').style;pp.backgroundSize=`${S/2*Z}px ${S/2*Z}px`;
+ if(page){pp.left=mk.left=OX+'px';pp.top=mk.top=OY+'px';pp.width=mk.width=page.w*Z+'px';pp.height=mk.height=page.h*Z+'px';pp.backgroundPosition='-0.5px -0.5px';mk.display='block'}
+ const bs=$('bg').style;if(bg&&page){bs.display='block';bs.left=OX+'px';bs.top=OY+'px';bs.width=page.w*Z+'px';bs.height=page.h*Z+'px'}else bs.display='none';
+ if(!page){pp.left=pp.top='0';pp.width=pp.height='100%';pp.backgroundPosition=`${OX-0.5}px ${OY-0.5}px`;mk.display='none'}
+ if(V0&&(V0.Z!==Z||V0.OX!==OX||V0.OY!==OY)){const k=Z/V0.Z;cv.base.style.transform=`matrix(${k},0,0,${k},${OX-V0.OX*k},${OY-V0.OY*k})`;vdirty=true}
+ $('b-zoom').textContent=Math.round(Z*100)+' %';if(comp.tx)updComp();
+}
+function zoomAt(sx,sy,k){const nz=Math.max(0.4,Math.min(6,Z*k));k=nz/Z;OX=sx-(sx-OX)*k;OY=sy-(sy-OY)*k;Z=nz}
+// ---------- Zustand ----------
+let strokes=[],undo=[],redo=[];
+let pen={kind:'pencil',mk:'#ffd43b',col:'#1d5fd1',color:'#33363b',w:1,dash:0};
+let penSeen=false,fingerDraw=true;
+const dashOf=st=>st.dash===1?[st.w*4+5,st.w*2.5+4]:st.dash===2?[0.01,st.w*2+3.5]:[];
+const geo={on:true,x:0,y:0,rot:0}, comp={on:true,x:0,y:0,r:4,a:0};
+function change(){sv++;undo.push(strokes.slice());if(undo.length>200)undo.shift();redo=[]}
+// ---------- Zeichnen ----------
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+// Papierkorn: Graphit und Farbstift haften ungleichmäßig am Papier.
+// Ohne CanvasPattern: Abdrücke kommen deckend auf eine kleine Hilfsfläche, das Korn wird einmal als Bild darübergelegt (destination-in),
+// dann wandert das Stück als ein Bild auf die Zeichenebene. Musterfüllungen je Abdruck haben am iPad die Anzeige ausgebremst.
+let gTile=null,gT=0,scr=null,sx2=null;
+function grainTile(){if(gTile)return gTile;
+ const n=128,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d'),im=g.createImageData(n,n);let seed=12345;
+ const rnd=()=>(seed=(seed*1103515245+12345)&0x7fffffff)/0x7fffffff;
+ const m=16,low=[];for(let i=0;i<m*m;i++)low.push(rnd());           // grobe Wolken
+ const lo=(x,y)=>{const fx=x/8,fy=y/8,x0=fx|0,y0=fy|0,tx=fx-x0,ty=fy-y0,q=(a,b)=>low[(b%m)*m+(a%m)];
+  return (q(x0,y0)*(1-tx)+q(x0+1,y0)*tx)*(1-ty)+(q(x0,y0+1)*(1-tx)+q(x0+1,y0+1)*tx)*ty};
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){const i=y*n+x,q=rnd(),fine=q<0.05?0.38:q<0.24?0.68:0.84+0.16*rnd(),al=fine*(0.82+0.18*lo(x,y));   // zartes Korn ohne Löcher (Vorbild: echte Bleistiftzeichnung)
+  im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=255;im.data[i*4+3]=al*255}
+ g.putImageData(im,0,0);
+ // Kachel einmal in Bildschirmgröße vorbereiten (ganzzahlig, nahtlos); Körnung bleibt am Bildschirm gleich fein, egal wie weit hineingezoomt ist
+ gT=Math.max(32,Math.round(n*0.85*dpr));gTile=document.createElement('canvas');gTile.width=gTile.height=gT;const t=gTile.getContext('2d');
+ const pt=t.createPattern(c,'repeat');let ok=false;try{pt.setTransform(new DOMMatrix().scale(gT/n));ok=true}catch(_){}
+ if(ok){t.fillStyle=pt;t.fillRect(0,0,gT,gT)}else t.drawImage(c,0,0,gT,gT);
+ return gTile}
+// draw(s) zeichnet deckende Abdrücke in Weltkoordinaten; x0..y1 = Rahmen in Weltkoordinaten
+function tex(c,color,x0,y0,x1,y1,draw){const M=c.getTransform(),k=M.a,T0=grainTile(),T=gT;
+ const dx=Math.floor(x0*k+M.e)-1,dy=Math.floor(y0*k+M.f)-1,w=Math.ceil(x1*k+M.e)+1-dx,h=Math.ceil(y1*k+M.f)+1-dy;if(!(w>0&&h>0)||w>8192||h>8192)return;
+ if(!scr){scr=document.createElement('canvas');scr.width=scr.height=256;sx2=scr.getContext('2d')}
+ if(scr.width<w||scr.height<h){scr.width=Math.max(scr.width,Math.ceil(w/256)*256);scr.height=Math.max(scr.height,Math.ceil(h/256)*256)}
+ const s=sx2;s.setTransform(1,0,0,1,0,0);s.globalCompositeOperation='source-over';s.globalAlpha=1;s.clearRect(0,0,w,h);
+ s.setTransform(k,0,0,k,M.e-dx,M.f-dy);s.fillStyle=color;draw(s);
+ s.setTransform(1,0,0,1,0,0);s.globalAlpha=1;s.globalCompositeOperation='destination-in';
+ const ox=Math.round(M.e),oy=Math.round(M.f),i0=Math.floor((dx-ox)/T),j0=Math.floor((dy-oy)/T),i1=Math.floor((dx+w-1-ox)/T),j1=Math.floor((dy+h-1-oy)/T);
+ if(i0===i1&&j0===j1)s.drawImage(T0,dx-ox-i0*T,dy-oy-j0*T,w,h,0,0,w,h);
+ else for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const tx=i*T+ox-dx,ty=j*T+oy-dy;s.save();s.beginPath();s.rect(tx,ty,T,T);s.clip();s.drawImage(T0,tx,ty);s.restore()}
+ s.globalCompositeOperation='source-over';
+ const ga=c.globalAlpha;c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.drawImage(scr,0,0,w,h,dx,dy,w,h);c.setTransform(M);c.globalAlpha=ga}
+// beide Achsen gemeinsam nach der Bahngeschwindigkeit filtern, sonst hinkt in Kurven eine Achse nach (ergibt Ecken)
+function oneEuro(f,x,y,dt,pen){const al=c=>1/(1+1/(2*Math.PI*c*dt)),k=al(pen?12:6);f.dx+=((x-f.x)/dt-f.dx)*k;f.dy+=((y-f.y)/dt-f.dy)*k;
+ const a=al((pen?22:3.5)+(pen?0.12:0.07)*Math.hypot(f.dx,f.dy));f.x+=(x-f.x)*a;f.y+=(y-f.y)*a}
+function tiltOf(q){let alt=90;
+ if(q.pointerType==='pen'){if(q.altitudeAngle!=null)alt=q.altitudeAngle*180/Math.PI;else alt=90-Math.min(90,Math.hypot(q.tiltX||0,q.tiltY||0))}
+ return clamp((55-alt)/30,0,1)}
+const isTex=st=>(st.kind==='pencil'||st.kind==='color')&&!st.dash;
+const diaOf=(st,p,t)=>st.w*(0.5+0.95*p)*(1+7*t);   // Druck macht den Strich deutlich breiter, leichtes Absetzen läuft spitz aus
+const alphaOf=(st,p,t)=>st.kind==='pencil'?clamp(0.1+0.88*Math.pow(p,1.15),0.05,0.96)*(1-0.55*t):clamp(0.38+0.62*p,0.1,0.97)*(1-0.45*t);
+// Kontrollpunkte der Kurve durch P[i] und P[i+1] (Catmull-Rom, nach Sehnenlänge gewichtet: läuft durch jeden Punkt, ohne Überschwingen)
+function ctrl(P,n,i){const a=i*3,b=a+3,o=i>0?a-3:a,d=i+2<n?b+3:b;
+ const d1=Math.hypot(P[a]-P[o],P[a+1]-P[o+1]),d2=Math.hypot(P[b]-P[a],P[b+1]-P[a+1])||1e-6,d3=Math.hypot(P[d]-P[b],P[d+1]-P[b+1]);
+ const k1=d2/(3*(d1+d2)),k2=d2/(3*(d2+d3));
+ return[P[a]+(P[b]-P[o])*k1,P[a+1]+(P[b+1]-P[o+1])*k1,P[b]-(P[d]-P[a])*k2,P[b+1]-(P[d+1]-P[a+1])*k2,d2]}
+// kleine Abdrücke rund, große (schräg gehaltener Stift) in drei Ringen mit weichem Rand, damit keine Kreise sichtbar werden
+function dab(c,x,y,d,al){const px=d*Z;if(px<2.4){c.globalAlpha=al;c.fillRect(x-d/2,y-d/2,d,d);return}
+ if(px<5){c.globalAlpha=al;c.beginPath();c.arc(x,y,d/2,0,6.2832);c.fill();return}
+ c.globalAlpha=1-Math.pow(1-al,1/2);for(const f of[0.5,0.34]){c.beginPath();c.arc(x,y,d*f,0,6.2832);c.fill()}}
+// Strichstücke from..to-1 zeichnen (Stück i läuft von Punkt i nach i+1)
+function seg(c,st,from,to,one){const P=st.pts,n=P.length/3,T=st.tl;
+ if(!isTex(st)){c.strokeStyle=st.color;c.lineWidth=st.w;c.globalAlpha=1;c.lineCap='round';
+  for(let i=from;i<to;i++){const a=i*3,q=ctrl(P,n,i);c.beginPath();c.moveTo(P[a],P[a+1]);c.bezierCurveTo(q[0],q[1],q[2],q[3],P[a+3],P[a+4]);c.stroke()}
+  return}
+ // in festen Vierergruppen (gleich beim Zeichnen und beim Neuzeichnen): Abdrücke sammeln, einmal mit Korn versehen, als ein Bild auftragen
+ for(let f=from,e;f<to;f=e){e=one?to:Math.min(to,(f>>2)*4+4);const D=[];let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  for(let i=f;i<e;i++){const a=i*3,b=a+3,q=ctrl(P,n,i),p0=P[a+2],p1=P[b+2],t0=T?T[i]||0:0,t1=T?T[i+1]||0:0;
+   const dq=diaOf(st,(p0+p1)/2,(t0+t1)/2),sp=Math.max((dq*Z>=5?0.18:0.28)*dq,0.6/Z),k=Math.max(1,Math.ceil(q[4]/sp));
+   for(let j=0;j<k;j++){const t=j/k,u=1-t,x=u*u*u*P[a]+3*u*u*t*q[0]+3*u*t*t*q[2]+t*t*t*P[b],y=u*u*u*P[a+1]+3*u*u*t*q[1]+3*u*t*t*q[3]+t*t*t*P[b+1];
+    const pp=p0+(p1-p0)*t,tl=t0+(t1-t0)*t,d=diaOf(st,pp,tl),r=d*0.55;D.push(x,y,d,1-Math.pow(1-alphaOf(st,pp,tl),1/Math.max(1,d/sp)));
+    if(x-r<x0)x0=x-r;if(y-r<y0)y0=y-r;if(x+r>x1)x1=x+r;if(y+r>y1)y1=y+r}}
+  tex(c,st.color,x0,y0,x1,y1,s=>{for(let i=0;i<D.length;i+=4)dab(s,D[i],D[i+1],D[i+2],D[i+3])});
+  // sehr feine Striche: durchgehender Kern, damit die Körnung die Linie nicht zerstückelt
+  for(let i=f;i<e;i++){const a=i*3,b=a+3,p0=P[a+2],p1=P[b+2],t0=T?T[i]||0:0,t1=T?T[i+1]||0:0,dm=diaOf(st,(p0+p1)/2,(t0+t1)/2),thin=1-dm*Z/3;
+   if(thin>0){const q=ctrl(P,n,i);c.globalAlpha=alphaOf(st,(p0+p1)/2,(t0+t1)/2)*0.6*Math.min(1,thin*1.6);c.strokeStyle=st.color;c.lineWidth=dm*0.8;c.lineCap='butt';c.beginPath();c.moveTo(P[a],P[a+1]);c.bezierCurveTo(q[0],q[1],q[2],q[3],P[b],P[b+1]);c.stroke();c.lineCap='round'}}}
+ c.globalAlpha=1}
+function endDab(c,st){if(!isTex(st))return;const P=st.pts,l=P.length-3,t=st.tl?st.tl[l/3]||0:0;const d=diaOf(st,P[l+2],t),r=d*0.55;tex(c,st.color,P[l]-r,P[l+1]-r,P[l]+r,P[l+1]+r,s=>dab(s,P[l],P[l+1],d,alphaOf(st,P[l+2],t)*0.6));c.globalAlpha=1}
+// Linien und Bögen mit Körnung: Abdrücke an festen Stellen entlang der Bahn, damit beim Verlängern nur das neue Stück gezeichnet wird
+const texLA=st=>st.t!=='free'&&isTex(st)&&!st.marker&&!st.dash;
+function rangeJ(st){const d=diaOf(st,0.62,0),sp=Math.max(0.28*d,0.45/Z);
+ if(st.t==='line'){const l=Math.hypot(st.x1-st.x0,st.y1-st.y0);return[0,Math.ceil(l/sp)+1,sp]}
+ const ao=st.ao??st.a0;return[Math.ceil((st.a0-ao)*st.r/sp),Math.ceil((st.a1-ao)*st.r/sp)+1,sp]}
+function dabsJ(c,st,J0,J1){if(J1<=J0)return;const d=diaOf(st,0.62,0),sp=Math.max(0.28*d,0.45/Z),A=alphaOf(st,0.62,0),al=1-Math.pow(1-A,1/Math.max(1,d/sp));
+ const thin=1-d*Z/3,ac=thin>0?1-Math.pow(1-A*0.6*Math.min(1,thin*1.6),1/Math.max(1,0.8*d/sp)):0;
+ let ux=0,uy=0,ao=0;if(st.t==='line'){const l=Math.hypot(st.x1-st.x0,st.y1-st.y0)||1;ux=(st.x1-st.x0)/l;uy=(st.y1-st.y0)/l}else ao=st.ao??st.a0;
+ const pos=j=>{if(st.t==='line')return[st.x0+ux*j*sp,st.y0+uy*j*sp];const a=ao+j*sp/st.r;return[st.cx+st.r*Math.cos(a),st.cy+st.r*Math.sin(a)]};
+ for(let f=J0;f<J1;f+=24){const e=Math.min(J1,f+24),Q=[];let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,r=d*0.55;for(let j=f;j<e;j++){const q=pos(j);Q.push(q);if(q[0]-r<x0)x0=q[0]-r;if(q[1]-r<y0)y0=q[1]-r;if(q[0]+r>x1)x1=q[0]+r;if(q[1]+r>y1)y1=q[1]+r}
+  tex(c,st.color,x0,y0,x1,y1,s=>{for(const q of Q)dab(s,q[0],q[1],d,al)})}
+ if(ac>0){c.fillStyle=st.color;for(let j=J0;j<J1;j++){const q=pos(j);dab(c,q[0],q[1],d*0.8,ac)}}
+ c.globalAlpha=1}
+function drawStroke(c,st){
+ // Linien am Geodreieck und Zirkelbögen mit Bleistift/Farbstift bekommen dieselbe Körnung wie freie Striche
+ if(texLA(st)){const q=rangeJ(st);dabsJ(c,st,q[0],q[1]);return}
+ c.strokeStyle=st.color;c.globalAlpha=st.marker?0.35:1;c.setLineDash(dashOf(st));
+ if(st.t==='line'){c.lineWidth=st.w;c.beginPath();c.moveTo(st.x0,st.y0);c.lineTo(st.x1,st.y1);c.stroke()}
+ else if(st.t==='arc'){c.lineWidth=st.w;c.beginPath();c.arc(st.cx,st.cy,st.r,st.a0,st.a1);c.stroke()}
+ else if(st.marker||st.dash||!isTex(st)){c.lineWidth=st.w;c.lineCap=st.marker&&!st.dash?'butt':'round';c.beginPath();path(c,st.pts);c.stroke();c.lineCap='round'}
+ else{seg(c,st,0,st.pts.length/3-1);endDab(c,st)}
+ c.globalAlpha=1;c.setLineDash([]);
+}
+function path(c,P){const n=P.length/3;if(!n)return;c.moveTo(P[0],P[1]);
+ if(n===1){c.lineTo(P[0]+0.01,P[1]);return}
+ for(let i=0;i<n-1;i++){const q=ctrl(P,n,i);c.bezierCurveTo(q[0],q[1],q[2],q[3],P[i*3+3],P[i*3+4])}}
+let job=0,sv=0;const back=document.createElement('canvas'),bx=back.getContext('2d');
+// Neuzeichnen in Zeitscheiben: bei vielen Strichen bleibt die Seite bedienbar, das alte Bild steht so lange
+function redraw(){clr(cx.live);clr(cx.pred);const id=++job,ver=sv,list=strokes,tr={Z,OX,OY};
+ if(back.width!==cv.base.width||back.height!==cv.base.height){back.width=cv.base.width;back.height=cv.base.height}
+ bx.setTransform(1,0,0,1,0,0);bx.clearRect(0,0,back.width,back.height);bx.setTransform(dpr*Z,0,0,dpr*Z,dpr*OX,dpr*OY);bx.lineCap='round';bx.lineJoin='round';
+ let i=0;const step=()=>{if(id!==job)return;const t=performance.now();
+  while(i<list.length&&performance.now()-t<9)drawStroke(bx,list[i++]);
+  if(i<list.length){busy=true;requestAnimationFrame(step);return}
+  busy=false;if(list!==strokes||ver!==sv){redraw();return}
+  const c=cx.base;c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,back.width,back.height);c.drawImage(back,0,0);c.restore();
+  V0=tr;if(tr.Z===Z&&tr.OX===OX&&tr.OY===OY){cv.base.style.transform='';vdirty=false}else showView()};
+ step()}
+let busy=false;
+
+// ---------- Geodreieck ----------
+const gEl=$('geo'), cEl=$('comp');
+function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||gEl).appendChild(e);return e}
+function buildGeo(){
+ const nss={'vector-effect':'non-scaling-stroke'};
+ el('polygon',{points:'-8,0 8,0 0,8',fill:'rgba(120,190,235,.28)',stroke:'#2a6f9e','stroke-width':1.2,...nss});
+ let d='';for(let i=-70;i<=70;i++){const x=i/10,l=i%10===0?0.42:i%5===0?0.3:0.18;d+=`M${x},0V${l}`}
+ el('path',{d,stroke:'#1d2a36','stroke-width':0.8,fill:'none',...nss});
+ for(let i=-7;i<=7;i++)el('text',{x:i,y:0.78,'font-size':0.3,'text-anchor':'middle'}).textContent=Math.abs(i);
+ el('path',{d:'M0,0V8',stroke:'#1d2a36','stroke-width':0.8,...nss});
+ d='';for(let y=1;y<=4;y+=1){const h=8-y-1.2;if(h>0.5)d+=`M${-h},${y}H${-1.6}M${1.6},${y}H${h}`}
+ el('path',{d,stroke:'#2a6f9e','stroke-width':0.6,fill:'none',opacity:.6,...nss});
+ d='';for(let a=5;a<=175;a+=5){if(a===90)continue;const r=a*Math.PI/180,c=Math.cos(r),s=Math.sin(r),t=8/(Math.abs(c)+s),l=a%10===0?0.5:0.28;
+  d+=`M${c*(t-l)},${s*(t-l)}L${c*t},${s*t}`;
+  if(a%10===0&&a>=20&&a<=160){const q=t-0.85;el('text',{x:c*q,y:s*q+0.09,'font-size':0.24,'text-anchor':'middle'}).textContent=a}}
+ el('path',{d,stroke:'#1d2a36','stroke-width':0.7,fill:'none',...nss});
+ el('circle',{cx:0,cy:5.3,r:0.55,fill:'#fff',stroke:'#2a6f9e','stroke-width':1.5,...nss});
+ el('path',{d:'M-.3,5.3H.3M0,5V5.6',stroke:'#2a6f9e','stroke-width':1.5,...nss});
+ el('circle',{cx:0,cy:6.75,r:0.5,fill:'#2a6f9e'});
+ el('path',{d:'M-.24,6.85A.26,.26 0 1 1 .2,6.92',stroke:'#fff','stroke-width':1.5,fill:'none',...nss});
+ geo.txt=el('text',{x:0,y:4.3,'font-size':0.34,'text-anchor':'middle','font-weight':600});
+}
+function updGeo(){
+ gEl.style.display=geo.on?'':'none';
+ gEl.setAttribute('transform',`translate(${geo.x},${geo.y}) rotate(${geo.rot*180/Math.PI}) scale(${S})`);
+ let d=Math.round((-geo.rot*180/Math.PI%180+180)%180*2)/2;if(d===180)d=0;geo.txt.textContent=String(d).replace('.',',')+'°';
+}
+function gLocal(x,y){const dx=x-geo.x,dy=y-geo.y,c=Math.cos(geo.rot),s=Math.sin(geo.rot);return[(dx*c+dy*s)/S,(-dx*s+dy*c)/S]}
+// ---------- Zirkel ----------
+const LEG=7;
+function buildComp(){
+ comp.pre=el('circle',{r:0,fill:'none',stroke:'#99a','stroke-width':1,'stroke-dasharray':'3 5',opacity:.7},cEl);
+ comp.sn=el('circle',{r:9,fill:'none',stroke:'#1f9d55','stroke-width':2.5},cEl);
+ comp.sh=el('path',{stroke:'#1d2430',fill:'none',opacity:.13,'stroke-linecap':'round','stroke-linejoin':'round'},cEl);   // Schatten auf dem Blatt
+ comp.sp=el('line',{stroke:'#9aa1a9','stroke-width':3,'stroke-dasharray':'2 2'},cEl);          // Gewindespindel
+ comp.grip=el('line',{stroke:'#2b2f35','stroke-width':13,'stroke-linecap':'round'},cEl);       // Griff
+ comp.gk=el('line',{stroke:'#6b7078','stroke-width':13,'stroke-dasharray':'1.5 3'},cEl);       // Rändelung
+ comp.l1=el('polygon',{fill:'url(#met)',stroke:'#59606a','stroke-width':1.2,'stroke-linejoin':'round'},cEl);
+ comp.l2=el('polygon',{fill:'url(#met)',stroke:'#59606a','stroke-width':1.2,'stroke-linejoin':'round'},cEl);
+ comp.ndl=el('polygon',{fill:'#2b2f35'},cEl);                // Stahlnadel
+ comp.hold=el('polygon',{fill:'#3c4148',stroke:'#22262b','stroke-width':1,'stroke-linejoin':'round'},cEl); // Minenhalter
+ comp.lead=el('polygon',{},cEl);
+ comp.cr=el('path',{stroke:'#c1121f',fill:'none'},cEl);                                           // Fadenkreuz am Einstich   // Mine
+ comp.tip=el('circle',{fill:'none',opacity:.6},cEl);
+ comp.rg=el('g',{},cEl);el('circle',{r:13,fill:'#fff',stroke:'#59606a','stroke-width':2},comp.rg);
+ el('path',{d:'M-5,2a5.5,5.5 0 1 1 9,2.5',stroke:'#59606a','stroke-width':2,fill:'none','stroke-linecap':'round'},comp.rg);
+ comp.wh=el('g',{},cEl);
+ el('circle',{r:20,fill:'#e9b949',stroke:'#8a6a12','stroke-width':2},comp.wh);
+ for(let i=0;i<16;i++){const a=i*Math.PI/8;el('line',{x1:Math.cos(a)*14,y1:Math.sin(a)*14,x2:Math.cos(a)*20,y2:Math.sin(a)*20,stroke:'#8a6a12','stroke-width':2},comp.wh)}
+ el('circle',{r:5,fill:'#8a6a12'},comp.wh);
+ comp.hg=el('circle',{r:13,fill:'#59606a',stroke:'#22262b','stroke-width':2},cEl);
+ comp.hx=el('circle',{r:4.5,fill:'#d7dce1',stroke:'#22262b','stroke-width':1},cEl);
+ comp.lb=el('g',{},cEl);
+ comp.bg=el('rect',{x:-44,y:-13,width:88,height:26,rx:8,fill:'#fff',stroke:'#8a6a12','stroke-width':1.5},comp.lb);
+ comp.tx=el('text',{y:5,'font-size':15,'text-anchor':'middle','font-weight':600},comp.lb);
+}
+// Der Zirkel steht auf dem Blatt und wird leicht von schräg oben gesehen: das Gelenk liegt immer über der Mitte zwischen Nadel und Mine
+function cPts(){const u=[Math.cos(comp.a),Math.sin(comp.a)],n=[0,-1],R=comp.r*S;
+ const px=comp.x+u[0]*R,py=comp.y+u[1]*R,mx=(comp.x+px)/2,my=(comp.y+py)/2,h=0.93*Math.sqrt(Math.max(1,(LEG*S)**2-(R/2)**2));
+ const hx=mx+n[0]*h,hy=my+n[1]*h;
+ return{px,py,hx,hy,wx:hx+(mx-hx)*0.42,wy:hy+(my-hy)*0.42,rx:px+(hx-px)*0.36,ry:py+(hy-py)*0.36,gx:hx+n[0]*1.15*S,gy:hy+n[1]*1.15*S,u,n}}
+function legPoly(hx,hy,tx,ty,f0,f1,w0,w1){ // Trapez entlang H->Spitze von Anteil f0 bis f1
+ const dx=tx-hx,dy=ty-hy,l=Math.hypot(dx,dy)||1,qx=-dy/l,qy=dx/l;
+ const ax=hx+dx*f0,ay=hy+dy*f0,bx=hx+dx*f1,by=hy+dy*f1;
+ return`${ax+qx*w0},${ay+qy*w0} ${bx+qx*w1},${by+qy*w1} ${bx-qx*w1},${by-qy*w1} ${ax-qx*w0},${ay-qy*w0}`}
+function updComp(){
+ cEl.style.display=comp.on?'':'none';if(!comp.on)return;const p=cPts(),A=(o,a)=>{for(const k in a)o.setAttribute(k,a[k])};
+ const col=pen.kind==='eraser'?'#33363b':pen.color, k=S/40, u=1/Z;
+ A(comp.l1,{points:legPoly(p.hx,p.hy,comp.x,comp.y,0,0.8,6.5*k,4*k)});
+ A(comp.ndl,{points:legPoly(p.hx,p.hy,comp.x,comp.y,0.8,1,1.7*k,0)});
+ A(comp.l2,{points:legPoly(p.hx,p.hy,p.px,p.py,0,0.74,6.5*k,4.5*k)});
+ A(comp.hold,{points:legPoly(p.hx,p.hy,p.px,p.py,0.74,0.9,6*k,4.2*k)});
+ A(comp.lead,{points:legPoly(p.hx,p.hy,p.px,p.py,0.9,1,3*k,0),fill:col});
+ A(comp.cr,{d:`M${comp.x-11*u},${comp.y}h${6*u}m${10*u},0h${6*u}M${comp.x},${comp.y-11*u}v${6*u}m0,${10*u}v${6*u}`,'stroke-width':1.2*u});
+ const s1x=p.hx+(comp.x-p.hx)*0.42,s1y=p.hy+(comp.y-p.hy)*0.42,s2x=p.hx+(p.px-p.hx)*0.42,s2y=p.hy+(p.py-p.hy)*0.42;
+ A(comp.sp,{x1:s1x-p.u[0]*8,y1:s1y-p.u[1]*8,x2:s2x+p.u[0]*8,y2:s2y+p.u[1]*8});
+ A(comp.grip,{x1:p.hx,y1:p.hy,x2:p.gx,y2:p.gy});
+ A(comp.gk,{x1:p.hx+p.n[0]*14*k,y1:p.hy+p.n[1]*14*k,x2:p.gx,y2:p.gy});
+ A(comp.pre,{cx:comp.x,cy:comp.y,r:comp.r*S,'stroke-width':u,'stroke-dasharray':`${3*u} ${5*u}`});A(comp.sn,{cx:comp.x,cy:comp.y,r:7*u,'stroke-width':2*u,visibility:comp.snap?'visible':'hidden'});
+ A(comp.tip,{cx:p.px,cy:p.py,stroke:col,r:17*u,'stroke-width':1.5*u,'stroke-dasharray':`${3*u} ${5*u}`});
+ A(comp.rg,{transform:`translate(${p.rx},${p.ry}) scale(${u})`});
+ // vorn liegt der Schenkel, dessen Spitze näher am Betrachter steht (weiter unten im Bild); das Stellrad sitzt dazwischen
+ {const d=p.py-comp.y,fr=Math.abs(d)<2/Z&&comp.fr!=null?comp.fr:d>0?1:0;if(comp.fr!==fr){comp.fr=fr;const N=[comp.l1,comp.ndl],M=[comp.l2,comp.hold,comp.lead],W=[comp.sp,comp.wh];
+  for(const e of fr?[...N,...W,...M]:[...M,...W,...N])cEl.insertBefore(e,comp.cr)}}
+ A(comp.hg,{cx:p.hx,cy:p.hy});A(comp.hx,{cx:p.hx,cy:p.hy});
+ A(comp.wh,{transform:`translate(${p.wx},${p.wy}) rotate(${comp.r*90}) scale(${u})`});
+ A(comp.lb,{transform:`translate(${p.wx-p.u[0]*(0.21*comp.r*S+62*u)},${p.wy-p.u[1]*(0.21*comp.r*S+62*u)}) scale(${u})`});
+ comp.tx.textContent='r = '+comp.r.toFixed(1).replace('.',',')+' cm';
+}
+// ---------- Einrasten der Zirkelspitze ----------
+function onArc(s,x,y){const sp=s.a1-s.a0;if(sp>=Math.PI*2-0.01)return true;const t=((Math.atan2(y-s.cy,x-s.cx)-s.a0)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);return t<=sp+0.03||t>=2*Math.PI-0.03}
+function snapPts(){const L=strokes.filter(s=>s.t==='line'),C=strokes.filter(s=>s.t==='arc'),out=[];
+ for(const l of L)out.push([l.x0,l.y0],[l.x1,l.y1]);
+ for(const c of C)out.push([c.cx,c.cy]);
+ for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j],rx=a.x1-a.x0,ry=a.y1-a.y0,sx=b.x1-b.x0,sy=b.y1-b.y0,d=rx*sy-ry*sx;
+  if(Math.abs(d)<1e-6)continue;const t=((b.x0-a.x0)*sy-(b.y0-a.y0)*sx)/d,u=((b.x0-a.x0)*ry-(b.y0-a.y0)*rx)/d;
+  if(t>=-0.01&&t<=1.01&&u>=-0.01&&u<=1.01)out.push([a.x0+rx*t,a.y0+ry*t])}
+ for(const l of L)for(const c of C){const dx=l.x1-l.x0,dy=l.y1-l.y0,fx=l.x0-c.cx,fy=l.y0-c.cy,A=dx*dx+dy*dy,B=2*(fx*dx+fy*dy),D=B*B-4*A*(fx*fx+fy*fy-c.r*c.r);
+  if(A<1e-6||D<0)continue;for(const sg of[-1,1]){const t=(-B+sg*Math.sqrt(D))/(2*A);if(t<-0.01||t>1.01)continue;const x=l.x0+dx*t,y=l.y0+dy*t;if(onArc(c,x,y))out.push([x,y])}}
+ for(let i=0;i<C.length;i++)for(let j=i+1;j<C.length;j++){const a=C[i],b=C[j],dx=b.cx-a.cx,dy=b.cy-a.cy,d=Math.hypot(dx,dy);
+  if(d<1e-6||d>a.r+b.r||d<Math.abs(a.r-b.r))continue;const q=(a.r*a.r-b.r*b.r+d*d)/(2*d),h=Math.sqrt(Math.max(0,a.r*a.r-q*q)),mx=a.cx+dx*q/d,my=a.cy+dy*q/d;
+  for(const sg of[-1,1]){const x=mx-sg*dy*h/d,y=my+sg*dx*h/d;if(onArc(a,x,y)&&onArc(b,x,y))out.push([x,y])}}
+ return out}
+function snapNeedle(x,y,pts){if(!snapOn)return[x,y,''];const R=11/Z;let best=null,bd=R*R;
+ for(const q of pts){const d=(q[0]-x)**2+(q[1]-y)**2;if(d<bd){bd=d;best=q}}
+ if(best)return[best[0],best[1],'s'];
+ if($('paper').classList.contains('karo')){const g=S/2,gx=Math.round(x/g)*g,gy=Math.round(y/g)*g;if((gx-x)**2+(gy-y)**2<R*R)return[gx,gy,'k']}
+ return[x,y,'']}
+// ---------- Eingabe ----------
+const act=new Map(); // pointerId -> Aktion
+let lastInfo='',frames=0,worst=0,evs=0,lastT=performance.now(),ptype='–';
+const near=(x,y,a,b,r)=>(x-a)**2+(y-b)**2<=r*r;
+function hit(x,y,type){
+ if(comp.on){const p=cPts();
+  const u=1/Z;{const o=0.21*comp.r*S+62*u,lx=p.wx-p.u[0]*o,ly=p.wy-p.u[1]*o;if(Math.abs(x-lx)<64*u&&Math.abs(y-ly)<19*u)return'c-val'}if(near(x,y,p.px,p.py,24*u))return'c-draw';if(near(x,y,p.wx,p.wy,27*u))return'c-wheel';
+  if(near(x,y,p.hx,p.hy,24*u)||near(x,y,p.gx,p.gy,24*u))return'c-move';if(near(x,y,p.rx,p.ry,21*u))return'c-rot';if(near(x,y,comp.x,comp.y,18*u))return'c-move';
+  const vx=p.hx-comp.x,vy=p.hy-comp.y,t=Math.max(0,Math.min(1,((x-comp.x)*vx+(y-comp.y)*vy)/(vx*vx+vy*vy)));if(type!=='pen'&&Math.hypot(x-comp.x-vx*t,y-comp.y-vy*t)<13*u)return'c-move'}
+ if(geo.on){const[lx,ly]=gLocal(x,y);
+  if(near(lx,ly,0,6.75,0.75))return'g-rot';if(Math.abs(lx)<0.9&&Math.abs(ly-4.2)<0.42)return'g-val';if(near(lx,ly,0,5.3,0.8))return'g-move';
+  if(type!=='pen'&&ly>0.3&&ly<8-Math.abs(lx)&&!(pen.kind!=='eraser'&&pen.kind!=='hand'&&(type!=='touch'||fingerDraw)&&edgeSnap(x,y,type)))return'g-move'}
+ return null;
+}
+// drei Kanten in Geodreieck-Koordinaten (cm), Umlauf so, dass d>0 außen liegt
+const EDG=[[-8,0,8,0],[8,0,0,8],[0,8,-8,0]].map(E=>{const l=Math.hypot(E[2]-E[0],E[3]-E[1]);return{x:E[0],y:E[1],ux:(E[2]-E[0])/l,uy:(E[3]-E[1])/l,l}});
+const edgeTD=(E,lx,ly)=>[(lx-E.x)*E.ux+(ly-E.y)*E.uy,(lx-E.x)*E.uy-(ly-E.y)*E.ux];
+function gWorld(lx,ly){const c=Math.cos(geo.rot),s=Math.sin(geo.rot);return[geo.x+(lx*c-ly*s)*S,geo.y+(lx*s+ly*c)*S]}
+// Stift setzt nah an einer Kante an: Kante als Linie in Blatt-Koordinaten zurückgeben
+function edgeSnap(x,y,type){ if(!geo.on)return null;const[lx,ly]=gLocal(x,y),o=Math.max(type==='touch'?0.7:0.4,(type==='touch'?16:9)/(Z*S));let best=null,bd=1e9;
+ for(const E of EDG){const[t,d]=edgeTD(E,lx,ly);if(t>=-0.4&&t<=E.l+0.4&&d>=-0.3&&d<=o&&Math.abs(d)<bd){bd=Math.abs(d);best=E}}
+ if(!best)return null;const[wx,wy]=gWorld(best.x,best.y),c=Math.cos(geo.rot),s=Math.sin(geo.rot);
+ return{x:wx,y:wy,ux:best.ux*c-best.uy*s,uy:best.ux*s+best.uy*c,l:best.l*S}}
+function proj(e,x,y,pts,free){let t=Math.max(-0.6*S,Math.min(e.l+0.6*S,(x-e.x)*e.ux+(y-e.y)*e.uy));
+ if(snapOn&&!free){const R=7/Z;let bd=R;const tst=(qx,qy,lim)=>{const tq=(qx-e.x)*e.ux+(qy-e.y)*e.uy,dq=Math.abs((qx-e.x)*e.uy-(qy-e.y)*e.ux);if(dq<lim&&Math.abs(tq-t)<bd){bd=Math.abs(tq-t);return tq}return null};
+  let tb=null;for(const q of pts||[]){const v=tst(q[0],q[1],4/Z);if(v!==null)tb=v}
+  if(tb===null&&$('paper').classList.contains('karo')){const g=S/2,px=e.x+e.ux*t,py=e.y+e.uy*t,v=tst(Math.round(px/g)*g,Math.round(py/g)*g,1.5/Z);if(v!==null)tb=v}
+  if(tb!==null)t=tb}
+ return[e.x+e.ux*t,e.y+e.uy*t]}
+let snapOn=true,showPen=false,penTm=0,predOn=true;
+function ring(x,y){const g=$('gsn');if(x==null){g.setAttribute('visibility','hidden');return}g.setAttribute('cx',x);g.setAttribute('cy',y);g.setAttribute('r',7/Z);g.setAttribute('stroke-width',2/Z);g.setAttribute('visibility','visible')}
+// gezeichneter Stift, der beim Zeichnen mitläuft (für den Beamer)
+// eigenes Element, nur per transform bewegt und nur einmal pro Bild: kostet beim Zeichnen keine Rechenzeit
+let stW=null,stOn=false,stCol='';
+function stift(x,y,up){clearTimeout(penTm);if(x==null||pen.kind==='eraser'||pen.kind==='hand'||(!showPen&&!up)){stW=null;if(stOn){$('stift').style.visibility='hidden';stOn=false}if(hvOn){$('hov').style.visibility='hidden';hvOn=false}return}
+ stW=[x,y,!!up]}
+// schwebt der Pencil knapp über dem Blatt: Punkt an der Stelle, an der er aufsetzen würde; der gezeichnete Stift ist dabei angehoben
+let hvOn=false;
+function stiftFrame(){if(!stW)return;const g=$('stift'),h=$('hov'),px=stW[0]*Z+OX,py=stW[1]*Z+OY,up=stW[2];
+ if(stCol!==pen.kind+pen.color){stCol=pen.kind+pen.color;$('st-t').setAttribute('fill',pen.color);$('st-b').setAttribute('fill',pen.kind==='pencil'?'#e2b33c':pen.color);h.style.borderColor=pen.color}
+ if(showPen){g.style.transform=`translate(${px+(up?8:0)}px,${py-(up?13:0)}px) rotate(-56deg) scale(1.25)`;if(!stOn){g.style.visibility='visible';stOn=true}}
+ else if(stOn){g.style.visibility='hidden';stOn=false}
+ if(up){h.style.transform=`translate(${px-5}px,${py-5}px)`;if(!hvOn){h.style.visibility='visible';hvOn=true}}
+ else if(hvOn){h.style.visibility='hidden';hvOn=false}}
+// Geodreieck verschieben: Nullpunkt rastet an Punkten und Kästchenkreuzen, sonst legt sich eine Kante an einen nahen Punkt
+function snapGeo(a){const q=snapNeedle(a.fx,a.fy,a.pts);geo.x=q[0];geo.y=q[1];
+ if(q[2]==='s'){ring(q[0],q[1]);return}
+ if(snapOn){geo.x=a.fx;geo.y=a.fy;let bd=9/(Z*S),bq=null,bE=null,bv=0;
+  for(const p of a.pts){const[lx,ly]=gLocal(p[0],p[1]);for(const E of EDG){const[t,d]=edgeTD(E,lx,ly);if(t>=0&&t<=E.l&&Math.abs(d)<bd){bd=Math.abs(d);bq=p;bE=E;bv=d}}}
+  if(bq){const c=Math.cos(geo.rot),s=Math.sin(geo.rot),nx=bE.uy*bv*S,ny=-bE.ux*bv*S;geo.x+=nx*c-ny*s;geo.y+=nx*s+ny*c;ring(bq[0],bq[1]);return}
+  geo.x=q[0];geo.y=q[1]}
+ if(q[2])ring(q[0],q[1]);else ring(null)}
+const sizes={pencil:3,color:3,kuli:3,marker:4},mmOf=k=>k==='pencil'?0.12+0.06*sizes[k]:k==='color'?0.2+0.12*sizes[k]:k==='marker'?1.5+0.8*sizes[k]:0.1+0.07*sizes[k];
+function curW(){const k=sizes[pen.kind]?pen.kind:'pencil',w=mmOf(k)*S/10;return k==='marker'?w:Math.max(w,0.9/Z)}
+let two=null;
+function hint(t){const h=$('hint');h.hidden=!t;h.textContent=t||''}
+function startTwo(){geo.on=true;press($('b-geo'),true);updGeo();two=[];ring(null);hint('Geodreieck anlegen: ersten Punkt antippen')}
+function tapTwo(x,y){const q=snapNeedle(x,y,snapPts());two.push(q);
+ if(two.length===1){ring(q[0],q[1]);hint('Zweiten Punkt antippen');return}
+ const[a,b]=two;two=null;hint('');ring(null);const l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<3)return;
+ // lange Kante durch beide Punkte, Null am ersten Punkt (bei mehr als 8 cm Abstand in der Mitte); Seite so, dass es sich am wenigsten dreht
+ let t=Math.atan2(b[1]-a[1],b[0]-a[0]),d=t-geo.rot;d-=2*Math.PI*Math.round(d/(2*Math.PI));const flip=Math.abs(d)>Math.PI/2;if(flip)t+=Math.PI;
+ geo.rot=t;const far=l>7.9*S;geo.x=far?(a[0]+b[0])/2:a[0];geo.y=far?(a[1]+b[1])/2:a[1];updGeo()}
+// ---------- Handballen ----------
+// Sobald ein Stift benutzt wird: Berührungen während des Zeichnens und kurz danach zählen nicht.
+// Lag die Hand schon vor dem Stift auf, wird zurückgenommen, was sie verschoben hat.
+let lastPen=-1e9;
+function undoTouch(v){const o=v.v0;if(!o)return;
+ if(v.k==='view'){Z=o.Z;OX=o.OX;OY=o.OY;showView();applyCtx()}
+ else if(v.k[0]==='g'){geo.x=o.gx;geo.y=o.gy;geo.rot=o.gr;updGeo();ring(null)}
+ else if(v.k[0]==='c'){if(v.k==='c-draw'){undo.pop();clr(cx.live)}comp.x=o.cx;comp.y=o.cy;comp.r=o.cr;comp.a=o.ca;comp.snap='';updComp()}
+ else if(v.k==='free'||v.k==='line'){clr(cx.live);clearPred(v)}}
+function down(e){const T=e.timeStamp,pt=e.pointerType;
+ if(pt==='pen'){lastPen=T;for(const[id,v]of act)if(v.pt==='touch'&&v.k!=='ignore'){undoTouch(v);act.set(id,{k:'ignore',pt:'touch'})}}
+ else if(pt==='touch'&&penSeen&&pen.kind!=='hand'&&(T-lastPen<350||Math.max(e.width||0,e.height||0)>70||[...act.values()].some(v=>v.pt==='pen'))){e.preventDefault();act.set(e.pointerId,{k:'ignore',pt});try{stage.setPointerCapture(e.pointerId)}catch(_){}return}
+ const v0={Z,OX,OY,gx:geo.x,gy:geo.y,gr:geo.rot,cx:comp.x,cy:comp.y,cr:comp.r,ca:comp.a};
+ down0(e);const a=act.get(e.pointerId);if(a){a.pt=pt;a.v0=v0}}
+function down0(e){
+ e.preventDefault();ptype=e.pointerType;if(e.pointerType==='pen'&&!penSeen){penSeen=true;setFinger(false)}
+ const r=SR,sx=e.clientX-r.left,sy=e.clientY-r.top;
+ const views=[...act.values()].filter(v=>v.k==='view');
+ if(vdirty&&!views.length)applyCtx();
+ const x=(sx-OX)/Z,y=(sy-OY)/Z;
+ if(two){tapTwo(x,y);return}
+ try{stage.setPointerCapture(e.pointerId)}catch(_){}
+ const hand=pen.kind==='hand';let h=hit(x,y,hand?'mouse':e.pointerType);if(hand&&h==='c-draw')h='c-turn';
+ if(h){const a={k:h,x,y,cx0:e.clientX,cy0:e.clientY};
+  if(h==='c-move'){a.fx=comp.x;a.fy=comp.y;a.pts=snapPts()}
+  if(h==='g-rot'){a.off=Math.atan2(y-geo.y,x-geo.x)-geo.rot;a.pts=snapPts()}
+  if(h==='g-move'){a.fx=geo.x;a.fy=geo.y;a.pts=snapPts();a.mv=0;const L=gLocal(x,y);a.hd=near(L[0],L[1],0,5.3,0.8)}
+  if(h==='c-draw'){a.a0=comp.a;a.acc=0;a.mn=0;a.mx=0;change();a.st={ao:comp.a,kind:pen.kind,pr:pen.kind==='pencil'||pen.kind==='color',t:'arc',cx:comp.x,cy:comp.y,r:comp.r*S,a0:comp.a,a1:comp.a,color:pen.kind==='eraser'?'#33363b':pen.color,w:pen.kind==='marker'?curW():curW(),marker:pen.kind==='marker',dash:pen.dash}}
+  a.sx=sx;a.sy=sy;act.set(e.pointerId,a);return}
+ if(hand){act.set(e.pointerId,{k:'view',sx,sy});return}
+ if(page&&(x<0||y<0||x>page.w||y>page.h)){act.set(e.pointerId,{k:'view',sx,sy});return}   // neben dem Blatt: verschieben
+ if(e.pointerType==='touch'){
+  // zweiter Finger: begonnenen Fingerstrich verwerfen, stattdessen zoomen/verschieben
+  let conv=false;for(const[id,v]of act)if(v.touch&&(v.k==='free'||v.k==='line')){clr(cx.live);clr(cx.pred);act.set(id,{k:'view',sx:v.sx,sy:v.sy});conv=true}
+  if(conv||views.length||!fingerDraw){act.set(e.pointerId,{k:'view',sx,sy});return}}
+ if(pen.kind==='eraser'){change();act.set(e.pointerId,{k:'erase',any:false,sx,sy});erase(x,y,act.get(e.pointerId));return}
+ const eg=edgeSnap(x,y,e.pointerType);
+ if(eg){const sp=snapPts(),[px,py]=proj(eg,x,y,sp);stift(px,py);
+  act.set(e.pointerId,{k:'line',e:eg,pts:sp,st:{kind:pen.kind,pr:pen.kind==='pencil'||pen.kind==='color',t:'line',x0:px,y0:py,x1:px,y1:py,color:pen.color,w:curW(),marker:pen.kind==='marker',dash:pen.dash},sx,sy,touch:e.pointerType==='touch'});return}
+ const pr=pen.kind==='pencil'||pen.kind==='color',isPen=e.pointerType==='pen';
+ const st={t:'free',kind:pen.kind,pts:[x,y,pr?(isPen?e.pressure||0.5:0.5):0.5],tl:[tiltOf(e)],color:pen.color,w:curW(),marker:pen.kind==='marker',pr,dash:pen.dash};
+ act.set(e.pointerId,{k:'free',st,done:0,dirty:null,sx,sy,touch:e.pointerType==='touch',pen:isPen,f:{x:sx,y:sy,dx:0,dy:0},rx:x,ry:y,lt:e.timeStamp,lsx:sx,lsy:sy,t0:e.timeStamp});stift(x,y);
+}
+let hMax=0,ageS=0,ageN=0,ageM=0,predKind='–';function move(e){if(e.pointerType==='pen')lastPen=e.timeStamp;const q0=performance.now();
+ {const ag=q0-e.timeStamp;if(ag>=0&&ag<2000&&act.has(e.pointerId)){ageS+=ag;ageN++;if(ag>ageM)ageM=ag}}move0(e);const q1=performance.now()-q0;if(q1>hMax)hMax=q1;const a=act.get(e.pointerId);if(a&&a.k==='free'){a.hs=(a.hs||0)+q1;if(q1>(a.hm||0))a.hm=q1}}
+function move0(e){
+ const a=act.get(e.pointerId);if(a&&a.k==='ignore'){e.preventDefault();return}if(!a){if(e.pointerType!=='touch'&&pen.kind==='eraser'){erc((e.clientX-SR.left-OX)/Z,(e.clientY-SR.top-OY)/Z);ercTm=setTimeout(erc,1500)}if(e.pointerType==='pen'&&pen.kind!=='eraser'&&pen.kind!=='hand'){stift((e.clientX-SR.left-OX)/Z,(e.clientY-SR.top-OY)/Z,true);penTm=setTimeout(stift,1500)}return}e.preventDefault();
+ const r=SR,sx=e.clientX-r.left,sy=e.clientY-r.top,x=(sx-OX)/Z,y=(sy-OY)/Z;
+ if(a.k==='view'){const vs=[...act.values()].filter(v=>v.k==='view');
+  if(vs.length>=2){const o=vs[0]===a?vs[1]:vs[0],d0=Math.hypot(a.sx-o.sx,a.sy-o.sy)||1,c0x=(a.sx+o.sx)/2,c0y=(a.sy+o.sy)/2;
+   a.sx=sx;a.sy=sy;const d1=Math.hypot(sx-o.sx,sy-o.sy)||1,c1x=(sx+o.sx)/2,c1y=(sy+o.sy)/2,nz=Math.max(0.4,Math.min(6,Z*d1/d0)),k=nz/Z;
+   OX=c1x-(c0x-OX)*k;OY=c1y-(c0y-OY)*k;Z=nz}
+  else{OX+=sx-a.sx;OY+=sy-a.sy;a.sx=sx;a.sy=sy}
+  vNeed=true;return}
+ a.sx=sx;a.sy=sy;
+ if(a.k==='free'){
+  const list=e.getCoalescedEvents?e.getCoalescedEvents():[e],P=a.st.pts;evs+=list.length||1;
+  for(const q of(list.length?list:[e])){const qsx=q.clientX-r.left,qsy=q.clientY-r.top,n=P.length,ts=q.timeStamp||e.timeStamp,dt=clamp((ts-a.lt)/1000,1/480,0.1);
+   const v=Math.hypot(qsx-a.lsx,qsy-a.lsy)/(dt*1000);a.lt=ts;a.lsx=qsx;a.lsy=qsy;a.rx=(qsx-OX)/Z;a.ry=(qsy-OY)/Z;
+   // 1-Euro-Filter: beruhigt Zittern bei langsamer Bewegung, folgt bei schneller ohne Verzögerung
+   oneEuro(a.f,qsx,qsy,dt,a.pen);const wx=(a.f.x-OX)/Z,wy=(a.f.y-OY)/Z;
+   const md=(a.pen?0.3:0.8)/Z;if((wx-P[n-3])**2+(wy-P[n-2])**2<md*md)continue;
+   let pp=0.5;if(a.st.pr){pp=a.pen?q.pressure||0.5:clamp(0.78-v*0.22,0.35,0.8);pp=P[n-1]*0.6+pp*0.4}
+   P.push(wx,wy,pp);a.st.tl.push(a.st.tl[a.st.tl.length-1]*0.6+tiltOf(q)*0.4)}
+  a.pre=!predOn?[]:e.getPredictedEvents?e.getPredictedEvents().slice(0,3).map(q=>[(q.clientX-r.left-OX)/Z,(q.clientY-r.top-OY)/Z]):[];
+  if(a.pre.length)predKind='System '+a.pre.length;
+  else if(predOn&&Math.hypot(a.f.dx,a.f.dy)>60){a.pre=[[a.rx+a.f.dx*0.008/Z,a.ry+a.f.dy*0.008/Z],[a.rx+a.f.dx*0.016/Z,a.ry+a.f.dy*0.016/Z]];predKind='eigene'}   // eigene Vorhersage, 12 ms voraus
+  stift(a.rx,a.ry);a.need=true;if(!a.st.marker&&!a.st.dash&&!drewF){drewF=true;render(a)}return}
+ if(a.k==='line'){const[px,py]=proj(a.e,x,y,null,true);a.lx=x;a.ly=y;a.st.x1=px;a.st.y1=py;stift(px,py);a.need=true;if(!drewF){drewF=true;render(a)}return}
+ if(a.k==='erase'){erase(x,y,a);return}
+ const dx=x-a.x,dy=y-a.y;a.x=x;a.y=y;if(a.mv!=null)a.mv+=(Math.abs(dx)+Math.abs(dy))*Z;
+ if(a.k==='g-move'){const two=[...act.values()].filter(v=>v.k==='g-move');
+  if(two.length===2){const o=two[0]===a?two[1]:two[0];const b0=Math.atan2(a.y-dy-o.y,a.x-dx-o.x),b1=Math.atan2(a.y-o.y,a.x-o.x),d=b1-b0;
+   const c=Math.cos(d),s=Math.sin(d),rx=geo.x-o.x,ry=geo.y-o.y;geo.x=o.x+rx*c-ry*s;geo.y=o.y+rx*s+ry*c;geo.rot+=d;a.fx=o.fx=geo.x;a.fy=o.fy=geo.y;ring(null)}
+  else{a.fx+=dx;a.fy+=dy;snapGeo(a)}
+  updGeo()}
+ else if(a.k==='g-rot'){let t=Math.atan2(y-geo.y,x-geo.x)-a.off;const st=Math.PI/180,m=((t%st)+st)%st;if(m<st*0.18)t-=m;else if(m>st*0.82)t+=st-m;
+  // lange Kante legt sich beim Drehen durch einen zweiten Punkt
+  let hitq=null;if(snapOn){const t0=Math.atan2(y-geo.y,x-geo.x)-a.off;let bd=0.024;for(const q of a.pts){const r=Math.hypot(q[0]-geo.x,q[1]-geo.y);if(r<0.5*S||r>8.3*S)continue;
+   let d=Math.atan2(q[1]-geo.y,q[0]-geo.x)-t0;d=d-Math.PI*Math.round(d/Math.PI);if(Math.abs(d)<bd){bd=Math.abs(d);t=t0+d;hitq=q}}}
+  if(hitq)ring(hitq[0],hitq[1]);else ring(null);geo.rot=t;updGeo()}
+ else if(a.k==='c-move'){a.fx+=dx;a.fy+=dy;const q=snapNeedle(a.fx,a.fy,a.pts);comp.x=q[0];comp.y=q[1];comp.snap=q[2];updComp()}
+ else if(a.k==='c-wheel'){const p=cPts();a.f=(a.f??comp.r)+(dx*p.u[0]+dy*p.u[1])/S*0.5;comp.r=Math.max(0.5,Math.min(12,Math.round(a.f*10)/10));updComp()}
+ else if(a.k==='c-rot'||a.k==='c-draw'||a.k==='c-turn'){const p=cPts();
+  // Winkel so, dass der gegriffene Punkt dem Finger folgt
+  let t=Math.atan2(y-comp.y,x-comp.x);
+  if(a.k==='c-rot'){const g=Math.atan2(p.ry-comp.y,p.rx-comp.x)-comp.a;t-=g}
+  let d=t-comp.a;d=Math.atan2(Math.sin(d),Math.cos(d));comp.a+=d;
+  if(a.k==='c-draw'){a.acc+=d;a.mn=Math.min(a.mn,a.acc);a.mx=Math.max(a.mx,a.acc);
+   if(a.mx-a.mn>=Math.PI*2){a.st.a0=0;a.st.a1=Math.PI*2}else{a.st.a0=a.a0+a.mn;a.st.a1=a.a0+a.mx}a.need=true}
+  updComp()}
+}
+function up(e){if(e.pointerType==='pen')lastPen=e.timeStamp;
+ const a=act.get(e.pointerId);if(!a)return;act.delete(e.pointerId);if(a.k==='ignore')return;
+ if(a.k==='c-val'||a.k==='g-val'){openVal(a.k==='c-val'?'r':'deg',a.cx0,a.cy0);return}
+ if(a.k==='g-move'||a.k==='g-rot')ring(null);
+ if(a.k==='g-move'&&a.hd&&a.mv<4&&![...act.values()].some(v=>v.k==='g-move')){startTwo();return}if(a.k==='free'||a.k==='line'){clearTimeout(penTm);penTm=setTimeout(stift,900)}
+ if(a.k==='view'){if(![...act.values()].some(v=>v.k==='view'))applyCtx();return}
+ if(a.k==='free'){const P=a.st.pts,n=P.length;if(n>3&&Math.hypot(a.rx-P[n-3],a.ry-P[n-2])>0.3/Z){P.push(a.rx,a.ry,P[n-1]);a.st.tl.push(a.st.tl[a.st.tl.length-1])}
+  change();strokes.push(a.st);const q0=performance.now(),st=a.st,m=P.length/3;
+  if(busy)redraw();
+  else if([...act.values()].some(v=>v.k==='free'||v.k==='line'||v.k==='c-draw'))drawStroke(cx.base,st);
+  else{ // den Strich nicht noch einmal zeichnen: das schon Gezeichnete wird übernommen (kein Ruckeln, keine Farbänderung)
+   if(st.marker||st.dash){a.pre=[];a.need=true;render(a)}else{if(m-1>a.done)seg(cx.live,st,a.done,m-1);endDab(cx.live,st)}
+   const c=cx.base;c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(cv.live,0,0);c.restore()}
+  clr(cx.live);clearPred(a);
+  lastInfo=`letzter Strich ${m} Punkte in ${Math.round(e.timeStamp-a.t0)} ms, Rechenzeit max ${(a.hm||0).toFixed(1)} · Summe ${Math.round(a.hs||0)} · Abschluss ${(performance.now()-q0).toFixed(1)} ms · Eingabe-Alter Ø ${ageN?(ageS/ageN).toFixed(1):'–'} max ${ageM.toFixed(0)} ms · Vorhersage ${predKind} · Sammelpunkte ${e.getCoalescedEvents?'ja':'nein'}`;ageS=ageN=ageM=0}
+ else if(a.k==='line'){if(a.lx!=null){const q=proj(a.e,a.lx,a.ly,a.pts);a.st.x1=q[0];a.st.y1=q[1]}   // Ende rastet erst beim Absetzen ein, damit die Linie beim Ziehen nicht stockt
+  if(Math.hypot(a.st.x1-a.st.x0,a.st.y1-a.st.y0)>1.5){change();strokes.push(a.st);drawStroke(cx.base,a.st)}clr(cx.live)}
+ else if(a.k==='c-draw'){if(a.mx-a.mn>0.01){strokes.push(a.st);drawStroke(cx.base,a.st)}else undo.pop();clr(cx.live)}
+ else if(a.k==='erase'){erc();if(!a.any)undo.pop()}
+}
+let erMode=0,erR=12;   // 0 ganzer Strich, 1 präzise (Fläche unter dem Kreis), 2 Teilstrich (bis zur nächsten Kreuzung)
+function polyOf(s){if(s.t==='free'){const P=s.pts,o=[];for(let i=0;i<P.length;i+=3)o.push(P[i],P[i+1]);return o}
+ if(s.t==='line')return[s.x0,s.y0,s.x1,s.y1];
+ const n=Math.max(8,Math.ceil((s.a1-s.a0)/0.05)),o=[];for(let i=0;i<=n;i++){const a=s.a0+(s.a1-s.a0)*i/n;o.push(s.cx+s.r*Math.cos(a),s.cy+s.r*Math.sin(a))}return o}
+// Teilstrich: das berührte Stück zwischen den beiden nächsten Kreuzungen mit anderen Linien fällt weg
+function cutX(s,x,y){const A=polyOf(s),na=A.length/2-1;if(na<1)return[];
+ let u=0,bd=1e18;for(let i=0;i<na;i++){const ax=A[i*2],ay=A[i*2+1],dx=A[i*2+2]-ax,dy=A[i*2+3]-ay,l2=dx*dx+dy*dy||1e-9,t=clamp(((x-ax)*dx+(y-ay)*dy)/l2,0,1),d=(ax+dx*t-x)**2+(ay+dy*t-y)**2;if(d<bd){bd=d;u=i+t}}
+ const X=[];
+ for(const o of strokes){if(o===s)continue;const B=polyOf(o),nb=B.length/2-1;if(nb<1)continue;
+  let bx0=1e9,by0=1e9,bx1=-1e9,by1=-1e9;for(let j=0;j<=nb;j++){const qx=B[j*2],qy=B[j*2+1];if(qx<bx0)bx0=qx;if(qx>bx1)bx1=qx;if(qy<by0)by0=qy;if(qy>by1)by1=qy}
+  for(let i=0;i<na;i++){const ax=A[i*2],ay=A[i*2+1],cx_=A[i*2+2],cy_=A[i*2+3];if(Math.max(ax,cx_)<bx0||Math.min(ax,cx_)>bx1||Math.max(ay,cy_)<by0||Math.min(ay,cy_)>by1)continue;
+   const rx=cx_-ax,ry=cy_-ay;for(let j=0;j<nb;j++){const qx=B[j*2],qy=B[j*2+1],sx=B[j*2+2]-qx,sy=B[j*2+3]-qy,d=rx*sy-ry*sx;if(Math.abs(d)<1e-12)continue;
+    const t=((qx-ax)*sy-(qy-ay)*sx)/d,v=((qx-ax)*ry-(qy-ay)*rx)/d;if(t>=0&&t<=1&&v>=0&&v<=1)X.push(i+t)}}}
+ const full=s.t==='arc'&&s.a1-s.a0>=Math.PI*2-0.01,below=X.filter(q=>q<u),above=X.filter(q=>q>=u);
+ if(full){if(!X.length)return[];const lo=below.length?Math.max(...below):Math.max(...X)-na,hi=above.length?Math.min(...above):Math.min(...X)+na,k=(s.a1-s.a0)/na;
+  return hi-lo>=na-1e-6?[]:[{...s,a0:s.a0+hi*k,a1:s.a0+(lo+na)*k,ao:undefined}]}
+ const lo=below.length?Math.max(...below):0,hi=above.length?Math.min(...above):na,out=[];
+ const piece=(p0,p1)=>{if(p1-p0<1e-6)return;
+  if(s.t==='line'){const vx=s.x1-s.x0,vy=s.y1-s.y0;out.push({...s,x0:s.x0+vx*p0,y0:s.y0+vy*p0,x1:s.x0+vx*p1,y1:s.y0+vy*p1})}
+  else if(s.t==='arc'){const k=(s.a1-s.a0)/na;out.push({...s,a0:s.a0+p0*k,a1:s.a0+p1*k})}
+  else{const P=s.pts,T=s.tl,q=[],tt=[],at=p=>{const i=Math.min(na-1,Math.floor(p)),t=p-i,a=i*3,b=a+3;q.push(P[a]+(P[b]-P[a])*t,P[a+1]+(P[b+1]-P[a+1])*t,P[a+2]+(P[b+2]-P[a+2])*t);tt.push(T?(T[i]||0)+((T[i+1]||0)-(T[i]||0))*t:0)};
+   at(p0);for(let i=Math.floor(p0)+1;i<p1;i++)at(i);at(p1);if(q.length>=6)out.push({...s,pts:q,tl:T?tt:undefined})}};
+ if(lo>0)piece(0,lo);if(hi<na)piece(hi,na);return out}
+function erase1(x,y){const R=erR/Z;let ch=false;const out=[];
+ for(const s of strokes){
+  if(s.t==='free'){const P=s.pts,n=P.length/3,T=s.tl,R2=R*R;
+   if(n<2){if((P[0]-x)**2+(P[1]-y)**2<R2)ch=true;else out.push(s);continue}
+   // genau das Stück unter dem Kreis: jedes Teilstück wird mit dem Kreis geschnitten, die Reste enden am Kreisrand
+   const runs=[];let cur=null,hit=false;
+   const pt=(i,t)=>{const a=i*3,b=a+3;return[P[a]+(P[b]-P[a])*t,P[a+1]+(P[b+1]-P[a+1])*t,P[a+2]+(P[b+2]-P[a+2])*t,T?(T[i]||0)+((T[i+1]||0)-(T[i]||0))*t:0]};
+   const add=q=>{if(!cur){cur={p:[],t:[]};runs.push(cur)}cur.p.push(q[0],q[1],q[2]);cur.t.push(q[3])};
+   for(let i=0;i<n-1;i++){const a=i*3,ax=P[a]-x,ay=P[a+1]-y,dx=P[a+3]-P[a],dy=P[a+4]-P[a+1],A=dx*dx+dy*dy,B=2*(ax*dx+ay*dy),C=ax*ax+ay*ay-R2;
+    let t0=2,t1=-1;if(A<1e-12){if(C<0){t0=0;t1=1}}else{const D=B*B-4*A*C;if(D>0){const q=Math.sqrt(D);t0=(-B-q)/(2*A);t1=(-B+q)/(2*A)}}
+    const in0=Math.max(0,t0),in1=Math.min(1,t1);
+    if(in0>=in1){if(!cur)add(pt(i,0));add(pt(i,1));continue}
+    hit=true;if(in0>0){if(!cur)add(pt(i,0));add(pt(i,in0))}cur=null;if(in1<1){add(pt(i,in1));add(pt(i,1))}}
+   if(!hit){out.push(s);continue}ch=true;if(!erMode)continue;if(erMode===2){for(const q of cutX(s,x,y))out.push(q);continue}
+   for(const r of runs){const q=r.p,m=q.length/3;let l=0;for(let i=1;i<m;i++)l+=Math.hypot(q[i*3]-q[i*3-3],q[i*3+1]-q[i*3-2]);
+    if(m>=2&&l>0.8/Z)out.push({...s,pts:q,tl:T?r.t:undefined})}}
+  else if(s.t==='line'){const vx=s.x1-s.x0,vy=s.y1-s.y0,l2=vx*vx+vy*vy||1,l=Math.sqrt(l2),t=((x-s.x0)*vx+(y-s.y0)*vy)/l2,tc=clamp(t,0,1),d=Math.hypot(x-s.x0-vx*tc,y-s.y0-vy*tc);
+   if(d>=R){out.push(s);continue}ch=true;if(!erMode)continue;if(erMode===2){for(const q of cutX(s,x,y))out.push(q);continue}
+   const dp=Math.hypot(x-s.x0-vx*t,y-s.y0-vy*t),h=Math.sqrt(Math.max(0,R*R-dp*dp))/l,t0=t-h,t1=t+h;
+   if(t0*l>2)out.push({...s,x1:s.x0+vx*t0,y1:s.y0+vy*t0});if((1-t1)*l>2)out.push({...s,x0:s.x0+vx*t1,y0:s.y0+vy*t1})}
+  else{const d=Math.hypot(x-s.cx,y-s.cy),sp=s.a1-s.a0,full=sp>=Math.PI*2-0.01,T=2*Math.PI;let t=((Math.atan2(y-s.cy,x-s.cx)-s.a0)%T+T)%T;
+   const dl=d>1e-6&&Math.abs(d-s.r)<R?Math.acos(clamp((d*d+s.r*s.r-R*R)/(2*d*s.r),-1,1)):Math.min(1,R/s.r);
+   if(Math.abs(d-s.r)>=R||!(full||t<=sp+dl||t>=T-dl)){out.push(s);continue}ch=true;if(!erMode)continue;if(erMode===2){for(const q of cutX(s,x,y))out.push(q);continue}
+   if(full){out.push({...s,a0:s.a0+t+dl,a1:s.a0+t+T-dl});continue}
+   if(t>T-dl)t-=T;
+   if(t-dl>0.02)out.push({...s,a1:s.a0+t-dl});if(t+dl<sp-0.02)out.push({...s,a0:s.a0+t+dl})}}
+ if(ch)strokes=out;return ch}
+// Der Radierer wischt die ganze Strecke seit dem letzten Stiftpunkt ab, nicht nur einzelne Stellen
+function erase(x,y,a){const R=erR/Z;let ch=false;const lx=a.ex??x,ly=a.ey??y,n=Math.max(1,Math.ceil(Math.hypot(x-lx,y-ly)/(R*0.5)));
+ for(let i=1;i<=n;i++)if(erase1(lx+(x-lx)*i/n,ly+(y-ly)*i/n))ch=true;a.ex=x;a.ey=y;erc(x,y);
+ if(ch){a.any=true;redraw()}}
+// sichtbarer Kreis in der Größe des Radierers
+let ercTm=0;function erc(x,y){const e=$('erc');clearTimeout(ercTm);if(x==null){e.style.visibility='hidden';return}
+ e.style.width=e.style.height=2*erR+'px';e.style.transform=`translate(${x*Z+OX-erR}px,${y*Z+OY-erR}px)`;e.style.visibility='visible'}
+function clearPred(a){if(a.dirty){cx.pred.clearRect(a.dirty[0],a.dirty[1],a.dirty[2],a.dirty[3]);a.dirty=null}}
+function render(a){if(!a.need)return;a.need=false;
+ if(a.k!=='free'){const s=a.st,m=s.w*8+6;
+  a.lr=s.t==='line'?[Math.min(s.x0,s.x1)-m,Math.min(s.y0,s.y1)-m,Math.abs(s.x1-s.x0)+2*m,Math.abs(s.y1-s.y0)+2*m]:[s.cx-s.r-m,s.cy-s.r-m,2*(s.r+m),2*(s.r+m)];
+  if(texLA(s)){const q=rangeJ(s),key=s.t==='line'?s.x0+','+s.y0+','+Math.round(Math.atan2(s.y1-s.y0,s.x1-s.x0)*1e4):'a';
+   if(a.jr&&a.jk===key&&q[0]<=a.jr[0]&&q[1]>=a.jr[1]){dabsJ(cx.live,s,q[0],a.jr[0]);dabsJ(cx.live,s,a.jr[1],q[1])}
+   else{if(a.lc)cx.live.clearRect(a.lc[0],a.lc[1],a.lc[2],a.lc[3]);dabsJ(cx.live,s,q[0],q[1])}
+   a.jr=[q[0],q[1]];a.jk=key;a.lc=a.lr;return}
+  if(a.lc)cx.live.clearRect(a.lc[0],a.lc[1],a.lc[2],a.lc[3]);a.lc=a.lr;drawStroke(cx.live,s);return}
+ const st=a.st,P=st.pts,n=P.length/3;
+ if(st.marker||st.dash){clr(cx.live);drawStroke(cx.live,st);return}
+ // endgültig sind alle Stücke, deren Nachbarpunkte schon da sind; sie werden genau einmal gezeichnet
+ {const fin=(n-2)>>2<<2;if(fin>a.done){seg(cx.live,st,a.done,fin);a.done=fin}}
+ // Spitze: letztes Stück plus Vorhersage auf eigener Ebene, wird jedes Mal ersetzt
+ clearPred(a);const k=Math.max(0,a.done-1),tp=P.slice(k*3),tt=st.tl?st.tl.slice(k):null,lp=P[P.length-1],lt=tt?tt[tt.length-1]:0;
+ for(const q of a.pre||[]){tp.push(q[0],q[1],lp);if(tt)tt.push(lt)}
+ const tmp={...st,pts:tp,tl:tt},m=tp.length/3;seg(cx.pred,tmp,a.done-k,m-1,true);endDab(cx.pred,tmp);
+ let a0=1e9,b0=1e9,a1=-1e9,b1=-1e9;for(let i=0;i<m;i++){a0=Math.min(a0,tp[i*3]);b0=Math.min(b0,tp[i*3+1]);a1=Math.max(a1,tp[i*3]);b1=Math.max(b1,tp[i*3+1])}
+ const mg=st.w*8+4;a.dirty=[a0-mg,b0-mg,a1-a0+2*mg,b1-b0+2*mg];
+}
+// Aus dem Stift-Ereignis wird höchstens einmal je angezeigtem Bild gezeichnet; der Rest folgt gesammelt im nächsten Bild.
+// So kann sich bei langsamer Anzeige kein Rückstau an Zeichenbefehlen bilden.
+let drewF=false,vNeed=false;
+function frame(t){
+ const dt=t-lastT;lastT=t;frames++;if(dt>worst)worst=dt;
+ drewF=false;if(vNeed){vNeed=false;showView0()}for(const a of act.values())render(a);stiftFrame();
+ requestAnimationFrame(frame);
+}
+setInterval(()=>{$('info').textContent=`Eingabe: ${ptype==='pen'?'Stift':ptype==='touch'?'Finger':ptype==='mouse'?'Maus':ptype} · ${frames} Bilder/s · längstes Bild ${Math.round(worst)} ms · Rechenzeit max ${hMax.toFixed(1)} ms · ${evs} Stiftpunkte/s · ${strokes.length} Striche${lastInfo?' · '+lastInfo:''}`;frames=0;worst=0;evs=0;hMax=0},1000);
+for(const[n,f]of[['pointerdown',down],['pointermove',move],['pointerup',up],['pointercancel',up]])stage.addEventListener(n,f,{passive:false});
+for(const n of['touchstart','touchmove','gesturestart','contextmenu','selectstart'])document.addEventListener(n,e=>{if(e.target.closest('#stage'))e.preventDefault()},{passive:false});
+// ---------- Leiste ----------
+const press=(b,v)=>b.setAttribute('aria-pressed',v);
+const BARCOL=[...document.querySelectorAll('#bar [data-col]')].map(b=>b.dataset.col);
+$('c-free').addEventListener('input',e=>{pen.col=e.target.value;if(pen.kind!=='color'&&pen.kind!=='kuli')pen.kind='color';syncPen()});
+function syncPen(){
+ const k=pen.kind;pen.color=k==='pencil'?'#33363b':k==='marker'?pen.mk:pen.col;$('r-wm').value=sizes.marker;$('o-wm').textContent=mmOf('marker').toFixed(1).replace('.',',')+' mm';$('bar').style.setProperty('--mk',pen.mk);
+ document.querySelectorAll('[data-mk]').forEach(b=>press(b,b.dataset.mk===pen.mk));if(sizes[k]){$('r-w').value=sizes[k];$('o-w').textContent=mmOf(k).toFixed(2).replace('.',',')+' mm'}
+ document.querySelectorAll('[data-kind]').forEach(b=>press(b,b.dataset.kind===k));
+ const useCol=k==='color'||k==='kuli';
+ document.querySelectorAll('[data-col]').forEach(b=>press(b,useCol&&b.dataset.col===pen.col));
+ const inPop=useCol&&!BARCOL.includes(pen.col);press($('b-more'),inPop);$('b-more').style.setProperty('--c',inPop?pen.color:'transparent');
+ $('bar').style.setProperty('--pc',pen.col);$('pen-title').textContent={pencil:'Bleistift',color:'Farbstift',kuli:'Kuli',marker:'Marker'}[k]||'Stift';stage.style.cursor=k==='eraser'?'cell':k==='hand'?'grab':'crosshair';warm();updComp();
+}
+document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>{const same=pen.kind===b.dataset.kind;pen.kind=b.dataset.kind;syncPen();
+ if(b.closest('.pop'))pop();else if(pen.kind==='hand'||!same)pop();else pop(pen.kind==='eraser'?'pop-er':pen.kind==='marker'?'pop-mk':'pop-pen',b)}));
+document.querySelectorAll('[data-mk]').forEach(b=>b.addEventListener('click',()=>{pen.mk=b.dataset.mk;pen.kind='marker';syncPen()}));
+$('r-wm').addEventListener('input',e=>{sizes.marker=+e.target.value;syncPen()});
+document.querySelectorAll('[data-col]').forEach(b=>b.addEventListener('click',()=>{const same=pen.col===b.dataset.col&&(pen.kind==='color'||pen.kind==='kuli');pen.col=b.dataset.col;if(pen.kind!=='color'&&pen.kind!=='kuli')pen.kind='color';syncPen();
+ if(b.closest('.pop')||!same)pop();else pop('pop-col',b)}));
+function pop(id,btn,force){for(const q of document.querySelectorAll('.pop')){const show=q.id===id&&(force||q.hidden);q.hidden=!show;
+  if(show){q.style.top=$('bar').offsetHeight+4+'px';q.style.left='6px';const r=(btn||$('b-menu')).getBoundingClientRect();q.style.left=clamp(r.left,6,Math.max(6,innerWidth-q.offsetWidth-6))+'px'}}
+ press($('b-menu'),!$('pop-menu').hidden)}
+$('b-more').addEventListener('click',e=>pop('pop-col',e.currentTarget));$('b-menu').addEventListener('click',e=>pop('pop-menu',e.currentTarget));
+stage.addEventListener('pointerdown',()=>pop(),true);
+// Namen der Symbole: Stift schwebt darüber, Maus zeigt darauf oder Finger hält lange
+{const tip=$('tip');let tm=0,held=false;
+ const show=b=>{tip.textContent=b.getAttribute('aria-label')||b.textContent.trim();tip.hidden=false;const r=b.getBoundingClientRect(),w=tip.offsetWidth;
+  tip.style.left=clamp(r.left+r.width/2-w/2,4,innerWidth-w-4)+'px';tip.style.top=r.bottom+6+'px'},hide=()=>{tip.hidden=true;clearTimeout(tm)};
+ for(const b of document.querySelectorAll('#bar button,.pop button')){
+  b.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')show(b)});
+  b.addEventListener('pointerleave',hide);
+  b.addEventListener('pointerdown',e=>{held=false;if(e.pointerType==='touch'){clearTimeout(tm);tm=setTimeout(()=>{held=true;show(b)},450)}else hide()});
+  b.addEventListener('pointerup',()=>{clearTimeout(tm);if(held)setTimeout(hide,1200)});
+  b.addEventListener('pointercancel',hide);
+  b.addEventListener('click',e=>{if(held){e.stopImmediatePropagation();e.preventDefault();held=false}},true);
+  b.addEventListener('contextmenu',e=>e.preventDefault())}}
+for(const[id,m]of[['b-er-whole',0],['b-er-prec',1],['b-er-part',2]])$(id).addEventListener('click',()=>{erMode=m;for(const k of['b-er-whole','b-er-prec','b-er-part'])press($(k),k===id)});
+{const f=()=>{erR=+$('r-er').value;$('o-er').textContent=(2*erR/S*10).toFixed(0)+' mm';const r=stage.getBoundingClientRect();erc((r.width/2-OX)/Z,(r.height/2-OY)/Z);ercTm=setTimeout(erc,1200)};$('r-er').addEventListener('input',f);$('o-er').textContent=(2*erR/S*10).toFixed(0)+' mm'}
+function setFinger(v){fingerDraw=v;press($('b-finger'),v)}
+$('b-finger').addEventListener('click',()=>setFinger(!fingerDraw));
+$('b-dash').addEventListener('click',e=>{pen.dash=(pen.dash+1)%3;e.currentTarget.textContent='Linie '+['——','– – –','· · · ·'][pen.dash]});
+function fit(){if(page){Z=Math.min((W-24)/page.w,(H-24)/page.h,pageMode===3?1:6);OX=(W-page.w*Z)/2;OY=(H-page.h*Z)/2}else{Z=1;OX=OY=0}showView();applyCtx()}
+function setPage(m){bg=false;pageMode=m;page=m===1?{w:21*S,h:29.7*S}:m===2?{w:29.7*S,h:21*S}:m===3?{w:W,h:H}:null;
+ $('b-page').textContent='Blatt: '+['unendlich','A4 hoch','A4 quer','Bildschirm'][m];
+ if(page){ // Werkzeuge aufs Blatt holen
+  geo.x=Math.min(Math.max(geo.x,0),page.w);geo.y=Math.min(Math.max(geo.y,0),page.h-2*S);comp.x=Math.min(Math.max(comp.x,S),page.w-S);comp.y=Math.min(Math.max(comp.y,S),page.h-S);updGeo();updComp()}
+ fit()}
+function loadFile(f){
+ if(!f)return;
+ if(!/^image\//.test(f.type)){$('info').textContent='Im Prototyp gehen nur Bilder (Foto, Bildschirmfoto). PDF kommt in der fertigen Fassung.';return}
+ const im=$('bg');im.onload=()=>{const w=(im.naturalWidth>im.naturalHeight?29.7:21)*S;bg=true;page={w,h:w*im.naturalHeight/im.naturalWidth};pageMode=0;
+  $('b-page').textContent='Blatt: Arbeitsblatt';fit()};
+ im.src=URL.createObjectURL(f);
+}
+$('b-add').addEventListener('click',()=>$('file').click());
+// ---------- Seiten ----------
+// jede Seite hat eigene Striche, eigenen Hintergrund und eigenes Rückgängig; Werkzeuge bleiben liegen
+const pages=[null];let pi=0;
+function pgLab(){$('pg-lab').textContent=`Seite ${pi+1} / ${pages.length}`;$('pg-prev').disabled=pi===0;$('pg-next').disabled=pi>=pages.length-1}
+function goPage(i,neu){if(act.size||i<0)return;pages[pi]={strokes,undo,redo,src:bg?$('bg').src:'',page,pageMode,Z,OX,OY,lab:$('b-page').textContent};
+ if(neu)pages.splice(i,0,null);if(i>=pages.length)return;pi=i;const q=pages[i],im=$('bg');
+ if(q){strokes=q.strokes;undo=q.undo;redo=q.redo;page=q.page;pageMode=q.pageMode;Z=q.Z;OX=q.OX;OY=q.OY;$('b-page').textContent=q.lab;bg=!!q.src;if(bg&&im.src!==q.src){const f=im.onload;im.onload=()=>{im.onload=f};im.src=q.src}}
+ else{strokes=[];undo=[];redo=[];if(bg){bg=false;$('b-page').textContent='Blatt: wie Arbeitsblatt'}}
+ sv++;pgLab();showView();applyCtx()}
+$('pg-prev').addEventListener('click',()=>goPage(pi-1));$('pg-next').addEventListener('click',()=>goPage(pi+1));$('pg-new').addEventListener('click',()=>goPage(pi+1,true));pgLab();
+// ---------- Export als Bild ----------
+// Blatt (oder bei unendlichem Blatt der sichtbare Ausschnitt) mit Hintergrund und allen Strichen, ohne Werkzeuge
+let expBlob=null,expUrl='';
+function exportPNG(){const sv={Z,OX,OY};let x0,y0,w,h,E;
+ if(page){x0=0;y0=0;w=page.w;h=page.h;E=Math.min(59/S,4000/Math.max(w,h))}else{x0=-OX/Z;y0=-OY/Z;w=W/Z;h=H/Z;E=Math.min(2*Z,4000/Math.max(w,h))}
+ const c=document.createElement('canvas');c.width=Math.round(w*E);c.height=Math.round(h*E);const g=c.getContext('2d');g.lineCap='round';g.lineJoin='round';
+ g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.setTransform(E,0,0,E,-x0*E,-y0*E);
+ if(bg)try{g.drawImage($('bg'),0,0,page.w,page.h)}catch(_){}
+ if($('paper').classList.contains('karo')){const q=S/2;g.strokeStyle='#d5e3f0';g.lineWidth=1/E;g.beginPath();
+  for(let x=Math.ceil(x0/q)*q;x<=x0+w;x+=q){g.moveTo(x,y0);g.lineTo(x,y0+h)}for(let y=Math.ceil(y0/q)*q;y<=y0+h;y+=q){g.moveTo(x0,y);g.lineTo(x0+w,y)}g.stroke()}
+ Z=E;try{for(const st of strokes)drawStroke(g,st)}finally{Z=sv.Z}
+ c.toBlob(b=>{if(!b)return;expBlob=b;if(expUrl)URL.revokeObjectURL(expUrl);expUrl=URL.createObjectURL(b);$('exp-img').src=expUrl;$('exp-dl').href=expUrl;
+  let can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:[new File([b],'geometrie-tafel.png',{type:'image/png'})]}))}catch(_){}
+  $('exp-share').hidden=!can;$('exp-txt').textContent=`${c.width} × ${c.height} Punkte. Am iPad: „Teilen“ antippen oder das Bild lange drücken und sichern. In dieser Vorschau kann das Herunterladen gesperrt sein.`;$('exp').hidden=false},'image/png')}
+$('b-exp').addEventListener('click',()=>{pop();exportPNG()});
+$('exp-x').addEventListener('click',()=>{$('exp').hidden=true});
+$('exp-share').addEventListener('click',()=>{try{navigator.share({files:[new File([expBlob],'geometrie-tafel.png',{type:'image/png'})]}).catch(()=>{})}catch(_){}});
+$('file').addEventListener('change',e=>{loadFile(e.target.files[0]);e.target.value=''});
+for(const n of['dragenter','dragover'])stage.addEventListener(n,e=>e.preventDefault());
+stage.addEventListener('drop',e=>{e.preventDefault();loadFile(e.dataTransfer.files[0])});
+$('b-page').addEventListener('click',()=>setPage((pageMode+1)%4));
+$('b-zoom').addEventListener('click',fit);
+stage.addEventListener('pointerleave',e=>{if(e.pointerType==='pen'&&!act.has(e.pointerId))stift()});
+stage.addEventListener('wheel',e=>{e.preventDefault();const r=stage.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,Math.exp(-e.deltaY*(e.ctrlKey?0.01:0.0015)));showView();applyCtx()},{passive:false});
+$('r-w').addEventListener('input',e=>{if(sizes[pen.kind]){sizes[pen.kind]=+e.target.value;syncPen()}});
+$('b-geo').addEventListener('click',e=>{geo.on=!geo.on;press(e.currentTarget,geo.on);updGeo()});
+$('b-comp').addEventListener('click',e=>{comp.on=!comp.on;press(e.currentTarget,comp.on);updComp()});
+// Radius oder Winkel per Regler, Plus/Minus oder Zahl einstellen
+let valK='r';const fmt=v=>String(v).replace('.',',');
+function valGet(){if(valK==='r')return comp.r;let d=Math.round((-geo.rot*180/Math.PI%180+180)%180*2)/2;return d===180?0:d}
+function valSet(v,keep){if(!isFinite(v))return;
+ if(valK==='r'){comp.r=clamp(Math.round(v*10)/10,0.5,12);updComp()}
+ else{v=clamp(Math.round(v*2)/2,0,179.5);let t=-v*Math.PI/180;t+=Math.PI*Math.round((geo.rot-t)/Math.PI);geo.rot=t;updGeo()}
+ const g=valGet();$('v-rng').value=g;if(!keep)$('v-num').value=fmt(g)}
+function openVal(k,cx,cy){valK=k;const r=$('v-rng');$('v-title').textContent=k==='r'?'Radius des Zirkels':'Winkel des Geodreiecks';$('v-unit').textContent=k==='r'?'cm':'°';
+ r.min=k==='r'?0.5:0;r.max=k==='r'?12:179.5;r.step=k==='r'?0.1:0.5;valSet(valGet());pop('pop-val',null,true);
+ const q=$('pop-val');q.style.left=clamp(cx-q.offsetWidth/2,6,Math.max(6,innerWidth-q.offsetWidth-6))+'px';q.style.top=clamp(cy+26,$('bar').offsetHeight+4,Math.max(0,innerHeight-q.offsetHeight-6))+'px'}
+$('v-rng').addEventListener('input',e=>valSet(+e.target.value));
+$('v-minus').addEventListener('click',()=>valSet(valGet()-(valK==='r'?0.1:1)));$('v-plus').addEventListener('click',()=>valSet(valGet()+(valK==='r'?0.1:1)));
+$('v-num').addEventListener('input',e=>valSet(parseFloat(e.target.value.replace(',','.')),true));
+$('v-num').addEventListener('change',()=>valSet(valGet()));$('v-num').addEventListener('keydown',e=>{if(e.key==='Enter'){e.target.blur();pop()}});
+$('bar').addEventListener('click',()=>{if(two){two=null;hint('');ring(null)}},true);
+$('b-two').addEventListener('click',()=>{pop();startTwo()});
+$('b-snap').addEventListener('click',e=>{snapOn=!snapOn;press(e.currentTarget,snapOn)});
+$('b-stift').addEventListener('click',e=>{showPen=!showPen;press(e.currentTarget,showPen);if(!showPen)stift()});
+$('b-karo').addEventListener('click',e=>{press(e.currentTarget,$('paper').classList.toggle('karo'))});
+$('b-undo').addEventListener('click',()=>{if(undo.length){redo.push(strokes);strokes=undo.pop();redraw()}});
+$('b-redo').addEventListener('click',()=>{if(redo.length){undo.push(strokes);strokes=redo.pop();redraw()}});
+$('b-clear').addEventListener('click',()=>{if(strokes.length){change();strokes=[];redraw()}pop()});
+// ---------- Start ----------
+function layout(){stage.style.top=$('bar').offsetHeight+'px';size()}
+buildGeo();buildComp();layout();
+geo.x=Math.max(8.3*S,W*0.55);geo.y=Math.min(H-8.4*S,9*S);if(geo.y<H*0.3)geo.y=H*0.5;
+comp.x=Math.max(96,W*0.14);comp.y=Math.min(H-40,8.9*S);{const q=snapNeedle(comp.x,comp.y,[]);comp.x=q[0];comp.y=q[1]}
+updGeo();updComp();
+addEventListener('resize',layout);
+requestAnimationFrame(frame);
+window.__gt={setPage,get strokes(){return strokes},geo,comp,cPts,S,get view(){return{Z,OX,OY,fingerDraw}}};
+}
+</script>
+</body></html>
