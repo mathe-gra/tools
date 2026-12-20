@@ -44,7 +44,7 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
 #pg-new{font-size:14px!important}
 #pg-lab{padding:0 6px;white-space:nowrap}
 #info{max-width:calc(100% - 270px);position:fixed;left:8px;bottom:6px;z-index:5;font-size:12px;color:#5b636c;background:#ffffffcc;padding:2px 6px;border-radius:6px;pointer-events:none}
-</style><meta name="build" content="2026-12-20.18"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head><body>
+</style><meta name="build" content="2026-12-20.20"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head><body>
 <div id="bar">
  <button id="b-pencil" aria-label="Bleistift" aria-pressed="true" data-kind="pencil"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/></svg></button>
  <button id="b-color" aria-label="Farbstift" aria-pressed="false" data-kind="color"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="var(--pc)"/><path d="M4 20l1-5 4 4z" fill="currentColor"/></svg></button>
@@ -110,6 +110,12 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
  <button id="b-er-part" aria-pressed="false">Teilstrich</button>
  <button id="b-er-whole" aria-pressed="true">Ganzer Strich</button>
  <label class="rng">Größe <input type="range" id="r-er" min="3" max="45" step="1" value="12" aria-label="Größe des Radierers"><output id="o-er"></output></label>
+ <span style="flex-basis:100%;font-size:13px;font-weight:600;margin-top:2px">Radiert</span>
+ <button data-erf="all" aria-pressed="true">alles</button>
+ <button data-erf="marker" aria-pressed="false">nur Textmarker</button>
+ <button data-erf="pencil" aria-pressed="false">nur Bleistift</button>
+ <button data-erf="ink" aria-pressed="false">nur Farbstift und Kuli</button>
+ <span style="flex-basis:100%"></span>
  <button id="b-clear">Alles löschen</button>
 </div>
 <div class="pop" id="pop-val" hidden><b id="v-title"></b>
@@ -121,6 +127,7 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
  <button id="b-karo" aria-pressed="true">Karo</button>
  <button id="b-snap" aria-pressed="true">Einrasten</button>
  <button id="b-two" aria-label="Geodreieck an zwei Punkte anlegen">Geodreieck an 2 Punkte</button>
+ <button id="b-korn" aria-pressed="true" aria-label="Papierkorn bei Bleistift und Farbstift ein oder aus">Papierkorn</button>
  <button id="b-twoc" aria-label="Zirkel an zwei Punkte anlegen: Einstich und Mine">Zirkel an 2 Punkte</button>
 
  <button id="b-page" aria-label="Untergrund wählen">Blatt: unendlich</button>
@@ -130,7 +137,7 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
 <noscript><div style="padding:16px"><b>Hinweis:</b> Die Geometrie-Tafel braucht JavaScript. Bitte im Browser (z. B. Safari) öffnen – nicht in einer Dateivorschau.</div></noscript>
 <div id="stage">
  <div id="paper" class="karo"></div><canvas id="grid"></canvas><img id="bg" alt="">
- <canvas id="base"></canvas><canvas id="live"></canvas><canvas id="pred"></canvas>
+ <canvas id="tex"></canvas><canvas id="base"></canvas><canvas id="live"></canvas><canvas id="pred"></canvas>
  <div id="mask"></div>
  <svg id="tools" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="met" x1="0" x2="1"><stop offset="0" stop-color="#eceff3"/><stop offset=".45" stop-color="#b6bdc6"/><stop offset="1" stop-color="#868e98"/></linearGradient><radialGradient id="knob" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8b919a"/><stop offset="1" stop-color="#2b2f35"/></radialGradient></defs><g id="view"><g id="geo"></g><g id="comp"></g><circle id="gsn" r="7" fill="none" stroke="#1a9a4a" visibility="hidden"/></g></svg>
  <div id="hov" style="visibility:hidden"></div><div id="erc" style="visibility:hidden"></div><svg id="stift" xmlns="http://www.w3.org/2000/svg" width="1" height="1" style="visibility:hidden"><path d="M14,-5H96V5H14z" id="st-b" fill="#e2b33c" stroke="#5b4a1c" stroke-width=".8"/><path d="M96,-5h9a2,2 0 0 1 2,2v6a2,2 0 0 1 -2,2h-9z" fill="#c9ccd1" stroke="#555" stroke-width=".8"/><path d="M0,0L14,-5V5z" fill="#f0d9b0" stroke="#5b4a1c" stroke-width=".8" stroke-linejoin="round"/><path d="M0,0L5.2,-1.86V1.86z" id="st-t" fill="#33363b"/></svg>
@@ -144,7 +151,7 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
 {
 const $=id=>document.getElementById(id), stage=$('stage'), NS='http://www.w3.org/2000/svg';
 const S=Math.max(22,Math.min(40,innerWidth/18));            // Pixel pro cm
-const cv={base:$('base'),live:$('live'),pred:$('pred')}, cx={}, gridC=$('grid'), gridX=gridC.getContext('2d');
+const cv={tex:$('tex'),base:$('base'),live:$('live'),pred:$('pred')}, cx={}, gridC=$('grid'), gridX=gridC.getContext('2d');
 let W=0,H=0,dpr=1,SR=null;
 function size(){
  const r=stage.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(window.devicePixelRatio||1,2);SR=r;
@@ -158,6 +165,18 @@ let Z=1,OX=0,OY=0,V0=null,vdirty=false,page=null,pageMode=0,bg=false;
 function clr(c){c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,c.canvas.width,c.canvas.height);c.restore()}
 function applyCtx(){for(const k in cx)cx[k].setTransform(dpr*Z,0,0,dpr*Z,dpr*OX,dpr*OY);vdirty=false;redraw();warm()}
 // Körnung nach Zoom oder Stiftwechsel einmal vorab benutzen, damit der erste Strich nicht hakt
+// ---------- Papierkorn ----------
+// Bleistift und Farbstift liegen auf einer eigenen Ebene (tex), über der das Papierkorn als Maske der Fläche liegt: Das Korn sitzt fest im Blatt
+// und kostet beim Zeichnen nichts (am iPad gemessen, 20.12.: gleiche Bildrate wie ohne Korn). Kuli, Textmarker und gestrichelte Linien bleiben glatt.
+const KT=109;let kornUrl='',kornOn=true;
+{const n=128,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d'),im=g.createImageData(n,n);let seed=12345;const rnd=()=>(seed=(seed*1103515245+12345)&0x7fffffff)/0x7fffffff;
+ for(let i=0;i<n*n;i++){const q=rnd();im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=255;im.data[i*4+3]=(q<0.05?0.38:q<0.24?0.68:0.84+0.16*rnd())*255}
+ g.putImageData(im,0,0);var kornC=c;try{kornUrl=`url(${c.toDataURL()})`}catch(_){}}
+function maskOf(el,on,z,ox,oy){const st=el.style,key=on&&kornOn?z+','+ox+','+oy:'';if(el._mk===key)return;el._mk=key;
+ if(!on||!kornUrl||!kornOn){st.webkitMaskImage=st.maskImage='none';return}
+ st.webkitMaskImage=st.maskImage=kornUrl;st.webkitMaskSize=st.maskSize=`${KT*z}px ${KT*z}px`;st.webkitMaskPosition=st.maskPosition=`${ox}px ${oy}px`}
+const onT=st=>isTex(st)&&!st.marker, lay=st=>onT(st)?cx.tex:cx.base;
+function liveKorn(on){maskOf(cv.live,on,Z,OX,OY);maskOf(cv.pred,on,Z,OX,OY)}
 function showView(){vNeed=false;showView0()}
 function showView0(){
  $('view').setAttribute('transform',`translate(${OX},${OY}) scale(${Z})`);
@@ -165,7 +184,7 @@ function showView0(){
  if(page){pp.left=mk.left=OX+'px';pp.top=mk.top=OY+'px';pp.width=mk.width=page.w*Z+'px';pp.height=mk.height=page.h*Z+'px';mk.display='block'}
  const bs=$('bg').style;if(bg&&page){bs.display='block';bs.left=OX+'px';bs.top=OY+'px';bs.width=page.w*Z+'px';bs.height=page.h*Z+'px'}else bs.display='none';
  if(!page){pp.left=pp.top='0';pp.width=pp.height='100%';mk.display='none'}
- if(V0&&(V0.Z!==Z||V0.OX!==OX||V0.OY!==OY)){const k=Z/V0.Z;cv.base.style.transform=`matrix(${k},0,0,${k},${OX-V0.OX*k},${OY-V0.OY*k})`;vdirty=true}
+ if(V0&&(V0.Z!==Z||V0.OX!==OX||V0.OY!==OY)){const k=Z/V0.Z;cv.tex.style.transform=cv.base.style.transform=`matrix(${k},0,0,${k},${OX-V0.OX*k},${OY-V0.OY*k})`;vdirty=true}
  $('b-zoom').textContent=Math.round(Z*100)+' %';if(comp.tx)updComp();drawGrid();
 }
 // Karo auf eigener Fläche: jede Linie sitzt genau auf ihrem Platz im Blatt und ist immer gleich dünn. (Als CSS-Hintergrund rundete der Browser
@@ -267,20 +286,27 @@ function wide(P,w){const n=P.length/3,m=w*0.45,o=[P[0],P[1],P[2]];let lx=P[0],ly
  for(let i=1;i<n;i++){const x=P[i*3],y=P[i*3+1];if(Math.hypot(x-lx,y-ly)>=m){o.push(x,y,P[i*3+2]);lx=x;ly=y}}
  const e=(n-1)*3;if(o.length===3){let dx=P[e]-P[0],dy=P[e+1]-P[1];const l=Math.hypot(dx,dy);if(l<1e-3){dx=1;dy=0}else{dx/=l;dy/=l}const h=Math.max(l,0.02)/2,cx=(P[0]+P[e])/2,cy=(P[1]+P[e+1])/2;return[cx-dx*h,cy-dy*h,0.5,cx+dx*h,cy+dy*h,0.5]}
  if(Math.hypot(P[e]-lx,P[e+1]-ly)>m*0.3)o.push(P[e],P[e+1],P[e+2]);return o}
+// Alle Striche in ein Bild zeichnen (Export): erst Bleistift/Farbstift mit Papierkorn, darüber alles andere. E = Punkte je Blatt-Einheit.
+function drawAll(g,list,E,x0,y0){const c=g.canvas,T=document.createElement('canvas');T.width=c.width;T.height=c.height;const t=T.getContext('2d');t.lineCap='round';t.lineJoin='round';t.setTransform(E,0,0,E,-x0*E,-y0*E);
+ const z=Z;Z=E;try{let any=false;for(const st of list)if(onT(st)){drawStroke(t,st);any=true}
+  if(any&&kornOn){try{const pt=t.createPattern(kornC,'repeat'),k=KT/128;pt.setTransform(new DOMMatrix([k,0,0,k,0,0]));t.globalCompositeOperation='destination-in';t.fillStyle=pt;t.fillRect(x0,y0,c.width/E,c.height/E);t.globalCompositeOperation='source-over'}catch(_){}
+  }if(any){g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(T,0,0);g.restore()}
+  for(const st of list)if(!onT(st))drawStroke(g,st)}finally{Z=z}}
 function path(c,P){const n=P.length/3;if(!n)return;c.moveTo(P[0],P[1]);
  if(n===1){c.lineTo(P[0]+0.01,P[1]);return}
  for(let i=0;i<n-1;i++){const q=ctrl(P,n,i);c.bezierCurveTo(q[0],q[1],q[2],q[3],P[i*3+3],P[i*3+4])}}
-let job=0,sv=0;const back=document.createElement('canvas'),bx=back.getContext('2d');
+let job=0,sv=0;const back=document.createElement('canvas'),bx=back.getContext('2d'),backT=document.createElement('canvas'),bxT=backT.getContext('2d');
 // Neuzeichnen in Zeitscheiben: bei vielen Strichen bleibt die Seite bedienbar, das alte Bild steht so lange
 function redraw(){clr(cx.live);clr(cx.pred);const id=++job,ver=sv,list=strokes,tr={Z,OX,OY};
- if(back.width!==cv.base.width||back.height!==cv.base.height){back.width=cv.base.width;back.height=cv.base.height}
- bx.setTransform(1,0,0,1,0,0);bx.clearRect(0,0,back.width,back.height);bx.setTransform(dpr*Z,0,0,dpr*Z,dpr*OX,dpr*OY);bx.lineCap='round';bx.lineJoin='round';
+ for(const[b,x]of[[back,bx],[backT,bxT]]){if(b.width!==cv.base.width||b.height!==cv.base.height){b.width=cv.base.width;b.height=cv.base.height}
+  x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,b.width,b.height);x.setTransform(dpr*Z,0,0,dpr*Z,dpr*OX,dpr*OY);x.lineCap='round';x.lineJoin='round'}
  let i=0;const step=()=>{if(id!==job)return;const t=performance.now();
-  while(i<list.length&&performance.now()-t<9)drawStroke(bx,list[i++]);
+  while(i<list.length&&performance.now()-t<9){const st=list[i++];drawStroke(onT(st)?bxT:bx,st)}
   if(i<list.length){busy=true;requestAnimationFrame(step);return}
   busy=false;if(list!==strokes||ver!==sv){redraw();return}
-  const c=cx.base;c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,back.width,back.height);c.drawImage(back,0,0);c.restore();
-  V0=tr;if(tr.Z===Z&&tr.OX===OX&&tr.OY===OY){cv.base.style.transform='';vdirty=false}else showView()};
+  for(const[c,b]of[[cx.base,back],[cx.tex,backT]]){c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,b.width,b.height);c.drawImage(b,0,0);c.restore()}
+  maskOf(cv.tex,true,tr.Z,tr.OX,tr.OY);
+  V0=tr;if(tr.Z===Z&&tr.OX===OX&&tr.OY===OY){cv.tex.style.transform=cv.base.style.transform='';vdirty=false}else showView()};
  step()}
 let busy=false;
 
@@ -569,17 +595,17 @@ function up(e){if(e.pointerType==='pen')lastPen=e.timeStamp;
  if(a.k==='free'){const P=a.st.pts,n=P.length;if(n>3&&Math.hypot(a.rx-P[n-3],a.ry-P[n-2])>0.3/Z){P.push(a.rx,a.ry,P[n-1]);a.st.tl.push(a.st.tl[a.st.tl.length-1])}
   change();strokes.push(a.st);const q0=performance.now(),st=a.st,m=P.length/3;
   if(busy)redraw();
-  else if([...act.values()].some(v=>v.k==='free'||v.k==='line'||v.k==='c-draw'))drawStroke(cx.base,st);
+  else if([...act.values()].some(v=>v.k==='free'||v.k==='line'||v.k==='c-draw'))drawStroke(lay(st),st);
   else{ // den Strich nicht noch einmal zeichnen: das schon Gezeichnete wird übernommen (kein Ruckeln, keine Farbänderung)
    if(st.marker||st.dash){a.pre=[];a.need=true;render(a)}else{if(m-1>a.done)seg(cx.live,st,a.done,m-1);endDab(cx.live,st)}
-   const c=cx.base;c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(cv.live,0,0);c.restore()}
+   const c=lay(st);c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(cv.live,0,0);c.restore()}
   clr(cx.live);clearPred(a);
   lastInfo=`letzter Strich ${m} Punkte in ${Math.round(e.timeStamp-a.t0)} ms, Rechenzeit max ${(a.hm||0).toFixed(1)} · Summe ${Math.round(a.hs||0)} · Abschluss ${(performance.now()-q0).toFixed(1)} ms · Eingabe-Alter Ø ${ageN?(ageS/ageN).toFixed(1):'–'} max ${ageM.toFixed(0)} ms · Vorhersage ${predKind} · Sammelpunkte ${e.getCoalescedEvents?'ja':'nein'} · doppelt verworfen ${a.dup||0}`;ageS=ageN=ageM=0}
  else if(a.k==='line'){if(a.lx!=null){const E=a.e,q=proj(E,a.lx,a.ly,a.pts),tq=(q[0]-E.x)*E.ux+(q[1]-E.y)*E.uy,eps=0.5/Z;
    // das Ende, an dem der Stift absetzt, rastet ein; das andere bleibt, wo der Stift war
    if(a.tL>=a.tB-eps&&tq>a.tA){a.st.x1=q[0];a.st.y1=q[1]}else if(a.tL<=a.tA+eps&&tq<a.tB){a.st.x0=q[0];a.st.y0=q[1]}}   // Ende rastet erst beim Absetzen ein, damit die Linie beim Ziehen nicht stockt
-  if(Math.hypot(a.st.x1-a.st.x0,a.st.y1-a.st.y0)>1.5){change();strokes.push(a.st);drawStroke(cx.base,a.st)}clr(cx.live)}
- else if(a.k==='c-draw'){if(a.mx-a.mn>0.01){strokes.push(a.st);drawStroke(cx.base,a.st)}else undo.pop();clr(cx.live)}
+  if(Math.hypot(a.st.x1-a.st.x0,a.st.y1-a.st.y0)>1.5){change();strokes.push(a.st);drawStroke(lay(a.st),a.st)}clr(cx.live)}
+ else if(a.k==='c-draw'){if(a.mx-a.mn>0.01){strokes.push(a.st);drawStroke(lay(a.st),a.st)}else undo.pop();clr(cx.live)}
  else if(a.k==='erase'){erc();if(!a.any)undo.pop();if(a.late)redraw()}
 }
 let erMode=0,erR=12;   // 0 ganzer Strich, 1 präzise (Fläche unter dem Kreis), 2 Teilstrich (bis zur nächsten Kreuzung)
@@ -605,8 +631,10 @@ function cutX(s,x,y){const A=polyOf(s),na=A.length/2-1;if(na<1)return[];
   else{const P=s.pts,T=s.tl,q=[],tt=[],at=p=>{const i=Math.min(na-1,Math.floor(p)),t=p-i,a=i*3,b=a+3;q.push(P[a]+(P[b]-P[a])*t,P[a+1]+(P[b+1]-P[a+1])*t,P[a+2]+(P[b+2]-P[a+2])*t);tt.push(T?(T[i]||0)+((T[i+1]||0)-(T[i]||0))*t:0)};
    at(p0);for(let i=Math.floor(p0)+1;i<p1;i++)at(i);at(p1);if(q.length>=6)out.push({...s,pts:q,tl:T?tt:undefined})}};
  if(lo>0)piece(0,lo);if(hi<na)piece(hi,na);return out}
+// Filter: der Radierer nimmt auf Wunsch nur eine Strichart weg (z. B. nur Textmarker) und lässt alles andere stehen
+let erF='all';const erOk=s=>erF==='all'||(erF==='marker'?!!s.marker:erF==='pencil'?!s.marker&&s.kind==='pencil':!s.marker&&s.kind!=='pencil');
 function erase1(x,y){const R=erR/Z;let ch=false;const out=[];
- for(const s of strokes){
+ for(const s of strokes){if(!erOk(s)){out.push(s);continue}
   if(s.t==='free'){const P=s.pts,n=P.length/3,T=s.tl,R2=R*R;
    if(n<2){if((P[0]-x)**2+(P[1]-y)**2<R2)ch=true;else out.push(s);continue}
    // genau das Stück unter dem Kreis: jedes Teilstück wird mit dem Kreis geschnitten, die Reste enden am Kreisrand
@@ -638,15 +666,15 @@ function erase(x,y,a){const R=erR/Z;let ch=false;const lx=a.ex??x,ly=a.ey??y,n=M
  if(!ch)return;a.any=true;
  // Präzise: die Stelle sofort aus der fertigen Ebene ausstanzen (ein Befehl), statt bei jedem Stiftereignis alle Striche neu zu zeichnen.
  // Das genaue Neuzeichnen folgt einmal beim Absetzen.
- if(erMode===1&&!busy&&!vdirty){const c=cx.base,ux=x-lx,uy=y-ly,l=Math.hypot(ux,uy);c.save();c.beginPath();c.arc(x,y,R,0,6.2832);
+ if(erMode===1&&erF==='all'&&!busy&&!vdirty){const ux=x-lx,uy=y-ly,l=Math.hypot(ux,uy);for(const c of[cx.base,cx.tex]){c.save();c.beginPath();c.arc(x,y,R,0,6.2832);
   if(l>1e-6){const nx=-uy/l*R,ny=ux/l*R;c.moveTo(lx+nx,ly+ny);c.lineTo(x+nx,y+ny);c.lineTo(x-nx,y-ny);c.lineTo(lx-nx,ly-ny);c.closePath();c.moveTo(lx+R,ly);c.arc(lx,ly,R,0,6.2832)}
-  c.clip();c.clearRect(Math.min(x,lx)-R-1,Math.min(y,ly)-R-1,Math.abs(ux)+2*R+2,Math.abs(uy)+2*R+2);c.restore();a.late=true}
- else redraw()}
+  c.clip();c.clearRect(Math.min(x,lx)-R-1,Math.min(y,ly)-R-1,Math.abs(ux)+2*R+2,Math.abs(uy)+2*R+2);c.restore()}a.late=true}
+ else if(!busy)redraw()}   // läuft schon ein Neuzeichnen, holt es den neuen Stand am Ende selbst nach
 // sichtbarer Kreis in der Größe des Radierers
 let ercTm=0;function erc(x,y){const e=$('erc');clearTimeout(ercTm);if(x==null){e.style.visibility='hidden';return}
  e.style.width=e.style.height=2*erR+'px';e.style.transform=`translate(${x*Z+OX-erR}px,${y*Z+OY-erR}px)`;e.style.visibility='visible'}
 function clearPred(a){if(a.dirty){cx.pred.clearRect(a.dirty[0],a.dirty[1],a.dirty[2],a.dirty[3]);a.dirty=null}}
-function render(a){if(!a.need)return;a.need=false;
+function render(a){if(!a.need)return;a.need=false;if(a.st)liveKorn(onT(a.st));
  if(a.k!=='free'){const s=a.st,m=s.w*8+6;
   a.lr=s.t==='line'?[Math.min(s.x0,s.x1)-m,Math.min(s.y0,s.y1)-m,Math.abs(s.x1-s.x0)+2*m,Math.abs(s.y1-s.y0)+2*m]:[s.cx-s.r-m,s.cy-s.r-m,2*(s.r+m),2*(s.r+m)];
   if(texLA(s)){const q=rangeJ(s),key=s.t==='line'?s.x0+','+s.y0+','+Math.round(Math.atan2(s.y1-s.y0,s.x1-s.x0)*1e4):'a';
@@ -722,6 +750,7 @@ stage.addEventListener('pointerdown',()=>pop(),true);
   b.addEventListener('pointercancel',hide);
   b.addEventListener('click',e=>{if(held){e.stopImmediatePropagation();e.preventDefault();held=false}},true);
   b.addEventListener('contextmenu',e=>e.preventDefault())}}
+document.querySelectorAll('[data-erf]').forEach(b=>b.addEventListener('click',()=>{erF=b.dataset.erf;document.querySelectorAll('[data-erf]').forEach(q=>press(q,q===b))}));
 for(const[id,m]of[['b-er-whole',0],['b-er-prec',1],['b-er-part',2]])$(id).addEventListener('click',()=>{erMode=m;for(const k of['b-er-whole','b-er-prec','b-er-part'])press($(k),k===id)});
 {const f=()=>{erR=+$('r-er').value;$('o-er').textContent=(2*erR/S*10).toFixed(0)+' mm';const r=stage.getBoundingClientRect();erc((r.width/2-OX)/Z,(r.height/2-OY)/Z);ercTm=setTimeout(erc,1200)};$('r-er').addEventListener('input',f);$('o-er').textContent=(2*erR/S*10).toFixed(0)+' mm'}
 function setFinger(v){fingerDraw=v;press($('b-finger'),v)}
@@ -778,7 +807,7 @@ function exportPNG(){const sv={Z,OX,OY};let x0,y0,w,h,E;
  if(bg)try{g.drawImage($('bg'),0,0,page.w,page.h)}catch(_){}
  if($('paper').classList.contains('karo')){const q=S/2;g.strokeStyle='#d5e3f0';g.lineWidth=1/E;g.beginPath();
   for(let x=Math.ceil(x0/q)*q;x<=x0+w;x+=q){g.moveTo(x,y0);g.lineTo(x,y0+h)}for(let y=Math.ceil(y0/q)*q;y<=y0+h;y+=q){g.moveTo(x0,y);g.lineTo(x0+w,y)}g.stroke()}
- Z=E;try{for(const st of strokes)drawStroke(g,st)}finally{Z=sv.Z}
+ drawAll(g,strokes,E,x0,y0);
  c.toBlob(b=>{if(!b)return;expBlob=b;if(expUrl)URL.revokeObjectURL(expUrl);expUrl=URL.createObjectURL(b);$('exp-img').src=expUrl;$('exp-dl').href=expUrl;
   let can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:[new File([b],'geometrie-tafel.png',{type:'image/png'})]}))}catch(_){}
   $('exp-share').hidden=!can;$('exp-txt').textContent=`${c.width} × ${c.height} Punkte. Am iPad: „Teilen“ antippen oder das Bild lange drücken und sichern. In dieser Vorschau kann das Herunterladen gesperrt sein.`;$('exp').hidden=false},'image/png')}
@@ -794,7 +823,7 @@ async function pageCanvas(q){ // q = gespeicherter Seitenzustand
  if(q.src&&q.page){const im=new Image();await new Promise(r=>{im.onload=im.onerror=r;im.src=q.src});try{g.drawImage(im,0,0,q.page.w,q.page.h)}catch(_){}}
  if($('paper').classList.contains('karo')&&!q.src){const k=S/2;g.strokeStyle='#d5e3f0';g.lineWidth=1/E;g.beginPath();
   for(let x=Math.ceil(x0/k)*k;x<=x0+w;x+=k){g.moveTo(x,y0);g.lineTo(x,y0+h)}for(let y=Math.ceil(y0/k)*k;y<=y0+h;y+=k){g.moveTo(x0,y);g.lineTo(x0+w,y)}g.stroke()}
- const z=Z;Z=E;try{for(const st of q.strokes)drawStroke(g,st)}finally{Z=z}
+ drawAll(g,q.strokes,E,x0,y0);
  return{c,wpt:w/S/2.54*72,hpt:h/S/2.54*72}}
 async function exportPDF(){if(act.size)return;$('exp-txt').textContent='PDF wird erstellt …';
  const all=pages.map((q,i)=>i===pi?pgSave():q).map(q=>q||{strokes:[],src:'',page,pageMode,Z,OX,OY});
@@ -840,7 +869,7 @@ $('v-minus').addEventListener('click',()=>valSet(valGet()-(valK==='r'?0.1:1)));$
 $('v-num').addEventListener('input',e=>valSet(parseFloat(e.target.value.replace(',','.')),true));
 $('v-num').addEventListener('change',()=>valSet(valGet()));$('v-num').addEventListener('keydown',e=>{if(e.key==='Enter'){e.target.blur();pop()}});
 $('bar').addEventListener('click',()=>{if(two){two=null;hint('');ring(null)}},true);
-$('b-two').addEventListener('click',()=>{pop();startTwo()});$('b-twoc').addEventListener('click',()=>{pop();startTwoC()});
+$('b-two').addEventListener('click',()=>{pop();startTwo()});$('b-korn').addEventListener('click',e=>{kornOn=!kornOn;press(e.currentTarget,kornOn);maskOf(cv.tex,true,V0?V0.Z:Z,V0?V0.OX:OX,V0?V0.OY:OY);liveKorn(false)});$('b-twoc').addEventListener('click',()=>{pop();startTwoC()});
 $('b-snap').addEventListener('click',e=>{snapOn=!snapOn;press(e.currentTarget,snapOn)});
 $('b-stift').addEventListener('click',e=>{showPen=!showPen;press(e.currentTarget,showPen);if(!showPen)stift()});
 $('b-karo').addEventListener('click',e=>{press(e.currentTarget,$('paper').classList.toggle('karo'));drawGrid()});
