@@ -2,6 +2,17 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-20.16
+**Geometrie-Tafel Testseite: Textmarker mit runden Enden**
+- Enthält Build 2026-12-20.15 (PR #225, nicht einzeln gemergt).
+- Geändert (Bildschirmfoto Luca 20.12., von ihm bestätigt): Kurze Textmarker-Striche erschienen als harte Rechtecke, enge Kringel als kantiger Klecks. Der Textmarker hat jetzt runde Enden und runde Ecken; ein Tupfer wird ein runder Punkt.
+- Geprüft: Textmarker-Tupfer und -Strich bei dreifachem Zoom in Chromium und WebKit, `tests/check_site.py`, `werkzeuge/sicherheit.py`.
+
+## 2026-12-20.15
+**Geometrie-Tafel Testseite: vier Farbfelder selbst belegen**
+- Neu (Wunsch Luca 20.12.: „Die 4 Farben sollten anpassbar sein“): Zweiter Tipp auf ein Farbfeld der Leiste öffnet die Palette mit dem Hinweis „Feld neu belegen“; die gewählte Farbe (aus der Palette oder eine eigene) kommt auf dieses Feld. „Standardfarben“ stellt Rot, Blau, Grün, Schwarz wieder her. Die Belegung bleibt auf dem Gerät gespeichert (nur die vier Farbwerte im Browser-Speicher, nichts wird übertragen). Jedes Feld behält einen Farbnamen für Vorlesen und Symbolnamen.
+- Geprüft: Belegen, Neuladen, Zurücksetzen in Chromium und WebKit; `tests/check_site.py`, `werkzeuge/sicherheit.py`.
+
 ## 2026-12-20.14
 **Geometrie-Tafel Testseite: Textmarker ohne Keile, Kuli mit Druck, Zirkelgelenk ohne Sprung**
 - Enthält Build 2026-12-20.13 (PR #223, nicht einzeln gemergt).
