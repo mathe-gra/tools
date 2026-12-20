@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-20.9
+**Technik: Reihenfolge-Aufgaben eindeutig**
+- Korrigiert (Rückfrage Luca: „Ist die Reihenfolge wirklich eindeutig?“ – war sie nicht): Pausenhalle fragt jetzt nur noch die Kette, die wirklich aufeinander aufbaut: blauer Hauptschalter → WLAN AFS 2 → iPad verbinden → Kanal-Regler. Roter Kippschalter und Mikro stehen im Erklärtext („wann genau, ist egal, Hauptsache vor dem Hochschieben“); die feste Reihenfolge der Kurzanleitung bleibt auf der Karte als Empfehlung.
+- Korrigiert, gleiche Prüfung für alle Reihenfolge-Aufgaben: AMP-Case einschalten (Mischpult an und Regler auf 0 austauschbar) und ausschalten (Main-Fader runter und Regler auf 0 austauschbar) nehmen beide Reihenfolgen an und sagen das. Signalwege und Bühnenlicht waren schon eindeutig bzw. hatten das bereits. Regel in der ANLEITUNG.
+- Geprüft: `tests/pausenhalle.py` (prüft die Kette), `tests/grundkurs.py`.
+
 ## 2026-12-20.8
 **Technik: Fotos Pausenhalle besser erkennbar**
 - Geändert (Prüfung auf Wunsch Luca): Fotos enger zugeschnitten und die wichtige Stelle mit Kreis bzw. Rahmen markiert (schwarz-weiß, also auch im S/W-Druck sichtbar): blauer Hauptschalter, roter Kippschalter, WLAN-Schalter am AFS 2 und das blaue Licht, „Soundcraft Ui16“ in der WLAN-Liste, Kanal 3 und Hauptregler, Leuchte im Stuhllager-Schalter. Karte: Fotos werden nicht mehr beschnitten (vorher fehlten Finger, Hauptregler und der WLAN-Eintrag), Foto-Zuordnung korrigiert (WLAN-Foto bei Schritt 6, Regler-Foto bei Schritt 7), weiterhin eine Seite.

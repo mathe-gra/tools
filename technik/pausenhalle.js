@@ -13,10 +13,12 @@
   /* Teil 1: Wissen. mc(frage, richtig, [[falsch, warum]], info, extra) kommt aus trainer.html */
   function pool(mc) {
     return [
-      { kind: 'order', q: 'Einschalten in der Pausenhalle: In welcher Reihenfolge?',
-        items: ['Blauer Hauptschalter (obere Nische, hinter der weißen Klappe) an', 'Roter Kippschalter der Mehrfachsteckdose (untere Nische) an', 'WLAN am oberen Board AFS 2 an', 'Mikro in Eingang 1, 3 oder 12 stecken und am Mikro einschalten', 'iPad mit dem WLAN „Soundcraft Ui16“ verbinden', 'Kanal-Regler am iPad hochschieben, Hauptregler auf −24 lassen'],
-        hint: 'Erst Strom (oben, dann unten), dann WLAN, dann Mikro – das iPad kommt zuletzt.',
-        info: 'So steht es in der Kurzanleitung im Kasten am Turm.' },
+      /* Nur die Schritte, die wirklich aufeinander aufbauen (Rückfrage Luca 20.12.: „Ist die Reihenfolge eindeutig?“ – mit
+         Kippschalter und Mikro war sie es nicht: Mikro einstecken geht zu jedem Zeitpunkt vor dem Hochziehen). */
+      { kind: 'order', q: 'Was muss nacheinander passieren? Jeder Schritt geht erst, wenn der vorige erledigt ist.',
+        items: ['Blauer Hauptschalter (obere Nische) an', 'WLAN am oberen Board AFS 2 an', 'iPad mit dem WLAN „Soundcraft Ui16“ verbinden', 'Kanal-Regler am iPad hochschieben, Hauptregler auf −24 lassen'],
+        hint: 'Ohne Strom kein WLAN, ohne WLAN findet das iPad das Pult nicht, ohne iPad kein Regler.',
+        info: 'Der rote Kippschalter (untere Nische) und das Mikro (Eingang 1, 3 oder 12, am Mikro einschalten) gehören auch dazu – wann genau, ist egal, Hauptsache bevor du den Regler hochschiebst. Die Kurzanleitung am Turm nennt eine feste Reihenfolge; an die kannst du dich immer halten.' },
       mc('Welche Eingänge am Turm funktionieren zurzeit?', 'Nur 1, 3 und 12', [['Alle von 1 bis 12', 'Laut Kurzanleitung gehen zurzeit nur 1, 3 und 12. In den anderen bleibt das Mikro stumm.'], ['Nur Eingang 1', 'Auch 3 und 12 funktionieren.']],
         'Steckt das Mikro woanders, bleibt es stumm – auch wenn am iPad alles stimmt.', { views: foto('eingaenge', 'Foto: Eingänge am Turm mit eingestecktem Mikrokabel') }),
       mc('Am iPad: Wo bleibt der Hauptregler (ganz rechts, rot)?', 'Auf −24 stehen lassen', [['Ganz nach oben, dann ist es am lautesten', 'Dann wird es viel zu laut und es pfeift. Lauter machst du nur mit dem Kanal-Regler.'], ['Ganz nach unten – lauter macht man am Mikro', 'Dann bleibt alles stumm. Am Mikro gibt es nur den Ein-Schalter.']],
@@ -153,7 +155,7 @@
     return '<p class="lbl">Ton</p>' + flow([['Kabelmikro', 'roter Schalter'], ['Eingang 1, 3 oder 12', 'am Turm'], ['Soundcraft Ui16', 'im Turm'], ['Boxen', 'fest an der Wand']]) +
       '<p class="lbl">Bedienung</p>' + flow([['iPad', 'Browser'], ['WLAN „Soundcraft Ui16“', 'Board AFS 2'], ['Soundcraft Ui16', 'Kanal-Regler, Hauptregler −24']]) +
       '<p class="lbl">Bild</p>' + flow([['Laptop'], ['HDMI', 'links unten aus dem Turm'], ['Beamer', 'Strom: Schalter im Stuhllager']]) +
-      '<p class="lbl">Einschalten: blauer Hauptschalter → roter Kippschalter → WLAN AFS 2 → Mikro → iPad. PIN und Adresse stehen nur auf dem Aushang.</p>';
+      '<p class="lbl">Muss nacheinander: blauer Hauptschalter → WLAN AFS 2 → iPad verbinden → Regler. Roter Kippschalter und Mikro irgendwann davor. Die Kurzanleitung am Turm nennt: Hauptschalter → Kippschalter → WLAN → Mikro → iPad. PIN und Adresse stehen nur auf dem Aushang.</p>';
   }
 
   window.PH = { EIN: EIN, pool: pool, sim: SIM, story: STORY, dia: dia, foto: foto, esc: e };
