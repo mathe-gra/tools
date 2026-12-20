@@ -416,7 +416,7 @@
     var c = pl(p.c), F = pInt(c), abl = pAbl(c), ohneTeil = pl([Q(0)].concat(c)), malN = pl([Q(0)].concat(c.map(function (q, k) { return q.mul(Q(k + 1)); })));
     var tipp = 'Rückwärts denken: Welche Funktion hat ' + FX + ' als Ableitung? Aus a · ' + X + '<sup><i>n</i></sup> wird a/(<i>n</i> + 1) · ' + X + '<sup><i>n</i> + 1</sup>. Probe: <i>F</i> ′ = <i>f</i>.';
     return {
-      frage: 'Eine Stammfunktion <i>F</i> von <i>f</i> angeben:', term: FX + ' = ' + pH(c), felder: [TERM(FF + ' =', true)], tipp: tipp,
+      frage: 'Geben Sie eine Stammfunktion <i>F</i> von <i>f</i> an.', term: FX + ' = ' + pH(c), felder: [TERM(FF + ' =', true)], tipp: tipp,
       pruefe: function (w) {
         var l = lies(w.a, true); if (l.fehler) return leerOder(l);
         if (pGleich(pAbl(l.c), c)) return { ok: true };
@@ -447,7 +447,7 @@
     var c = pl(p.c), F0 = pInt(c), C = Q(p.y0).sub(pW(F0, p.x0)), F = pAdd(F0, [C]);
     var tipp = 'Erst eine Stammfunktion mit + <i>C</i> bilden, dann ' + F_(z(p.x0)) + ' = ' + z(p.y0) + ' einsetzen und nach <i>C</i> auflösen.';
     return {
-      frage: 'Die Stammfunktion <i>F</i> von <i>f</i> angeben, deren Graph durch den Punkt (' + z(p.x0) + ' | ' + z(p.y0) + ') geht:', term: FX + ' = ' + pH(c), felder: [TERM(FF + ' =')], tipp: tipp,
+      frage: 'Geben Sie die Stammfunktion <i>F</i> von <i>f</i> an, deren Graph durch den Punkt (' + z(p.x0) + ' | ' + z(p.y0) + ') geht.', term: FX + ' = ' + pH(c), felder: [TERM(FF + ' =')], tipp: tipp,
       pruefe: function (w) {
         var l = lies(w.a); if (l.fehler) return leerOder(l);
         if (pGleich(l.c, F)) return { ok: true };
@@ -493,7 +493,7 @@
     else if (p.v === 'waag') { bed = 'Der Graph von <i>f</i><sub><i>a</i></sub> hat an der Stelle ' + X + ' = ' + z(p.p) + ' eine waagrechte Tangente.'; tipp = 'Ableiten (<i>a</i> wie eine Zahl behandeln), dann <i>f</i><sub><i>a</i></sub>′(' + z(p.p) + ') = 0 nach <i>a</i> auflösen.'; wegB = ['<i>f</i><sub><i>a</i></sub>′(<i>x</i>) = ' + scharH(pAbl(g), pAbl(h)), GW.summe([[pW(pAbl(g), p.p), ''], [pW(pAbl(h), p.p), '<i>a</i>']]) + ' = 0']; }
     else { var m = pW(s, p.p); bed = 'Der Graph von <i>f</i><sub><i>a</i></sub> hat an der Stelle ' + X + ' = ' + z(p.p) + ' die Steigung ' + z(m) + '.'; tipp = 'Ableiten (<i>a</i> wie eine Zahl behandeln), dann <i>f</i><sub><i>a</i></sub>′(' + z(p.p) + ') = ' + z(m) + ' nach <i>a</i> auflösen.'; wegB = ['<i>f</i><sub><i>a</i></sub>′(<i>x</i>) = ' + scharH(pAbl(g), pAbl(h)), GW.summe([[pW(pAbl(g), p.p), ''], [pW(pAbl(h), p.p), '<i>a</i>']]) + ' = ' + z(m)]; }
     return {
-      frage: bed + ' Den Wert des Parameters <i>a</i> bestimmen:', term: FA + ' = ' + scharH(g, h), felder: [{ id: 'a', art: 'zahl', vor: '<i>a</i> =' }], tipp: tipp,
+      frage: bed + ' Bestimmen Sie den Wert des Parameters <i>a</i>.', term: FA + ' = ' + scharH(g, h), felder: [{ id: 'a', art: 'zahl', vor: '<i>a</i> =' }], tipp: tipp,
       pruefe: function (w) {
         var r = GW.pruefZahl(w.a, a); if (r.ok || r.ungueltig) return r;
         if (r.z.q.eq(a.neg())) return { ok: false, tipp: 'Vorzeichenfehler beim Auflösen nach <i>a</i>. Probe machen.' };
@@ -529,7 +529,7 @@
     var felder = [{ id: 'x', art: 'zahl', vor: '(' }, { id: 'y', art: 'zahl', vor: '|', nach: ')' }];
     var tipp = 'Alle Summanden mit <i>a</i> zusammenfassen und <i>a</i> ausklammern. Wo die Klammer 0 ist, hängt <i>f</i><sub><i>a</i></sub> nicht von <i>a</i> ab.';
     return {
-      frage: 'Alle Graphen der Schar gehen durch einen gemeinsamen Punkt. Seine Koordinaten angeben:', term: FA + ' = ' + scharH(g, h), felder: felder, tipp: tipp,
+      frage: 'Alle Graphen der Schar gehen durch einen gemeinsamen Punkt. Geben Sie seine Koordinaten an.', term: FA + ' = ' + scharH(g, h), felder: felder, tipp: tipp,
       pruefe: function (w) {
         var rx = GW.pruefZahl(w.x, Q(r0)), ry = GW.pruefZahl(w.y, y);
         if (rx.ungueltig) return rx; if (ry.ungueltig) return ry;
@@ -564,7 +564,7 @@
   function gz(p) {
     var k = gzK(p), nst = p.lin !== undefined ? [p.lin] : [p.r1, p.r2];
     return grafWahl({ haupt: 'Graph von <i>f</i>', f: pFn(k.f), karten: k.karten, ks: KS_S, mix: p.mix,
-      frage: 'Gezeichnet ist der Graph von <i>f</i>. Den Graphen einer Stammfunktion <i>F</i> von <i>f</i> auswählen:',
+      frage: 'Gezeichnet ist der Graph von <i>f</i>. Wählen Sie den Graphen einer Stammfunktion <i>F</i> von <i>f</i> aus.',
       tipp: '<i>F</i> ′ = <i>f</i>: Wo <i>f</i> positiv ist, steigt <i>F</i>; wo <i>f</i> negativ ist, fällt <i>F</i>. Nullstellen von <i>f</i> mit Vorzeichenwechsel sind Extremstellen von <i>F</i>.',
       weg: ['<i>f</i> wechselt bei ' + X + ' = ' + nst.map(z).join(' und ') + ' das Vorzeichen: Dort hat <i>F</i> ' + (nst.length > 1 ? 'Extremstellen.' : 'eine Extremstelle.'),
         '<i>f</i> &gt; 0: <i>F</i> steigt; <i>f</i> &lt; 0: <i>F</i> fällt.', '(Auch <i>F</i> + 1, <i>F</i> − 2, … sind Stammfunktionen.)'],
@@ -615,7 +615,7 @@
 
   /* ===== gj – Entscheiden und begründen: Stammfunktionen ===== */
   function gj(p) {
-    var o = { sig: 'gj|' + JSON.stringify(p), daten: p };
+    var o = { sig: 'gj|' + JSON.stringify(p), daten: p, sie: true };
     if (p.t === 'eind') {
       o.aussage = 'Jede ganzrationale Funktion hat genau eine Stammfunktion.'; o.wahr = false;
       o.R = 'Ist <i>F</i> eine Stammfunktion, dann auch <i>F</i> + 1, <i>F</i> + 2, … – die Konstante fällt beim Ableiten weg.';
@@ -673,7 +673,7 @@
       return p.v === 'hoch' ? l.n > 0 && rr.n < 0 : p.v === 'tief' ? l.n < 0 && rr.n > 0 : (l.n > 0) === (rr.n > 0);
     }
     return {
-      frage: 'Eine ganzrationale Funktion <i>f</i> angeben, deren Stammfunktionen bei ' + X + ' = ' + z(p.p) + ' ' + art + ' haben.', term: '', felder: [TERM(FX + ' =')], tipp: tipp,
+      frage: 'Geben Sie eine ganzrationale Funktion <i>f</i> an, deren Stammfunktionen bei ' + X + ' = ' + z(p.p) + ' ' + art + ' haben.', term: '', felder: [TERM(FX + ' =')], tipp: tipp,
       pruefe: function (w) {
         var l = lies(w.a); if (l.fehler) return leerOder(l);
         if (gilt(l.c)) return { ok: true };

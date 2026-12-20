@@ -935,7 +935,7 @@
     var felder = [GW.wahl('wf', 'Die Aussage ist', [{ w: 'wahr', h: 'wahr' }, { w: 'falsch', h: 'falsch' }], { klein: true, beamer: false }), GW.wahl('b', 'Begründung', opt)];
     var soll = { wf: o.wahr ? 'wahr' : 'falsch', b: richtig };
     return {
-      frage: 'Wahr oder falsch? Entscheiden und die passende Begründung wählen.', term: o.aussage, satz: true, felder: felder,
+      frage: o.sie ? 'Wahr oder falsch? Entscheiden Sie und wählen Sie die passende Begründung.' : 'Wahr oder falsch? Entscheiden und die passende Begründung wählen.', term: o.aussage, satz: true, felder: felder,
       tipp: 'An einem Zahlenbeispiel nachprüfen. Die Begründung muss die Entscheidung wirklich tragen.',
       pruefe: function (w) {
         return GW.pruefWahl(w, felder, soll, function (f, w) {
