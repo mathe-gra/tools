@@ -22,7 +22,7 @@ button.c i{display:block;width:22px;height:22px;border-radius:50%;background:var
 #pop-col{max-width:min(292px,calc(100vw - 12px))}.free{display:flex;align-items:center;gap:8px;width:100%;font-size:14px;color:#5b636c;font-weight:600}.free input{width:56px;height:40px;padding:0;border:2px solid #cfd4da;border-radius:10px;background:#fff}
 #v-rng{width:170px;height:40px}#v-num{font:inherit;width:74px;height:40px;border:2px solid #cfd4da;border-radius:10px;text-align:right;padding:0 8px}#pop-val{max-width:min(380px,calc(100vw - 12px))}
 .rng{display:flex;align-items:center;gap:8px;width:100%;height:40px}.rng input{flex:1;min-width:120px;height:40px;accent-color:#15181c}.rng output{min-width:58px;text-align:right;font-variant-numeric:tabular-nums}
-#stage{position:fixed;left:0;right:0;bottom:0;top:57px;touch-action:none;background:#e3e6ea;overflow:hidden;cursor:crosshair}
+#stage{position:fixed;left:0;right:0;bottom:0;top:57px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:#e3e6ea;overflow:hidden;cursor:crosshair}
 #paper{position:absolute;background-color:#fff;pointer-events:none}
 #bg{position:absolute;pointer-events:none;display:none}
 #mask{position:absolute;pointer-events:none;box-shadow:0 0 0 9999px #e3e6ea;outline:1px solid #aab1b9;display:none}
@@ -45,7 +45,7 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
 #pg-new{font-size:14px!important}
 #pg-lab{padding:0 6px;white-space:nowrap}
 #info{max-width:calc(100% - 270px);position:fixed;left:8px;bottom:6px;z-index:5;font-size:12px;color:#5b636c;background:#ffffffcc;padding:2px 6px;border-radius:6px;pointer-events:none}
-</style><meta name="build" content="2026-12-20.10"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head><body>
+</style><meta name="build" content="2026-12-20.11"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head><body>
 <div id="bar">
  <button id="b-pencil" aria-label="Bleistift" aria-pressed="true" data-kind="pencil"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/></svg></button>
  <button id="b-color" aria-label="Farbstift" aria-pressed="false" data-kind="color"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="var(--pc)"/><path d="M4 20l1-5 4 4z" fill="currentColor"/></svg></button>
@@ -65,7 +65,7 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
  <span class="sep"></span>
  <button id="b-undo" aria-label="Rückgängig"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a5 5 0 0 1 0 10h-2"/></svg></button>
  <button id="b-redo" aria-label="Wiederholen"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7l5 5-5 5"/><path d="M20 12H10a5 5 0 0 0 0 10h2"/></svg></button>
- <button id="b-add" aria-label="Arbeitsblatt oder Bild hinzufügen"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><input type="file" id="file" accept="image/*" hidden>
+ <button id="b-add" aria-label="Arbeitsblatt oder Bild hinzufügen"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><input type="file" id="file" accept="image/*,application/pdf,.pdf" hidden>
  <button id="b-exp" aria-label="Als Bild exportieren"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button>
  <button id="b-menu" aria-label="Mehr" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div>
@@ -134,8 +134,8 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
  <div id="hov" style="visibility:hidden"></div><div id="erc" style="visibility:hidden"></div><svg id="stift" xmlns="http://www.w3.org/2000/svg" width="1" height="1" style="visibility:hidden"><path d="M14,-5H96V5H14z" id="st-b" fill="#e2b33c" stroke="#5b4a1c" stroke-width=".8"/><path d="M96,-5h9a2,2 0 0 1 2,2v6a2,2 0 0 1 -2,2h-9z" fill="#c9ccd1" stroke="#555" stroke-width=".8"/><path d="M0,0L14,-5V5z" fill="#f0d9b0" stroke="#5b4a1c" stroke-width=".8" stroke-linejoin="round"/><path d="M0,0L5.2,-1.86V1.86z" id="st-t" fill="#33363b"/></svg>
 </div>
 <div id="tip" hidden></div>
-<div id="exp" hidden><div><b>Export als Bild (PNG)</b><img id="exp-img" alt="Exportiertes Blatt"><p id="exp-txt"></p>
- <span><button id="exp-share">Teilen</button><a id="exp-dl" download="geometrie-tafel.png"><button type="button">Herunterladen</button></a><button id="exp-x">Schließen</button></span></div></div>
+<div id="exp" hidden><div><b id="exp-h">Export als Bild (PNG)</b><img id="exp-img" alt="Exportiertes Blatt"><p id="exp-txt"></p>
+ <span><button id="exp-share">Teilen</button><a id="exp-dl" download="geometrie-tafel.png"><button type="button">Herunterladen</button></a><button id="exp-pdf">Alle Seiten als PDF</button><button id="exp-x">Schließen</button></span></div></div>
 <div id="info">Bereit</div>
 <div id="pager" role="group" aria-label="Seiten"><button id="pg-prev" aria-label="Vorherige Seite">‹</button><span id="pg-lab">Seite 1 / 1</span><button id="pg-next" aria-label="Nächste Seite">›</button><button id="pg-new" aria-label="Neue Seite">+ Seite</button></div><div id="hint" hidden></div>
 <script>
@@ -155,7 +155,6 @@ let Z=1,OX=0,OY=0,V0=null,vdirty=false,page=null,pageMode=0,bg=false;
 function clr(c){c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,c.canvas.width,c.canvas.height);c.restore()}
 function applyCtx(){for(const k in cx)cx[k].setTransform(dpr*Z,0,0,dpr*Z,dpr*OX,dpr*OY);vdirty=false;redraw();warm()}
 // Körnung nach Zoom oder Stiftwechsel einmal vorab benutzen, damit der erste Strich nicht hakt
-function warm(){try{grainTile()}catch(_){}}
 function showView(){vNeed=false;showView0()}
 function showView0(){
  $('view').setAttribute('transform',`translate(${OX},${OY}) scale(${Z})`);
@@ -176,37 +175,19 @@ const geo={on:true,x:0,y:0,rot:0}, comp={on:true,x:0,y:0,r:4,a:0};
 function change(){sv++;undo.push(strokes.slice());if(undo.length>200)undo.shift();redo=[]}
 // ---------- Zeichnen ----------
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-// Papierkorn: Graphit und Farbstift haften ungleichmäßig am Papier.
-// Ohne CanvasPattern: Abdrücke kommen deckend auf eine kleine Hilfsfläche, das Korn wird einmal als Bild darübergelegt (destination-in),
-// dann wandert das Stück als ein Bild auf die Zeichenebene. Musterfüllungen je Abdruck haben am iPad die Anzeige ausgebremst.
-let gTile=null,gT=0,scr=null,sx2=null;
-function grainTile(){if(gTile)return gTile;
- const n=128,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d'),im=g.createImageData(n,n);let seed=12345;
- const rnd=()=>(seed=(seed*1103515245+12345)&0x7fffffff)/0x7fffffff;
- const m=16,low=[];for(let i=0;i<m*m;i++)low.push(rnd());           // grobe Wolken
- const lo=(x,y)=>{const fx=x/8,fy=y/8,x0=fx|0,y0=fy|0,tx=fx-x0,ty=fy-y0,q=(a,b)=>low[(b%m)*m+(a%m)];
-  return (q(x0,y0)*(1-tx)+q(x0+1,y0)*tx)*(1-ty)+(q(x0,y0+1)*(1-tx)+q(x0+1,y0+1)*tx)*ty};
- for(let y=0;y<n;y++)for(let x=0;x<n;x++){const i=y*n+x,q=rnd(),fine=q<0.05?0.38:q<0.24?0.68:0.84+0.16*rnd(),al=fine*(0.82+0.18*lo(x,y));   // zartes Korn ohne Löcher (Vorbild: echte Bleistiftzeichnung)
-  im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=255;im.data[i*4+3]=al*255}
- g.putImageData(im,0,0);
- // Kachel einmal in Bildschirmgröße vorbereiten (ganzzahlig, nahtlos); Körnung bleibt am Bildschirm gleich fein, egal wie weit hineingezoomt ist
- gT=Math.max(32,Math.round(n*0.85*dpr));gTile=document.createElement('canvas');gTile.width=gTile.height=gT;const t=gTile.getContext('2d');
- const pt=t.createPattern(c,'repeat');let ok=false;try{pt.setTransform(new DOMMatrix().scale(gT/n));ok=true}catch(_){}
- if(ok){t.fillStyle=pt;t.fillRect(0,0,gT,gT)}else t.drawImage(c,0,0,gT,gT);
- return gTile}
-// draw(s) zeichnet deckende Abdrücke in Weltkoordinaten; x0..y1 = Rahmen in Weltkoordinaten
-function tex(c,color,x0,y0,x1,y1,draw){const M=c.getTransform(),k=M.a,T0=grainTile(),T=gT;
- const dx=Math.floor(x0*k+M.e)-1,dy=Math.floor(y0*k+M.f)-1,w=Math.ceil(x1*k+M.e)+1-dx,h=Math.ceil(y1*k+M.f)+1-dy;if(!(w>0&&h>0)||w>8192||h>8192)return;
- if(!scr){scr=document.createElement('canvas');scr.width=scr.height=256;sx2=scr.getContext('2d')}
- if(scr.width<w||scr.height<h){scr.width=Math.max(scr.width,Math.ceil(w/256)*256);scr.height=Math.max(scr.height,Math.ceil(h/256)*256)}
- const s=sx2;s.setTransform(1,0,0,1,0,0);s.globalCompositeOperation='source-over';s.globalAlpha=1;s.clearRect(0,0,w,h);
- s.setTransform(k,0,0,k,M.e-dx,M.f-dy);s.fillStyle=color;draw(s);
- s.setTransform(1,0,0,1,0,0);s.globalAlpha=1;s.globalCompositeOperation='destination-in';
- const ox=Math.round(M.e),oy=Math.round(M.f),i0=Math.floor((dx-ox)/T),j0=Math.floor((dy-oy)/T),i1=Math.floor((dx+w-1-ox)/T),j1=Math.floor((dy+h-1-oy)/T);
- if(i0===i1&&j0===j1)s.drawImage(T0,dx-ox-i0*T,dy-oy-j0*T,w,h,0,0,w,h);
- else for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const tx=i*T+ox-dx,ty=j*T+oy-dy;s.save();s.beginPath();s.rect(tx,ty,T,T);s.clip();s.drawImage(T0,tx,ty);s.restore()}
- s.globalCompositeOperation='source-over';
- const ga=c.globalAlpha;c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.drawImage(scr,0,0,w,h,dx,dy,w,h);c.setTransform(M);c.globalAlpha=ga}
+// Papierkorn ohne Musterfüllung und ohne Maskieren: Messung am iPad (20.12.) – Musterfüllung 0,17 ms je Abdruck, Maskieren (destination-in)
+// 2 ms je Gruppe, ein fertiges Bildchen auftragen dagegen 0,006 ms. Deshalb sind die Abdrücke vorbereitete Bildchen mit eingebackenem Korn
+// (wie Pinselspitzen in Zeichenprogrammen): je Farbe und Größenstufe einige Varianten, die Wahl hängt fest am Ort (gleich beim Neuzeichnen).
+const tips={};let noise=null;
+function tipOf(col,px,v){const b=px<12?16:px<24?32:px<48?64:128,key=col+b+v;let c=tips[key];if(c)return c;
+ if(!noise){noise=new Float32Array(4096);let seed=12345;for(let i=0;i<4096;i++){seed=(seed*1103515245+12345)&0x7fffffff;const q=seed/0x7fffffff;seed=(seed*1103515245+12345)&0x7fffffff;noise[i]=q<0.06?0.4:q<0.26?0.7:0.85+0.15*seed/0x7fffffff}}
+ c=tips[key]=document.createElement('canvas');c.width=c.height=b;const g=c.getContext('2d'),im=g.createImageData(b,b),r=parseInt(col.slice(1,3),16),gr=parseInt(col.slice(3,5),16),bl=parseInt(col.slice(5,7),16);
+ const k=1.7,ox=v*37,oy=v*91,h=b/2;   // ein Korn ist etwa 1,7 Gerätepunkte groß
+ for(let y=0;y<b;y++)for(let x=0;x<b;x++){const d=Math.hypot(x+0.5-h,y+0.5-h)/h,f=d<0.5?1:d<0.8?1-(d-0.5)*1.5:d<1?0.55*(1-d)/0.2:0,n=noise[((((x/k)|0)+ox)&63)+((((y/k)|0)+oy)&63)*64],i=(y*b+x)*4;
+  im.data[i]=r;im.data[i+1]=gr;im.data[i+2]=bl;im.data[i+3]=255*f*n}
+ g.putImageData(im,0,0);return c}
+const hash=(x,y)=>{let h=(Math.round(x*8)*73856093)^(Math.round(y*8)*19349663);h=(h^(h>>>13))*1274126177;return((h^(h>>>16))>>>0)/4294967296};
+function warm(){try{const col=inkOf({kind:pen.kind,color:pen.color});for(const px of[8,16,32,64])for(let v=0;v<6;v++)tipOf(col,px,v)}catch(_){}}
 // beide Achsen gemeinsam nach der Bahngeschwindigkeit filtern, sonst hinkt in Kurven eine Achse nach (ergibt Ecken)
 function oneEuro(f,x,y,dt,pen){const al=c=>1/(1+1/(2*Math.PI*c*dt)),k=al(pen?12:6);f.dx+=((x-f.x)/dt-f.dx)*k;f.dy+=((y-f.y)/dt-f.dy)*k;
  const a=al((pen?22:3.5)+(pen?0.12:0.07)*Math.hypot(f.dx,f.dy));f.x+=(x-f.x)*a;f.y+=(y-f.y)*a}
@@ -222,27 +203,27 @@ function ctrl(P,n,i){const a=i*3,b=a+3,o=i>0?a-3:a,d=i+2<n?b+3:b;
  const k1=d2/(3*(d1+d2)),k2=d2/(3*(d2+d3));
  return[P[a]+(P[b]-P[o])*k1,P[a+1]+(P[b+1]-P[o+1])*k1,P[b]-(P[d]-P[a])*k2,P[b+1]-(P[d+1]-P[a+1])*k2,d2]}
 // kleine Abdrücke rund, große (schräg gehaltener Stift) in drei Ringen mit weichem Rand, damit keine Kreise sichtbar werden
-function dab(c,x,y,d,al){const px=d*Z;if(px<2.4){c.globalAlpha=al;c.fillRect(x-d/2,y-d/2,d,d);return}
- if(px<5){c.globalAlpha=al;c.beginPath();c.arc(x,y,d/2,0,6.2832);c.fill();return}
- c.globalAlpha=1-Math.pow(1-al,1/2);for(const f of[0.5,0.34]){c.beginPath();c.arc(x,y,d*f,0,6.2832);c.fill()}}
+// kleine Abdrücke deckend (Rechteck/Kreis, leicht schwankende Deckkraft statt Korn), große als Bildchen mit Korn und weichem Rand
+function dab(c,x,y,d,al){const px=d*Z*dpr,q=hash(x,y);if(px<5){c.globalAlpha=al*(0.78+0.44*q);c.fillRect(x-d/2,y-d/2,d,d);return}
+ if(px<10){c.globalAlpha=al*(0.8+0.4*q);c.beginPath();c.arc(x,y,d/2,0,6.2832);c.fill();return}
+ c.globalAlpha=Math.min(1,al*1.3);const r=d*0.55;c.drawImage(tipOf(c.fillStyle,px,(q*6)|0),x-r,y-r,2*r,2*r)}
+// Bleistift ist neutral grau: gleiche Farbanteile, sonst entsteht beim vielen Übereinanderlegen sehr zarter Schichten ein Blaustich
+const inkOf=st=>st.kind==='pencil'&&st.color==='#33363b'?'#363636':st.color;
 // Strichstücke from..to-1 zeichnen (Stück i läuft von Punkt i nach i+1)
 function seg(c,st,from,to,one){const P=st.pts,n=P.length/3,T=st.tl;
  if(!isTex(st)){c.strokeStyle=st.color;c.lineWidth=st.w;c.globalAlpha=1;c.lineCap='round';
   for(let i=from;i<to;i++){const a=i*3,q=ctrl(P,n,i);c.beginPath();c.moveTo(P[a],P[a+1]);c.bezierCurveTo(q[0],q[1],q[2],q[3],P[a+3],P[a+4]);c.stroke()}
   return}
- // in festen Vierergruppen (gleich beim Zeichnen und beim Neuzeichnen): Abdrücke sammeln, einmal mit Korn versehen, als ein Bild auftragen
- for(let f=from,e;f<to;f=e){e=one?to:Math.min(to,(f>>2)*4+4);const D=[];let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
-  for(let i=f;i<e;i++){const a=i*3,b=a+3,q=ctrl(P,n,i),p0=P[a+2],p1=P[b+2],t0=T?T[i]||0:0,t1=T?T[i+1]||0:0;
-   const dq=diaOf(st,(p0+p1)/2,(t0+t1)/2),sp=Math.max((dq*Z>=5?0.18:0.28)*dq,0.6/Z),k=Math.max(1,Math.ceil(q[4]/sp));
-   for(let j=0;j<k;j++){const t=j/k,u=1-t,x=u*u*u*P[a]+3*u*u*t*q[0]+3*u*t*t*q[2]+t*t*t*P[b],y=u*u*u*P[a+1]+3*u*u*t*q[1]+3*u*t*t*q[3]+t*t*t*P[b+1];
-    const pp=p0+(p1-p0)*t,tl=t0+(t1-t0)*t,d=diaOf(st,pp,tl),r=d*0.55;D.push(x,y,d,1-Math.pow(1-alphaOf(st,pp,tl),1/Math.max(1,d/sp)));
-    if(x-r<x0)x0=x-r;if(y-r<y0)y0=y-r;if(x+r>x1)x1=x+r;if(y+r>y1)y1=y+r}}
-  tex(c,st.color,x0,y0,x1,y1,s=>{for(let i=0;i<D.length;i+=4)dab(s,D[i],D[i+1],D[i+2],D[i+3])});
-  // sehr feine Striche: durchgehender Kern, damit die Körnung die Linie nicht zerstückelt
-  for(let i=f;i<e;i++){const a=i*3,b=a+3,p0=P[a+2],p1=P[b+2],t0=T?T[i]||0:0,t1=T?T[i+1]||0:0,dm=diaOf(st,(p0+p1)/2,(t0+t1)/2),thin=1-dm*Z/3;
-   if(thin>0){const q=ctrl(P,n,i);c.globalAlpha=alphaOf(st,(p0+p1)/2,(t0+t1)/2)*0.6*Math.min(1,thin*1.6);c.strokeStyle=st.color;c.lineWidth=dm*0.8;c.lineCap='butt';c.beginPath();c.moveTo(P[a],P[a+1]);c.bezierCurveTo(q[0],q[1],q[2],q[3],P[b],P[b+1]);c.stroke();c.lineCap='round'}}}
+ c.fillStyle=inkOf(st);
+ for(let i=from;i<to;i++){const a=i*3,b=a+3,q=ctrl(P,n,i),p0=P[a+2],p1=P[b+2],t0=T?T[i]||0:0,t1=T?T[i+1]||0:0;
+  const dq=diaOf(st,(p0+p1)/2,(t0+t1)/2),sp=Math.max((dq*Z>=5?0.2:0.28)*dq,0.6/Z),k=Math.max(1,Math.ceil(q[4]/sp)),stp=q[4]/k;
+  for(let j=0;j<k;j++){const t=j/k,u=1-t,x=u*u*u*P[a]+3*u*u*t*q[0]+3*u*t*t*q[2]+t*t*t*P[b],y=u*u*u*P[a+1]+3*u*u*t*q[1]+3*u*t*t*q[3]+t*t*t*P[b+1];
+   const pp=p0+(p1-p0)*t,tl=t0+(t1-t0)*t,d=diaOf(st,pp,tl);dab(c,x,y,d,1-Math.pow(1-alphaOf(st,pp,tl),Math.min(1,stp/d)))}
+  // sehr feine Striche: durchgehender Kern, damit die Linie nicht zerfällt
+  const dm=diaOf(st,(p0+p1)/2,(t0+t1)/2),thin=1-dm*Z/3;
+  if(thin>0){c.globalAlpha=alphaOf(st,(p0+p1)/2,(t0+t1)/2)*0.6*Math.min(1,thin*1.6);c.strokeStyle=inkOf(st);c.lineWidth=dm*0.8;c.lineCap='butt';c.beginPath();c.moveTo(P[a],P[a+1]);c.bezierCurveTo(q[0],q[1],q[2],q[3],P[b],P[b+1]);c.stroke();c.lineCap='round'}}
  c.globalAlpha=1}
-function endDab(c,st){if(!isTex(st))return;const P=st.pts,l=P.length-3,t=st.tl?st.tl[l/3]||0:0;const d=diaOf(st,P[l+2],t),r=d*0.55;tex(c,st.color,P[l]-r,P[l+1]-r,P[l]+r,P[l+1]+r,s=>dab(s,P[l],P[l+1],d,alphaOf(st,P[l+2],t)*0.6));c.globalAlpha=1}
+function endDab(c,st){if(!isTex(st))return;const P=st.pts,l=P.length-3,t=st.tl?st.tl[l/3]||0:0;c.fillStyle=inkOf(st);dab(c,P[l],P[l+1],diaOf(st,P[l+2],t),alphaOf(st,P[l+2],t)*0.6);c.globalAlpha=1}
 // Linien und Bögen mit Körnung: Abdrücke an festen Stellen entlang der Bahn, damit beim Verlängern nur das neue Stück gezeichnet wird
 const texLA=st=>st.t!=='free'&&isTex(st)&&!st.marker&&!st.dash;
 function rangeJ(st){const d=diaOf(st,0.62,0),sp=Math.max(0.28*d,0.45/Z);
@@ -252,9 +233,8 @@ function dabsJ(c,st,J0,J1){if(J1<=J0)return;const d=diaOf(st,0.62,0),sp=Math.max
  const thin=1-d*Z/3,ac=thin>0?1-Math.pow(1-A*0.6*Math.min(1,thin*1.6),1/Math.max(1,0.8*d/sp)):0;
  let ux=0,uy=0,ao=0;if(st.t==='line'){const l=Math.hypot(st.x1-st.x0,st.y1-st.y0)||1;ux=(st.x1-st.x0)/l;uy=(st.y1-st.y0)/l}else ao=st.ao??st.a0;
  const pos=j=>{if(st.t==='line')return[st.x0+ux*j*sp,st.y0+uy*j*sp];const a=ao+j*sp/st.r;return[st.cx+st.r*Math.cos(a),st.cy+st.r*Math.sin(a)]};
- for(let f=J0;f<J1;f+=24){const e=Math.min(J1,f+24),Q=[];let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,r=d*0.55;for(let j=f;j<e;j++){const q=pos(j);Q.push(q);if(q[0]-r<x0)x0=q[0]-r;if(q[1]-r<y0)y0=q[1]-r;if(q[0]+r>x1)x1=q[0]+r;if(q[1]+r>y1)y1=q[1]+r}
-  tex(c,st.color,x0,y0,x1,y1,s=>{for(const q of Q)dab(s,q[0],q[1],d,al)})}
- if(ac>0){c.fillStyle=st.color;for(let j=J0;j<J1;j++){const q=pos(j);dab(c,q[0],q[1],d*0.8,ac)}}
+ c.fillStyle=inkOf(st);for(let j=J0;j<J1;j++){const q=pos(j);dab(c,q[0],q[1],d,al)}
+ if(ac>0){c.fillStyle=inkOf(st);for(let j=J0;j<J1;j++){const q=pos(j);dab(c,q[0],q[1],d*0.8,ac)}}
  c.globalAlpha=1}
 function drawStroke(c,st){
  // Linien am Geodreieck und Zirkelbögen mit Bleistift/Farbstift bekommen dieselbe Körnung wie freie Striche
@@ -540,7 +520,9 @@ function move0(e){
  else if(a.k==='c-rot'||a.k==='c-draw'||a.k==='c-turn'){const p=cPts();
   // Winkel so, dass der gegriffene Punkt dem Finger folgt
   let t=Math.atan2(y-comp.y,x-comp.x);
-  if(a.k==='c-rot'){const g=Math.atan2(p.ry-comp.y,p.rx-comp.x)-comp.a;t-=g}
+  // Der Dreh-Knopf sitzt am Schenkel und läuft deshalb auf einem Kreis um einen Punkt über der Nadel (nicht um die Nadel selbst):
+  // Winkel um diesen Mittelpunkt nehmen, sonst springt der Zirkel, wenn die Mine unter der Nadel vorbeiläuft
+  if(a.k==='c-rot'){const R=comp.r*S,my=comp.y+(p.ry-(comp.y+p.u[1]*R*0.82));t=Math.atan2(y-my,x-comp.x)}
   let d=t-comp.a;d=Math.atan2(Math.sin(d),Math.cos(d));comp.a+=d;
   if(a.k==='c-draw'){a.acc+=d;a.mn=Math.min(a.mn,a.acc);a.mx=Math.max(a.mx,a.acc);
    if(a.mx-a.mn>=Math.PI*2){a.st.a0=0;a.st.a1=Math.PI*2}else{a.st.a0=a.a0+a.mn;a.st.a1=a.a0+a.mx}a.need=true}
@@ -635,7 +617,7 @@ function render(a){if(!a.need)return;a.need=false;
  const st=a.st,P=st.pts,n=P.length/3;
  if(st.marker||st.dash){clr(cx.live);drawStroke(cx.live,st);return}
  // endgültig sind alle Stücke, deren Nachbarpunkte schon da sind; sie werden genau einmal gezeichnet
- {const fin=(n-2)>>2<<2;if(fin>a.done){seg(cx.live,st,a.done,fin);a.done=fin}}
+ if(n-2>a.done){seg(cx.live,st,a.done,n-2);a.done=n-2}
  // Spitze: letztes Stück plus Vorhersage auf eigener Ebene, wird jedes Mal ersetzt
  clearPred(a);const k=Math.max(0,a.done-1),tp=P.slice(k*3),tt=st.tl?st.tl.slice(k):null,lp=P[P.length-1],lt=tt?tt[tt.length-1]:0;
  for(const q of a.pre||[]){tp.push(q[0],q[1],lp);if(tt)tt.push(lt)}
@@ -653,7 +635,8 @@ function frame(t){
 }
 setInterval(()=>{$('info').textContent=`Eingabe: ${ptype==='pen'?'Stift':ptype==='touch'?'Finger':ptype==='mouse'?'Maus':ptype} · ${frames} Bilder/s · längstes Bild ${Math.round(worst)} ms · Rechenzeit max ${hMax.toFixed(1)} ms · ${evs} Stiftpunkte/s · ${strokes.length} Striche${lastInfo?' · '+lastInfo:''}`;frames=0;worst=0;evs=0;hMax=0},1000);
 for(const[n,f]of[['pointerdown',down],['pointermove',move],['pointerup',up],['pointercancel',up]])stage.addEventListener(n,f,{passive:false});
-for(const n of['touchstart','touchmove','gesturestart','contextmenu','selectstart'])document.addEventListener(n,e=>{if(e.target.closest('#stage'))e.preventDefault()},{passive:false});
+// keine touchstart/touchmove-Sperre: am iPad fiel die Anzeige damit beim Zeichnen mit dem Pencil auf 30 Bilder/s (Messung 20.12.); touch-action:none am Zeichenfeld genügt
+for(const n of['gesturestart','gesturechange','contextmenu','selectstart'])document.addEventListener(n,e=>{if(e.target.closest('#stage'))e.preventDefault()},{passive:false});
 // ---------- Leiste ----------
 const press=(b,v)=>b.setAttribute('aria-pressed',v);
 const BARCOL=[...document.querySelectorAll('#bar [data-col]')].map(b=>b.dataset.col);
@@ -703,7 +686,8 @@ function setPage(m){bg=false;pageMode=m;page=m===1?{w:21*S,h:29.7*S}:m===2?{w:29
  fit()}
 function loadFile(f){
  if(!f)return;
- if(!/^image\//.test(f.type)){$('info').textContent='Im Prototyp gehen nur Bilder (Foto, Bildschirmfoto). PDF kommt in der fertigen Fassung.';return}
+ if(f.type==='application/pdf'||/\.pdf$/i.test(f.name||'')){loadPDF(f);return}
+ if(!/^image\//.test(f.type)){$('info').textContent='Es gehen Bilder (Foto, Bildschirmfoto) und PDF.';return}
  const im=$('bg');im.onload=()=>{const w=(im.naturalWidth>im.naturalHeight?29.7:21)*S;bg=true;page={w,h:w*im.naturalHeight/im.naturalWidth};pageMode=0;
   $('b-page').textContent='Blatt: Arbeitsblatt';fit()};
  im.src=URL.createObjectURL(f);
@@ -713,11 +697,27 @@ $('b-add').addEventListener('click',()=>$('file').click());
 // jede Seite hat eigene Striche, eigenen Hintergrund und eigenes Rückgängig; Werkzeuge bleiben liegen
 const pages=[null];let pi=0;
 function pgLab(){$('pg-lab').textContent=`Seite ${pi+1} / ${pages.length}`;$('pg-prev').disabled=pi===0;$('pg-next').disabled=pi>=pages.length-1}
-function goPage(i,neu){if(act.size||i<0)return;pages[pi]={strokes,undo,redo,src:bg?$('bg').src:'',page,pageMode,Z,OX,OY,lab:$('b-page').textContent};
- if(neu)pages.splice(i,0,null);if(i>=pages.length)return;pi=i;const q=pages[i],im=$('bg');
+const pgSave=()=>({strokes,undo,redo,src:bg?$('bg').src:'',page,pageMode,Z,OX,OY,lab:$('b-page').textContent});
+function goPage(i,neu){if(act.size||i<0)return;pages[pi]=pgSave();
+ if(neu)pages.splice(i,0,null);if(i>=pages.length)return;openPg(i)}
+function openPg(i){pi=i;const q=pages[i],im=$('bg');
  if(q){strokes=q.strokes;undo=q.undo;redo=q.redo;page=q.page;pageMode=q.pageMode;Z=q.Z;OX=q.OX;OY=q.OY;$('b-page').textContent=q.lab;bg=!!q.src;if(bg&&im.src!==q.src){const f=im.onload;im.onload=()=>{im.onload=f};im.src=q.src}}
  else{strokes=[];undo=[];redo=[];if(bg){bg=false;$('b-page').textContent='Blatt: wie Arbeitsblatt'}}
  sv++;pgLab();showView();applyCtx()}
+// PDF: jede PDF-Seite wird ein eigenes Blatt in Originalgröße (maßstabstreu). Der PDF-Leser (pdf.js, Apache-2.0) liegt lokal bei und wird erst beim ersten PDF geladen.
+let pdfBusy=false;
+async function loadPDF(f){if(pdfBusy||act.size)return;pdfBusy=true;const info=t=>{$('info').textContent=t;lastInfo=''};info('PDF wird geladen …');
+ try{const L=await import('./pdfjs/pdf.min.mjs');L.GlobalWorkerOptions.workerSrc=new URL('./pdfjs/pdf.worker.min.mjs',location.href).href;
+  const doc=await L.getDocument({data:await f.arrayBuffer()}).promise,n=Math.min(doc.numPages,40),made=[];
+  for(let i=1;i<=n;i++){info(`PDF: Seite ${i} von ${n} …`);const pg=await doc.getPage(i),v1=pg.getViewport({scale:1}),sc=Math.min(3,2200/Math.max(v1.width,v1.height)),vp=pg.getViewport({scale:sc}),c=document.createElement('canvas');
+   c.width=Math.ceil(vp.width);c.height=Math.ceil(vp.height);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:g,viewport:vp,canvas:c}).promise;
+   const blob=await new Promise(r=>c.toBlob(r,'image/png')),w=v1.width/72*2.54*S,h=v1.height/72*2.54*S,z=Math.min((W-24)/w,(H-24)/h,6);
+   made.push({strokes:[],undo:[],redo:[],src:URL.createObjectURL(blob),page:{w,h},pageMode:0,Z:z,OX:(W-w*z)/2,OY:(H-h*z)/2,lab:'Blatt: PDF-Seite '+i})}
+  if(!made.length)throw new Error('leer');
+  if(!strokes.length&&!bg){pages.splice(pi,1,...made);openPg(pi)}else{pages[pi]=pgSave();pages.splice(pi+1,0,...made);openPg(pi+1)}
+  info(`PDF geladen: ${n} Seite${n>1?'n':''}${doc.numPages>n?' (von '+doc.numPages+', mehr geht im Prototyp nicht)':''}. Blättern unten rechts.`)}
+ catch(e){info('Das PDF ließ sich nicht öffnen ('+(e&&e.message||e)+').')}
+ pdfBusy=false}
 $('pg-prev').addEventListener('click',()=>goPage(pi-1));$('pg-next').addEventListener('click',()=>goPage(pi+1));$('pg-new').addEventListener('click',()=>goPage(pi+1,true));pgLab();
 // ---------- Export als Bild ----------
 // Blatt (oder bei unendlichem Blatt der sichtbare Ausschnitt) mit Hintergrund und allen Strichen, ohne Werkzeuge
@@ -733,9 +733,39 @@ function exportPNG(){const sv={Z,OX,OY};let x0,y0,w,h,E;
  c.toBlob(b=>{if(!b)return;expBlob=b;if(expUrl)URL.revokeObjectURL(expUrl);expUrl=URL.createObjectURL(b);$('exp-img').src=expUrl;$('exp-dl').href=expUrl;
   let can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:[new File([b],'geometrie-tafel.png',{type:'image/png'})]}))}catch(_){}
   $('exp-share').hidden=!can;$('exp-txt').textContent=`${c.width} × ${c.height} Punkte. Am iPad: „Teilen“ antippen oder das Bild lange drücken und sichern. In dieser Vorschau kann das Herunterladen gesperrt sein.`;$('exp').hidden=false},'image/png')}
-$('b-exp').addEventListener('click',()=>{pop();exportPNG()});
+$('b-exp').addEventListener('click',()=>{pop();expName='geometrie-tafel.png';$('exp-dl').download=expName;$('exp-h').textContent='Export als Bild (PNG)';exportPNG()});
 $('exp-x').addEventListener('click',()=>{$('exp').hidden=true});
-$('exp-share').addEventListener('click',()=>{try{navigator.share({files:[new File([expBlob],'geometrie-tafel.png',{type:'image/png'})]}).catch(()=>{})}catch(_){}});
+$('exp-share').addEventListener('click',()=>{try{navigator.share({files:[new File([expBlob],expName,{type:expBlob.type})]}).catch(()=>{})}catch(_){}});
+// ---------- Export als PDF: alle Seiten, jede in ihrer echten Größe (maßstabstreu), Arbeitsblatt und Striche als Bild ----------
+let expName='geometrie-tafel.png';
+async function pageCanvas(q){ // q = gespeicherter Seitenzustand
+ let x0,y0,w,h,E;if(q.page){x0=0;y0=0;w=q.page.w;h=q.page.h;E=Math.min(59/S,2600/Math.max(w,h))}else{x0=-q.OX/q.Z;y0=-q.OY/q.Z;w=W/q.Z;h=H/q.Z;E=Math.min(2*q.Z,2600/Math.max(w,h))}
+ const c=document.createElement('canvas');c.width=Math.round(w*E);c.height=Math.round(h*E);const g=c.getContext('2d');g.lineCap='round';g.lineJoin='round';
+ g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.setTransform(E,0,0,E,-x0*E,-y0*E);
+ if(q.src&&q.page){const im=new Image();await new Promise(r=>{im.onload=im.onerror=r;im.src=q.src});try{g.drawImage(im,0,0,q.page.w,q.page.h)}catch(_){}}
+ if($('paper').classList.contains('karo')&&!q.src){const k=S/2;g.strokeStyle='#d5e3f0';g.lineWidth=1/E;g.beginPath();
+  for(let x=Math.ceil(x0/k)*k;x<=x0+w;x+=k){g.moveTo(x,y0);g.lineTo(x,y0+h)}for(let y=Math.ceil(y0/k)*k;y<=y0+h;y+=k){g.moveTo(x0,y);g.lineTo(x0+w,y)}g.stroke()}
+ const z=Z;Z=E;try{for(const st of q.strokes)drawStroke(g,st)}finally{Z=z}
+ return{c,wpt:w/S/2.54*72,hpt:h/S/2.54*72}}
+async function exportPDF(){if(act.size)return;$('exp-txt').textContent='PDF wird erstellt …';
+ const all=pages.map((q,i)=>i===pi?pgSave():q).map(q=>q||{strokes:[],src:'',page,pageMode,Z,OX,OY});
+ const enc=new TextEncoder(),parts=[],offs=[];let len=0;const put=d=>{const b=typeof d==='string'?enc.encode(d):d;parts.push(b);len+=b.length};
+ const obj=(n,body)=>{offs[n]=len;put(`${n} 0 obj\n`);put(body);put('\nendobj\n')};
+ put('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');const n=all.length,kids=[];
+ for(let i=0;i<n;i++){const r=await pageCanvas(all[i]),blob=await new Promise(f=>r.c.toBlob(f,'image/jpeg',0.9)),jpg=new Uint8Array(await blob.arrayBuffer());
+  const pg=3+i*3,ct=pg+1,im=pg+2,cs=`q ${r.wpt.toFixed(2)} 0 0 ${r.hpt.toFixed(2)} 0 0 cm /I Do Q`;kids.push(pg+' 0 R');
+  obj(pg,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${r.wpt.toFixed(2)} ${r.hpt.toFixed(2)}] /Resources << /XObject << /I ${im} 0 R >> >> /Contents ${ct} 0 R >>`);
+  obj(ct,`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`);
+  offs[im]=len;put(`${im} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${r.c.width} /Height ${r.c.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`);put(jpg);put('\nendstream\nendobj\n');
+  $('exp-txt').textContent=`PDF wird erstellt … Seite ${i+1} von ${n}`}
+ obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,`<< /Type /Pages /Count ${n} /Kids [${kids.join(' ')}] >>`);
+ const total=3+n*3,xref=len;put(`xref\n0 ${total}\n0000000000 65535 f \n`);for(let k=1;k<total;k++)put(String(offs[k]).padStart(10,'0')+' 00000 n \n');
+ put(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+ expBlob=new Blob(parts,{type:'application/pdf'});expName='geometrie-tafel.pdf';if(expUrl)URL.revokeObjectURL(expUrl);expUrl=URL.createObjectURL(expBlob);
+ const a=$('exp-dl');a.href=expUrl;a.download=expName;$('exp-h').textContent='Export als PDF';
+ let can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:[new File([expBlob],expName,{type:'application/pdf'})]}))}catch(_){}
+ $('exp-share').hidden=!can;$('exp-txt').textContent=`PDF fertig: ${n} Seite${n>1?'n':''}, ${(expBlob.size/1048576).toFixed(1)} MB, jede Seite in Originalgröße. „Teilen“ oder „Herunterladen“ antippen. In dieser Vorschau kann das Herunterladen gesperrt sein.`}
+$('exp-pdf').addEventListener('click',()=>{exportPDF().catch(e=>{$('exp-txt').textContent='PDF-Export fehlgeschlagen ('+(e&&e.message||e)+').'})});
 $('file').addEventListener('change',e=>{loadFile(e.target.files[0]);e.target.value=''});
 for(const n of['dragenter','dragover'])stage.addEventListener(n,e=>e.preventDefault());
 stage.addEventListener('drop',e=>{e.preventDefault();loadFile(e.dataTransfer.files[0])});
