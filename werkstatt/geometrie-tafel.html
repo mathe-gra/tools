@@ -44,7 +44,7 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
 #pg-new{font-size:14px!important}
 #pg-lab{padding:0 6px;white-space:nowrap}
 #info{max-width:calc(100% - 270px);position:fixed;left:8px;bottom:6px;z-index:5;font-size:12px;color:#5b636c;background:#ffffffcc;padding:2px 6px;border-radius:6px;pointer-events:none}
-</style><meta name="build" content="2026-12-20.12"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head><body>
+</style><meta name="build" content="2026-12-20.13"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head><body>
 <div id="bar">
  <button id="b-pencil" aria-label="Bleistift" aria-pressed="true" data-kind="pencil"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/></svg></button>
  <button id="b-color" aria-label="Farbstift" aria-pressed="false" data-kind="color"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="var(--pc)"/><path d="M4 20l1-5 4 4z" fill="currentColor"/></svg></button>
@@ -481,7 +481,7 @@ function down0(e){
  if(pen.kind==='eraser'){change();act.set(e.pointerId,{k:'erase',any:false,sx,sy});erase(x,y,act.get(e.pointerId));return}
  const eg=edgeSnap(x,y,e.pointerType);
  if(eg){const sp=snapPts(),[px,py]=proj(eg,x,y,sp);stift(px,py);
-  act.set(e.pointerId,{k:'line',e:eg,pts:sp,st:{kind:pen.kind,pr:pen.kind==='pencil'||pen.kind==='color',t:'line',x0:px,y0:py,x1:px,y1:py,color:pen.color,w:curW(),marker:pen.kind==='marker',dash:pen.dash},sx,sy,touch:e.pointerType==='touch'});return}
+  {const t0=(px-eg.x)*eg.ux+(py-eg.y)*eg.uy;act.set(e.pointerId,{k:'line',tA:t0,tB:t0,e:eg,pts:sp,st:{kind:pen.kind,pr:pen.kind==='pencil'||pen.kind==='color',t:'line',x0:px,y0:py,x1:px,y1:py,color:pen.color,w:curW(),marker:pen.kind==='marker',dash:pen.dash},sx,sy,touch:e.pointerType==='touch'})}return}
  const pr=pen.kind==='pencil'||pen.kind==='color',isPen=e.pointerType==='pen';
  const st={t:'free',kind:pen.kind,pts:[x,y,pr?(isPen?e.pressure||0.5:0.5):0.5],tl:[tiltOf(e)],color:pen.color,w:curW(),marker:pen.kind==='marker',pr,dash:pen.dash};
  act.set(e.pointerId,{k:'free',st,done:0,dirty:null,sx,sy,touch:e.pointerType==='touch',pen:isPen,f:{x:sx,y:sy,dx:0,dy:0},rx:x,ry:y,lt:e.timeStamp,lsx:sx,lsy:sy,t0:e.timeStamp});stift(x,y);
@@ -514,7 +514,8 @@ function move0(e){
   if(a.pre.length)predKind='System '+a.pre.length;
   else if(predOn&&Math.hypot(a.f.dx,a.f.dy)>60){a.pre=[[a.rx+a.f.dx*0.008/Z,a.ry+a.f.dy*0.008/Z],[a.rx+a.f.dx*0.016/Z,a.ry+a.f.dy*0.016/Z]];predKind='eigene'}   // eigene Vorhersage, 12 ms voraus
   stift(a.rx,a.ry);a.need=true;if(!a.st.marker&&!a.st.dash&&!drewF){drewF=true;render(a)}return}
- if(a.k==='line'){const[px,py]=proj(a.e,x,y,null,true);a.lx=x;a.ly=y;a.st.x1=px;a.st.y1=py;stift(px,py);a.need=true;if(!drewF){drewF=true;render(a)}return}
+ if(a.k==='line'){const[px,py]=proj(a.e,x,y,null,true),E=a.e,t=(px-E.x)*E.ux+(py-E.y)*E.uy;a.lx=x;a.ly=y;a.tL=t;if(t<a.tA)a.tA=t;if(t>a.tB)a.tB=t;
+  a.st.x0=E.x+E.ux*a.tA;a.st.y0=E.y+E.uy*a.tA;a.st.x1=E.x+E.ux*a.tB;a.st.y1=E.y+E.uy*a.tB;stift(px,py);a.need=true;if(!drewF){drewF=true;render(a)}return}
  if(a.k==='erase'){erase(x,y,a);return}
  const dx=x-a.x,dy=y-a.y;a.x=x;a.y=y;if(a.mv!=null)a.mv+=(Math.abs(dx)+Math.abs(dy))*Z;
  if(a.k==='g-move'){const two=[...act.values()].filter(v=>v.k==='g-move');
@@ -555,7 +556,9 @@ function up(e){if(e.pointerType==='pen')lastPen=e.timeStamp;
    const c=cx.base;c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(cv.live,0,0);c.restore()}
   clr(cx.live);clearPred(a);
   lastInfo=`letzter Strich ${m} Punkte in ${Math.round(e.timeStamp-a.t0)} ms, Rechenzeit max ${(a.hm||0).toFixed(1)} · Summe ${Math.round(a.hs||0)} · Abschluss ${(performance.now()-q0).toFixed(1)} ms · Eingabe-Alter Ø ${ageN?(ageS/ageN).toFixed(1):'–'} max ${ageM.toFixed(0)} ms · Vorhersage ${predKind} · Sammelpunkte ${e.getCoalescedEvents?'ja':'nein'} · doppelt verworfen ${a.dup||0}`;ageS=ageN=ageM=0}
- else if(a.k==='line'){if(a.lx!=null){const q=proj(a.e,a.lx,a.ly,a.pts);a.st.x1=q[0];a.st.y1=q[1]}   // Ende rastet erst beim Absetzen ein, damit die Linie beim Ziehen nicht stockt
+ else if(a.k==='line'){if(a.lx!=null){const E=a.e,q=proj(E,a.lx,a.ly,a.pts),tq=(q[0]-E.x)*E.ux+(q[1]-E.y)*E.uy,eps=0.5/Z;
+   // das Ende, an dem der Stift absetzt, rastet ein; das andere bleibt, wo der Stift war
+   if(a.tL>=a.tB-eps&&tq>a.tA){a.st.x1=q[0];a.st.y1=q[1]}else if(a.tL<=a.tA+eps&&tq<a.tB){a.st.x0=q[0];a.st.y0=q[1]}}   // Ende rastet erst beim Absetzen ein, damit die Linie beim Ziehen nicht stockt
   if(Math.hypot(a.st.x1-a.st.x0,a.st.y1-a.st.y0)>1.5){change();strokes.push(a.st);drawStroke(cx.base,a.st)}clr(cx.live)}
  else if(a.k==='c-draw'){if(a.mx-a.mn>0.01){strokes.push(a.st);drawStroke(cx.base,a.st)}else undo.pop();clr(cx.live)}
  else if(a.k==='erase'){erc();if(!a.any)undo.pop();if(a.late)redraw()}
@@ -727,7 +730,7 @@ let pdfBusy=false;
 async function loadPDF(f){if(pdfBusy||act.size)return;pdfBusy=true;const info=t=>{$('info').textContent=t;lastInfo=''};info('PDF wird geladen …');
  try{const L=await import('./pdfjs/pdf.min.mjs');L.GlobalWorkerOptions.workerSrc=new URL('./pdfjs/pdf.worker.min.mjs',location.href).href;
   const doc=await L.getDocument({data:await f.arrayBuffer()}).promise,n=Math.min(doc.numPages,40),made=[];
-  for(let i=1;i<=n;i++){info(`PDF: Seite ${i} von ${n} …`);const pg=await doc.getPage(i),v1=pg.getViewport({scale:1}),sc=Math.min(3,2200/Math.max(v1.width,v1.height)),vp=pg.getViewport({scale:sc}),c=document.createElement('canvas');
+  for(let i=1;i<=n;i++){info(`PDF: Seite ${i} von ${n} …`);const pg=await doc.getPage(i),v1=pg.getViewport({scale:1}),sc=Math.min(4,3200/Math.max(v1.width,v1.height)),vp=pg.getViewport({scale:sc}),c=document.createElement('canvas');
    c.width=Math.ceil(vp.width);c.height=Math.ceil(vp.height);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:g,viewport:vp,canvas:c}).promise;
    const blob=await new Promise(r=>c.toBlob(r,'image/png')),w=v1.width/72*2.54*S,h=v1.height/72*2.54*S,z=Math.min((W-24)/w,(H-24)/h,6);
    made.push({strokes:[],undo:[],redo:[],src:URL.createObjectURL(blob),page:{w,h},pageMode:0,Z:z,OX:(W-w*z)/2,OY:(H-h*z)/2,lab:'Blatt: PDF-Seite '+i})}

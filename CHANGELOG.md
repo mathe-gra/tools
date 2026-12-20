@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-20.13
+**Geometrie-Tafel Testseite: Linie am Geodreieck direkt zeichnen, PDF schärfer**
+- Geändert (Rückmeldung Luca 20.12.: „Linie ziehen am Geodreieck setzt einen Punkt fest, links rechts zieht den Strich statt direkt zu zeichnen“): Die Linie an der Kante entsteht jetzt dort, wo der Stift entlanggefahren ist (von der äußersten linken bis zur äußersten rechten Stelle), statt als Gummiband vom Anfangspunkt zur aktuellen Stiftposition. Das Ende, an dem der Stift absetzt, rastet wie bisher ein.
+- Geändert: Importierte PDF-Seiten werden mit bis zu 3200 statt 2200 Punkten Kantenlänge gerechnet. Bei starkem Zoom bleibt ein importiertes Blatt trotzdem unscharf (bekannte Grenze des Prototyps).
+- Geprüft: Hin-und-her-Zeichnen an der Kante in Chromium und WebKit (Linie reicht über den ganzen überfahrenen Bereich), Funktionstests des Prototyps in Chromium, PDF-Import, `tests/check_site.py`, `werkzeuge/sicherheit.py`. Nicht geprüft: echter Apple Pencil (macht Luca).
+
 ## 2026-12-20.12
 **Geometrie-Tafel Testseite: Karo springt beim Zoomen nicht mehr, Einstich der Zirkelnadel, Schutz vor doppelten Stiftpunkten, Präzisions-Radierer flüssig**
 - Korrigiert (Rückmeldung Luca 20.12.: „Reinzoomen lässt Kästchen springen“): Das Karo war ein CSS-Hintergrund, dessen Kästchenbreite der Browser beim Zoomen auf ganze Punkte rundete. Es wird jetzt auf einer eigenen Fläche gezeichnet; jede Linie sitzt auf höchstens einen halben Gerätepunkt genau an ihrem Platz im Blatt und bleibt gleich dünn.
