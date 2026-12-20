@@ -44,7 +44,7 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
 #pg-new{font-size:14px!important}
 #pg-lab{padding:0 6px;white-space:nowrap}
 #info{max-width:calc(100% - 270px);position:fixed;left:8px;bottom:6px;z-index:5;font-size:12px;color:#5b636c;background:#ffffffcc;padding:2px 6px;border-radius:6px;pointer-events:none}
-</style><meta name="build" content="2026-12-20.14"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head><body>
+</style><meta name="build" content="2026-12-20.16"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head><body>
 <div id="bar">
  <button id="b-pencil" aria-label="Bleistift" aria-pressed="true" data-kind="pencil"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/></svg></button>
  <button id="b-color" aria-label="Farbstift" aria-pressed="false" data-kind="color"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="var(--pc)"/><path d="M4 20l1-5 4 4z" fill="currentColor"/></svg></button>
@@ -69,6 +69,7 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
  <button id="b-menu" aria-label="Mehr" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div>
 <div class="pop" id="pop-col" hidden>
+ <p id="col-hint" hidden style="margin:0 0 6px;font-size:13px;flex-basis:100%"><b>Feld neu belegen:</b> Farbe antippen oder eigene Farbe wählen.</p>
  <button class="c" data-col="#f08c00" style="--c:#f08c00" aria-label="Orange" aria-pressed="false"><i></i></button>
  <button class="c" data-col="#8e44ad" style="--c:#8e44ad" aria-label="Violett" aria-pressed="false"><i></i></button>
  <button class="c" data-col="#0aa5b8" style="--c:#0aa5b8" aria-label="Türkis" aria-pressed="false"><i></i></button>
@@ -86,6 +87,7 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
  <button class="c" data-col="#868e96" style="--c:#868e96" aria-label="Grau" aria-pressed="false"><i></i></button>
  <button class="c" data-col="#adb5bd" style="--c:#adb5bd" aria-label="Hellgrau" aria-pressed="false"><i></i></button>
  <label class="free">Eigene Farbe <input type="color" id="c-free" value="#e8590c" aria-label="Eigene Farbe wählen"></label>
+ <button id="b-colreset" hidden>Standardfarben</button>
 </div>
 <div class="pop" id="pop-pen" hidden>
  <b id="pen-title">Bleistift</b>
@@ -254,15 +256,15 @@ function drawStroke(c,st){
  if(st.t==='line'){c.lineWidth=st.w;c.beginPath();c.moveTo(st.x0,st.y0);c.lineTo(st.x1,st.y1);c.stroke()}
  else if(st.t==='arc'){c.lineWidth=st.w;c.beginPath();c.arc(st.cx,st.cy,st.r,st.a0,st.a1);c.stroke()}
  else if(isInk(st)){if(st.pts.length>3)seg(c,st,0,st.pts.length/3-1);else{c.fillStyle=st.color;c.beginPath();c.arc(st.pts[0],st.pts[1],st.w*0.5,0,6.2832);c.fill()}}
- else if(st.marker||st.dash||!isTex(st)){c.lineWidth=st.w;c.lineCap=st.marker&&!st.dash?'butt':'round';c.beginPath();path(c,st.marker?wide(st.pts,st.w):st.pts);c.stroke();c.lineCap='round'}
+ else if(st.marker||st.dash||!isTex(st)){c.lineWidth=st.w;c.lineCap='round';c.beginPath();path(c,st.marker?wide(st.pts,st.w):st.pts);c.stroke();c.lineCap='round'}
  else{seg(c,st,0,st.pts.length/3-1);endDab(c,st)}
  c.globalAlpha=1;c.setLineDash([]);
 }
 // Textmarker ist sehr breit: liegen die Punkte enger als die Breite, zeichnet der Browser an jeder kleinen Krümmung Keile.
-// Deshalb nur Punkte mit genug Abstand verwenden; ein Tupfer wird ein kurzer gerader Balken.
+// Deshalb nur Punkte mit genug Abstand verwenden; ein Tupfer wird ein runder Punkt, Enden und Ecken sind rund.
 function wide(P,w){const n=P.length/3,m=w*0.45,o=[P[0],P[1],P[2]];let lx=P[0],ly=P[1];
  for(let i=1;i<n;i++){const x=P[i*3],y=P[i*3+1];if(Math.hypot(x-lx,y-ly)>=m){o.push(x,y,P[i*3+2]);lx=x;ly=y}}
- const e=(n-1)*3;if(o.length===3){let dx=P[e]-P[0],dy=P[e+1]-P[1];const l=Math.hypot(dx,dy);if(l<1e-3){dx=1;dy=0}else{dx/=l;dy/=l}const h=Math.max(l,w*0.35)/2,cx=(P[0]+P[e])/2,cy=(P[1]+P[e+1])/2;return[cx-dx*h,cy-dy*h,0.5,cx+dx*h,cy+dy*h,0.5]}
+ const e=(n-1)*3;if(o.length===3){let dx=P[e]-P[0],dy=P[e+1]-P[1];const l=Math.hypot(dx,dy);if(l<1e-3){dx=1;dy=0}else{dx/=l;dy/=l}const h=Math.max(l,0.02)/2,cx=(P[0]+P[e])/2,cy=(P[1]+P[e+1])/2;return[cx-dx*h,cy-dy*h,0.5,cx+dx*h,cy+dy*h,0.5]}
  if(Math.hypot(P[e]-lx,P[e+1]-ly)>m*0.3)o.push(P[e],P[e+1],P[e+2]);return o}
 function path(c,P){const n=P.length/3;if(!n)return;c.moveTo(P[0],P[1]);
  if(n===1){c.lineTo(P[0]+0.01,P[1]);return}
@@ -672,8 +674,14 @@ for(const[n,f]of[['pointerdown',down],['pointermove',move],['pointerup',up],['po
 for(const n of['gesturestart','gesturechange','contextmenu','selectstart'])document.addEventListener(n,e=>{if(e.target.closest('#stage'))e.preventDefault()},{passive:false});
 // ---------- Leiste ----------
 const press=(b,v)=>b.setAttribute('aria-pressed',v);
-const BARCOL=[...document.querySelectorAll('#bar [data-col]')].map(b=>b.dataset.col);
-$('c-free').addEventListener('input',e=>{pen.col=e.target.value;if(pen.kind!=='color'&&pen.kind!=='kuli')pen.kind='color';syncPen()});
+// Die vier Farbfelder der Leiste lassen sich selbst belegen: zweiter Tipp auf ein Feld öffnet die Palette, die gewählte Farbe kommt auf das Feld.
+// Die Belegung bleibt auf diesem Gerät gespeichert (nur die vier Farbwerte, sonst nichts).
+const BARB=[...document.querySelectorAll('#bar [data-col]')],BAR0=BARB.map(b=>[b.dataset.col,b.getAttribute('aria-label')]);let BARCOL=BARB.map(b=>b.dataset.col),slot=null;
+function setSlot(b,col,name,keep){b.dataset.col=col;b.style.setProperty('--c',col);b.setAttribute('aria-label',name||'Eigene Farbe');BARCOL=BARB.map(q=>q.dataset.col);
+ if(!keep)try{localStorage.setItem('gt-farben',JSON.stringify(BARB.map(q=>[q.dataset.col,q.getAttribute('aria-label')])))}catch(_){}}
+try{const v=JSON.parse(localStorage.getItem('gt-farben')||'null');if(Array.isArray(v)&&v.length===BARB.length)v.forEach((q,i)=>{if(/^#[0-9a-f]{6}$/i.test(q[0]))setSlot(BARB[i],q[0],String(q[1]||'').slice(0,30),true)})}catch(_){}
+$('b-colreset').addEventListener('click',()=>{BAR0.forEach((q,i)=>setSlot(BARB[i],q[0],q[1]));if(slot)pen.col=slot.dataset.col;syncPen();pop()});
+$('c-free').addEventListener('input',e=>{if(slot)setSlot(slot,e.target.value,'Eigene Farbe');pen.col=e.target.value;if(pen.kind!=='color'&&pen.kind!=='kuli')pen.kind='color';syncPen()});
 function syncPen(){
  const k=pen.kind;pen.color=k==='pencil'?'#33363b':k==='marker'?pen.mk:pen.col;$('r-wm').value=sizes.marker;$('o-wm').textContent=mmOf('marker').toFixed(1).replace('.',',')+' mm';$('bar').style.setProperty('--mk',pen.mk);
  document.querySelectorAll('[data-mk]').forEach(b=>press(b,b.dataset.mk===pen.mk));if(sizes[k]){$('r-w').value=sizes[k];$('o-w').textContent=mmOf(k).toFixed(2).replace('.',',')+' mm'}
@@ -687,12 +695,15 @@ document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',(
  if(b.closest('.pop'))pop();else if(pen.kind==='hand'||!same)pop();else pop(pen.kind==='eraser'?'pop-er':pen.kind==='marker'?'pop-mk':'pop-pen',b)}));
 document.querySelectorAll('[data-mk]').forEach(b=>b.addEventListener('click',()=>{pen.mk=b.dataset.mk;pen.kind='marker';syncPen()}));
 $('r-wm').addEventListener('input',e=>{sizes.marker=+e.target.value;syncPen()});
-document.querySelectorAll('[data-col]').forEach(b=>b.addEventListener('click',()=>{const same=pen.col===b.dataset.col&&(pen.kind==='color'||pen.kind==='kuli');pen.col=b.dataset.col;if(pen.kind!=='color'&&pen.kind!=='kuli')pen.kind='color';syncPen();
- if(b.closest('.pop')||!same)pop();else pop('pop-col',b)}));
+document.querySelectorAll('[data-col]').forEach(b=>b.addEventListener('click',()=>{const same=pen.col===b.dataset.col&&(pen.kind==='color'||pen.kind==='kuli'),inPop=!!b.closest('.pop');
+ if(inPop&&slot)setSlot(slot,b.dataset.col,b.getAttribute('aria-label'));
+ pen.col=b.dataset.col;if(pen.kind!=='color'&&pen.kind!=='kuli')pen.kind='color';syncPen();
+ if(inPop||!same)pop();else{slot=b;pop('pop-col',b,true)}}));
 function pop(id,btn,force){for(const q of document.querySelectorAll('.pop')){const show=q.id===id&&(force||q.hidden);q.hidden=!show;
   if(show){q.style.top=$('bar').offsetHeight+4+'px';q.style.left='6px';const r=(btn||$('b-menu')).getBoundingClientRect();q.style.left=clamp(r.left,6,Math.max(6,innerWidth-q.offsetWidth-6))+'px'}}
+ if($('pop-col').hidden)slot=null;$('col-hint').hidden=$('b-colreset').hidden=!slot;
  press($('b-menu'),!$('pop-menu').hidden)}
-$('b-more').addEventListener('click',e=>pop('pop-col',e.currentTarget));$('b-menu').addEventListener('click',e=>pop('pop-menu',e.currentTarget));
+$('b-more').addEventListener('click',e=>{slot=null;pop('pop-col',e.currentTarget)});$('b-menu').addEventListener('click',e=>pop('pop-menu',e.currentTarget));
 stage.addEventListener('pointerdown',()=>pop(),true);
 // Namen der Symbole: Stift schwebt darüber, Maus zeigt darauf oder Finger hält lange
 {const tip=$('tip');let tm=0,held=false;
