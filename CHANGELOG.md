@@ -2,6 +2,21 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-20.4
+**Mathe 9, II.6 Darstellungsformen: zwei neue Übungen – Terme und Graphen sortieren, Darstellungsform wechseln**
+- Neu „Terme und Graphen sortieren“ (Kurzlink 9tgs, Einstieg): drei Runden (Anzahl Nullstellen, welche Nullstellen, welcher Scheitel), Terme in allgemeiner Form, Scheitelform und Nullstellenform sowie Graphen. Jede Runde zufällig erzeugt. Nach dem Überprüfen gibt es zu jeder roten Karte gestufte Tipps (Wunsch Luca): allgemeine Form erst Vorzeichen von a und c, dann c = 0 (außer ax²), dann Diskriminante; Scheitelform Vorzeichen von a und e (Sonderfall e = 0); Nullstellenform Klammern mit x zählen. Koordinatensysteme mit Pfeilspitzen und Achsenbeschriftung x, y (Regel Luca 20.12.).
+- Neu „Darstellungsform wechseln“ (Kurzlink 9dw, Üben): zur gegebenen Form a, Scheitel, Nullstellen und die beiden anderen Formen zuordnen. Vier Modi (von der allgemeinen Form, von der Scheitelform, von der Nullstellenform, alle drei gemischt), Sonderfälle doppelte Nullstelle und „Nullstellenform nicht möglich“, Fehlerkarten mit typischen Fehlern in die Ablage „Passt nirgends“, Hilfsspalten abschaltbar. Beide Übungen verlinken sich gegenseitig.
+- Geprüft: unabhängiger SymPy-Prüfer (Sortieren 450 Runden / 5400 Karten, Formwechsel 240 Runden, 0 Fehler; Fehlerkarten nie gleich einer Funktion der Runde), Oberflächen-Tests Tippen/Ziehen/Tauschen/Tipps auf Laptop, iPad, iPhone, 320 px (159 Fälle, 0 Fehler), `tests/geraete.py --klein` alle Geräte ok.
+
+## 2026-12-20.3
+**Grundwissen-Trainer: Aufgaben der Jgst. 12 mit „Sie“**
+- Geändert (Wunsch Luca 20.12.): Die Aufgabentexte der Jgst. 12 sprechen mit „Sie“ an statt im Infinitiv („Geben Sie eine Stammfunktion F von f an.“, „Bestimmen Sie den Wert des Parameters a.“, „Entscheiden Sie und wählen Sie die passende Begründung.“). Jgst. 11 und darunter bleiben wie bisher. Alle weiteren Jgst.-12/13-Pakete folgen dieser Regel.
+- Geprüft: unabhängiger Prüfer für die Jgst.-12-Typen (je 100 Aufgaben, 0 Fehler), Build mit Prüfung.
+
+## 2026-12-20.2
+**Technik: Pausenhalle richtiggestellt**
+- Korrigiert (Luca 20.12.: „Pausenhalle – Technik ist fest verbaut“): Trainer „Veranstaltungen“ sagte für einen Infoabend in der Pausenhalle „TINY-Case + Mackie + 2× JBL“. Richtig ist die fest eingebaute Anlage (Soundcraft-Pult, Bedienung per iPad). Neue Aufgabe für das TINY-Case: kleine Feier im Innenhof. Startseite und Nachschlagen „Aufbauten“ entsprechend.
+
 ## 2026-12-20.1
 **Grundwissen-Trainer: Ableitung (Jgst. 11) und Stammfunktion/Funktionenscharen (Jgst. 12) – Paket 16a + 16, 17 neue Aufgabentypen**
 - Neu Jgst. 11 LB 4.1/4.2 (Wunsch Luca, Typen-Plan Jgst. 12 + Ableitungs-Grundlagen): mittlere Änderungsrate (auch als Durchschnittsgeschwindigkeit), ganzrationale Funktionen ableiten, Tangentengleichung, vom Graphen von f auf den Graphen von f′ (vier Kärtchen), Hoch- und Tiefpunkt, Wendestelle mit Krümmung, Fehler finden bei der Tangente, Entscheiden und begründen (notwendig/hinreichend, Monotonie, Wendepunkt), Umkehraufgabe (III).
