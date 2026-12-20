@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-20.10
+**Geometrie-Tafel: unverlinkte Testseite (Prototyp)**
+- Neu (Wahl Luca 20.12. per Karte, O-13): `werkstatt/geometrie-tafel.html` – Prototyp der Geometrie-Tafel zum Testen des Zeichengefühls direkt in Safari (iPad mit Apple Pencil) und im Windows-Browser am Board. Bleistift, Farbstift, Kuli, Textmarker, Hand, Radierer (Größe, präzise / Teilstrich / ganzer Strich), Geodreieck mit Kantenlinien, Zirkel mit Stellrad, Karo, Zoom, Seiten, Bild als Arbeitsblatt, Export als Bild. Eine Datei, keine Bibliotheken, keine Verbindung nach außen, speichert nichts.
+- Bewusst nicht verlinkt: nicht auf der Startseite, nicht im Katalog, nicht in der Suche, nicht unter Links & QR-Codes; `noindex, nofollow`. Neuer Bau-Block „Werkstatt“ (`quellen/werkstatt/` → `werkstatt/`), bricht ab, wenn einer Seite dort `noindex` fehlt.
+- Geprüft: `tests/check_site.py` (0 Fehler, 0 Warnungen), `werkzeuge/sicherheit.py`, `tests/geraete.py site_out/werkstatt/geometrie-tafel.html --klein` (iPhone, iPhone SE, iPad hoch/quer, Android, Laptop ok), Zeichentest in WebKit (iPad-Profil) ohne Fehler; Funktionstests des Prototyps in Chromium. Nicht geprüft: echter Apple Pencil, Handballen, Teilen-Dialog – das ist der Zweck der Testseite.
+
 ## 2026-12-20.9
 **Technik: Reihenfolge-Aufgaben eindeutig**
 - Korrigiert (Rückfrage Luca: „Ist die Reihenfolge wirklich eindeutig?“ – war sie nicht): Pausenhalle fragt jetzt nur noch die Kette, die wirklich aufeinander aufbaut: blauer Hauptschalter → WLAN AFS 2 → iPad verbinden → Kanal-Regler. Roter Kippschalter und Mikro stehen im Erklärtext („wann genau, ist egal, Hauptsache vor dem Hochschieben“); die feste Reihenfolge der Kurzanleitung bleibt auf der Karte als Empfehlung.
