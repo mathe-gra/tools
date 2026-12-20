@@ -134,7 +134,7 @@ button.kab.los span{border:2px dashed #ff4fa3;color:#ff8ac4;padding:6px 6px;line
 .dmxstat{margin:10px 0 0;font-weight:600;padding:8px 10px;border-radius:9px;background:var(--case)}.dmxstat.warn{border-left:4px solid #e8a33d}.dmxstat.ok{border-left:4px solid var(--ok)}
 
 </style><script src="morphdom.min.js"></script><script src="dom.js"></script>
-<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Willkommen im Technik-Team"><meta property="og:description" content="Neu im Technik-Team? In etwa 8 Minuten: wer wir sind, Orte, das Pult, Ablauf, Regeln und dein Lernweg"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-20.6">
+<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Willkommen im Technik-Team"><meta property="og:description" content="Neu im Technik-Team? In etwa 8 Minuten: wer wir sind, Orte, das Pult, Ablauf, Regeln und dein Lernweg"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-20.7">
 <style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head>
 <body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
 <nav class="appnav" aria-label="Bereiche"><a href="index.html" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb">Trainer</a><a href="m32.html" class="ueb">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a><a href="anfrage.html" class="lkr">Anfragen</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;function f(){n.classList.toggle('mehr',n.scrollLeft+n.clientWidth<n.scrollWidth-24)}f();n.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);addEventListener('load',f);addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
@@ -162,7 +162,7 @@ const K=[
 <li><b>Tonpult: Midas M32</b> („Midas“) – oben in der Regie oder auf dem Podest hinten in der Halle. Lässt sich auch per iPad steuern.</li>
 <li><b>Licht:</b> das Lichtpult <b>ETC Element</b> – oder bei Partys, Konzerten und Theater <b>QLC+ am Laptop</b> über ein DMX-Interface und einen Splitter.</li>
 <li><b>Hallen-Tableau</b> (Strom, Saallicht): rechts vor der Bühne an der Wand.</li></ul>
-<h3>Pausenhalle</h3><ul><li>Fest eingebaute Anlage mit eigenem Pult (Soundcraft, Bedienung per iPad) – dort wird nichts aufgebaut. Für kleine Veranstaltungen ohne feste Anlage (z. B. im Innenhof) gibt es das <b>TINY-Case</b> mit Mackie-Pult und zwei JBL-Boxen.</li></ul>
+<h3>Pausenhalle</h3><ul><li>Fest eingebaute Anlage mit eigenem Pult (Soundcraft Ui16 im Turm in der Fensternische, Bedienung per iPad) und Beamer – dort wird nichts aufgebaut. Einschalten übst du im <a href="trainer.html#pausenhalle">Trainer, Schritt „Pausenhalle“</a>.</li><li>Für kleine Veranstaltungen ohne feste Anlage (z. B. im Innenhof) gibt es das <b>TINY-Case</b> mit Mackie-Pult und zwei JBL-Boxen.</li></ul>
 <p class="wichtig">🔑 Schlüssel, Geräte und wer was freigibt: Frag die Team-Leitung.</p>`},
 {i:'🎚️',t:'Das Tonpult kurz erklärt',init:()=>PULT(),h:`<p>Das ist unser Tonpult, das <b>Midas M32</b> – hier nachgezeichnet. Wir fliegen kurz hinein und du probierst die wichtigsten Tasten selbst aus.</p>
 <div class="tourbox oben" id="tourbox" aria-live="polite"></div>
@@ -176,7 +176,7 @@ const K=[
 <div class="tourbox oben" id="lu_tb" aria-live="polite"></div>
 <div class="lbuehne" id="lu_bh" role="img" aria-label="Bühne"></div>
 <div id="lu_pult"></div>
-<p class="note">Fehler suchen wie bei einer echten Veranstaltung kannst du im <a href="trainer.html">Trainer, Schritt 8</a>.</p>`},
+<p class="note">Fehler suchen wie bei einer echten Veranstaltung kannst du im <a href="trainer.html">Trainer bei „Licht stecken &amp; schalten“</a>.</p>`},
 {i:'💡',t:'Der Weg des Lichts',init:()=>{FLUG('elicht');FLUG('licht')},h:`<p>Licht wird über <b>DMX</b> gesteuert. Im Normalbetrieb kommt es vom Lichtpult, bei großen Veranstaltungen vom Laptop mit QLC+.</p>
 <h3 class="dmxh">Normalbetrieb: vom Lichtpult zur Lampe</h3>
 <div class="tourbox oben" id="ft_elicht" aria-live="polite"></div><div class="pbox fbox" id="fb_elicht"></div>
@@ -215,11 +215,11 @@ const K=[
 <li><b>Du kannst doch nicht?</b> Rechtzeitig bei der Team-Leitung absagen.</li></ul>
 <p class="wichtig">Was wir von dir erwarten: zuverlässig sein – da sein, wenn es drauf ankommt – und teamfähig sein.</p>`},
 {i:'🧭',t:'Dein Lernweg',h:`<p>So kommst du Schritt für Schritt ans echte Pult:</p><div class="lern">
-<a href="trainer.html"><i>💡</i><span><b>1 · Technik-Trainer<em class="ub">Übungsraum</em></b><small>Stecker, Kabel, Signalwege, Licht und Ton – 8 Grundkurs-Schritte zum Operator-Abzeichen</small></span></a>
+<a href="trainer.html"><i>💡</i><span><b>1 · Technik-Trainer<em class="ub">Übungsraum</em></b><small>Stecker, Kabel, Signalwege, Licht und Ton – 9 Grundkurs-Schritte zum Operator-Abzeichen</small></span></a>
 <a href="m32.html"><i>🎚️</i><span><b>2 · M32-Kurs<em class="ub">Übungsraum</em></b><small>Das Midas in kurzen Lektionen: einpegeln, mischen, Monitore, Szenen</small></span></a>
 <a href="m32.html#erkunden"><i>ⓘ</i><span><b>3 · Tonpult erkunden</b><small>Jede Taste antippen und nachlesen, was sie macht</small></span></a>
 <a href="trainer.html#fehler"><i>🔧</i><span><b>4 · Fehler finden</b><small>Wenn bei einer Veranstaltung etwas nicht geht – Schritt für Schritt zur Lösung</small></span></a></div>
-<p class="note">Zum Ausdrucken: <a href="spickzettel.html">M32-Spickzettel</a>.</p>`},
+<p class="note">Zum Ausdrucken: <a href="spickzettel.html">M32-Spickzettel</a> · <a href="pausenhalle-karte.html">Karte Pausenhalle</a>.</p>`},
 {i:'✅',t:'Kurz nachgedacht',fr:1,h:`<p>Vier Fragen zum Schluss – keine Prüfung, nur zum Nachdenken. Tipp die Antwort an, die du für richtig hältst.</p><div id="fragen"></div><div id="fertig" class="fertig" hidden><p><b>Super – du weißt, worauf es ankommt.</b></p><a class="btn" href="trainer.html">Los geht’s: zum Technik-Trainer ›</a></div>`}
 ];
 
@@ -244,7 +244,7 @@ function LUEB(){const P=document.getElementById('lu_pult'),tb=document.getElemen
   led=[1,2,3,4].map(n=>`<i class="led" style="left:${8+(n-1)*24}%;--a:${v('d'+n).toFixed(2)};--h:${Math.round((S['f'+n]||0)*3.4)}"></i>`).join('');
   bh.innerHTML=sp+led+'<i class="bl"></i><small>'+(i<A.length?`Aufgabe ${i+1}/${A.length}: ${A[i][0]}`:'<b>✓ Geschafft</b>')+(hin?' · ⚠ siehe Hinweis oben':'')+'</small>';
   const an=[...'gl gr kl kr d1 d2 d3 d4'.split(' ')].some(k=>v(k)>.05);bh.setAttribute('aria-label','Bühne: '+(an?'Licht an':'dunkel'))}
- function text(){if(i>=A.length){tb.innerHTML=`<p class="sn">Geschafft</p><h3>Du hast das Licht geschaltet</h3><p>GM, Fader, Farbe und Black Out sitzen. Im Trainer, Schritt 8, findest du eingebaute Fehler – so wie sie bei Veranstaltungen wirklich passieren.</p><div class="row"><a class="btn" href="trainer.html">Zum Trainer ›</a><button type="button" class="btn ghost g" data-l="neu">Nochmal</button></div>`;return}
+ function text(){if(i>=A.length){tb.innerHTML=`<p class="sn">Geschafft</p><h3>Du hast das Licht geschaltet</h3><p>GM, Fader, Farbe und Black Out sitzen. Im Trainer bei „Licht stecken &amp; schalten“ findest du eingebaute Fehler – so wie sie bei Veranstaltungen wirklich passieren.</p><div class="row"><a class="btn" href="trainer.html">Zum Trainer ›</a><button type="button" class="btn ghost g" data-l="neu">Nochmal</button></div>`;return}
   tb.innerHTML=`<p class="sn">Aufgabe ${i+1} von ${A.length}</p><h3>${A[i][0]}</h3><p>${A[i][1]}</p>${hin?`<p class="tu">${hin}</p>`:''}`}
  function pruef(){let g=false;while(i<A.length&&A[i][2]()){i++;g=true}if(g)hin='';text();buehne()}
  function zeich(){setHTML(P,EP.pult(S));buehne()}
@@ -395,7 +395,7 @@ const FLUEGE={
   {x:500,t:'Wandfeld',s:'Buchse „DMX Dimmer“',info:'Das DMX-Kabel kommt in die Wandbuchse <b>„DMX Dimmer“</b> (5-polig). Von dort ist die Leitung fest verlegt. „Reserve“ und „von Regie“ sind für anderes – falsch gesteckt bleibt alles dunkel.'},
   {x:860,t:'Dimmer',s:'regelt den Strom',info:'Der <b>Dimmer</b> bekommt die DMX-Befehle und regelt den Strom für die Scheinwerfer außen. Er arbeitet nur, wenn der Schlüsselschalter „Dimmer“ auf I steht. Die LED-Leisten innen hängen direkt an DMX und bekommen Strom über „Bühne innen“.'},
   {x:1220,t:'Scheinwerfer',s:'außen und innen',info:'Jetzt leuchtet es: außen die großen und kleinen Scheinwerfer, innen die LED-Paare in der eingestellten Farbe.'}],
-  ende:'Kein Licht? Folge dem Weg: Element an und LIVE? Black Out aus, GM oben, Fader-Seite 1? DMX-Kabel in „DMX Dimmer“? Schlüsselschalter auf I, „Bühne innen“ eingesteckt? Genau so übst du es im Trainer, Schritt 8.'},
+  ende:'Kein Licht? Folge dem Weg: Element an und LIVE? Black Out aus, GM oben, Fader-Seite 1? DMX-Kabel in „DMX Dimmer“? Schlüsselschalter auf I, „Bühne innen“ eingesteckt? Genau so übst du es im Trainer bei „Licht stecken & schalten“.'},
  licht:{W:1600,H:440,st:[
   {x:120,t:'Laptop mit QLC+',s:'Lichtsoftware',info:'In QLC+ sind alle Lampen und der Ablauf des Abends gespeichert. QLC+ schickt Befehle wie „Adresse 150: Helligkeit 100 %“.'},
   {x:380,t:'DMX-Interface',s:'USB → DMX',info:'Das Interface hängt per USB am Laptop und übersetzt in <b>DMX</b> – die Sprache der Lampen. Ab hier laufen DMX-Kabel – bei uns pink markiert.'},

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>(function(){try{if(!('scrollRestoration' in history)||location.hash)return;history.scrollRestoration='manual';var k='khg-pos:'+location.pathname+location.search;addEventListener('pagehide',function(){try{sessionStorage.setItem(k,String(Math.round(scrollY)))}catch(e){}});var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!n||(n.type!=='reload'&&n.type!=='back_forward'))return;var y=+sessionStorage.getItem(k)||0;if(!y)return;var d=document.documentElement;d.style.visibility='hidden';function an(){d.style.visibility=''}setTimeout(an,1500);document.addEventListener('DOMContentLoaded',function(){scrollTo(0,y);an()})}catch(e){}})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pausenhalle – Karte für den Kasten</title>
+<meta name="robots" content="noindex, nofollow, noai, noimageai"><meta name="tdm-reservation" content="1">
+<meta name="description" content="Pausenhalle: Kurzanleitung für den Kasten am Turm zum Ausdrucken (A4, schwarz-weiß), mit Lücken für PIN und Adresse.">
+<meta name="theme-color" content="#17161b">
+<link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>.appnav{position:sticky;top:0;z-index:30;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px max(4vw,10px);background:#17161b;font:600 15px Barlow,system-ui,sans-serif}.appnav,.appnav *{box-sizing:border-box}.appnav a.navlogo{padding:3px 8px 3px 2px!important}.appnav a.navlogo img{display:block;width:36px;height:36px;border-radius:8px}.appnav a.navlogo[aria-current]{background:none!important}.appnav::-webkit-scrollbar{display:none}
+.appnav.mehr::after{content:'›';position:sticky;right:-6px;margin-left:auto;flex:none;display:flex;align-items:center;padding:0 8px 0 22px;margin-right:-6px;background:linear-gradient(to right,rgba(23,22,27,0),#17161b 55%);color:#ff4fa3;font-size:22px;font-weight:700;pointer-events:none}.appnav a{flex:none;color:#f1eff4;text-decoration:none;padding:8px 12px;border-radius:9px;min-height:28px;display:flex;align-items:center}.appnav a[aria-current=page]{background:#c4006a;color:#fff}.appnav a:focus-visible{outline:3px solid #ff4fa3;outline-offset:1px}@media(max-width:430px){.appnav{gap:0;padding:5px 6px;font-size:14.5px}.appnav a{padding:8px 9px}}.refnav{top:46px!important}.simL,.lgrid.has .lL{top:56px!important}@media print{.appnav{display:none}}</style>
+<style>
+body{margin:0;background:#e9e7e3;color:#111;font:15px/1.4 Barlow,system-ui,sans-serif}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px max(4vw,14px)}
+.tools button,.tools a.b{font:600 15px Barlow,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid #111;background:#111;color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.tools .g{background:#fff;color:#111}.tools p{margin:0;color:#444;font-size:14px}
+.blatt{background:#fff;width:min(210mm,100%);margin:0 auto 24px;padding:8mm 9mm;box-sizing:border-box;box-shadow:0 2px 12px rgba(0,0,0,.15);font-size:10.5pt;line-height:1.3}
+.kopf{display:flex;justify-content:space-between;font-size:8.5pt;color:#666;border-bottom:.3mm solid #999;padding-bottom:1mm}
+h1{font:700 18pt/1.1 "Barlow Condensed",Barlow,sans-serif;margin:2.5mm 0 1mm}h1 b{background:#111;color:#fff;padding:0 1.5mm;margin-right:1.5mm}
+.sub{margin:0 0 3mm;color:#333}
+ol.st{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2mm}
+ol.st li{display:grid;grid-template-columns:8mm 1fr 27mm;gap:3mm;align-items:center;border:.3mm solid #bbb;border-radius:2mm;padding:1.5mm 2mm;break-inside:avoid}
+ol.st li.nofoto{grid-template-columns:8mm 1fr;grid-column:1/-1}
+ol.st .n{font:700 15pt "Barlow Condensed",sans-serif;text-align:center;background:#111;color:#fff;border-radius:50%;width:8mm;height:8mm;line-height:8mm}
+ol.st img{width:27mm;height:21mm;object-fit:cover;border-radius:1.5mm;filter:grayscale(1) contrast(1.1)}
+ol.st b{font-weight:700}
+.box{background:#e6e6e6;border-radius:2mm;padding:2.5mm 3mm;margin:3mm 0 0;break-inside:avoid}
+.box h2{font:700 11pt "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;margin:0 0 1.2mm}
+.box ul{margin:0;padding-left:4.5mm}.box li{margin:.6mm 0}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.luecke{display:grid;grid-template-columns:max-content 1fr;gap:3.5mm 2mm;align-items:end;margin-top:1mm}
+.luecke span{border-bottom:.35mm solid #111;min-height:7mm}
+.achtung{border:.6mm solid #111;border-radius:2mm;padding:2mm 3mm;margin:3mm 0 0;font-weight:600}
+.fuss{display:grid;grid-template-columns:1fr 48mm;gap:3mm;align-items:center;margin-top:3mm}
+.qr{text-align:center;font-size:8pt}.qr img{width:28mm;height:28mm;display:block;margin:0 auto}
+.qr code{font-size:7pt;white-space:nowrap}
+@media(max-width:560px){ol.st{grid-template-columns:1fr}ol.st li{grid-template-columns:8mm 1fr}ol.st img{grid-column:2;width:100%;max-width:60mm}.zwei,.fuss{grid-template-columns:1fr}.blatt{padding:5mm}}
+@media print{body{background:#fff}.tools,.appnav{display:none!important}.blatt{box-shadow:none;margin:0;width:auto;padding:0}@page{size:A4 portrait;margin:9mm}}
+</style>
+<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Pausenhalle – Karte für den Kasten"><meta property="og:description" content="Pausenhalle: Kurzanleitung für den Kasten am Turm, A4 schwarz-weiß zum Ausdrucken"><meta property="og:image" content="https://mathe-gra.github.io/tools/technik/icons/icon-512.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><meta name="build" content="2026-12-20.7">
+<style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head>
+<body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript>
+<nav class="appnav" aria-label="Bereiche"><a href="index.html" class="navlogo" aria-label="Start" title="Start"><img src="icons/navlogo.svg" alt="" width="32" height="32"></a><a href="trainer.html#fehler">Fehler finden</a><a href="planer.html">Planen</a><a href="trainer.html" class="ueb">Trainer</a><a href="m32.html" class="ueb">M32-Kurs</a><a href="trainer.html#regeln">Sicherheit</a><a href="anfrage.html" class="lkr">Anfragen</a></nav><script>(function(n){function m(){var p=location.pathname.split('/').pop()||'index.html',h=location.hash,as=[].slice.call(n.querySelectorAll('a')),c=as.filter(function(a){return h&&a.getAttribute('href')===p+h})[0]||as.filter(function(a){return a.getAttribute('href')===p})[0];as.forEach(function(a){if(a===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(c){var lg=n.querySelector('.navlogo'),l=c.offsetLeft-8-(lg&&lg!==c?lg.offsetWidth:0),r=c.offsetLeft+c.offsetWidth+8-n.clientWidth;n.scrollLeft=n.scrollLeft>l?l:(n.scrollLeft<r?r:n.scrollLeft)}}m();window.__navMark=m;function f(){n.classList.toggle('mehr',n.scrollLeft+n.clientWidth<n.scrollWidth-24)}f();n.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);addEventListener('load',f);addEventListener('hashchange',m);addEventListener('load',m)})(document.currentScript.previousElementSibling)</script>
+<div class="tools"><button type="button" id="dr" onclick="print()">🖨 Karte drucken (A4)</button><a class="b g" href="trainer.html#pausenhalle">Im Trainer üben</a><p>Schwarz-weiß, eine Seite. PIN und Adresse von Hand eintragen – nie in die App, nie in Chats.</p></div>
+<main class="blatt" id="blatt">
+<div class="kopf"><span>Technik-Team KHG | Pausenhalle</span><span>Stand 20.12.2026</span></div>
+<h1><b>PH</b>Technik-Anlage Pausenhalle – so geht’s</h1>
+<p class="sub">Fest eingebaut: Tonpult <b>Soundcraft Ui16</b> im Turm in der Fensternische (Bedienung mit iPad, Handy oder Surface im Browser) und ein <b>Beamer</b>. Aufbauen musst du nichts.</p>
+<ol class="st">
+<li><span class="n">1</span><span><b>Hauptschalter (blau)</b> hinter der weißen Klappe in der oberen Nische <b>an</b> → die Geräte am Turm leuchten.</span><img src="pausenhalle/hauptschalter.jpg" alt="Blauer Hauptschalter hinter der weißen Klappe"></li>
+<li><span class="n">2</span><span><b>Kippschalter (rot)</b> der Mehrfachsteckdose in der unteren Nische (hinter den Receivern) <b>an</b> → leuchtet rot.</span><img src="pausenhalle/kippschalter.jpg" alt="Roter Kippschalter an der Mehrfachsteckdose"></li>
+<li><span class="n">3</span><span><b>WLAN</b> am oberen Board <b>AFS 2</b> einschalten: versteckter Mini-Kippschalter rechts hinten am Rand → blaues Licht.</span><img src="pausenhalle/afs2_wlan.jpg" alt="Board AFS 2, Finger am WLAN-Schalter"></li>
+<li><span class="n">4</span><span><b>Mikrokabel (schwarz)</b> in Eingang <b>1, 3 oder 12</b> stecken. Mikro am kleinen roten Schalter einschalten.</span><img src="pausenhalle/eingaenge.jpg" alt="Eingänge am Turm"></li>
+<li><span class="n">5</span><span><b>iPad des Technik-Teams</b> einschalten (PIN unten) – oder ein eigenes Gerät nehmen.</span><img src="pausenhalle/wlan.jpg" alt="WLAN-Liste mit Soundcraft Ui16"></li>
+<li><span class="n">6</span><span>Mit dem WLAN <b>„Soundcraft Ui16“</b> verbinden, ggf. die Adresse (unten) im Browser öffnen.</span><img src="pausenhalle/regler.jpg" alt="Oberfläche Soundcraft Ui16 mit Kanal-Reglern"></li>
+<li class="nofoto"><span class="n">7</span><span>Den <b>Kanal-Regler</b> zum Eingang hochschieben (Eingang 3 = Kanal 3) = lauter. <b>Hauptregler (ganz rechts, rot) auf −24 stehen lassen.</b></span></li>
+</ol>
+<p class="achtung">Achtung: Zurzeit funktionieren nur die Eingänge 1, 3 und 12. Es pfeift? Kanal-Regler runter, Hauptregler zurück auf −24.</p>
+<div class="zwei">
+<div class="box"><h2>Zugang – nur hier eintragen</h2><div class="luecke"><b>iPad-PIN:</b><span></span><b>Adresse im Browser:</b><span></span><b>WLAN:</b><b style="font-weight:400">Soundcraft Ui16</b></div></div>
+<div class="box"><h2>Beamer</h2><ul><li><b>HDMI-Kabel</b> links unten aus dem Turm mit dem Laptop verbinden.</li><li>Der <b>Kippschalter im Stuhllager</b> muss an sein (siehe „Wenn nichts geht“).</li><li>Kein Bild am Laptop: Windows-Taste + P → „Duplizieren“.</li></ul></div>
+<div class="box"><h2>Wenn nichts geht</h2><ul><li>Bühnensteckdosen und Strom: im Raum neben dem Kiosk (<b>Stuhllager</b>) links am <b>Kippschalter</b> einschalten.</li><li><b>Sicherungskasten nicht selbst schalten</b> – Lehrkraft oder Hausmeister holen.</li><li>Ansprechperson: <span style="display:inline-block;min-width:40mm;border-bottom:.35mm solid #111">&nbsp;</span></li></ul></div>
+<div class="box"><h2>Ton vom Handy</h2><ul><li>Adapter für das Tonkabel je nach Anschluss.</li><li>Adapter gibt es bei: <span style="display:inline-block;min-width:34mm;border-bottom:.35mm solid #111">&nbsp;</span></li></ul></div>
+</div>
+<div class="fuss"><p style="margin:0;font-size:9pt;color:#333">Üben ohne Anlage: Technik-Trainer, Schritt „Pausenhalle“ – erst Wissen, dann selbst einschalten und Fehler finden.</p>
+<div class="qr"><img src="../k/tkph/qr.svg" alt="QR-Code: Trainer Pausenhalle"><code>mathe-gra.github.io/tools/k/tkph</code></div></div>
+</main>
+<p id="mg-lizenz" style="clear:both;margin:24px auto 96px;padding:0 12px;max-width:900px;text-align:center;font:13px/1.5 system-ui,-apple-system,sans-serif;opacity:.75">© mathe-gra · <a href="../lizenz.html" style="color:inherit">CC BY-NC-SA 4.0</a> · <a href="../impressum.html" style="color:inherit">Impressum</a> · <a href="../datenschutz.html" style="color:inherit">Datenschutz</a></p></body>
+</html>

@@ -5,8 +5,9 @@
   function j(k) { try { return JSON.parse(localStorage.getItem(k) || 'null') || {} } catch (e) { return {} } }
   function bis(d, n) { for (var i = 0; i < n; i++) if (d.indexOf(i) < 0) return false; return true }
   function zahl(d, n) { return d.filter(function (i) { return i < n }).length }
-  /* Grundkurs (Luca 19.12.2026) – gleiche Auswahl wie VERT in trainer.html bzw. m32.html: Trainer ohne 6, 7, 10, 11 (Index 5, 6, 9, 10), M32 Lektion 1–6 */
-  var TG = [0, 1, 2, 3, 4, 7, 8, 11], MG = [0, 1, 2, 3, 4, 5];
+  /* Grundkurs (Luca 19.12.2026) – gleiche Auswahl wie VERT in trainer.html bzw. m32.html: Trainer ohne Index 5, 6, 9, 10, M32 Lektion 1–6.
+     Seit 20.12.2026 gehört die Pausenhalle (Index 12) dazu (O-11). Mindestens 13 Trainer-Schritte, damit ältere Speicherstände (n: 12) nicht ohne Pausenhalle Crew-Chef werden. */
+  var TG = [0, 1, 2, 3, 4, 7, 8, 12, 11], MG = [0, 1, 2, 3, 4, 5], TN = 13;
   function alle(d, l) { return l.every(function (i) { return d.indexOf(i) >= 0 }) }
   function von(d, l) { return l.filter(function (i) { return d.indexOf(i) >= 0 }).length }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
@@ -14,7 +15,7 @@
   /* id, Symbol, Name, Beschreibung, erreicht, Fortschritt, fehlt (Kurztext), Farbe, Link zum Weitermachen */
   function liste() {
     var w = j('khgTechnikWillkommen'), t = j('khg-technik-trainer-v1'), m = j('khg-m32-kurs-v1');
-    var td = t.done || [], md = m.done || [], tn = t.n || 12, mn = m.n || 12, tOk = alle(td, TG), mOk = alle(md, MG), tAll = bis(td, tn), mAll = bis(md, mn);
+    var td = t.done || [], md = m.done || [], tn = Math.max(t.n || 0, TN), mn = m.n || 12, tOk = alle(td, TG), mOk = alle(md, MG), tAll = bis(td, tn), mAll = bis(md, mn);
     return [
       { id: 'roadie', s: '🎒', n: 'Roadie', b: '„Willkommen im Team“ durchgeklickt', ok: !!w.fertig, p: '', f: 'Willkommen im Team zu Ende klicken', c: '#20a898', href: 'start.html' },
       { id: 'stagehand', s: '🔌', n: 'Stagehand', b: 'Trainer Schritte 1–4: Stecker, Kabel, Signalwege', ok: bis(td, 4), p: zahl(td, 4) + ' von 4', f: 'noch ' + (4 - zahl(td, 4)) + ' Trainer-Schritt' + (4 - zahl(td, 4) === 1 ? '' : 'e'), c: '#3b7ddd', href: 'trainer.html' },

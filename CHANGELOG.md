@@ -2,6 +2,15 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-20.7
+**Technik: Pausenhalle – Trainer-Schritt mit Simulator, Fehler finden, Druck-Karte, Anfrage-Hinweis**
+- Neu (Wunsch Luca 20.12., Auftrag O-11): Trainer-Schritt „Pausenhalle“ im Grundkurs, angezeigt nach „Ton stecken & schalten“ (Direktlink trainer.html#pausenhalle, Kurzlink tkph). Teil 1: 11 Aufgaben (Einschalt-Reihenfolge, Eingänge 1/3/12, Hauptregler −24, WLAN am Board AFS 2, PIN/Adresse nur auf dem Aushang, Beamer, Stuhllager, Sicherungskasten) mit Fotos aus der Kurzanleitung. Teil 2: Simulator Soundcraft Ui16 – Turm (blauer Hauptschalter, roter Kippschalter, WLAN AFS 2), Mikro einstecken und einschalten, iPad verbinden, Kanal hochziehen, Beamer per HDMI und Stuhllager-Strom; danach drei von sieben Fehlern (falscher Eingang, Kippschalter, Mikro aus, WLAN aus, Hauptregler hochgerissen, Stuhllager, HDMI). Sicherungskasten-Knopf erklärt nur: Lehrkraft/Hausmeister holen.
+- Neu: Druck-Karte für den Kasten (pausenhalle-karte.html, Kurzlink tkphk): A4, eine Seite, schwarz-weiß, Fotos in Graustufen, Lücken für iPad-PIN, Adresse, Ansprechperson und Adapter-Ausgabe zum Handschreiben, QR zum Trainer-Schritt.
+- Neu (O-5): Anfrage-Seite zeigt nach Ortswahl „Vor Ort vorhanden“ mit ⓘ – für die Pausenhalle Tonanlage (Soundcraft Ui16) und Beamer, „bitte nur Zusätzliches ankreuzen“. Weitere Orte folgen, sobald die Liste da ist.
+- Geändert: Fehler finden → Pausenhalle mit WLAN-Schalter AFS 2, Mikro-Schalter und drei neuen Problemen (iPad findet WLAN nicht, Pfeifen/zu laut, Beamer zeigt kein Bild).
+- Geändert (Grundkurs/Alles passend): Grundkurs 9 Schritte, Alles 13; Abzeichen Operator braucht auch die Pausenhalle, Crew-Chef alle 13 (alte Speicherstände mit 12 Schritten zählen nicht als fertig). Feste Schrittnummern ersetzt, die im Grundkurs falsch waren („Schritt 8/9“ → Name des Schritts) in Trainer, Willkommen und M32-Kurs; M32-Überblick nannte Monitormix (Lektion 7) als Grundlage, obwohl sie unter „Alles“ liegt; „Patch“ wird in der Fehlersuche kurz erklärt (der Schritt dazu ist Vertiefung). Wer die Fehlersuche schon geschafft hat, behält den Zugang, auch ohne Pausenhalle.
+- Geprüft: `tests/pausenhalle.py` (iPhone SE, iPad, Laptop: Reihenfolge Grundkurs/Alles, Teil 1 komplett, Simulator Einschalten + 3 Fehler, Fortschritt, Abzeichen, Fehler finden, Anfrage, Karte = 1 Druckseite, kein PIN/keine Adresse in site_out), `tests/grundkurs.py`, `tests/verkabeln.py`, `tests/lichtpult.py`, `tests/tasten_licht.py`, `tests/ganzes_lichtpult.py`, `tests/qlc_ansicht.py`, `tests/menue_hoehe.py`, `tests/geraete.py` (Karte, Anfrage, Trainer, Willkommen).
+
 ## 2026-12-20.6
 **Mathe 9, II.6: Rückmeldung auch ohne Farbe erkennbar (✓/✗, Schraffur)**
 - Geändert (Rückmeldung Luca, farbenblind): In „Terme und Graphen sortieren“ und „Darstellungsform wechseln“ tragen richtige Karten/Felder nach dem Überprüfen ein ✓, falsche ein ✗ und sind zusätzlich rot schraffiert und gestrichelt umrandet. Texte sprechen von „Karte mit ✗“ statt „rote Karte“. Neue Regel in der ANLEITUNG, Prüfung aller anderen Tools als O-12.
