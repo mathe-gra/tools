@@ -2,6 +2,19 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-20.20
+**Geometrie-Tafel Testseite: Papierkorn fest im Blatt**
+- Enthält Build 2026-12-20.19 (PR #229, Radierer mit Filter, nicht einzeln gemergt).
+- Neu (Messung Luca am iPad 20.12., Felder G/H/I: Papierkorn als Maske der Fläche hält 60 Bilder/s wie ohne Korn): Bleistift und Farbstift liegen auf einer eigenen Ebene, über der das Papierkorn als Maske liegt. Das Korn sitzt fest im Blatt (zoomt und verschiebt sich mit), breite Schraffur zeigt Papier statt weicher Wolken. Kuli, Textmarker und gestrichelte Linien bleiben glatt und liegen jetzt immer über Bleistift und Farbstift. PNG- und PDF-Export zeigen dasselbe Korn.
+- Neu: Schalter „Papierkorn“ im Menü (Standard an), zum Vergleich und falls es auf einem Gerät doch bremst.
+- Geprüft: Bild beim Zeichnen und nach dem Neuzeichnen gleich (größte Abweichung 6 von 255), Zoom, Export, Schalter in Chromium und WebKit; Funktionstests des Prototyps in Chromium; `tests/check_site.py`, `werkzeuge/sicherheit.py`, `tests/geraete.py --klein`. Nicht geprüft: Bildrate am iPad mit bildschirmgroßer Fläche (gemessen wurde ein kleines Feld; macht Luca).
+
+## 2026-12-20.19
+**Geometrie-Tafel Testseite: Radierer mit Filter**
+- Neu (Wunsch Luca 20.12.: „Radierer nur Marker löschen / Filter-Funktion“): Im Radierer-Menü die Wahl „Radiert: alles / nur Textmarker / nur Bleistift / nur Farbstift und Kuli“. Der Filter gilt für alle drei Radierarten (präzise, Teilstrich, ganzer Strich); alles andere bleibt stehen.
+- Geändert: Läuft beim Radieren schon ein Neuzeichnen, wird es nicht mehr abgebrochen und neu begonnen, sondern holt den neuen Stand am Ende selbst nach.
+- Geprüft: Bleistift, Kuli und Textmarker übereinander, je Filter radiert nur die gewählte Strichart (Chromium und WebKit); `tests/check_site.py`, `werkzeuge/sicherheit.py`, `tests/geraete.py --klein`.
+
 ## 2026-12-20.18
 **Geometrie-Tafel Testseite: Stärke-Regler stufenlos**
 - Enthält Build 2026-12-20.17 (PR #227, nicht einzeln gemergt).
