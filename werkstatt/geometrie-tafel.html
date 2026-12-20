@@ -44,7 +44,7 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
 #pg-new{font-size:14px!important}
 #pg-lab{padding:0 6px;white-space:nowrap}
 #info{max-width:calc(100% - 270px);position:fixed;left:8px;bottom:6px;z-index:5;font-size:12px;color:#5b636c;background:#ffffffcc;padding:2px 6px;border-radius:6px;pointer-events:none}
-</style><meta name="build" content="2026-12-20.16"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head><body>
+</style><meta name="build" content="2026-12-20.17"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head><body>
 <div id="bar">
  <button id="b-pencil" aria-label="Bleistift" aria-pressed="true" data-kind="pencil"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/></svg></button>
  <button id="b-color" aria-label="Farbstift" aria-pressed="false" data-kind="color"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="var(--pc)"/><path d="M4 20l1-5 4 4z" fill="currentColor"/></svg></button>
@@ -121,6 +121,7 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
  <button id="b-karo" aria-pressed="true">Karo</button>
  <button id="b-snap" aria-pressed="true">Einrasten</button>
  <button id="b-two" aria-label="Geodreieck an zwei Punkte anlegen">Geodreieck an 2 Punkte</button>
+ <button id="b-twoc" aria-label="Zirkel an zwei Punkte anlegen: Einstich und Mine">Zirkel an 2 Punkte</button>
 
  <button id="b-page" aria-label="Untergrund wählen">Blatt: unendlich</button>
  <button id="b-zoom" aria-label="Zoom zurücksetzen">100 %</button>
@@ -448,12 +449,16 @@ function snapGeo(a){const q=snapNeedle(a.fx,a.fy,a.pts);geo.x=q[0];geo.y=q[1];
  if(q[2])ring(q[0],q[1]);else ring(null)}
 const sizes={pencil:3,color:3,kuli:3,marker:4},mmOf=k=>k==='pencil'?0.12+0.06*sizes[k]:k==='color'?0.2+0.12*sizes[k]:k==='marker'?1.5+0.8*sizes[k]:0.1+0.07*sizes[k];
 function curW(){const k=sizes[pen.kind]?pen.kind:'pencil',w=mmOf(k)*S/10;return k==='marker'?w:Math.max(w,0.9/Z)}
-let two=null;
+let two=null,twoC=false;
 function hint(t){const h=$('hint');h.hidden=!t;h.textContent=t||''}
-function startTwo(){geo.on=true;press($('b-geo'),true);updGeo();two=[];ring(null);hint('Geodreieck anlegen: ersten Punkt antippen')}
+function startTwoC(){twoC=true;comp.on=true;press($('b-comp'),true);updComp();two=[];ring(null);hint('Zirkel anlegen: Punkt für den Einstich antippen')}
+function startTwo(){twoC=false;geo.on=true;press($('b-geo'),true);updGeo();two=[];ring(null);hint('Geodreieck anlegen: ersten Punkt antippen')}
 function tapTwo(x,y){const q=snapNeedle(x,y,snapPts());two.push(q);
- if(two.length===1){ring(q[0],q[1]);hint('Zweiten Punkt antippen');return}
+ if(two.length===1){ring(q[0],q[1]);hint(twoC?'Punkt für die Mine antippen':'Zweiten Punkt antippen');return}
  const[a,b]=two;two=null;hint('');ring(null);const l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<3)return;
+ // Zirkel: Nadel auf den ersten Punkt, Mine auf den zweiten; der Radius ist genau der Abstand (Strecke abgreifen wie auf Papier)
+ if(twoC){const r=l/S;if(r<0.5||r>12){hint(r<0.5?'Die Punkte liegen zu nah beieinander (unter 0,5 cm).':'Die Punkte liegen zu weit auseinander (über 12 cm).');setTimeout(()=>{if(!two)hint('')},2500);return}
+  comp.x=a[0];comp.y=a[1];comp.r=r;comp.a=Math.atan2(b[1]-a[1],b[0]-a[0]);comp.snap='';comp.fr=null;updComp();return}
  // lange Kante durch beide Punkte, Null am ersten Punkt (bei mehr als 8 cm Abstand in der Mitte); Seite so, dass es sich am wenigsten dreht
  let t=Math.atan2(b[1]-a[1],b[0]-a[0]),d=t-geo.rot;d-=2*Math.PI*Math.round(d/(2*Math.PI));const flip=Math.abs(d)>Math.PI/2;if(flip)t+=Math.PI;
  geo.rot=t;const far=l>7.9*S;geo.x=far?(a[0]+b[0])/2:a[0];geo.y=far?(a[1]+b[1])/2:a[1];updGeo()}
@@ -835,7 +840,7 @@ $('v-minus').addEventListener('click',()=>valSet(valGet()-(valK==='r'?0.1:1)));$
 $('v-num').addEventListener('input',e=>valSet(parseFloat(e.target.value.replace(',','.')),true));
 $('v-num').addEventListener('change',()=>valSet(valGet()));$('v-num').addEventListener('keydown',e=>{if(e.key==='Enter'){e.target.blur();pop()}});
 $('bar').addEventListener('click',()=>{if(two){two=null;hint('');ring(null)}},true);
-$('b-two').addEventListener('click',()=>{pop();startTwo()});
+$('b-two').addEventListener('click',()=>{pop();startTwo()});$('b-twoc').addEventListener('click',()=>{pop();startTwoC()});
 $('b-snap').addEventListener('click',e=>{snapOn=!snapOn;press(e.currentTarget,snapOn)});
 $('b-stift').addEventListener('click',e=>{showPen=!showPen;press(e.currentTarget,showPen);if(!showPen)stift()});
 $('b-karo').addEventListener('click',e=>{press(e.currentTarget,$('paper').classList.toggle('karo'));drawGrid()});

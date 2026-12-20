@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-20.17
+**Geometrie-Tafel Testseite: Zirkel an zwei Punkte anlegen**
+- Neu (Wunsch Luca 20.12.: „Zirkel auch zwei Punkte wählbar machen als Option“): Menü „Zirkel an 2 Punkte“. Der erste Tipp setzt den Einstich, der zweite die Mine; der Radius ist genau der Abstand der beiden Punkte (Strecke abgreifen wie auf Papier), 0,5 bis 12 cm. Beide Punkte rasten ein wie die Nadel (Kästchenkreuze, Schnittpunkte, Linienenden).
+- Geprüft: Anlegen an zwei Karopunkte in Chromium und WebKit (Abstand 3 und 4 cm ergibt r = 5,0 cm, Mine sitzt auf dem zweiten Punkt), Funktionstests des Prototyps in Chromium, `tests/check_site.py`, `werkzeuge/sicherheit.py`.
+
 ## 2026-12-20.16
 **Geometrie-Tafel Testseite: Textmarker mit runden Enden**
 - Enthält Build 2026-12-20.15 (PR #225, nicht einzeln gemergt).
