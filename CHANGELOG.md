@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-20.5
+**Technik: Umschalter Grundkurs/Alles passend zur Seite**
+- Geändert (Rückmeldung Luca): Umschalter in Türkis wie „Trainer“/„M32-Kurs“ statt Blau, etwas schmaler. Er erscheint nur noch im Trainer und im M32-Kurs – nicht mehr auf „Fehler finden“ und „Sicherheit“.
+- Texte angepasst: Überblick in Trainer und M32-Kurs, Startseite und Start-Karte nennen Grundkurs (8 Schritte bzw. Lektion 1–6), Abzeichen Operator/FOH/Crew-Chef.
+- Geprüft: `tests/grundkurs.py`; „Fehler finden“ und „Sicherheit“ ohne Umschalter; Ansicht iPhone dunkel.
+
 ## 2026-12-20.4
 **Mathe 9, II.6 Darstellungsformen: zwei neue Übungen – Terme und Graphen sortieren, Darstellungsform wechseln**
 - Neu „Terme und Graphen sortieren“ (Kurzlink 9tgs, Einstieg): drei Runden (Anzahl Nullstellen, welche Nullstellen, welcher Scheitel), Terme in allgemeiner Form, Scheitelform und Nullstellenform sowie Graphen. Jede Runde zufällig erzeugt. Nach dem Überprüfen gibt es zu jeder roten Karte gestufte Tipps (Wunsch Luca): allgemeine Form erst Vorzeichen von a und c, dann c = 0 (außer ax²), dann Diskriminante; Scheitelform Vorzeichen von a und e (Sonderfall e = 0); Nullstellenform Klammern mit x zählen. Koordinatensysteme mit Pfeilspitzen und Achsenbeschriftung x, y (Regel Luca 20.12.).
