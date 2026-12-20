@@ -2,6 +2,16 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-20.12
+**Geometrie-Tafel Testseite: Karo springt beim Zoomen nicht mehr, Einstich der Zirkelnadel, Schutz vor doppelten Stiftpunkten, Präzisions-Radierer flüssig**
+- Korrigiert (Rückmeldung Luca 20.12.: „Reinzoomen lässt Kästchen springen“): Das Karo war ein CSS-Hintergrund, dessen Kästchenbreite der Browser beim Zoomen auf ganze Punkte rundete. Es wird jetzt auf einer eigenen Fläche gezeichnet; jede Linie sitzt auf höchstens einen halben Gerätepunkt genau an ihrem Platz im Blatt und bleibt gleich dünn.
+- Neu (Wunsch Luca 20.12.: „Einstich Zirkel markieren?“): Jeder Zirkelbogen hinterlässt im Mittelpunkt einen kleinen Punkt wie der Nadeleinstich auf Papier. Er gehört zum Bogen (Export, Radieren, Rückgängig).
+- Korrigiert (Bildschirmfoto Luca aus Safari, 60 Bilder/s, Stocken weg): Schnelle Striche zeigten eine Kette dunkler Flecken, und die Messzeile zählte etwa doppelt so viele Stiftpunkte wie der Pencil liefert. Vermutung, am iPad noch nicht bestätigt: Safari liefert Sammelpunkte teils doppelt oder rückwärts, der Strich läuft dann ein Stück zurück. Solche Punkte werden jetzt verworfen; die Messzeile zeigt „doppelt verworfen“.
+- Korrigiert (Rückmeldung Luca 20.12.: „Präzisions-Radierer hakt“): Bisher wurden bei jedem Stiftereignis alle Striche neu gezeichnet, und das Neuzeichnen begann beim nächsten Ereignis von vorn. Jetzt wird die Stelle sofort aus der fertigen Ebene ausgestanzt (ein Befehl); das genaue Neuzeichnen folgt einmal beim Absetzen.
+- Geändert: Bei starkem Zoom größere vorbereitete Stiftspitzen (256 Punkte), damit breite Schraffur weniger wolkig wird. Das ortsfeste Papierkorn fehlt weiter.
+- Neu in `werkstatt/zeichen-messung.html`: Felder G, H, I (weicher breiter Strich ohne Korn, mit Papierkorn als Maske der Zeichenfläche, mit Papierkorn als Ebene darüber) und Zähler „doppelt“. Damit wird am iPad gemessen, welcher Weg zum ortsfesten Papierkorn flüssig bleibt, bevor er eingebaut wird.
+- Geprüft: Karo bei 60 Zoomstufen in Chromium und WebKit (größte Abweichung 0,48 Gerätepunkte), Funktionstests des Prototyps in Chromium, Zeichentest und neue Messfelder in WebKit (iPad-Profil) ohne Fehler, Präzisions-Radierer in Chromium und WebKit (Bild beim Radieren und nach dem Absetzen gleich), `tests/check_site.py`, `werkzeuge/sicherheit.py`, `tests/geraete.py` für beide Seiten mit `--klein`. Nicht geprüft: echter Apple Pencil (macht Luca).
+
 ## 2026-12-20.11
 **Geometrie-Tafel Testseite: flüssiger Strich nach iPad-Messung, PDF-Import und -Export, Seiten, Radierer**
 - Korrigiert (Rückmeldung Luca 20.12., Messung auf seinem iPad): Beim Zeichnen mit dem Pencil stand die Anzeige (0 bis 2 Bilder/s). Ursache gemessen: Musterfüllung und Maskieren fürs Papierkorn sind am iPad rund hundertmal langsamer als einfache Zeichenbefehle. Der Strich nutzt jetzt nur noch die schnellen Befehle (Abdrücke als vorbereitete Bildchen mit Korn). Die touchstart/touchmove-Sperre ist entfernt (in der Messung 30 statt 118 Bilder/s), es bleibt `touch-action:none`.
