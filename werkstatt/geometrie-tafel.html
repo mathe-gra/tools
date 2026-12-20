@@ -44,7 +44,7 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
 #pg-new{font-size:14px!important}
 #pg-lab{padding:0 6px;white-space:nowrap}
 #info{max-width:calc(100% - 270px);position:fixed;left:8px;bottom:6px;z-index:5;font-size:12px;color:#5b636c;background:#ffffffcc;padding:2px 6px;border-radius:6px;pointer-events:none}
-</style><meta name="build" content="2026-12-20.18"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head><body>
+</style><meta name="build" content="2026-12-20.19"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head><body>
 <div id="bar">
  <button id="b-pencil" aria-label="Bleistift" aria-pressed="true" data-kind="pencil"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/></svg></button>
  <button id="b-color" aria-label="Farbstift" aria-pressed="false" data-kind="color"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="var(--pc)"/><path d="M4 20l1-5 4 4z" fill="currentColor"/></svg></button>
@@ -110,6 +110,12 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
  <button id="b-er-part" aria-pressed="false">Teilstrich</button>
  <button id="b-er-whole" aria-pressed="true">Ganzer Strich</button>
  <label class="rng">Größe <input type="range" id="r-er" min="3" max="45" step="1" value="12" aria-label="Größe des Radierers"><output id="o-er"></output></label>
+ <span style="flex-basis:100%;font-size:13px;font-weight:600;margin-top:2px">Radiert</span>
+ <button data-erf="all" aria-pressed="true">alles</button>
+ <button data-erf="marker" aria-pressed="false">nur Textmarker</button>
+ <button data-erf="pencil" aria-pressed="false">nur Bleistift</button>
+ <button data-erf="ink" aria-pressed="false">nur Farbstift und Kuli</button>
+ <span style="flex-basis:100%"></span>
  <button id="b-clear">Alles löschen</button>
 </div>
 <div class="pop" id="pop-val" hidden><b id="v-title"></b>
@@ -605,8 +611,10 @@ function cutX(s,x,y){const A=polyOf(s),na=A.length/2-1;if(na<1)return[];
   else{const P=s.pts,T=s.tl,q=[],tt=[],at=p=>{const i=Math.min(na-1,Math.floor(p)),t=p-i,a=i*3,b=a+3;q.push(P[a]+(P[b]-P[a])*t,P[a+1]+(P[b+1]-P[a+1])*t,P[a+2]+(P[b+2]-P[a+2])*t);tt.push(T?(T[i]||0)+((T[i+1]||0)-(T[i]||0))*t:0)};
    at(p0);for(let i=Math.floor(p0)+1;i<p1;i++)at(i);at(p1);if(q.length>=6)out.push({...s,pts:q,tl:T?tt:undefined})}};
  if(lo>0)piece(0,lo);if(hi<na)piece(hi,na);return out}
+// Filter: der Radierer nimmt auf Wunsch nur eine Strichart weg (z. B. nur Textmarker) und lässt alles andere stehen
+let erF='all';const erOk=s=>erF==='all'||(erF==='marker'?!!s.marker:erF==='pencil'?!s.marker&&s.kind==='pencil':!s.marker&&s.kind!=='pencil');
 function erase1(x,y){const R=erR/Z;let ch=false;const out=[];
- for(const s of strokes){
+ for(const s of strokes){if(!erOk(s)){out.push(s);continue}
   if(s.t==='free'){const P=s.pts,n=P.length/3,T=s.tl,R2=R*R;
    if(n<2){if((P[0]-x)**2+(P[1]-y)**2<R2)ch=true;else out.push(s);continue}
    // genau das Stück unter dem Kreis: jedes Teilstück wird mit dem Kreis geschnitten, die Reste enden am Kreisrand
@@ -638,10 +646,10 @@ function erase(x,y,a){const R=erR/Z;let ch=false;const lx=a.ex??x,ly=a.ey??y,n=M
  if(!ch)return;a.any=true;
  // Präzise: die Stelle sofort aus der fertigen Ebene ausstanzen (ein Befehl), statt bei jedem Stiftereignis alle Striche neu zu zeichnen.
  // Das genaue Neuzeichnen folgt einmal beim Absetzen.
- if(erMode===1&&!busy&&!vdirty){const c=cx.base,ux=x-lx,uy=y-ly,l=Math.hypot(ux,uy);c.save();c.beginPath();c.arc(x,y,R,0,6.2832);
+ if(erMode===1&&erF==='all'&&!busy&&!vdirty){const c=cx.base,ux=x-lx,uy=y-ly,l=Math.hypot(ux,uy);c.save();c.beginPath();c.arc(x,y,R,0,6.2832);
   if(l>1e-6){const nx=-uy/l*R,ny=ux/l*R;c.moveTo(lx+nx,ly+ny);c.lineTo(x+nx,y+ny);c.lineTo(x-nx,y-ny);c.lineTo(lx-nx,ly-ny);c.closePath();c.moveTo(lx+R,ly);c.arc(lx,ly,R,0,6.2832)}
   c.clip();c.clearRect(Math.min(x,lx)-R-1,Math.min(y,ly)-R-1,Math.abs(ux)+2*R+2,Math.abs(uy)+2*R+2);c.restore();a.late=true}
- else redraw()}
+ else if(!busy)redraw()}   // läuft schon ein Neuzeichnen, holt es den neuen Stand am Ende selbst nach
 // sichtbarer Kreis in der Größe des Radierers
 let ercTm=0;function erc(x,y){const e=$('erc');clearTimeout(ercTm);if(x==null){e.style.visibility='hidden';return}
  e.style.width=e.style.height=2*erR+'px';e.style.transform=`translate(${x*Z+OX-erR}px,${y*Z+OY-erR}px)`;e.style.visibility='visible'}
@@ -722,6 +730,7 @@ stage.addEventListener('pointerdown',()=>pop(),true);
   b.addEventListener('pointercancel',hide);
   b.addEventListener('click',e=>{if(held){e.stopImmediatePropagation();e.preventDefault();held=false}},true);
   b.addEventListener('contextmenu',e=>e.preventDefault())}}
+document.querySelectorAll('[data-erf]').forEach(b=>b.addEventListener('click',()=>{erF=b.dataset.erf;document.querySelectorAll('[data-erf]').forEach(q=>press(q,q===b))}));
 for(const[id,m]of[['b-er-whole',0],['b-er-prec',1],['b-er-part',2]])$(id).addEventListener('click',()=>{erMode=m;for(const k of['b-er-whole','b-er-prec','b-er-part'])press($(k),k===id)});
 {const f=()=>{erR=+$('r-er').value;$('o-er').textContent=(2*erR/S*10).toFixed(0)+' mm';const r=stage.getBoundingClientRect();erc((r.width/2-OX)/Z,(r.height/2-OY)/Z);ercTm=setTimeout(erc,1200)};$('r-er').addEventListener('input',f);$('o-er').textContent=(2*erR/S*10).toFixed(0)+' mm'}
 function setFinger(v){fingerDraw=v;press($('b-finger'),v)}

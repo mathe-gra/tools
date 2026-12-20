@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-20.19
+**Geometrie-Tafel Testseite: Radierer mit Filter**
+- Neu (Wunsch Luca 20.12.: „Radierer nur Marker löschen / Filter-Funktion“): Im Radierer-Menü die Wahl „Radiert: alles / nur Textmarker / nur Bleistift / nur Farbstift und Kuli“. Der Filter gilt für alle drei Radierarten (präzise, Teilstrich, ganzer Strich); alles andere bleibt stehen.
+- Geändert: Läuft beim Radieren schon ein Neuzeichnen, wird es nicht mehr abgebrochen und neu begonnen, sondern holt den neuen Stand am Ende selbst nach.
+- Geprüft: Bleistift, Kuli und Textmarker übereinander, je Filter radiert nur die gewählte Strichart (Chromium und WebKit); `tests/check_site.py`, `werkzeuge/sicherheit.py`, `tests/geraete.py --klein`.
+
 ## 2026-12-20.18
 **Geometrie-Tafel Testseite: Stärke-Regler stufenlos**
 - Enthält Build 2026-12-20.17 (PR #227, nicht einzeln gemergt).
