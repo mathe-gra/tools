@@ -2,6 +2,14 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-20.11
+**Geometrie-Tafel Testseite: flüssiger Strich nach iPad-Messung, PDF-Import und -Export, Seiten, Radierer**
+- Korrigiert (Rückmeldung Luca 20.12., Messung auf seinem iPad): Beim Zeichnen mit dem Pencil stand die Anzeige (0 bis 2 Bilder/s). Ursache gemessen: Musterfüllung und Maskieren fürs Papierkorn sind am iPad rund hundertmal langsamer als einfache Zeichenbefehle. Der Strich nutzt jetzt nur noch die schnellen Befehle (Abdrücke als vorbereitete Bildchen mit Korn). Die touchstart/touchmove-Sperre ist entfernt (in der Messung 30 statt 118 Bilder/s), es bleibt `touch-action:none`.
+- Korrigiert: Schraffur wurde in Safari an geraden Kanten abgeschnitten; Bleistift bekam beim Übereinanderlegen einen Blaustich (jetzt neutral grau); dünne Linien zeigten eine Punktkette (Deckkraft je Abdruck nach tatsächlichem Abstand); Zwei-Finger-Zoom reagierte nach einem Stiftstrich 1 s lang nicht (jetzt 0,35 s).
+- Neu (Wünsche Luca 20.12.): PDF-Import über „+“ (jede PDF-Seite ein Blatt in Originalgröße; pdf.js 6.5.438, Apache-2.0, lokal in `werkstatt/pdfjs/`, wird erst beim ersten PDF geladen), Export aller Seiten als PDF, Seiten (Anzeige, blättern, neue Seite), Radierer mit Größenregler, sichtbarem Kreis und drei Arten (präzise, Teilstrich bis zur nächsten Kreuzung, ganzer Strich), Zirkel: vorn liegt der Schenkel mit der vorderen Spitze, Drehen am Dreh-Knopf springt nicht mehr (Winkel um den Mittelpunkt der Knopf-Bahn), Bleistift läuft bei nachlassendem Druck spitz aus.
+- Neu: `werkstatt/zeichen-messung.html` (unverlinkt, noindex) – misst am Gerät Bildrate mit Stift und Kosten einzelner Zeichenbefehle; speichert und überträgt nichts.
+- Geprüft: `tests/check_site.py`, `werkzeuge/sicherheit.py`, `tests/geraete.py` für beide Seiten mit `--klein`; PDF-Import in Chromium und WebKit (2 Seiten), PDF-Export mit pdfinfo (3 Seiten A4); Funktionstests des Prototyps in Chromium, Zeichentest in WebKit (iPad-Profil) ohne Fehler. Nicht geprüft: echter Apple Pencil – dafür ist die Testseite da.
+
 ## 2026-12-20.10
 **Geometrie-Tafel: unverlinkte Testseite (Prototyp)**
 - Neu (Wahl Luca 20.12. per Karte, O-13): `werkstatt/geometrie-tafel.html` – Prototyp der Geometrie-Tafel zum Testen des Zeichengefühls direkt in Safari (iPad mit Apple Pencil) und im Windows-Browser am Board. Bleistift, Farbstift, Kuli, Textmarker, Hand, Radierer (Größe, präzise / Teilstrich / ganzer Strich), Geodreieck mit Kantenlinien, Zirkel mit Stellrad, Karo, Zoom, Seiten, Bild als Arbeitsblatt, Export als Bild. Eine Datei, keine Bibliotheken, keine Verbindung nach außen, speichert nichts.

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>(function(){try{if(!('scrollRestoration' in history)||location.hash)return;history.scrollRestoration='manual';var k='khg-pos:'+location.pathname+location.search;addEventListener('pagehide',function(){try{sessionStorage.setItem(k,String(Math.round(scrollY)))}catch(e){}});var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!n||(n.type!=='reload'&&n.type!=='back_forward'))return;var y=+sessionStorage.getItem(k)||0;if(!y)return;var d=document.documentElement;d.style.visibility='hidden';function an(){d.style.visibility=''}setTimeout(an,1500);document.addEventListener('DOMContentLoaded',function(){scrollTo(0,y);an()})}catch(e){}})()</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zeichen-Messung</title>
+<meta name="robots" content="noindex, nofollow, noai, noimageai"><meta name="tdm-reservation" content="1">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:12px;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:#15181c;background:#f4f5f7}
+h1{font-size:19px;margin:0 0 4px}h2{font-size:16px;margin:18px 0 6px}
+p{margin:4px 0 8px;max-width:900px}
+button{font:inherit;padding:10px 16px;border-radius:10px;border:1px solid #9aa3ad;background:#fff;min-height:44px}
+.boxes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:1000px}
+@media(max-width:520px){.boxes{grid-template-columns:1fr}table{font-size:12px}td,th{padding:3px 4px}}
+.box{position:relative;height:230px;border:2px solid #59606a;border-radius:10px;background:#fff;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+.box canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+.box b{position:absolute;left:8px;top:6px;z-index:2;pointer-events:none;font-size:14px}
+.box output{position:absolute;left:8px;bottom:6px;right:8px;z-index:2;pointer-events:none;font-size:14px;background:#ffffffd9;padding:2px 4px;border-radius:6px}
+table{border-collapse:collapse;background:#fff;max-width:1000px;width:100%}
+td,th{border:1px solid #c9d1d9;padding:4px 8px;text-align:right;font-variant-numeric:tabular-nums}
+td:first-child,th:first-child{text-align:left}
+#big{position:fixed;left:-99999px;top:0}
+</style><meta name="build" content="2026-12-20.11"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head><body>
+<h1>Zeichen-Messung für die Geometrie-Tafel</h1>
+<p>Diese Seite misst nur, sie speichert und überträgt nichts. Bitte beide Teile machen und danach ein Bildschirmfoto der ganzen Seite schicken.</p>
+
+<h2>Teil 1: mit dem Pencil</h2>
+<p>In <b>jedes</b> der vier Felder etwa 3 Sekunden lang schnell hin und her schraffieren (ein Strich ohne Absetzen). Unten im Feld steht danach das Ergebnis.</p>
+<div class="boxes">
+ <div class="box" id="b1"><b>A · nichts zeichnen</b><output>–</output></div>
+ <div class="box" id="b2"><b>B · nichts zeichnen, Berührungs-Sperre wie im Prototyp</b><output>–</output></div>
+ <div class="box" id="b3"><b>C · einfache Linie</b><canvas></canvas><output>–</output></div>
+ <div class="box" id="b4"><b>D · Bleistift wie im Prototyp</b><canvas></canvas><output>–</output></div>
+ <div class="box" id="b5"><b>E · einfache Linie, erst im nächsten Bild gezeichnet</b><canvas></canvas><output>–</output></div>
+ <div class="box" id="b6"><b>F · einfache Linie auf großer Fläche mit 3 Ebenen</b><canvas></canvas><canvas></canvas><canvas></canvas><output>–</output></div>
+</div>
+
+<h2>Teil 2: automatisch</h2>
+<p><button id="go">Messung starten (dauert etwa 20 Sekunden)</button> <span id="st"></span></p>
+<table id="tab"><thead><tr><th>Test</th><th>Befehle</th><th>Rechnen ms</th><th>Fertig auf dem Bild ms</th><th>Bilder/s unter Last</th></tr></thead><tbody></tbody></table>
+<p id="env" style="font-size:13px;color:#5b636c"></p>
+<p style="font-size:13px;color:#5b636c">Testseite der Geometrie-Tafel · <a href="geometrie-tafel.html">Zur Geometrie-Tafel</a> · <a href="../">Zur Übungsmaterial-Seite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p>
+<noscript><p><b>Hinweis:</b> Die Messung braucht JavaScript. Bitte im Browser (z. B. Safari) öffnen.</p></noscript>
+<canvas id="big"></canvas>
+<script>
+"use strict";
+const $=s=>document.querySelector(s),dpr=Math.min(3,window.devicePixelRatio||1),now=()=>performance.now();
+const raf=()=>new Promise(r=>requestAnimationFrame(r));
+// ---------- gemeinsame Zeichenbausteine ----------
+function grainCanvas(){const n=128,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d'),im=g.createImageData(n,n);let seed=12345;
+ const rnd=()=>(seed=(seed*1103515245+12345)&0x7fffffff)/0x7fffffff;
+ for(let i=0;i<n*n;i++){const q=rnd();im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=255;im.data[i*4+3]=(q<0.05?0.38:q<0.24?0.68:0.84+0.16*rnd())*255}
+ g.putImageData(im,0,0);const T=Math.round(n*0.85*dpr),B=document.createElement('canvas');B.width=B.height=T*4;const b=B.getContext('2d');
+ b.imageSmoothingEnabled=true;for(let j=0;j<4;j++)for(let i=0;i<4;i++)b.drawImage(c,i*T,j*T,T,T);return{B,T,c}}
+const GR=grainCanvas();
+const soft=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);
+ r.addColorStop(0,'#363636');r.addColorStop(0.5,'#363636e6');r.addColorStop(0.8,'#36363673');r.addColorStop(1,'#36363600');g.fillStyle=r;g.fillRect(0,0,64,64);return c})();
+const scr=document.createElement('canvas');scr.width=scr.height=256;const sx=scr.getContext('2d');
+// eine Gruppe Abdrücke wie im Prototyp: Hilfsfläche, Korn darüber, als Bild auftragen (alles in Gerätepunkten)
+function texGroup(c,pts,d){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<pts.length;i+=2){x0=Math.min(x0,pts[i]-d);y0=Math.min(y0,pts[i+1]-d);x1=Math.max(x1,pts[i]+d);y1=Math.max(y1,pts[i+1]+d)}
+ x0=Math.floor(x0);y0=Math.floor(y0);const w=Math.min(256,Math.ceil(x1)-x0),h=Math.min(256,Math.ceil(y1)-y0);if(w<=0||h<=0)return 0;
+ sx.setTransform(1,0,0,1,0,0);sx.globalCompositeOperation='source-over';sx.globalAlpha=1;sx.clearRect(0,0,w,h);sx.fillStyle='#363636';sx.globalAlpha=0.3;
+ for(let i=0;i<pts.length;i+=2){sx.beginPath();sx.arc(pts[i]-x0,pts[i+1]-y0,d/2,0,6.2832);sx.fill()}
+ sx.globalAlpha=1;sx.globalCompositeOperation='destination-in';const T=GR.T;sx.drawImage(GR.B,((x0%T)+T)%T,((y0%T)+T)%T,w,h,0,0,w,h);sx.globalCompositeOperation='source-over';
+ c.drawImage(scr,0,0,w,h,x0,y0,w,h);return pts.length/2+4}
+// ---------- Teil 1 ----------
+function box(id,opt){const el=$('#'+id),out=el.querySelector('output'),cvs=[...el.querySelectorAll('canvas')];let cx=null,W=0,H=0;
+ function size(){const r=el.getBoundingClientRect();W=r.width;H=r.height;for(const cv of cvs){const k=opt.big?3:1;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);if(opt.big){cv.width=Math.round(W*k*dpr);cv.height=Math.round(H*k*dpr)}}
+  if(cvs.length){cx=cvs[cvs.length>1?1:0].getContext('2d');cx.lineCap='round';cx.lineJoin='round'}}
+ size();
+ if(opt.touchLock)for(const n of['touchstart','touchmove'])el.addEventListener(n,e=>e.preventDefault(),{passive:false});
+ let on=false,fr=0,worst=0,last=0,t0=0,ev=0,pts=0,lx=0,ly=0,hs=0,ageS=0,ageN=0,queue=[],rid=0;
+ const loop=t=>{if(!on)return;fr++;if(last){const d=t-last;if(d>worst)worst=d}last=t;
+  if(opt.deferred&&queue.length){cx.beginPath();cx.moveTo(queue[0],queue[1]);for(let i=2;i<queue.length;i+=2)cx.lineTo(queue[i],queue[i+1]);cx.strokeStyle='#33363b';cx.lineWidth=2*dpr;cx.stroke();queue=queue.slice(-2)}
+  rid=requestAnimationFrame(loop)};
+ el.addEventListener('pointerdown',e=>{if(on)return;e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(_){}
+  on=true;fr=0;worst=0;last=0;ev=0;pts=0;hs=0;ageS=0;ageN=0;t0=now();const r=el.getBoundingClientRect();{const kk=opt.big?3*dpr:dpr;lx=(e.clientX-r.left)*kk;ly=(e.clientY-r.top)*kk}queue=[lx,ly];
+  if(cx)cx.clearRect(0,0,cx.canvas.width,cx.canvas.height);out.textContent='läuft …';rid=requestAnimationFrame(loop)});
+ el.addEventListener('pointermove',e=>{if(!on)return;e.preventDefault();const q0=now();ev++;const ag=q0-e.timeStamp;if(ag>=0&&ag<2000){ageS+=ag;ageN++}
+  const L=e.getCoalescedEvents?e.getCoalescedEvents():[e],r=el.getBoundingClientRect();
+  for(const q of(L.length?L:[e])){pts++;const kk=opt.big?3*dpr:dpr,x=(q.clientX-r.left)*kk,y=(q.clientY-r.top)*kk;
+   if(opt.draw==='line'){cx.strokeStyle='#33363b';cx.lineWidth=2*(opt.big?3*dpr:dpr);cx.beginPath();cx.moveTo(lx,ly);cx.lineTo(x,y);cx.stroke()}
+   else if(opt.draw==='tex'){const n=Math.max(1,Math.ceil(Math.hypot(x-lx,y-ly)/(1.2*dpr))),P=[];for(let i=0;i<n&&i<60;i++)P.push(lx+(x-lx)*i/n,ly+(y-ly)*i/n);texGroup(cx,P,4*dpr)}
+   else if(opt.deferred)queue.push(x,y);
+   lx=x;ly=y}
+  hs+=now()-q0});
+ const end=e=>{if(!on)return;on=false;cancelAnimationFrame(rid);const s=(now()-t0)/1000;
+  out.textContent=`${(fr/s).toFixed(0)} Bilder/s · längstes Bild ${Math.round(worst)} ms · ${(pts/s).toFixed(0)} Punkte/s in ${(ev/s).toFixed(0)} Ereignissen/s · Rechnen ${hs.toFixed(0)} ms · Alter Ø ${ageN?(ageS/ageN).toFixed(0):'–'} ms · ${s.toFixed(1)} s`};
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
+box('b1',{});box('b2',{touchLock:true});box('b3',{draw:'line',touchLock:true});box('b4',{draw:'tex',touchLock:true});box('b5',{deferred:true,touchLock:true});box('b6',{draw:'line',touchLock:true,big:true});
+// ---------- Teil 2 ----------
+const big=$('#big'),bw=Math.round(Math.min(1400,innerWidth)*dpr),bh=Math.round(Math.min(1000,innerHeight)*dpr);big.width=bw;big.height=bh;big.style.width=bw/dpr+'px';big.style.height=bh/dpr+'px';
+const g=big.getContext('2d');let pat=null;try{pat=g.createPattern(GR.c,'repeat');pat.setTransform(new DOMMatrix().scale(0.85*dpr))}catch(_){}
+let seed=7;const R=()=>(seed=(seed*1103515245+12345)&0x7fffffff)/0x7fffffff,rx=()=>40+R()*(bw-80),ry=()=>40+R()*(bh-80);
+const TESTS=[
+ ['leer (nur Auslesen)',()=>0],
+ ['kleines Rechteck 3 px',()=>{g.fillStyle='#363636';g.globalAlpha=0.3;g.fillRect(rx(),ry(),3,3);return 1}],
+ ['Kreis 6 px, deckende Farbe',()=>{g.fillStyle='#363636';g.globalAlpha=0.3;g.beginPath();g.arc(rx(),ry(),3,0,6.2832);g.fill();return 1}],
+ ['Kreis 24 px, deckende Farbe',()=>{g.fillStyle='#363636';g.globalAlpha=0.3;g.beginPath();g.arc(rx(),ry(),12,0,6.2832);g.fill();return 1}],
+ ['Kreis 24 px, Musterfüllung (alter Prototyp)',()=>{if(!pat)return 0;g.fillStyle=pat;g.globalAlpha=0.3;g.beginPath();g.arc(rx(),ry(),12,0,6.2832);g.fill();return 1}],
+ ['weiches Scheibchen als Bild 24 px',()=>{g.globalAlpha=0.3;g.drawImage(soft,rx(),ry(),24,24);return 1}],
+ ['Linienstück (stroke)',()=>{g.globalAlpha=1;g.strokeStyle='#363636';g.lineWidth=2;g.beginPath();const x=rx(),y=ry();g.moveTo(x,y);g.lineTo(x+8,y+5);g.stroke();return 1}],
+ ['Gruppe wie neuer Prototyp (4 Abdrücke + Korn)',()=>{const x=rx(),y=ry();g.globalAlpha=1;return texGroup(g,[x,y,x+3,y+2,x+6,y+4,x+9,y+6],8*dpr)}],
+ ['Hilfsfläche nur auftragen (Bild 40 px)',()=>{g.globalAlpha=1;g.drawImage(scr,0,0,40,40,rx(),ry(),40,40);return 1}],
+ ['kleine Fläche leeren + Kreis',()=>{const x=rx(),y=ry();g.clearRect(x-20,y-20,40,40);g.fillStyle='#363636';g.globalAlpha=0.3;g.beginPath();g.arc(x,y,6,0,6.2832);g.fill();return 2}],
+ ['getTransform abfragen',()=>{g.getTransform();return 1}],
+];
+async function flush(){ // wartet, bis alle Befehle wirklich gezeichnet sind
+ const t=now();g.getImageData(0,0,1,1);return now()-t}
+async function run(){const tb=$('#tab tbody');tb.innerHTML='';$('#go').disabled=true;
+ for(const[name,f]of TESTS){$('#st').textContent=name+' …';g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.clearRect(0,0,bw,bh);await flush();await raf();
+  const N=name.startsWith('leer')?1:name.startsWith('Gruppe')?600:2400;let ops=0;const t0=now();for(let i=0;i<N;i++)ops+=f();const js=now()-t0,fl=await flush();
+  // Bilder/s unter Last: 1,5 s lang alle 4 ms acht Befehle (wie ein Stiftereignis)
+  let fr=0,go=true;const cnt=()=>{fr++;if(go)requestAnimationFrame(cnt)};requestAnimationFrame(cnt);const tE=now()+1500;
+  await new Promise(done=>{const ch=new MessageChannel();let next=now();ch.port1.onmessage=()=>{const t=now();if(t>=tE){done();return}if(t>=next){next=t+4;for(let i=0;i<8;i++)f()}ch.port2.postMessage(0)};ch.port2.postMessage(0)});
+  go=false;const fps=fr/1.5;
+  const tr=document.createElement('tr');tr.innerHTML=`<td>${name}</td><td>${ops}</td><td>${js.toFixed(1)}</td><td>${fl.toFixed(1)}</td><td>${fps.toFixed(0)}</td>`;tb.appendChild(tr);await raf()}
+ $('#st').textContent='Fertig. Bitte Bildschirmfoto schicken.';$('#go').disabled=false}
+$('#go').addEventListener('click',run);
+$('#env').textContent=`Fläche ${bw} × ${bh} Punkte · Pixelverhältnis ${dpr} · ${navigator.userAgent}`;
+</script></body></html>
