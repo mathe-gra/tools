@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><meta name="robots" content="noindex, noai, noimageai"><meta name="tdm-reservation" content="1">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>(function(){try{if(!('scrollRestoration' in history)||location.hash)return;history.scrollRestoration='manual';var k='khg-pos:'+location.pathname+location.search;addEventListener('pagehide',function(){try{sessionStorage.setItem(k,String(Math.round(scrollY)))}catch(e){}});var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!n||(n.type!=='reload'&&n.type!=='back_forward'))return;var y=+sessionStorage.getItem(k)||0;if(!y)return;var d=document.documentElement;d.style.visibility='hidden';function an(){d.style.visibility=''}setTimeout(an,1500);document.addEventListener('DOMContentLoaded',function(){scrollTo(0,y);an()})}catch(e){}})()</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>II.6 | Formwechsel: allgemeine Form, Scheitelform, Nullstellenform</title>
+<meta name="claude:search" content="Zuordnungs-Übung zu quadratischen Funktionen: Zu jeder gegebenen Form (allgemeine Form, Scheitelform oder Nullstellenform) werden a, Scheitel, Nullstellen und die übrigen Formen als Karten zugeordnet. Fehlerkarten mit typischen Fehlern kommen in eine Ablage. Zufällige Aufgaben, Überprüfen-Knopf mit grün/rot-Rückmeldung.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#f5f3ef;color:#1e2330;-webkit-user-select:none;user-select:none}
+header{background:linear-gradient(120deg,#14213d,#1d3263 60%,#24406f);color:#fff;padding:16px 3vw}
+header h1{margin:0;font-size:24px}
+header .sub{color:#c9d3e6;font-size:15px}
+.wrap{max-width:1400px;margin:0 auto;padding:14px 2vw 40px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.tabs button,.btn{font:inherit;border:2px solid #1d3263;background:#fff;color:#1d3263;border-radius:10px;padding:8px 14px;cursor:pointer;min-height:44px}
+.tabs button.on{background:#1d3263;color:#fff}
+.tabs label{margin-left:auto;font-size:15px;display:flex;gap:6px;align-items:center;cursor:pointer}
+.tabs input{width:20px;height:20px}
+.btn.main{background:#1d3263;color:#fff}
+.task{font-size:19px;font-weight:600;margin:8px 0 4px}
+.hint{color:#555;font-size:15px;margin-bottom:10px}
+#poolrow{display:flex;gap:12px;margin-bottom:14px;align-items:stretch}
+#pool{flex:1;min-height:90px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;padding:10px;background:#fff;border:2px dashed #aab;border-radius:14px}
+#bin{width:190px;flex:none;border:2.5px dashed #b5651d;border-radius:14px;background:#fff7ef;display:flex;flex-direction:column}
+#bin h3{margin:0;padding:6px 10px;font-size:15px;color:#8a4a12}
+#bin .drop{flex:1;display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px 8px;align-content:flex-start;min-height:60px}
+#tbl{display:flex;flex-direction:column;gap:6px}
+.row{display:grid;grid-template-columns:44px repeat(6,minmax(0,1fr));gap:6px}
+.hidehelp .row{grid-template-columns:44px repeat(3,minmax(0,1fr))}
+.th{font-size:15px;text-align:center;padding:6px 4px;background:#e3e8f2;border-radius:8px;color:#14213d;font-weight:700}
+.th.help{background:#eef0e4;color:#3d4a14}
+.fn{font-weight:700;font-size:19px;display:flex;align-items:center;justify-content:center;color:#1d3263}
+.cell{border-radius:10px;min-height:58px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-width:0}
+.cell .lb{display:none;font-size:12px;color:#465575}
+.slot{background:#fff;border:2px solid #b9bfcc}
+.slot.help{background:#fbfcf6}
+.slot.target{outline:4px solid #f0b429}
+.given{background:#dfe8fb;border:2px solid #1d3263;font-size:17px;font-weight:600;padding:4px 6px}
+.given .tm{white-space:nowrap}
+.given .lb{display:block}
+.slot.ok{border-color:#2e8b57;background:#e6f5ec}
+.slot.no{border-color:#c0392b;background:#fbe7e5}
+@media (max-width:820px){
+ .row.head{display:none}
+ .row,.hidehelp .row{grid-template-columns:1fr 1fr;background:#fff;border:2px solid #1d3263;border-radius:14px;padding:8px;margin-bottom:8px}
+ .fn{grid-column:1/-1;justify-content:flex-start}
+ .cell .lb{display:block}
+ .given{grid-column:1/-1;order:-1}
+ .fn{order:-2}
+ #poolrow{flex-direction:column}
+ #bin{width:auto}
+ #pool{position:sticky;top:0;z-index:5;max-height:42vh;overflow-y:auto}
+ .card{font-size:16px;padding:6px 8px}
+}
+.card{display:inline-block;background:#fff;border:2px solid #8a8f9c;border-radius:10px;padding:7px 10px;font-size:17px;cursor:grab;touch-action:none;text-align:center;white-space:nowrap}
+.card.sel{outline:4px solid #f0b429}
+.card.ok{border-color:#2e8b57;background:#e6f5ec}
+.card.no{border-color:#c0392b;background:#fbe7e5}
+.card.drag{position:fixed;z-index:50;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.hidehelp .help{display:none}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+#msg{font-weight:600}
+.merke{margin-top:16px;background:#fff;border:2px solid #b9bfcc;border-radius:12px;padding:10px 14px;font-size:15px}
+.merke summary{cursor:pointer;font-weight:600}
+.merke table{min-width:0;border-spacing:0}
+.merke td{padding:3px 10px 3px 0;vertical-align:top}
+footer{color:#777;font-size:13px;margin-top:20px}
+.weiter{margin-top:14px;font-size:15px}.weiter a{color:#1d3263;font-weight:600}
+</style>
+<meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Darstellungsform wechseln · Mathe 9"><meta property="og:description" content="Allgemeine Form, Scheitelform, Nullstellenform: zur gegebenen Form a, Scheitel, Nullstellen und die anderen Formen zuordnen"><meta property="og:image" content="https://mathe-gra.github.io/tools/logo/og-m.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><link rel="apple-touch-icon" href="../logo/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../logo/favicon-32.png"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head>
+<body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript><div id="mgbar" role="navigation" aria-label="Übersicht und Teilen"><a class="mgb mgf" href="./" aria-label="Zur Übersicht Mathe 9" title="Zur Übersicht Mathe 9"><img src="../logo/fach-m.svg" alt="">Mathe 9</a><button type="button" class="sh mgb" data-u="https://mathe-gra.github.io/tools/k/9dw/" data-q="../k/9dw/qr.png" data-t="Darstellungsform wechseln" aria-label="Darstellungsform wechseln teilen" title="Teilen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Teilen</button></div><style>#mgbar{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:none;margin:0;padding:6px max(2vw,10px) 0;box-sizing:border-box;position:relative;z-index:5;color:inherit}.mgb{display:inline-flex!important;align-items:center;justify-content:center;width:34px;height:34px;min-height:34px;padding:0!important;font-size:0!important;line-height:0!important;color:inherit!important;background:rgba(127,127,127,.16)!important;border:0!important;border-radius:50%!important;text-decoration:none!important;cursor:pointer;margin:0!important;box-shadow:none!important;opacity:.85}.mgb:hover,.mgb:focus-visible{opacity:1;background:rgba(127,127,127,.28)!important}.mgb:focus-visible{outline:2px solid currentColor;outline-offset:2px}.mgb svg{width:18px!important;height:18px!important}.mgf{background:none!important;opacity:1}.mgf img{width:34px;height:34px;display:block}.mgf:hover,.mgf:focus-visible{background:none!important;filter:brightness(1.12)}@media print{#mgbar{display:none!important}}</style>
+<header><h1>II.6 | Darstellungsform wechseln</h1><div class="sub">9 | Mathe | GRA · allgemeine Form · Scheitelform · Nullstellenform</div></header>
+<div class="wrap">
+  <div class="tabs" id="tabs"></div>
+  <div class="task" id="task"></div>
+  <div class="hint">Ziehe jede Karte in das passende Feld – oder tippe erst die Karte und dann das Feld an. Manche Karten passen zu keiner Funktion: Lege sie in die Ablage „Passt nirgends“.</div>
+  <div id="poolrow"><div id="pool"></div><div id="bin"><h3>🗑 Passt nirgends</h3><div class="drop" id="bindrop"></div></div></div>
+  <div id="tbl"></div>
+  <div class="bar"><button class="btn main" id="check">Überprüfen</button><button class="btn" id="neu">Neue Aufgaben</button><button class="btn" id="sol">Lösung zeigen</button><span id="msg"></span></div>
+  <details class="merke"><summary>Tipp: So kommst du von einer Form zur anderen</summary>
+    <table>
+      <tr><td><b>a</b></td><td>steht in jeder Form vorne (Faktor vor x², vor der Klammer).</td></tr>
+      <tr><td><b>Scheitel</b></td><td>aus der Scheitelform a(x − d)² + e ablesen: S(d | e) · aus der allgemeinen Form mit quadratischer Ergänzung · aus der Nullstellenform: x<sub>S</sub> liegt genau in der Mitte der Nullstellen, y<sub>S</sub> = f(x<sub>S</sub>).</td></tr>
+      <tr><td><b>Nullstellen</b></td><td>aus der Nullstellenform a(x − x₁)(x − x₂) ablesen · sonst f(x) = 0 lösen (Mitternachtsformel oder Wurzelziehen).</td></tr>
+      <tr><td><b>Sonderfall</b></td><td>Hat die Funktion keine Nullstellen, gibt es keine Nullstellenform. Bei einer doppelten Nullstelle sind Scheitelform und Nullstellenform gleich.</td></tr>
+    </table>
+  </details>
+  <div class="weiter">Zum Einstieg: <a href="https://mathe-gra.github.io/tools/m09/m09.2.6_Terme-sortieren.html">Terme und Graphen sortieren</a> – Nullstellen und Scheitel erkennen.</div>
+  <footer>Kap. II.6 · Die Aufgaben werden zufällig erzeugt – „Neue Aufgaben“ liefert immer neue Funktionen.<br>Kompatibel mit Safari (iPad, iPhone), Chrome, Edge und Firefox. Es wird nichts gespeichert.</footer>
+</div>
+<script>
+"use strict";
+// ---------- Zahlen und Terme ----------
+const M="−";
+function num(v){v=Math.round(v*100)/100;const s=String(Math.abs(v)).replace(".",",");return (v<0?M:"")+s;}
+function pre(a){return a===1?"":a===-1?M:num(a);}                 // Faktor a vor Klammer / x²
+function lin(r){return r===0?"x":r>0?`(x ${M} ${num(r)})`:`(x + ${num(-r)})`;}
+function add(v){return v===0?"":v>0?` + ${num(v)}`:` ${M} ${num(-v)}`;}
+function addx(v){if(v===0)return"";const k=Math.abs(v)===1?"":num(Math.abs(v));return (v>0?" + ":` ${M} `)+k+"x";}
+function tSPF(a,d,e){const q=d===0?"x²":lin(d)+"²";return pre(a)+q+add(e);}
+function tALL(a,d,e){const b=-2*a*d,c=a*d*d+e;return pre(a)+"x²"+addx(b)+add(c);}
+function tNSF(f){if(f.ns.length===0)return"nicht möglich";
+  const [x1,x2]=f.ns;
+  if(f.ns.length===1)return pre(f.a)+(x1===0?"x²":lin(x1)+"²");
+  if(x1===0)return pre(f.a)+"x"+lin(x2);
+  if(x2===0)return pre(f.a)+"x"+lin(x1);
+  return pre(f.a)+lin(x1)+lin(x2);}
+function tS(d,e){return `S(${num(d)} | ${num(e)})`;}
+function tNS(ns){return ns.length===0?"keine Nullstellen":ns.length===1?`x = ${num(ns[0])} (doppelt)`:`x₁ = ${num(ns[0])}; x₂ = ${num(ns[1])}`;}
+function tA(a){return "a = "+num(a);}
+
+// ---------- Zufallsfunktionen ----------
+const rnd=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const AS=[1,-1,2,-2,0.5,-0.5,3,-3];
+function make(type){
+  for(let tries=0;tries<500;tries++){
+    const a=pick(AS);let d,e,ns;
+    if(type==="zwei"){let x1=rnd(-5,4),x2=rnd(x1+2,5);if((x2-x1)%2)continue;
+      d=(x1+x2)/2;const h=(x2-x1)/2;e=-a*h*h;ns=[x1,x2];}
+    else if(type==="doppelt"){d=rnd(-4,4);if(d===0)continue;e=0;ns=[d];}
+    else {d=rnd(-4,4);e=Math.sign(a)*rnd(1,5);ns=[];}
+    const c=a*d*d+e;
+    if(Math.abs(e)>12||Math.abs(c)>20||Math.abs(2*a*d)>20)continue;
+    if(Math.abs(a)===3&&type==="zwei"&&ns[1]-ns[0]>4)continue;
+    return mk(a,d,e,ns);
+  }
+}
+function mk(a,d,e,ns){const f={a,d,e,ns};
+  f.T={a:tA(a),S:tS(d,e),NS:tNS(ns),ALL:tALL(a,d,e),SPF:tSPF(a,d,e),NSF:tNSF(f)};return f;}
+
+const COLS=[["a","a","help"],["S","Scheitel","help"],["NS","Nullstellen","help"],["ALL","allgemeine Form",""],["SPF","Scheitelform",""],["NSF","Nullstellenform",""]];
+const FORMNAME={ALL:"allgemeine Form",SPF:"Scheitelform",NSF:"Nullstellenform"};
+const MODES=[
+ {name:"① von der allgemeinen Form",task:"Gegeben ist die allgemeine Form. Ergänze die beiden anderen Formen.",start:()=>"ALL"},
+ {name:"② von der Scheitelform",task:"Gegeben ist die Scheitelform. Ergänze die beiden anderen Formen.",start:()=>"SPF"},
+ {name:"③ von der Nullstellenform",task:"Gegeben ist die Nullstellenform. Ergänze die beiden anderen Formen.",start:()=>"NSF"},
+ {name:"④ alle drei gemischt",task:"Jede Funktion ist in einer anderen Form gegeben. Ergänze jeweils die fehlenden Formen.",start:null}
+];
+
+// Fehlerkarten (typische Fehler) – passen zu keiner Funktion
+function distractors(fs,used){
+  const out=[];
+  fs.forEach(f=>{const{a,d,e,ns}=f;
+    if(d!==0){out.push(tSPF(a,-d,e));out.push(tS(-d,e));}
+    if(e!==0)out.push(tSPF(a,d,-e));
+    if(ns.length===2&&ns[0]!==-ns[1]){out.push(tNSF({a,ns:[-ns[1],-ns[0]]}));out.push(tNS([-ns[1],-ns[0]]));}
+    if(ns.length&&a!==1)out.push(tNSF({a:1,ns}));
+    if(d!==0)out.push(pre(a)+"x²"+addx(2*a*d)+add(a*d*d+e));
+    if(a!==1&&d!==0)out.push(pre(a)+"x²"+addx(-2*a*d)+add(d*d+e));     // a bei d² vergessen
+    if(e!==0)out.push(pre(a)+(d===0?"x²":lin(d)+"²"));                // e vergessen
+  });
+  const uniq=[...new Set(out)].filter(t=>!used.has(t));
+  return shuffle(uniq).slice(0,3);
+}
+
+// ---------- Aufbau ----------
+let cur=0,sel=null,round=null;
+const $=id=>document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function newRound(){
+  const m=MODES[cur];let types;
+  if(cur===2)types=shuffle(["zwei","zwei","doppelt"]);
+  else types=shuffle(["zwei",pick(["zwei","doppelt"]),"keine"]);
+  let fs;
+  for(let k=0;k<200;k++){fs=types.map(make);const s=new Set(fs.map(f=>f.T.S)),al=new Set(fs.map(f=>f.T.ALL));if(s.size===3&&al.size===3)break;}
+  let starts;
+  if(m.start)starts=fs.map(m.start);
+  else{starts=shuffle(["ALL","SPF","NSF"]);
+    const iNone=fs.findIndex(f=>f.ns.length===0);
+    if(iNone>=0&&starts[iNone]==="NSF"){const j=starts.findIndex((s,i)=>i!==iNone);const t=starts[iNone];starts[iNone]=starts[j];starts[j]=t;}}
+  fs.forEach((f,i)=>f.start=starts[i]);
+  const used=new Set();fs.forEach(f=>Object.values(f.T).forEach(t=>used.add(t)));
+  round={fs,dis:distractors(fs,used)};
+  build();
+}
+function helpOn(){return $("helpbox").checked;}
+function build(){
+  const m=MODES[cur];$("task").textContent=m.task;$("msg").textContent="";sel=null;
+  $("tabs").innerHTML="";MODES.forEach((q,i)=>{const b=document.createElement("button");b.textContent=q.name;if(i===cur)b.className="on";b.onclick=()=>{cur=i;newRound();};$("tabs").appendChild(b);});
+  const lab=document.createElement("label");lab.innerHTML=`<input type="checkbox" id="helpbox" ${window._help===false?"":"checked"}> Hilfsspalten a, S, Nullstellen`;$("tabs").appendChild(lab);
+  $("helpbox").onchange=()=>{window._help=$("helpbox").checked;build();};
+  const help=helpOn();
+  document.body.classList.toggle("hidehelp",!help);
+  const tbl=$("tbl");tbl.innerHTML="";
+  let h='<div class="row head"><div></div>';COLS.forEach(c=>h+=`<div class="th ${c[2]}">${c[1]}</div>`);tbl.innerHTML=h+"</div>";
+  const cards=[];
+  round.fs.forEach((f,i)=>{const tr=document.createElement("div");tr.className="row";tr.innerHTML=`<div class="fn">f<sub>${i+1}</sub></div>`;
+    COLS.forEach(([k,,cls])=>{const td=document.createElement("div");
+      if(k===f.start){td.className="cell given";td.innerHTML=`<span class="lb">gegeben: ${FORMNAME[k]}</span><span class="tm">${f.T[k]}</span>`;}
+      else{td.className="cell slot "+cls;td.innerHTML=`<span class="lb">${COLS.find(c=>c[0]===k)[1]}</span>`;td.dataset.want=f.T[k];
+        td.onclick=e=>{if(sel&&!e.target.closest(".card"))place(sel,td);};
+        if(help||!cls)cards.push(f.T[k]);}
+      tr.appendChild(td);});
+    tbl.appendChild(tr);});
+  round.dis.forEach(t=>cards.push(t));
+  const pool=$("pool");pool.innerHTML="";pool.onclick=e=>{if(sel&&!e.target.closest(".card"))place(sel,pool);};
+  const bin=$("bindrop");bin.innerHTML="";$("bin").onclick=e=>{if(sel&&!e.target.closest(".card"))place(sel,bin);};
+  shuffle(cards).forEach(t=>{const el=document.createElement("div");el.className="card";el.dataset.t=t;el.textContent=t;addDrag(el);pool.appendChild(el);});
+}
+function clearMarks(){document.querySelectorAll(".ok,.no").forEach(x=>x.classList.remove("ok","no"));}
+function place(el,target){
+  el.classList.remove("sel");clearMarks();
+  if(target.classList&&target.classList.contains("slot")){const old=target.querySelector(".card");if(old&&old!==el)$("pool").appendChild(old);}
+  target.appendChild(el);sel=null;$("msg").textContent="";}
+function dropTarget(x,y){const t=document.elementFromPoint(x,y);if(!t)return null;
+  const s=t.closest(".slot");if(s)return s;if(t.closest("#bin"))return $("bindrop");if(t.closest("#pool"))return $("pool");return null;}
+function addDrag(el){
+  let sx,sy,moved=false,ghost=null,last=null;
+  el.addEventListener("pointerdown",e=>{sx=e.clientX;sy=e.clientY;moved=false;el.setPointerCapture(e.pointerId);});
+  el.addEventListener("pointermove",e=>{if(!el.hasPointerCapture(e.pointerId))return;
+    if(!moved&&Math.hypot(e.clientX-sx,e.clientY-sy)>8){moved=true;ghost=el.cloneNode(true);ghost.classList.remove("sel","ok","no");ghost.classList.add("drag");document.body.appendChild(ghost);el.style.opacity=.35;}
+    if(moved){ghost.style.left=(e.clientX-40)+"px";ghost.style.top=(e.clientY-22)+"px";
+      if(last)last.classList.remove("target");last=dropTarget(e.clientX,e.clientY);if(last&&last.classList.contains("slot"))last.classList.add("target");else last=null;}});
+  const end=e=>{if(el.hasPointerCapture(e.pointerId))el.releasePointerCapture(e.pointerId);
+    if(last)last.classList.remove("target");last=null;
+    if(moved){ghost.remove();ghost=null;el.style.opacity=1;moved=false;const t=dropTarget(e.clientX,e.clientY);if(t)place(el,t);}
+    else if(e.type==="pointerup"&&sel&&sel!==el&&el.closest(".slot")){place(sel,el.closest(".slot"));}   // Tippen auf belegtes Feld: tauschen
+    else if(e.type==="pointerup"){document.querySelectorAll(".card.sel").forEach(x=>x!==el&&x.classList.remove("sel"));el.classList.toggle("sel");sel=el.classList.contains("sel")?el:null;}};
+  el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end);
+}
+$("check").onclick=()=>{clearMarks();let ok=0,all=0,empty=0;
+  document.querySelectorAll("div.slot").forEach(td=>{if(getComputedStyle(td).display==="none")return;all++;const c=td.querySelector(".card");
+    if(!c){empty++;return;}const r=c.dataset.t===td.dataset.want;td.classList.add(r?"ok":"no");if(r)ok++;});
+  const want=new Set();document.querySelectorAll("div.slot").forEach(td=>want.add(td.dataset.want));
+  let binOk=0,binAll=round.dis.length;
+  $("bindrop").querySelectorAll(".card").forEach(c=>{const r=round.dis.includes(c.dataset.t);c.classList.add(r?"ok":"no");if(r)binOk++;});
+  const total=all+binAll,good=ok+binOk;
+  $("msg").textContent=good===total?`Alles richtig! (${good}/${total})`:
+    `${good} von ${total} richtig`+(empty?` – ${empty} Feld(er) noch leer`:"")+(binOk<binAll?` – nicht alle Fehlerkarten liegen in der Ablage`:"")+". Rot = umlegen.";};
+$("neu").onclick=newRound;
+$("sol").onclick=()=>{clearMarks();const pool=$("pool");
+  document.querySelectorAll(".card").forEach(c=>pool.appendChild(c));
+  document.querySelectorAll("div.slot").forEach(td=>{if(getComputedStyle(td).display==="none")return;const c=[...pool.children].find(k=>k.dataset.t===td.dataset.want);if(c)td.appendChild(c);});
+  [...pool.children].forEach(c=>$("bindrop").appendChild(c));
+  $("msg").textContent="Lösung eingeblendet. „Neue Aufgaben“ für eine neue Runde.";};
+newRound();
+</script>
+<dialog id="shbox" aria-labelledby="shT"><div class="shc"><button type="button" class="shx" aria-label="Schließen">✕</button><h2 id="shT"></h2><p class="shs">Diesen Link oder QR-Code weitergeben.</p><img id="shQ" alt="QR-Code" width="220" height="220"><p class="shh">QR-Code am iPad gedrückt halten → „In Fotos sichern“ oder „Kopieren“.</p><p class="shl" id="shL"></p><div class="shb"><button type="button" id="shC">Link kopieren</button><button type="button" id="shN" hidden>Teilen …</button></div><p class="shm" id="shM" role="status"></p></div></dialog>
+<style>.sh{position:relative;z-index:2;display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:11.5px;font-weight:700;color:#4f5664;border:1px solid #d9d3c7;border-radius:6px;padding:0 8px;min-height:26px;background:#faf8f4;cursor:pointer}.sh svg{width:13px;height:13px}.shi{padding:0 7px;min-width:30px;justify-content:center}.shi svg{width:15px;height:15px}.sh:hover{border-color:var(--c,#174C86);color:var(--c,#174C86)}.shp{font-size:14px;min-height:40px;padding:0 14px;border-radius:999px}.shp svg{width:16px;height:16px}.pshare{display:flex;justify-content:flex-end;margin:14px 0 -6px}
+#shbox{font:16px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;background:rgba(20,24,34,.55);z-index:9999;align-items:center;justify-content:center;padding:16px;color:inherit}#shbox[open]{display:flex}#shbox::backdrop{background:transparent}.shc{position:relative;background:#fff;color:#1f2430;max-width:420px;width:100%;border-radius:18px;padding:22px 22px 18px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.3)}.shc h2{font-size:19px;margin:0 30px 2px;display:block}.shs{margin:0 0 12px;color:#5a6270;font-size:14px}#shQ{width:min(220px,60vw);height:auto;display:block;margin:0 auto}.shh{margin:6px 0 0;font-size:12.5px;color:#5a6270}@media(hover:hover) and (pointer:fine){.shh{display:none}}.shl{font-family:ui-monospace,Menlo,monospace;font-size:15px;word-break:break-all;margin:10px 0}.shb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.shb button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid var(--c,#174C86);background:var(--c,#174C86);color:#fff;cursor:pointer}.shb #shN{background:#fff;color:var(--c,#174C86)}.shx{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;background:none;font-size:20px;cursor:pointer;color:#5a6270}.shm{min-height:20px;margin:8px 0 0;font-size:14px;color:#1d7a3e;font-weight:600}</style>
+<script>(function(){var box=document.getElementById('shbox'),cur=null,last=null;function $(i){return document.getElementById(i)}
+document.addEventListener('click',function(e){var b=e.target.closest('.sh');if(!b)return;e.preventDefault();e.stopPropagation();last=b;cur={u:b.dataset.u,t:b.dataset.t};$('shT').textContent=cur.t;$('shQ').src=b.dataset.q;$('shQ').alt='QR-Code: '+cur.t;$('shL').textContent=cur.u.replace(/^https:\/\//,'').replace(/\/$/,'');$('shM').textContent='';$('shN').hidden=!navigator.share;if(box.showModal)box.showModal();else box.setAttribute('open','');$('shC').focus()},true);
+/* Standard-Element <dialog> (Code-Prüfung Nr. 15): Esc, Fokus und gesperrter Hintergrund kommen vom Browser */
+function zu(){if(box.close)box.close();else{box.removeAttribute('open');if(last)last.focus()}}box.addEventListener('close',function(){if(last)last.focus()});box.addEventListener('click',function(e){if(e.target===box||e.target.closest('.shx'))zu()});if(!box.showModal)document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.hasAttribute('open'))zu()});
+$('shC').addEventListener('click',function(){var u=cur.u;function ok(){$('shM').textContent='Link kopiert.'}function no(){$('shM').textContent='Kopieren nicht möglich – Link oben markieren.'}try{navigator.clipboard.writeText(u).then(ok,no)}catch(x){no()}});
+$('shN').addEventListener('click',function(){try{navigator.share({title:cur.t,url:cur.u}).catch(function(){})}catch(x){}});})();</script><p id="mg-lizenz" style="clear:both;margin:24px auto 96px;padding:0 12px;max-width:900px;text-align:center;font:13px/1.5 system-ui,-apple-system,sans-serif;opacity:.75">© mathe-gra · <a href="../lizenz.html" style="color:inherit">CC BY-NC-SA 4.0</a> · <a href="../impressum.html" style="color:inherit">Impressum</a> · <a href="../datenschutz.html" style="color:inherit">Datenschutz</a></p></body>
+</html>
