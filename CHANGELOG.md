@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-20.2
+**Technik: Pausenhalle richtiggestellt**
+- Korrigiert (Luca 20.12.: „Pausenhalle – Technik ist fest verbaut“): Trainer „Veranstaltungen“ sagte für einen Infoabend in der Pausenhalle „TINY-Case + Mackie + 2× JBL“. Richtig ist die fest eingebaute Anlage (Soundcraft-Pult, Bedienung per iPad). Neue Aufgabe für das TINY-Case: kleine Feier im Innenhof. Startseite und Nachschlagen „Aufbauten“ entsprechend.
+
 ## 2026-12-20.1
 **Grundwissen-Trainer: Ableitung (Jgst. 11) und Stammfunktion/Funktionenscharen (Jgst. 12) – Paket 16a + 16, 17 neue Aufgabentypen**
 - Neu Jgst. 11 LB 4.1/4.2 (Wunsch Luca, Typen-Plan Jgst. 12 + Ableitungs-Grundlagen): mittlere Änderungsrate (auch als Durchschnittsgeschwindigkeit), ganzrationale Funktionen ableiten, Tangentengleichung, vom Graphen von f auf den Graphen von f′ (vier Kärtchen), Hoch- und Tiefpunkt, Wendestelle mit Krümmung, Fehler finden bei der Tangente, Entscheiden und begründen (notwendig/hinreichend, Monotonie, Wendepunkt), Umkehraufgabe (III).
