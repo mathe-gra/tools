@@ -384,7 +384,7 @@
       }).join('') + '</div>';
     }).join('');
   }
-  $('tastatur').addEventListener('pointerdown', function (e) { if (e.target.closest('.tk')) e.preventDefault(); });   // Fokus bleibt im Feld
+  $('tastatur').addEventListener('mousedown', function (e) { if (e.target.closest('.tk')) e.preventDefault(); });   // Fokus bleibt im Feld (mousedown statt pointerdown: Safari-Touch löst sonst kein click aus)
   $('tastatur').addEventListener('click', function (e) {
     var b = e.target.closest('.tk'); if (!b || !aktFeld || fertig) return;
     if (b.dataset.k === '✓') { pruefen(); return; }
@@ -713,8 +713,8 @@
     versuch();
     if (zu() && !A.classList.contains('kompakt')) { A.classList.add('kompakt'); versuch(); }   // dann auch die Aufgabe kleiner (wie bei Bild-Aufgaben)
     if (zu() && $('bOpt').innerHTML) { A.classList.add('ohneOpt'); versuch(); }   // zuletzt die Auswahlliste ausblenden – die Lösung nennt die richtige Wahl
-    if (zu() && A.querySelector('#bBild svg.fg')) {   // Skizze schrittweise kleiner, höchstens bis 30 % der Höhe (Beschriftung bleibt lesbar)
-      for (var bh = 40; bh >= 30 && zu(); bh -= 2) { A.style.setProperty('--bh', bh + 'vh'); versuch(); }
+    if (zu() && A.querySelector('#bBild svg.fg, #bBild>.gwf')) {   // Skizze schrittweise kleiner, höchstens bis 30 % der Höhe (Beschriftung bleibt lesbar)
+      for (var bh = 40, bmin = A.querySelector('#bBild>.gwf') ? 22 : 30; bh >= bmin && zu(); bh -= 2) { A.style.setProperty('--bh', bh + 'vh'); versuch(); }
     }
   }
   window.addEventListener('resize', function () { if (B && !$('sBeamer').hidden) bPassen(); });

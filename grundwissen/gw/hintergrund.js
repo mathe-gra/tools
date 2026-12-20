@@ -9,7 +9,7 @@
   var LP = 'https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/';
   GW.lpUrl = function (jg, lb) {
     var e = (GW.lp[jg] || {})[lb] || (GW.lp[jg] || {})[String(lb).split('.')[0]];
-    return LP + jg + '/mathematik' + (e && e.a ? '#' + e.a : '');
+    return LP + jg + '/mathematik' + (jg === 12 ? '/regulaer' : '') + (e && e.a ? '#' + e.a : '');   // Jgst. 12: ohne /regulaer leitet die Seite auf die Startseite um
   };
   GW.lp = {
     5: {
@@ -59,10 +59,28 @@
       '3': { a: '218844', ke: 'Winkel im Bogenmaß angeben und zwischen Grad- und Bogenmaß wechseln; Sinus- und Kosinuswerte zwischen 0 und 2π am Einheitskreis veranschaulichen (Vorzeichen), Winkel zu gegebenen Werten bestimmen, Werte für größere und negative Winkel zurückführen; die Graphen von Sinus und Kosinus herleiten und die Wirkung der Parameter in a · sin(b(x + c)) + d beschreiben; Graph und Term ineinander übersetzen; periodische Vorgänge modellieren.' },
       '4': { a: '218864', ke: 'Ganzrationale Funktionen als Summen von Potenzfunktionen verstehen; das Verhalten an den Rändern am Term begründen; Nullstellen und ihre Vielfachheit bestimmen (auch durch Ausklammern und Substitution bei biquadratischen Gleichungen) und damit den Graphen skizzieren; vom Graphen auf Grad und Term schließen; Achsen- und Punktsymmetrie am Term prüfen.' },
       '5': { a: '218853', ke: 'Pyramide und Kegel im Schrägbild und Netz darstellen und mit Fachbegriffen beschreiben; Zylinder, Kegel und Kugel als Rotationskörper deuten; die Formeln für Oberfläche und Volumen von Kegel, Pyramide und Kugel plausibel machen (u. a. Cavalieri); Volumina, Oberflächen, Längen und Winkel auch in Sachzusammenhängen berechnen, mit Pythagoras, Trigonometrie und Strahlensatz.' }
+    },
+    11: {
+      '1': { a: '290959' }, '2': { a: '290962' }, '3': { a: '290968' }, '4': { a: '290960' },
+      '4.1': { a: '290961', ke: 'Differenzenquotienten als mittlere Änderungsrate und Sekantensteigung deuten (auch im Sachkontext); den Differentialquotienten als Tangentensteigung bzw. lokale Änderungsrate verstehen; vom Graphen einer Funktion auf den Graphen der Ableitung schließen; ganzrationale Funktionen mit Faktor- und Summenregel ableiten; Tangentengleichungen aufstellen.' },
+      '4.2': { a: '290967', ke: 'Mit der ersten Ableitung Monotonie und Extremstellen ganzrationaler Funktionen untersuchen; Krümmung als Monotonie von f′ deuten und Wendestellen bestimmen; notwendige und hinreichende Bedingungen unterscheiden (f′(x₀) = 0 ist notwendig, nicht hinreichend).' }
+    },
+    12: {
+      '1': { a: '307220' }, '1.1': { a: '307213', ke: 'Ganzrationale Funktionen, auch mit Parametern (Funktionenscharen), mit der Differentialrechnung untersuchen; vom Graphen einer Funktion auf den Graphen einer Stammfunktion schließen und Stammfunktionen ganzrationaler Funktionen aus dem Term bestimmen.' },
+      '1.2': { a: '307218' }, '1.3': { a: '307219' }, '2': { a: '307214' }, '3': { a: '307216' }, '4': { a: '307221' },
+      '4.1': { a: '307223' }, '4.2': { a: '307224' }, '4.3': { a: '307225' }, '5': { a: '307222' }
     }
   };
   var S = 'https://de.serlo.org/mathe/';
   var K = {
+    abl: ['Ableitung', S + '1795/ableitung'], ablB: ['Ableitung berechnen', S + '2215/ableitung-berechnen'], diffQ: ['Differenzenquotient', S + '1669/differenzenquotient'],
+    diffA: ['Aufgaben zu Differenzen- und Differentialquotient', S + '91817/aufgaben-zum-differenzen-und-differentialquotient'], summR: ['Summenregel', S + '1799/summenregel'],
+    steigG: ['Aufgaben zur Steigung anhand des Graphen', S + '91818/aufgaben-zu-steigung-und-differenzierbarkeit-anhand-des-graphen'], diffQt: ['Differentialquotient', S + '18529/differentialquotient'],
+    extr: ['Extrema berechnen', S + '1845/extrema-berechnen'], mono: ['Monotonieverhalten berechnen', S + '1701/monotonieverhalten-berechnen'], monoA: ['Aufgaben zur Monotonie', S + '91822/aufgaben-zur-monotonie'],
+    wende: ['Wendepunkte und Terrassenpunkte', S + '1653/wendepunkte-und-terrassenpunkte'], kruemm: ['Krümmungsverhalten', S + '1649/kruemmungsverhalten-eines-funktionsgraphen'],
+    kurvA: ['Aufgaben zur Kurvendiskussion', S + '63324/aufgaben-zur-kurvendiskussion'], extrW: ['Extremum', S + '1579/extremum'],
+    stamm: ['Stammfunktion finden', S + '1571/stammfunktion-finden'], stammA: ['Aufgaben zu Integral und Stammfunktionen', S + '85756/aufgaben-zu-integral-und-stammfunktionen'],
+    integ: ['Bestimmtes und unbestimmtes Integral', S + '1829/bestimmtes-und-unbestimmtes-integral'], steckb: ['Steckbriefaufgabe', S + '2157/steckbriefaufgabe'],
     kuerzen: ['Brüche kürzen und erweitern', S + '1509/brueche-kuerzen-und-erweitern'], kuerzenA: ['Aufgaben zum Kürzen', S + '25771/aufgaben-zum-kuerzen-von-bruechen'],
     addB: ['Brüche addieren und subtrahieren', S + '1619/brueche-addieren-und-subtrahieren'], addBA: ['Aufgaben dazu', S + '25769/aufgaben-zur-addition-und-subtraktion-von-bruechen'],
     mulB: ['Brüche multiplizieren', S + '1527/brueche-multiplizieren'], divB: ['Brüche dividieren', S + '54317/brueche-dividieren'],
@@ -175,6 +193,8 @@
     i1: [K.ganzG, K.ganzF], i2: [K.vielf, K.vielfA], i3: [K.ganzN, K.ganzA], i4: [K.subst, K.substA], i5: [K.symG, K.symGA], iz: [K.ganzG, K.vielf], 'if': [K.ganzN, K.substA], ie: [K.ganzF, K.symG], iu: [K.vielf, K.ganzA],
     m1: [K.pyr, K.kegel, K.mantelL], mz: [K.netze, K.grundK], m2: [K.pyrVA, K.kegelVA], m3: [K.kegel, K.mantelL, K.kegelA], m4: [K.kugel, K.kugelA], m5: [K.pyrA, K.kegelA, K.mantelL], m6: [K.kegel, K.kegelA],
     m7: [K.grundKA, K.koerperS], mf: [K.kegelVA, K.oberF, K.kugelA], me: [K.grundK, K.rotK], mu: [K.kegelVA, K.pyrVO],
-    j1: [K.kreis, K.kreisA], j2: [K.kreisT, K.kreisA], j3: [K.zyl, K.zylA], j4: [K.zyl, K.zylA]
+    j1: [K.kreis, K.kreisA], j2: [K.kreisT, K.kreisA], j3: [K.zyl, K.zylA], j4: [K.zyl, K.zylA],
+    da: [K.diffQ, K.diffA], db: [K.ablB, K.summR], dc: [K.abl, K.diffA], dd: [K.steigG, K.abl], dk: [K.abl, K.ablB], dg: [K.extr, K.mono], dh: [K.wende, K.kruemm], dj: [K.extrW, K.wende], dv: [K.steckb, K.kurvA],
+    g6: [K.stamm, K.stammA], g7: [K.stamm, K.stammA], g8: [K.kurvA, K.abl], g9: [K.kurvA, K.stamm], gz: [K.stamm, K.integ], gk: [K.stamm, K.stammA], gj: [K.stamm, K.integ], gw: [K.stamm, K.extr]
   };
 })(typeof window !== 'undefined' ? window : globalThis);
