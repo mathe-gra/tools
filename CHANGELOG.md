@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-20.6
+**Mathe 9, II.6: Rückmeldung auch ohne Farbe erkennbar (✓/✗, Schraffur)**
+- Geändert (Rückmeldung Luca, farbenblind): In „Terme und Graphen sortieren“ und „Darstellungsform wechseln“ tragen richtige Karten/Felder nach dem Überprüfen ein ✓, falsche ein ✗ und sind zusätzlich rot schraffiert und gestrichelt umrandet. Texte sprechen von „Karte mit ✗“ statt „rote Karte“. Neue Regel in der ANLEITUNG, Prüfung aller anderen Tools als O-12.
+- Korrigiert: Sortieren – beim Antippen einer falschen Karte erschien der Tipp-Kasten und verschob das Layout; der zum Antippen gehörende Klick landete dann manchmal auf einer Gruppe und verschob die Karte (iPad/iPhone). Jetzt bleibt die Karte liegen.
+- Geprüft: SymPy-Prüfer (450 + 240 Runden, 0 Fehler), Oberflächen-Tests 3 × 89 + 70 Fälle, 60 Durchläufe „falsche Karte antippen“ am iPad, ✓/✗ und Strichelung an jeder markierten Karte geprüft.
+
 ## 2026-12-20.5
 **Technik: Umschalter Grundkurs/Alles passend zur Seite**
 - Geändert (Rückmeldung Luca): Umschalter in Türkis wie „Trainer“/„M32-Kurs“ statt Blau, etwas schmaler. Er erscheint nur noch im Trainer und im M32-Kurs – nicht mehr auf „Fehler finden“ und „Sicherheit“.

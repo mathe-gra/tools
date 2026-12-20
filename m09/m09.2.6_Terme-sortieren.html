@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>(function(){try{if(!('scrollRestoration' in history)||location.hash)return;history.scrollRestoration='manual';var k='khg-pos:'+location.pathname+location.search;addEventListener('pagehide',function(){try{sessionStorage.setItem(k,String(Math.round(scrollY)))}catch(e){}});var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!n||(n.type!=='reload'&&n.type!=='back_forward'))return;var y=+sessionStorage.getItem(k)||0;if(!y)return;var d=document.documentElement;d.style.visibility='hidden';function an(){d.style.visibility=''}setTimeout(an,1500);document.addEventListener('DOMContentLoaded',function(){scrollTo(0,y);an()})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>II.6 | Terme und Graphen sortieren</title>
-<meta name="claude:search" content="Sortier-Übung zu quadratischen Funktionen: Terme in drei Formen und Graphen werden nach Anzahl der Nullstellen, Lage der Nullstellen oder Scheitel in Gruppen gezogen. Zufällige Aufgaben, Überprüfen mit grün/rot-Rückmeldung und gestuften Tipps zu falsch gelegten Karten.">
+<meta name="claude:search" content="Sortier-Übung zu quadratischen Funktionen: Terme in drei Formen und Graphen werden nach Anzahl der Nullstellen, Lage der Nullstellen oder Scheitel in Gruppen gezogen. Zufällige Aufgaben, Überprüfen mit ✓/✗-Rückmeldung und gestuften Tipps zu falsch gelegten Karten.">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#f5f3ef;color:#1e2330;-webkit-user-select:none;user-select:none}
@@ -42,6 +42,14 @@ header .sub{color:#c9d3e6;font-size:15px}
 footer{color:#777;font-size:13px;margin-top:20px}
 footer a,.weiter a{color:#1d3263;font-weight:600}
 .weiter{margin-top:14px;font-size:15px}
+
+/* Rückmeldung nicht nur über Farbe (Luca 20.12.): ✓ / ✗ als Zeichen, falsch zusätzlich schraffiert und gestrichelt */
+.card,.slot{position:relative}
+.card.ok::after,.card.no::after,.slot.ok::after,.slot.no::after{position:absolute;top:-9px;right:-9px;width:22px;height:22px;border-radius:50%;font:700 15px/22px system-ui,sans-serif;text-align:center;color:#fff;pointer-events:none;z-index:2}
+.card.ok::after,.slot.ok::after{content:"✓";background:#1f6b40}
+.card.no::after,.slot.no::after{content:"✗";background:#a32a1e}
+.card.no,.slot.no{border-style:dashed!important;border-width:3px!important;background:repeating-linear-gradient(45deg,#fdf0ee 0 6px,#f5c4bd 6px 9px)!important}
+.slot.no .card{background:#fff}
 </style>
 <meta property="og:type" content="website"><meta property="og:site_name" content="mathe-gra · Übungsmaterial"><meta property="og:title" content="Terme und Graphen sortieren · Mathe 9"><meta property="og:description" content="Anzahl der Nullstellen, Nullstellen oder Scheitel erkennen – Terme in allen drei Formen und Graphen, mit gestuften Tipps"><meta property="og:image" content="https://mathe-gra.github.io/tools/logo/og-m.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary"><link rel="apple-touch-icon" href="../logo/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../logo/favicon-32.png"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head>
 <body><noscript><div style="margin:12px;padding:14px 16px;border:2px solid #c82323;border-radius:10px;background:#fdecea;font:16px/1.4 system-ui,sans-serif;color:#5a1010"><b>Diese Seite läuft hier nicht.</b> Die Dateivorschau (z. B. auf dem iPad) führt keine Programme aus. Bitte die Seite über den Link in Safari, Chrome, Edge oder Firefox öffnen.</div></noscript><div id="mgbar" role="navigation" aria-label="Übersicht und Teilen"><a class="mgb mgf" href="./" aria-label="Zur Übersicht Mathe 9" title="Zur Übersicht Mathe 9"><img src="../logo/fach-m.svg" alt="">Mathe 9</a><button type="button" class="sh mgb" data-u="https://mathe-gra.github.io/tools/k/9tgs/" data-q="../k/9tgs/qr.png" data-t="Terme und Graphen sortieren" aria-label="Terme und Graphen sortieren teilen" title="Teilen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Teilen</button></div><style>#mgbar{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:none;margin:0;padding:6px max(2vw,10px) 0;box-sizing:border-box;position:relative;z-index:5;color:inherit}.mgb{display:inline-flex!important;align-items:center;justify-content:center;width:34px;height:34px;min-height:34px;padding:0!important;font-size:0!important;line-height:0!important;color:inherit!important;background:rgba(127,127,127,.16)!important;border:0!important;border-radius:50%!important;text-decoration:none!important;cursor:pointer;margin:0!important;box-shadow:none!important;opacity:.85}.mgb:hover,.mgb:focus-visible{opacity:1;background:rgba(127,127,127,.28)!important}.mgb:focus-visible{outline:2px solid currentColor;outline-offset:2px}.mgb svg{width:18px!important;height:18px!important}.mgf{background:none!important;opacity:1}.mgf img{width:34px;height:34px;display:block}.mgf:hover,.mgf:focus-visible{background:none!important;filter:brightness(1.12)}@media print{#mgbar{display:none!important}}</style>
@@ -49,7 +57,7 @@ footer a,.weiter a{color:#1d3263;font-weight:600}
 <div class="wrap">
   <div class="tabs" id="tabs"></div>
   <div class="task" id="task"></div>
-  <div class="hint">Ziehe jede Karte in die passende Gruppe – oder tippe erst die Karte und dann die Gruppe an. Graphen: 1 Kästchen = 1 LE. Nach dem Überprüfen: Tippe eine rote Karte an, dann bekommst du einen Tipp.</div>
+  <div class="hint">Ziehe jede Karte in die passende Gruppe – oder tippe erst die Karte und dann die Gruppe an. Graphen: 1 Kästchen = 1 LE. Nach dem Überprüfen: Tippe eine Karte mit ✗ an, dann bekommst du einen Tipp.</div>
   <div id="pool"></div>
   <div id="tip"></div>
   <div id="cats"></div>
@@ -190,12 +198,15 @@ function svgGraph(f){
 
 // ---------- Aufbau und Bedienung ----------
 let cur=0,sel=null,R=null,checked=false;
+// Klick, der zum selben Antippen einer Karte gehört (kommt nach pointerup an derselben Stelle an – z. B. wenn der Tipp-Kasten das Layout verschoben hat)
+let lastUp={x:-99,y:-99,t:0};
+const sameTap=e=>Math.abs(e.clientX-lastUp.x)<3&&Math.abs(e.clientY-lastUp.y)<3&&e.timeStamp-lastUp.t<600;
 const $=id=>document.getElementById(id);
 function build(){
   R=MAKERS[cur]();checked=false;$("task").textContent=R.task;$("msg").textContent="";sel=null;hideTip();
   $("tabs").innerHTML="";MAKERS.forEach((m,i)=>{const b=document.createElement("button");b.textContent=["① Anzahl Nullstellen","② Welche Nullstellen?","③ Welcher Scheitel?"][i];if(i===cur)b.className="on";b.onclick=()=>{cur=i;build();};$("tabs").appendChild(b);});
-  $("cats").innerHTML="";R.cats.forEach((n,i)=>{const d=document.createElement("div");d.className="cat";d.dataset.cat=i;d.innerHTML=`<h3></h3><div class="drop"></div>`;d.querySelector("h3").textContent=n;d.onclick=e=>{if(sel&&!e.target.closest(".card"))place(sel,d.querySelector(".drop"));};$("cats").appendChild(d);});
-  const pool=$("pool");pool.innerHTML="";pool.onclick=e=>{if(sel&&!e.target.closest(".card"))place(sel,pool);};
+  $("cats").innerHTML="";R.cats.forEach((n,i)=>{const d=document.createElement("div");d.className="cat";d.dataset.cat=i;d.innerHTML=`<h3></h3><div class="drop"></div>`;d.querySelector("h3").textContent=n;d.onclick=e=>{if(sel&&!e.target.closest(".card")&&!sameTap(e))place(sel,d.querySelector(".drop"));};$("cats").appendChild(d);});
+  const pool=$("pool");pool.innerHTML="";pool.onclick=e=>{if(sel&&!e.target.closest(".card")&&!sameTap(e))place(sel,pool);};
   shuffle(R.cards.slice()).forEach(c=>{const el=document.createElement("div");el.className="card"+(c.form==="G"?" g":"");el.dataset.c=c.c;el.dataset.form=c.form;
     if(c.form==="G")el.innerHTML=svgGraph(c.f);else el.textContent=c.t;el._t=c.t;addDrag(el);pool.appendChild(el);});
 }
@@ -223,6 +234,7 @@ function addDrag(el){
     if(moved){ghost.style.left=(e.clientX-40)+"px";ghost.style.top=(e.clientY-25)+"px";
       document.querySelectorAll(".cat").forEach(c=>c.classList.remove("target"));const t=document.elementFromPoint(e.clientX,e.clientY);const c=t&&t.closest(".cat");if(c)c.classList.add("target");}});
   const end=e=>{if(el.hasPointerCapture(e.pointerId))el.releasePointerCapture(e.pointerId);
+    if(e.type==="pointerup")lastUp={x:e.clientX,y:e.clientY,t:e.timeStamp};
     if(moved){ghost.remove();ghost=null;el.style.opacity=1;moved=false;document.querySelectorAll(".cat").forEach(c=>c.classList.remove("target"));
       const t=document.elementFromPoint(e.clientX,e.clientY);const c=t&&t.closest(".cat");
       const dest=c?c.querySelector(".drop"):(t&&t.closest("#pool")?$("pool"):null);
@@ -237,7 +249,7 @@ function addDrag(el){
 $("check").onclick=()=>{let ok=0,all=0,open=$("pool").children.length;checked=true;
   document.querySelectorAll(".cat").forEach(c=>c.querySelectorAll(".card").forEach(k=>{all++;const r=k.dataset.c===c.dataset.cat;k.classList.toggle("ok",r);k.classList.toggle("no",!r);if(r)ok++;}));
   const bad=all-ok;
-  $("msg").textContent=open?`${ok} von ${all} einsortierten Karten richtig – ${open} Karte(n) fehlen noch.`+(bad?" Tippe eine rote Karte an für einen Tipp.":""):(ok===all?`Alles richtig! (${ok}/${all})`:`${ok} von ${all} richtig. Tippe eine rote Karte an für einen Tipp, dann lege sie um.`);};
+  $("msg").textContent=open?`${ok} von ${all} einsortierten Karten richtig – ${open} Karte(n) fehlen noch.`+(bad?" Tippe eine Karte mit ✗ an für einen Tipp.":""):(ok===all?`Alles richtig! (${ok}/${all})`:`${ok} von ${all} richtig. Tippe eine Karte mit ✗ an für einen Tipp, dann lege sie um.`);};
 $("reset").onclick=build;
 build();
 window.__runde=()=>R;   // für automatische Tests
