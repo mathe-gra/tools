@@ -2,6 +2,26 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-21.4
+**Geometrie-Tafel Testseite: Striche am PC sofort sichtbar, kleinere Menüs, Logo**
+- Enthält Build 2026-12-21.3 (PR #233, Koordinatensystem und lesbare Gradzahl, nicht einzeln gemergt).
+- Behoben (Luca 21.12. am PC mit Maus: „strich verschwindet wieder“, erst nach dem Herauszoomen sichtbar): Die fertigen Ebenen nutzten den Schnellweg des Browsers zum Bildschirm (desynchronized). Unter Windows zeigt Chrome solche Ebenen erst beim nächsten Neuaufbau, mit der Papierkorn-Maske darüber blieb der fertige Strich unsichtbar. Der Schnellweg gilt jetzt nur noch für die Ebenen, auf denen gerade gezeichnet wird; Safari am iPad nutzt ihn ohnehin nicht. In der Messzeile auf Lucas Bild stand „39 von 39 Strichen“ gezeichnet, am Ausschnitt-Neuzeichnen lag es also nicht.
+- Neu (Luca: „am PC nimmt das Dropdown-Menü viel zu viel Platz ein“): Aufklappmenüs sind höchstens 460 Punkte breit, auf schmalen Geräten wie bisher.
+- Neu (Luca: Logo links oben): kleines mathe-gra-Symbol links in der Leiste, führt zur Startseite der Übungsmaterial-Seite.
+- Geprüft: Mausstrich in Chromium und WebKit mit einfacher Pixeldichte (Laptop), Menübreiten bei 1910 und 390 Punkten, Funktionstests des Prototyps; `tests/check_site.py`, `werkzeuge/sicherheit.py`, `tests/geraete.py --klein`. Nicht geprüft: Chrome unter Windows (gibt es hier nicht; macht Luca).
+
+## 2026-12-21.3
+**Geometrie-Tafel Testseite: Gradanzeige frei von der Mittellinie**
+- Enthält Build 2026-12-21.2 (PR #232, Koordinatensystem und aufrechte Gradanzeige, nicht einzeln gemergt).
+- Neu (Luca 21.12. „Überschneidet sich dann die Schrift der grad Zahl?“): Die Mittellinie des Geodreiecks lief durch die Gradzahl. Die Zahl hat jetzt einen hellen Rand, die Linie ist dort unterbrochen; die Zahl berührt keine Skala.
+- Geprüft: Bildschirmfoto WebKit bei 0,5° und 179,5°; `tests/check_site.py`, `werkzeuge/sicherheit.py`, `tests/geraete.py --klein`.
+
+## 2026-12-21.2
+**Geometrie-Tafel Testseite: Koordinatensystem, Gradanzeige immer lesbar**
+- Neu (Luca 21.12. „Koordinaten System reinlegen fehlt“, „Standard 2 Kästchen pro LE“): Menü „Koordinatensystem“ blendet Achsen mit Pfeilen, Einteilung und Zahlen ein, Ursprung auf dem Kästchenkreuz in der Bildmitte (bzw. Blattmitte). Menü „1 LE = 2 Kästchen“ schaltet auf 4 oder 1 Kästchen je Längeneinheit um, Standard 2. Die Zahlen dünnen sich beim Herauszoomen aus. Einrasten auf Gitterpunkte geht auch ohne Karo. Das Koordinatensystem ist im PNG- und PDF-Export enthalten.
+- Neu (Luca 21.12. „Ablesbare grad Zahl ist auf dem Kopf“): Steht das Geodreieck auf dem Kopf, dreht sich die Gradanzeige um und bleibt lesbar. Das Geodreieck lässt sich weiter ganz herumdrehen.
+- Geprüft: Bildschirmfotos in Chromium und WebKit (2, 4 und 1 Kästchen je LE, herausgezoomt, A4-Blatt, Export-Vorschau, Geodreieck bei 179,5°), Funktionstests des Prototyps; `tests/check_site.py`, `werkzeuge/sicherheit.py`, `tests/geraete.py --klein`. Nicht geprüft: am iPad (macht Luca).
+
 ## 2026-12-21.1
 **Geometrie-Tafel Testseite: Radierer schneller, Neuzeichnen nur für den sichtbaren Ausschnitt**
 - Anlass: Luca 21.12. „Performance analysieren“. Messlauf mit schwerer Zeichnung (154 Schraffuren, 64 000 Punkte) in Chromium (Rechner 4-fach gedrosselt) und WebKit: Zeichnen selbst kostet unter 1 ms je Bild, der Radierer dagegen 56 bis 170 ms je Bild.
