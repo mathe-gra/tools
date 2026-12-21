@@ -2,6 +2,21 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-21.20
+**Geometrie-Tafel Testseite: Autospeichern, Arbeitsstand-Datei, Werkzeug-Optionen (korrigiert)**
+- Build .19 hatte auf der Testseite die Speicher-Anzeige im Menü verloren und den Messzeile-Schalter doppelt (Erzeugungsskript); behoben und mit WebKit nachgeprüft (Neuladen stellt alles wieder her, Datei speichern/öffnen, Neu beginnen).
+
+## 2026-12-21.19
+**Geometrie-Tafel Testseite: Autospeichern, Arbeitsstand-Datei, Werkzeug-Optionen (vollständig)**
+- Build 2026-12-21.18 (PR #248) enthielt die neue Testseite nicht (Erzeugungsskript fand seinen Anker im Menü nicht mehr); jetzt drin. Inhalt wie unter .18 beschrieben.
+- Datenschutz-Seite: neuer Abschnitt „Geometrie-Tafel (Testseite)“ (Speichern nur im Browser, nichts wird übertragen); Fußzeile der Testseite angepasst (bisher „Nichts wird gespeichert“).
+
+## 2026-12-21.18
+**Geometrie-Tafel Testseite: Autospeichern, Arbeitsstand als Datei, Optionen für Geodreieck und Zirkel**
+- Autospeichern (Luca 21.12. „los“ zum Vorschlag): Alle Seiten, Striche, Rückgängig-Schritte (letzte 40), Blatt-/Hintergrund-Einstellungen, eingefügte Arbeitsblätter und PDF-Seiten sowie Geodreieck und Zirkel werden alle 2,5 s bei Änderung im Browser gespeichert (IndexedDB, Bilder als Bytes) und beim Öffnen ohne Rückfrage wiederhergestellt. Menü „Arbeitsstand“: „Als Datei speichern“ (.geotafel, am iPad über Teilen), „Datei öffnen“, „Neu beginnen“ mit Sicherheitsabfrage. Hinweis im Menü, wann zuletzt gespeichert wurde oder dass es hier nicht geht.
+- Optionen: Rechtsklick oder langes Drücken (Finger, Stift) auf Geodreieck bzw. Zirkel öffnet ein kleines Menü (Geodreieck: Aus-/Einblenden, Umklappen, An 2 Punkte, Waagrecht 0°, Winkel eingeben; Zirkel: Aus-/Einblenden, An 2 Punkte, Radius eingeben, Hand am Zirkel).
+- Geprüft in Chromium und WebKit: Striche auf 2 Seiten, Neuladen stellt alles wieder her (auch eingefügtes Bild); Datei speichern, Neu beginnen, Datei öffnen; Rechtsklick und langes Drücken öffnen die Optionen, das Werkzeug schaltet dabei nicht um; Funktionstests des Prototyps. Nicht geprüft: Teilen-Fenster am iPad (macht Luca).
+
 ## 2026-12-21.17
 **Geometrie-Tafel Testseite: nur der Daumen vor dem Griff**
 - Luca 21.12. (Kommentar an der Vorschau: „das gehört noch zum Zeigefinger“): vordere Ebene folgt jetzt genau dem Daumenumriss, kein Stück Zeigefinger mehr vor dem Griff.
