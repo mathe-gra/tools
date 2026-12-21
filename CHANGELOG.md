@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-21.9
+**Geometrie-Tafel Testseite: Vorhersage, Zirkelgriff, Maus**
+- Schreibverzögerung (Luca 21.12. „Schreib Verzögerung noch vorhanden“): Safari liefert keine Vorhersage des Stifts, die eigene lief nur 16 ms voraus. Jetzt Tempo aus den echten Punkten der letzten 24 ms, Richtung aus den letzten 8 ms, Standard 28 ms voraus (höchstens 40 Bildpunkte); in engen Kurven und an Umkehrpunkten nimmt sie sich zurück. Menü „Vorhersage: aus / 16 / 28 / 40 ms“ zum Vergleichen am iPad.
+- Zirkel (Luca 21.12.): Der Rändelgriff oben dreht und zeichnet wie in echt (waagrecht ziehen), Drehen an der Mine bleibt. Beim Drehen steht der Zirkel leicht schräg in Drehrichtung und richtet sich danach wieder auf. Zwei angedeutete Finger halten den Griff beim Drehen, abschaltbar („Finger am Zirkel“). Verschieben weiter am Gelenkkopf oder an der Nadel.
+- Maus (Luca 21.12.): Nur die linke Taste zeichnet, rechte (oder mittlere) Taste gedrückt verschiebt das Blatt. Mausrad hoch/runter verschiebt senkrecht, Kippen links/rechts (oder Umschalt + Rad) waagrecht, Strg + Rad zoomt in kleinen Schritten (auch Zwei-Finger-Zoom am Touchpad).
+- Geprüft in Chromium und WebKit: Griff dreht und erzeugt einen Bogen, Schrägstellung kehrt zurück; Vorhersage-Rechnung (gerade 28 ms, langsam/Umkehr/enge Kurve keine); rechte Taste verschiebt ohne Strich; Rad verschiebt, Strg + Rad zoomt, Strich danach an der richtigen Stelle; Funktionstests des Prototyps. Nicht geprüft: Gefühl am iPad mit Pencil (macht Luca).
+
 ## 2026-12-21.8
 **Geometrie-Tafel Testseite: eigene Textmarker-Farben**
 - Neu (Luca 21.12. „Textmarker auch noch individuelle Farben einstellen“): Im Textmarker-Menü die ausgewählte Farbe noch einmal antippen öffnet die Farbwahl des Geräts; die neue Farbe ersetzt dieses Feld und bleibt im Browser gespeichert. Knopf „Standard“ stellt die fünf Ausgangsfarben wieder her.
