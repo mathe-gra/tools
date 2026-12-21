@@ -20,6 +20,12 @@ button.c i{display:block;width:22px;height:22px;border-radius:50%;background:var
 .pop b{width:100%;font-size:14px;color:#5b636c;font-weight:600}
 .pop{position:fixed;z-index:6;align-items:center;max-width:min(460px,calc(100vw - 12px));display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#fff;border:1px solid #cfd4da;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
 .pop[hidden]{display:none}
+#pop-menu b{margin-top:4px}#pop-menu b:first-child{margin-top:0}
+.seg{display:inline-flex;border:2px solid #cfd4da;border-radius:10px;overflow:hidden;background:#fff}
+.pop .seg button{border:0;border-radius:0;border-left:1px solid #cfd4da;height:36px}.pop .seg button:first-child{border-left:0}
+.pop button.sw{gap:8px;padding:0 12px 0 10px}.pop button.sw::before{content:'';width:18px;height:18px;border:2px solid #8a939c;border-radius:5px;box-sizing:border-box;flex:0 0 auto}
+.pop button.sw[aria-pressed=true]{background:#e8f0fb;border-color:#1d5fd1;color:#15181c}.pop button.sw[aria-pressed=true]::before{background:#1d5fd1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;border-color:#1d5fd1}
+#pager .zb{font-size:14px;min-width:0}#pg-z{min-width:58px!important;font-size:14px!important}
 #pop-col{max-width:min(292px,calc(100vw - 12px))}.free{display:flex;align-items:center;gap:8px;width:100%;font-size:14px;color:#5b636c;font-weight:600}.free input{width:56px;height:40px;padding:0;border:2px solid #cfd4da;border-radius:10px;background:#fff}
 #v-rng{width:170px;height:40px}#v-num{font:inherit;width:74px;height:40px;border:2px solid #cfd4da;border-radius:10px;text-align:right;padding:0 8px}#pop-val{max-width:min(380px,calc(100vw - 12px))}
 .rng{display:flex;align-items:center;gap:8px;width:100%;height:40px}.rng input{flex:1;min-width:120px;height:40px;accent-color:#15181c}.rng output{min-width:58px;text-align:right;font-variant-numeric:tabular-nums}
@@ -41,11 +47,11 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
 #hint{position:fixed;left:50%;transform:translateX(-50%);bottom:34px;z-index:7;background:#15181c;color:#fff;padding:8px 14px;border-radius:10px;font-size:15px;pointer-events:none;max-width:calc(100vw - 24px);text-align:center}#hint[hidden]{display:none}
 #pager{position:fixed;right:8px;bottom:6px;z-index:6;display:flex;align-items:center;gap:4px;background:#ffffffee;border:1px solid #c9d1d9;border-radius:10px;padding:3px 5px;font-size:14px}
 #pager button{min-width:40px;height:40px;border:1px solid #c9d1d9;border-radius:8px;background:#fff;font-size:18px;color:#22262b;padding:0 8px}
-#pager button:disabled{opacity:.35}
+#pager button:disabled{opacity:.35}#pager button{white-space:nowrap}@media(max-width:480px){#pager{gap:2px;padding:3px}#pager button{min-width:34px;padding:0 5px}#pg-lab{padding:0 2px;font-size:13px}#pg-z{min-width:48px!important}}
 #pg-new{font-size:14px!important}
 #pg-lab{padding:0 6px;white-space:nowrap}
 #info{max-width:calc(100% - 270px);position:fixed;left:8px;bottom:6px;z-index:5;font-size:12px;color:#5b636c;background:#ffffffcc;padding:2px 6px;border-radius:6px;pointer-events:none}
-</style><meta name="build" content="2026-12-21.4"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head><body>
+</style><meta name="build" content="2026-12-21.6"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head><body>
 <div id="bar">
  <a id="b-home" href="../" aria-label="Zur Übungsmaterial-Seite" title="Zur Übungsmaterial-Seite"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+PGRlZnM+PGNsaXBQYXRoIGlkPSJjMCI+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMTIwIiByPSIxMDgiLz48L2NsaXBQYXRoPjxjbGlwUGF0aCBpZD0iYzEiPjxjaXJjbGUgY3g9IjExMiIgY3k9IjI3MiIgcj0iMTA4Ii8+PC9jbGlwUGF0aD48Y2xpcFBhdGggaWQ9ImMyIj48Y2lyY2xlIGN4PSIyODgiIGN5PSIyNzIiIHI9IjEwOCIvPjwvY2xpcFBhdGg+PGxpbmVhckdyYWRpZW50IGlkPSJnMCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMzOTdEQjgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNzRDODYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZzEiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNEI5Mjc4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTc2NTUzIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImcyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzg5NUQ5QiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzU1MzQ2RiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEyMCIgcj0iMTA4IiBmaWxsPSJ1cmwoI2cwKSIvPjxjaXJjbGUgY3g9IjExMiIgY3k9IjI3MiIgcj0iMTA4IiBmaWxsPSJ1cmwoI2cxKSIvPjxjaXJjbGUgY3g9IjI4OCIgY3k9IjI3MiIgcj0iMTA4IiBmaWxsPSJ1cmwoI2cyKSIvPjxnIGNsaXAtcGF0aD0idXJsKCNjMCkiPjxjaXJjbGUgY3g9IjExMiIgY3k9IjI3MiIgcj0iMTA4IiBmaWxsPSIjNDU5QUIyIi8+PC9nPjxnIGNsaXAtcGF0aD0idXJsKCNjMCkiPjxjaXJjbGUgY3g9IjI4OCIgY3k9IjI3MiIgcj0iMTA4IiBmaWxsPSIjNzc4QkMzIi8+PC9nPjxnIGNsaXAtcGF0aD0idXJsKCNjMSkiPjxjaXJjbGUgY3g9IjI4OCIgY3k9IjI3MiIgcj0iMTA4IiBmaWxsPSIjNjM3RUFBIi8+PC9nPjxnIGNsaXAtcGF0aD0idXJsKCNjMCkiPjxnIGNsaXAtcGF0aD0idXJsKCNjMSkiPjxjaXJjbGUgY3g9IjI4OCIgY3k9IjI3MiIgcj0iMTA4IiBmaWxsPSIjOTNCMEQ1Ii8+PC9nPjwvZz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTE2IDEzOSBIMjgzIE0xNjUgMTcwIFY0MiIvPjwvZz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTY1IDMyIEwxNTYgNDkgTDE2NSA0NSBMMTc0IDQ5IFogTTI5NCAxMzkgTDI3NyAxMzAgTDI4MSAxMzkgTDI3NyAxNDggWiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xMjQgMTM4IEMxNDkgMTAyIDE3MyA3OSAxOTIgODggQzIxMyA5OCAyMjUgMTI3IDI0NiAxMTEgQzI2MiA5OSAyNzUgNzIgMjkyIDgzIEMyNzIgNzcgMjY0IDExMyAyNDUgMTE5IEMyMjAgMTM0IDIwNiAxMDMgMTkwIDk2IEMxNzEgODYgMTQ4IDEwOSAxMjQgMTM4IFoiLz48ZyBjbGlwLXBhdGg9InVybCgjYzEpIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTIgMjcyKSBzY2FsZSguNDk3Njk1ODUpIHRyYW5zbGF0ZSgtMzUxLjUgLTI0OSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjUuNSI+PHBhdGggZD0iTSAxNDIsMzE1IEMgMjAxLDI0OCAzMTksMjA3IDQ1NywxOTIgTCA1MjUsMTg0IE0gNTI1LDIwMSBMIDQ1NSwyMDkgQyAzNTAsMjIxIDIzNSwyNTYgMjA0LDMxMiBDIDE4NiwzNDIgMTk0LDM2MiAyMTgsMzkwIEMgMjMyLDQwNyAyNTAsNDI2IDI3OCw0NTUgTSA1MjUsMjEyIEwgNDQ5LDIyNiBDIDM2MCwyNDEgMjc1LDI3MCAyNjAsMzA0IEMgMjQ5LDMyNyAyNjgsMzQxIDI5MCwzNjQgTCAzOTUsNDcyIE0gNTI1LDIyNiBMIDQ0NSwyNDUgQyAzOTQsMjU3IDMzNywyNzcgMzI0LDMwMyBDIDMxNiwzMjMgMzQ1LDM0NSAzNjksMzY0IEwgNDgwLDQ1MCIvPjxwYXRoIGQ9Ik0gMjE4LDM5MCBIIDMxNS4yNzc3Nzc4IE0gMjkwLDM2NCBIIDM2OSIvPjwvZz48L2c+PGcgY2xpcC1wYXRoPSJ1cmwoI2MxKSI+PGNpcmNsZSBjeD0iMjg4IiBjeT0iMjcyIiByPSIxMDgiIGZpbGw9IiM2MzdFQUEiLz48ZyBjbGlwLXBhdGg9InVybCgjYzApIj48Y2lyY2xlIGN4PSIyODgiIGN5PSIyNzIiIHI9IjEwOCIgZmlsbD0iIzkzQjBENSIvPjwvZz48L2c+PGcgc3Ryb2tlPSJ3aGl0ZSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIj48cGF0aCBkPSJNMjc0IDI1MSBMMjQ3IDI3NCBMMjc0IDI5NyBNMzI4IDI1MSBMMzU1IDI3NCBMMzI4IDI5NyBNMzEyIDIzOCBMMjg3IDMxMCIvPjwvZz48L3N2Zz4=" alt="mathe-gra"></a>
  <button id="b-pencil" aria-label="Bleistift" aria-pressed="true" data-kind="pencil"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/></svg></button>
@@ -125,17 +131,25 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
  <input type="text" id="v-num" inputmode="decimal" autocomplete="off" aria-label="Wert als Zahl eingeben"><span id="v-unit"></span>
 </div>
 <div class="pop" id="pop-menu" hidden>
- <button id="b-finger" aria-pressed="true">Finger zeichnet</button>
- <button id="b-karo" aria-pressed="true">Karo</button>
- <button id="b-ks" aria-pressed="false" aria-label="Koordinatensystem ein- oder ausblenden, Ursprung in der Bildmitte">Koordinatensystem</button>
+ <b>Blatt</b>
+ <span class="seg" role="group" aria-label="Blatt"><button data-pm="1" aria-pressed="false">A4 hoch</button><button data-pm="2" aria-pressed="false">A4 quer</button><button data-pm="3" aria-pressed="false">Bildschirm</button><button data-pm="0" aria-pressed="true">unendlich</button></span>
+ <span id="b-page" hidden>Blatt: unendlich</span>
+ <b>Hintergrund</b>
+ <button class="sw" id="b-karo" aria-pressed="true">Karo</button>
+ <button class="sw" id="b-ks" aria-pressed="false" aria-label="Koordinatensystem ein- oder ausblenden, Ursprung in der Bildmitte">Koordinatensystem</button>
  <button id="b-ksn" aria-label="Kästchen je Längeneinheit im Koordinatensystem umschalten">1 LE = 2 Kästchen</button>
- <button id="b-snap" aria-pressed="true">Einrasten</button>
+ <b>Ansicht</b>
+ <button id="m-fit" aria-label="Ganze Seite zeigen">Ganze Seite</button>
+ <button id="m-fitw" aria-label="Seitenbreite zeigen">Seitenbreite</button>
+ <button id="b-zoom" aria-label="Zoom auf 100 Prozent">100 %</button>
+ <b>Anlegen</b>
  <button id="b-two" aria-label="Geodreieck an zwei Punkte anlegen">Geodreieck an 2 Punkte</button>
- <button id="b-korn" aria-pressed="true" aria-label="Papierkorn bei Bleistift und Farbstift ein oder aus">Papierkorn</button>
  <button id="b-twoc" aria-label="Zirkel an zwei Punkte anlegen: Einstich und Mine">Zirkel an 2 Punkte</button>
-
- <button id="b-page" aria-label="Untergrund wählen">Blatt: unendlich</button>
- <button id="b-zoom" aria-label="Zoom zurücksetzen">100 %</button>
+ <b>Einstellungen</b>
+ <button class="sw" id="b-snap" aria-pressed="true">Einrasten</button>
+ <button class="sw" id="b-finger" aria-pressed="true">Finger zeichnet</button>
+ <button class="sw" id="b-korn" aria-pressed="true" aria-label="Papierkorn bei Bleistift und Farbstift ein oder aus">Papierkorn</button>
+ <button class="sw" id="b-mess" aria-pressed="true" aria-label="Messzeile unten links ein oder aus">Messzeile</button>
  <p style="margin:8px 4px 2px;font-size:12px;color:#5b636c;max-width:210px">Testseite · Prototyp zum Ausprobieren, noch kein fertiges Werkzeug. Nichts wird gespeichert oder übertragen.<br><a href="../" style="color:inherit">Zur Übungsmaterial-Seite</a> · <a href="../impressum.html" style="color:inherit">Impressum</a> · <a href="../datenschutz.html" style="color:inherit">Datenschutz</a> · <a href="../lizenz.html" style="color:inherit">Lizenz</a></p>
 </div>
 <noscript><div style="padding:16px"><b>Hinweis:</b> Die Geometrie-Tafel braucht JavaScript. Bitte im Browser (z. B. Safari) öffnen – nicht in einer Dateivorschau.</div></noscript>
@@ -144,13 +158,15 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
  <canvas id="tex"></canvas><canvas id="base"></canvas><canvas id="live"></canvas><canvas id="pred"></canvas>
  <div id="mask"></div>
  <svg id="tools" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="met" x1="0" x2="1"><stop offset="0" stop-color="#eceff3"/><stop offset=".45" stop-color="#b6bdc6"/><stop offset="1" stop-color="#868e98"/></linearGradient><radialGradient id="knob" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8b919a"/><stop offset="1" stop-color="#2b2f35"/></radialGradient></defs><g id="view"><g id="geo"></g><g id="comp"></g><circle id="gsn" r="7" fill="none" stroke="#1a9a4a" visibility="hidden"/></g></svg>
- <div id="hov" style="visibility:hidden"></div><div id="erc" style="visibility:hidden"></div><svg id="stift" xmlns="http://www.w3.org/2000/svg" width="1" height="1" style="visibility:hidden"><path d="M14,-5H96V5H14z" id="st-b" fill="#e2b33c" stroke="#5b4a1c" stroke-width=".8"/><path d="M96,-5h9a2,2 0 0 1 2,2v6a2,2 0 0 1 -2,2h-9z" fill="#c9ccd1" stroke="#555" stroke-width=".8"/><path d="M0,0L14,-5V5z" fill="#f0d9b0" stroke="#5b4a1c" stroke-width=".8" stroke-linejoin="round"/><path d="M0,0L5.2,-1.86V1.86z" id="st-t" fill="#33363b"/></svg>
+ <div id="hov" style="visibility:hidden"></div><div id="erc" style="visibility:hidden"></div><svg id="stift" xmlns="http://www.w3.org/2000/svg" width="1" height="1" style="visibility:hidden"><g id="st-pencil"><path d="M14,-5H96V5H14z" class="stb" stroke="#5b4a1c" stroke-width=".8"/><path d="M14,-1.7H96M14,1.7H96" stroke="#00000026" stroke-width=".6"/><path d="M96,-5h9a2,2 0 0 1 2,2v6a2,2 0 0 1 -2,2h-9z" fill="#c9ccd1" stroke="#555" stroke-width=".8"/><path d="M0,0L14,-5V5z" fill="#f0d9b0" stroke="#5b4a1c" stroke-width=".8" stroke-linejoin="round"/><path d="M0,0L5.2,-1.86V1.86z" class="stt"/></g>
+<g id="st-kuli"><path d="M16,-3.6H92a3.6,3.6 0 0 1 0,7.2H16z" class="stb" stroke="#222" stroke-width=".7"/><path d="M16,-3.6L4,-1.2V1.2L16,3.6z" fill="#d7dade" stroke="#555" stroke-width=".7" stroke-linejoin="round"/><path d="M0,0L4,-1.2V1.2z" fill="#555"/><path d="M60,-3.6V-6.2H88" fill="none" stroke="#9aa0a6" stroke-width="1.4"/><circle cx="0.6" cy="0" r="0.9" class="stt"/></g>
+<g id="st-marker"><path d="M22,-7H100a3,3 0 0 1 3,3V4a3,3 0 0 1 -3,3H22z" fill="#f4f5f7" stroke="#333" stroke-width=".8"/><path d="M22,-7H44V7H22z" class="stb" stroke="#333" stroke-width=".8"/><path d="M22,-5.5L8,-3.5V3.5L22,5.5z" fill="#e6e8eb" stroke="#555" stroke-width=".7" stroke-linejoin="round"/><path d="M8,-3.5L0,-2.6L2,3.5H8z" class="stt"/></g></svg>
 </div>
 <div id="tip" hidden></div>
 <div id="exp" hidden><div><b id="exp-h">Export als Bild (PNG)</b><img id="exp-img" alt="Exportiertes Blatt"><p id="exp-txt"></p>
  <span><button id="exp-share">Teilen</button><a id="exp-dl" download="geometrie-tafel.png"><button type="button">Herunterladen</button></a><button id="exp-pdf">Alle Seiten als PDF</button><button id="exp-x">Schließen</button></span></div></div>
 <div id="info">Bereit</div>
-<div id="pager" role="group" aria-label="Seiten"><button id="pg-prev" aria-label="Vorherige Seite">‹</button><span id="pg-lab">Seite 1 / 1</span><button id="pg-next" aria-label="Nächste Seite">›</button><button id="pg-new" aria-label="Neue Seite">+ Seite</button></div><div id="hint" hidden></div>
+<div id="pager" role="group" aria-label="Seiten"><button id="pg-prev" aria-label="Vorherige Seite">‹</button><span id="pg-lab">Seite 1 / 1</span><button id="pg-next" aria-label="Nächste Seite">›</button><button id="pg-new" aria-label="Neue Seite">+ Seite</button><span style="width:6px"></span><button class="zb" id="pg-fit" aria-label="Ganze Seite zeigen" title="Ganze Seite"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2.5" width="10" height="15" rx="1"/><path d="M2 6V2h4M18 6V2h-4M2 14v4h4M18 14v4h-4"/></svg></button><button class="zb" id="pg-fitw" aria-label="Seitenbreite zeigen" title="Seitenbreite"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="12" height="13" rx="1"/><path d="M1 10h3M16 10h3M2.5 8.5 1 10l1.5 1.5M17.5 8.5 19 10l-1.5 1.5"/></svg></button><button id="pg-z" aria-label="Zoom auf 100 Prozent">100 %</button></div><div id="hint" hidden></div>
 <script>
 {
 const $=id=>document.getElementById(id), stage=$('stage'), NS='http://www.w3.org/2000/svg';
@@ -189,7 +205,7 @@ function showView0(){
  const bs=$('bg').style;if(bg&&page){bs.display='block';bs.left=OX+'px';bs.top=OY+'px';bs.width=page.w*Z+'px';bs.height=page.h*Z+'px'}else bs.display='none';
  if(!page){pp.left=pp.top='0';pp.width=pp.height='100%';mk.display='none'}
  if(V0&&(V0.Z!==Z||V0.OX!==OX||V0.OY!==OY)){const k=Z/V0.Z;cv.tex.style.transform=cv.base.style.transform=`matrix(${k},0,0,${k},${OX-V0.OX*k},${OY-V0.OY*k})`;vdirty=true}
- $('b-zoom').textContent=Math.round(Z*100)+' %';if(comp.tx)updComp();drawGrid();
+ $('b-zoom').textContent=$('pg-z').textContent=Math.round(Z*100)+' %';if(comp.tx)updComp();drawGrid();
 }
 // Karo auf eigener Fläche: jede Linie sitzt genau auf ihrem Platz im Blatt und ist immer gleich dünn. (Als CSS-Hintergrund rundete der Browser
 // die Kästchenbreite beim Zoomen auf ganze Punkte, dadurch sprangen die Kästchen.)
@@ -239,8 +255,8 @@ const tips={};let noise=null;
 function tipOf(col,px,v){const b=px<12?16:px<24?32:px<48?64:px<110?128:256,key=col+b+v;let c=tips[key];if(c)return c;
  if(!noise){noise=new Float32Array(4096);let seed=12345;for(let i=0;i<4096;i++){seed=(seed*1103515245+12345)&0x7fffffff;const q=seed/0x7fffffff;seed=(seed*1103515245+12345)&0x7fffffff;noise[i]=q<0.06?0.4:q<0.26?0.7:0.85+0.15*seed/0x7fffffff}}
  c=tips[key]=document.createElement('canvas');c.width=c.height=b;const g=c.getContext('2d'),im=g.createImageData(b,b),r=parseInt(col.slice(1,3),16),gr=parseInt(col.slice(3,5),16),bl=parseInt(col.slice(5,7),16);
- const k=1.7,ox=v*37,oy=v*91,h=b/2;   // ein Korn ist etwa 1,7 Gerätepunkte groß
- for(let y=0;y<b;y++)for(let x=0;x<b;x++){const d=Math.hypot(x+0.5-h,y+0.5-h)/h,f=d<0.5?1:d<0.8?1-(d-0.5)*1.5:d<1?0.55*(1-d)/0.2:0,n=noise[((((x/k)|0)+ox)&63)+((((y/k)|0)+oy)&63)*64],i=(y*b+x)*4;
+ const k=1.7,ox=v*37,oy=v*91,h=b/2,e=clamp(2.2/h,0.1,0.5);   // weicher Rand etwa 2 Gerätepunkte breit, nicht ein Teil des Durchmessers: sonst wirken Striche beim Reinzoomen verwaschen   // ein Korn ist etwa 1,7 Gerätepunkte groß
+ for(let y=0;y<b;y++)for(let x=0;x<b;x++){const d=Math.hypot(x+0.5-h,y+0.5-h)/h,f=d<1-e?1:d<1?(1-d)/e:0,n=noise[((((x/k)|0)+ox)&63)+((((y/k)|0)+oy)&63)*64],i=(y*b+x)*4;
   im.data[i]=r;im.data[i+1]=gr;im.data[i+2]=bl;im.data[i+3]=255*f*n}
  g.putImageData(im,0,0);return c}
 const hash=(x,y)=>{let h=(Math.round(x*8)*73856093)^(Math.round(y*8)*19349663);h=(h^(h>>>13))*1274126177;return((h^(h>>>16))>>>0)/4294967296};
@@ -493,7 +509,12 @@ function stift(x,y,up){clearTimeout(penTm);if(x==null||pen.kind==='eraser'||pen.
 // schwebt der Pencil knapp über dem Blatt: Punkt an der Stelle, an der er aufsetzen würde; der gezeichnete Stift ist dabei angehoben
 let hvOn=false;
 function stiftFrame(){if(!stW)return;const g=$('stift'),h=$('hov'),px=stW[0]*Z+OX,py=stW[1]*Z+OY,up=stW[2];
- if(stCol!==pen.kind+pen.color){stCol=pen.kind+pen.color;$('st-t').setAttribute('fill',pen.color);$('st-b').setAttribute('fill',pen.kind==='pencil'?'#e2b33c':pen.color);h.style.borderColor=pen.color}
+ if(stCol!==pen.kind+pen.color){stCol=pen.kind+pen.color;
+  // Bleistift gelb mit Graphitspitze, Farbstift in seiner Farbe, Kuli schlank mit Clip, Textmarker breit mit Keilspitze
+  const k=pen.kind==='kuli'?'kuli':pen.kind==='marker'?'marker':'pencil',tip=pen.kind==='marker'?pen.mk||pen.color:pen.color;
+  for(const n of['pencil','kuli','marker'])$('st-'+n).style.display=n===k?'':'none';
+  const G=$('st-'+k);for(const e of G.querySelectorAll('.stt'))e.setAttribute('fill',tip);
+  for(const e of G.querySelectorAll('.stb'))e.setAttribute('fill',pen.kind==='pencil'?'#e2b33c':tip);h.style.borderColor=tip}
  if(showPen){g.style.transform=`translate(${px+(up?8:0)}px,${py-(up?13:0)}px) rotate(-56deg) scale(1.25)`;if(!stOn){g.style.visibility='visible';stOn=true}}
  else if(stOn){g.style.visibility='hidden';stOn=false}
  if(up){h.style.transform=`translate(${px-5}px,${py-5}px)`;if(!hvOn){h.style.visibility='visible';hvOn=true}}
@@ -543,7 +564,8 @@ function down0(e){
  const x=(sx-OX)/Z,y=(sy-OY)/Z;
  if(two){tapTwo(x,y);return}
  try{stage.setPointerCapture(e.pointerId)}catch(_){}
- const hand=pen.kind==='hand';let h=hit(x,y,hand?'mouse':e.pointerType);if(hand&&h==='c-draw')h='c-turn';
+ const hand=pen.kind==='hand';let h=hit(x,y,hand?'mouse':e.pointerType);   // Zirkel zeichnet beim Drehen an der Mine immer, auch mit der Hand (Luca 21.12.)
+ if(hand&&!h&&ks&&Math.hypot(x-ks.x,y-ks.y)<20/Z){act.set(e.pointerId,{k:'ks'});return}   // Hand am Ursprung: Koordinatensystem verschieben
  if(h){const a={k:h,x,y,cx0:e.clientX,cy0:e.clientY};
   if(h==='c-move'){a.fx=comp.x;a.fy=comp.y;a.pts=snapPts()}
   if(h==='g-rot'){a.off=Math.atan2(y-geo.y,x-geo.x)-geo.rot;a.pts=snapPts()}
@@ -606,6 +628,7 @@ function move0(e){
   let hitq=null;if(snapOn){const t0=Math.atan2(y-geo.y,x-geo.x)-a.off;let bd=0.024;for(const q of a.pts){const r=Math.hypot(q[0]-geo.x,q[1]-geo.y);if(r<0.5*S||r>8.3*S)continue;
    let d=Math.atan2(q[1]-geo.y,q[0]-geo.x)-t0;d=d-Math.PI*Math.round(d/Math.PI);if(Math.abs(d)<bd){bd=Math.abs(d);t=t0+d;hitq=q}}}
   if(hitq)ring(hitq[0],hitq[1]);else ring(null);geo.rot=t;updGeo()}
+ else if(a.k==='ks'){const q=S/2;ks={x:Math.round(x/q)*q,y:Math.round(y/q)*q};drawGrid()}
  else if(a.k==='c-move'){a.fx+=dx;a.fy+=dy;const q=snapNeedle(a.fx,a.fy,a.pts);comp.x=q[0];comp.y=q[1];comp.snap=q[2];updComp()}
  else if(a.k==='c-wheel'){const p=cPts();a.f=(a.f??comp.r)+(dx*p.u[0]+dy*p.u[1])/S*0.5;comp.r=Math.max(0.5,Math.min(12,Math.round(a.f*10)/10));updComp()}
  else if(a.k==='c-rot'||a.k==='c-draw'||a.k==='c-turn'){const p=cPts();
@@ -743,7 +766,7 @@ function frame(t){
  drewF=false;if(vNeed){vNeed=false;showView0()}for(const a of act.values())render(a);stiftFrame();
  requestAnimationFrame(frame);
 }
-setInterval(()=>{$('info').textContent=`Eingabe: ${ptype==='pen'?'Stift':ptype==='touch'?'Finger':ptype==='mouse'?'Maus':ptype} · ${frames} Bilder/s · längstes Bild ${Math.round(worst)} ms · Rechenzeit max ${hMax.toFixed(1)} ms · ${evs} Stiftpunkte/s · ${strokes.length} Striche${lastInfo?' · '+lastInfo:''}${rdInfo?' · '+rdInfo:''}`;frames=0;worst=0;evs=0;hMax=0},1000);
+setInterval(()=>{$('info').style.maxWidth=Math.max(120,innerWidth-$('pager').offsetWidth-28)+'px';$('info').textContent=`Eingabe: ${ptype==='pen'?'Stift':ptype==='touch'?'Finger':ptype==='mouse'?'Maus':ptype} · ${frames} Bilder/s · längstes Bild ${Math.round(worst)} ms · Rechenzeit max ${hMax.toFixed(1)} ms · ${evs} Stiftpunkte/s · ${strokes.length} Striche${lastInfo?' · '+lastInfo:''}${rdInfo?' · '+rdInfo:''}`;frames=0;worst=0;evs=0;hMax=0},1000);
 for(const[n,f]of[['pointerdown',down],['pointermove',move],['pointerup',up],['pointercancel',up]])stage.addEventListener(n,f,{passive:false});
 // keine touchstart/touchmove-Sperre: am iPad fiel die Anzeige damit beim Zeichnen mit dem Pencil auf 30 Bilder/s (Messung 20.12.); touch-action:none am Zeichenfeld genügt
 for(const n of['gesturestart','gesturechange','contextmenu','selectstart'])document.addEventListener(n,e=>{if(e.target.closest('#stage'))e.preventDefault()},{passive:false});
@@ -800,7 +823,7 @@ $('b-finger').addEventListener('click',()=>setFinger(!fingerDraw));
 $('b-dash').addEventListener('click',e=>{pen.dash=(pen.dash+1)%3;e.currentTarget.textContent='Linie '+['——','– – –','· · · ·'][pen.dash]});
 function fit(){if(page){Z=Math.min((W-24)/page.w,(H-24)/page.h,pageMode===3?1:6);OX=(W-page.w*Z)/2;OY=(H-page.h*Z)/2}else{Z=1;OX=OY=0}showView();applyCtx()}
 function setPage(m){bg=false;pageMode=m;page=m===1?{w:21*S,h:29.7*S}:m===2?{w:29.7*S,h:21*S}:m===3?{w:W,h:H}:null;
- $('b-page').textContent='Blatt: '+['unendlich','A4 hoch','A4 quer','Bildschirm'][m];
+ $('b-page').textContent='Blatt: '+['unendlich','A4 hoch','A4 quer','Bildschirm'][m];pmSync();
  if(page){ // Werkzeuge aufs Blatt holen
   geo.x=Math.min(Math.max(geo.x,0),page.w);geo.y=Math.min(Math.max(geo.y,0),page.h-2*S);comp.x=Math.min(Math.max(comp.x,S),page.w-S);comp.y=Math.min(Math.max(comp.y,S),page.h-S);updGeo();updComp()}
  fit();if(ks)setKS(true)}
@@ -891,8 +914,17 @@ $('exp-pdf').addEventListener('click',()=>{exportPDF().catch(e=>{$('exp-txt').te
 $('file').addEventListener('change',e=>{loadFile(e.target.files[0]);e.target.value=''});
 for(const n of['dragenter','dragover'])stage.addEventListener(n,e=>e.preventDefault());
 stage.addEventListener('drop',e=>{e.preventDefault();loadFile(e.dataTransfer.files[0])});
-$('b-page').addEventListener('click',()=>setPage((pageMode+1)%4));
-$('b-zoom').addEventListener('click',fit);
+function pmSync(){const lab=$('b-page').textContent;for(const b of document.querySelectorAll('[data-pm]'))press(b,!/Arbeitsblatt/.test(lab)&&+b.dataset.pm===pageMode)}
+for(const b of document.querySelectorAll('[data-pm]'))b.addEventListener('click',()=>setPage(+b.dataset.pm));
+// Ansicht: ganze Seite, Seitenbreite, 100 % (ohne Blatt: alles Gezeichnete bzw. dessen Breite)
+function viewTo(mode){if(act.size)return;let bx;if(page)bx=[0,0,page.w,page.h];else{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const st of strokes){const q=bbOf(st);a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[2]);d=Math.max(d,q[3])}bx=a<c?[a-S,b-S,c+S,d+S]:null}
+ if(mode==='100'||!bx){const cx0=(W/2-OX)/Z,cy0=(H/2-OY)/Z;Z=1;OX=W/2-cx0;OY=H/2-cy0}
+ else{const w=bx[2]-bx[0],h=bx[3]-bx[1],top=$('bar').offsetHeight;Z=clamp(mode==='w'?(W-24)/w:Math.min((W-24)/w,(H-top-60)/h),0.4,6);OX=(W-w*Z)/2-bx[0]*Z;OY=mode==='w'?top+12-bx[1]*Z:top+(H-top-60-h*Z)/2-bx[1]*Z}
+ showView();applyCtx()}
+$('b-zoom').addEventListener('click',()=>{pop();viewTo('100')});$('pg-z').addEventListener('click',()=>viewTo('100'));
+$('m-fit').addEventListener('click',()=>{pop();viewTo('p')});$('pg-fit').addEventListener('click',()=>viewTo('p'));
+$('m-fitw').addEventListener('click',()=>{pop();viewTo('w')});$('pg-fitw').addEventListener('click',()=>viewTo('w'));
+$('b-mess').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';press(e.currentTarget,on);$('info').style.display=on?'':'none'});
 stage.addEventListener('pointerleave',e=>{if(e.pointerType==='pen'&&!act.has(e.pointerId))stift()});
 stage.addEventListener('wheel',e=>{e.preventDefault();const r=stage.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,Math.exp(-e.deltaY*(e.ctrlKey?0.01:0.0015)));showView();applyCtx()},{passive:false});
 $('r-w').addEventListener('input',e=>{const k=pen.kind;if(sizes[k]){sizes[k]=+e.target.value;$('o-w').textContent=mmOf(k).toFixed(2).replace('.',',')+' mm'}});
