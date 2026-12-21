@@ -69,7 +69,9 @@
       j1: [8, 'VII'], j2: [8, 'VII'], j3: [8, 'VII'], j4: [8, 'VII'],
       /* Jgst. 11 LB 4 (Paket 16a) und Jgst. 12 LB 1.1 (Paket 16) */
       da: [11, 'IV'], db: [11, 'IV'], dc: [11, 'IV'], dd: [11, 'IV'], dk: [11, 'IV'], dg: [11, 'V'], dh: [11, 'V'], dj: [11, 'V'], dv: [11, 'V'],
-      g6: [12, 'I'], g7: [12, 'I'], g8: [12, 'I'], g9: [12, 'I'], gz: [12, 'I'], gk: [12, 'I'], gj: [12, 'I'], gw: [12, 'I']
+      g6: [12, 'I'], g7: [12, 'I'], g8: [12, 'I'], g9: [12, 'I'], gz: [12, 'I'], gk: [12, 'I'], gj: [12, 'I'], gw: [12, 'I'],
+      ea: [12, 'II'], eb: [12, 'II'], ec: [12, 'II'], ed: [12, 'II'], eg: [12, 'II'], eh: [12, 'II'], ez: [12, 'II'], ek: [12, 'II'], ej: [12, 'II'], eu: [12, 'II'],
+      c7: [12, 'I'], c8: [12, 'I'], c9: [12, 'I'], cg: [12, 'I'], ch: [12, 'I']
     }
   };
   /* Heft-Kapitel eines Lernbereichs: [[Kap., Titel, Seite], …] oder null */

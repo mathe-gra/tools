@@ -281,11 +281,11 @@
           return '<button type="button" role="radio" aria-checked="false" data-f="' + f.id + '" data-w="' + GW.esc(o.w) + '">' + (f.klein ? '' : '<b class="ob">' + GW.buchst(i) + '</b>') + '<span>' + o.h + '</span></button>';
         }).join('') + '</div></div>';
     }
-    var im = GROB ? ' inputmode="none"' : (f.art === 'term' || f.art === 'gleichung' || f.art === 'wurzel' || (f.art === 'menge' && f.mehr) ? '' : ' inputmode="decimal"');
+    var im = GROB ? ' inputmode="none"' : (f.art === 'term' || f.art === 'fterm' || f.art === 'gleichung' || f.art === 'wurzel' || (f.art === 'menge' && f.mehr) ? '' : ' inputmode="decimal"');
     var inp = '<input id="f_' + f.id + '" data-art="' + f.art + '" data-id="' + f.id + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"' + im + ' aria-label="' + (f.vor ? txt(f.vor) : f.art === 'gleichung' ? 'Gleichung' : 'Antwort') + '">';
     if (f.art === 'menge') return '<div class="feld menge' + (f.mehr ? ' breit' : '') + '"><span class="vor">L = {</span>' + inp + '<span class="nach">}</span></div>' + (f.mehr ? '<p class="mengeHin">Mehrere Lösungen mit ; trennen, z. B. ' + (f.pi ? 'π/6; 5π/6' : '3; ' + M + '3') + '</p>' : '') +
       '<div class="mengeKn" role="group" aria-label="Sonderfälle"><button type="button" data-m="LEER" aria-pressed="false">keine Lösung: L = { }</button>' + (f.ohneAlle ? '' : '<button type="button" data-m="ALLE" aria-pressed="false">alle Zahlen: L = ' + (f.reell ? 'ℝ' : 'ℚ') + '</button>') + '</div>';
-    return '<label class="feld' + (f.art === 'term' || f.art === 'gleichung' || (f.art === 'wurzel' && !f.schmal) ? ' breit' : '') + '">' + (f.vor ? '<span class="vor">' + f.vor + '</span>' : '') + inp + (f.nach ? '<span class="nach">' + f.nach + '</span>' : '') + '</label>';
+    return '<label class="feld' + (f.art === 'term' || f.art === 'fterm' || f.art === 'gleichung' || (f.art === 'wurzel' && !f.schmal) ? ' breit' : '') + '">' + (f.vor ? '<span class="vor">' + f.vor + '</span>' : '') + inp + (f.nach ? '<span class="nach">' + f.nach + '</span>' : '') + '</label>';
   }
   // M3 (17.12.2026): auf kleinen Bildschirmen beim Antippen so weit scrollen, dass Tastatur samt Prüfen-Taste sichtbar ist (Feld bleibt oben sichtbar)
   function tastaturZeigen() {
@@ -351,6 +351,9 @@
         out.push(GW.astHTML(r.ast));
       }
       if (out) h = '<span class="vl">Eingabe:</span> ' + out.join(' = ');
+    } else if (art === 'fterm' && v.trim()) {   // Jgst. 12 (Paket 17): Funktionsterme mit e, ln, sin, cos, √
+      var rf = GW.leseF(v, f.vars);
+      h = '<span class="vl">Eingabe:</span> ' + (rf.ast ? GW.fHTML(rf.ast) : '<span class="vf">' + GW.esc(rf.fehler) + '</span>');
     } else if (art === 'menge' && f.mehr && v.trim()) {   // Jgst. 9: mehrere Lösungen
       var rm = GW.leseMenge(v);
       h = '<span class="vl">Eingabe:</span> ' + (rm.asts ? 'L = { ' + rm.asts.map(function (a) { return a.k === 'pm' ? '±' + GW.wAstHTML(a.e) : GW.wAstHTML(a); }).join('; ') + ' }' : '<span class="vf">' + GW.esc(rm.fehler) + '</span>');
@@ -372,7 +375,8 @@
     if (art === 'term' || art === 'gleichung') {
       var vs = f.vars || ['x'];
       rows = [['7', '8', '9', '+', M, '⌫'], ['4', '5', '6', '·', '/', '←'], ['1', '2', '3', '(', ')', '→'], (art === 'gleichung' ? ['0', ','].concat(vs).concat(['²', '=']) : ['0', ','].concat(vs).concat(['²', '^'])).slice(0, 6), ['✓']];
-    } else if (art === 'menge' && f.mehr) rows = [['7', '8', '9', ';', M, '⌫'], ['4', '5', '6', '/', '√', '←'], ['1', '2', '3', '(', ')', '→'], ['0', ','].concat(f.pi ? ['π'] : []).concat(['±', '✓'])];
+    } else if (art === 'fterm') rows = [['7', '8', '9', '+', M, '⌫'], ['4', '5', '6', '·', '/', '←'], ['1', '2', '3', '(', ')', '→'], ['0', ',', 'x', '²', '^', 'π'], ['eˣ', 'ln', 'sin', 'cos', '√'], ['✓']];
+    else if (art === 'menge' && f.mehr) rows = [['7', '8', '9', ';', M, '⌫'], ['4', '5', '6', '/', '√', '←'], ['1', '2', '3', '(', ')', '→'], ['0', ','].concat(f.pi ? ['π'] : []).concat(['±', '✓'])];
     else if (art === 'wurzel') rows = [['7', '8', '9', '+', M, '⌫'], ['4', '5', '6', '·', '/', '←'], ['1', '2', '3', '(', ')', '→'], ['0', ','].concat(f.pi ? ['π', '√'] : ['√', '²']).concat(['✓'])];   // f.pi: Bogenmaß, Volumen mit π (Jgst. 10)
     else rows = [['7', '8', '9', '/', '⌫'], ['4', '5', '6', M, '←'], ['1', '2', '3', ',', '→'], ['0'].concat(art === 'bruch' ? ['␣'] : []).concat(['✓'])];
     $('tastatur').hidden = false;
@@ -380,10 +384,11 @@
       return '<div class="tr">' + r.map(function (k) {
         if (k === '✓') return '<button type="button" class="tk ok" data-k="✓">Prüfen ✓</button>';   // M3 (17.12.2026): Prüfen direkt unter den Fingern
         var lab = k === '␣' ? 'Leerzeichen' : k === '⌫' ? 'Löschen' : k === '←' ? 'Cursor links' : k === '→' ? 'Cursor rechts' : k;
-        return '<button type="button" class="tk' + (/^[0-9]$/.test(k) ? ' z' : '') + (/^[a-z]$/.test(k) ? ' v' : '') + '" data-k="' + k + '" aria-label="' + lab + '">' + (/^[a-z]$/.test(k) ? '<i>' + k + '</i>' : k) + '</button>';
+        return '<button type="button" class="tk' + (/^[0-9]$/.test(k) ? ' z' : '') + (/^[a-z]$/.test(k) ? ' v' : '') + '" data-k="' + k + '" aria-label="' + (k === 'eˣ' ? 'e hoch' : k === '√' ? 'Wurzel' : lab) + '">' + (k === 'eˣ' ? '<i>e</i><sup><i>x</i></sup>' : /^[a-z]$/.test(k) ? '<i>' + k + '</i>' : k) + '</button>';
       }).join('') + '</div>';
     }).join('');
   }
+  var FT_TASTE = { 'eˣ': 'e^(', ln: 'ln(', sin: 'sin(', cos: 'cos(', '√': '√(' };   // Funktionsterm: Funktion gleich mit Klammer
   $('tastatur').addEventListener('mousedown', function (e) { if (e.target.closest('.tk')) e.preventDefault(); });   // Fokus bleibt im Feld (mousedown statt pointerdown: Safari-Touch löst sonst kein click aus)
   $('tastatur').addEventListener('click', function (e) {
     var b = e.target.closest('.tk'); if (!b || !aktFeld || fertig) return;
@@ -392,7 +397,7 @@
     if (k === '⌫') { if (s === en && s > 0) s--; el.setRangeText('', s, en, 'end'); }
     else if (k === '←') { s = Math.max(0, s - 1); el.setSelectionRange(s, s); }
     else if (k === '→') { s = Math.min(el.value.length, en + 1); el.setSelectionRange(s, s); }
-    else { el.setRangeText(k === '␣' ? ' ' : k, s, en, 'end'); }
+    else { el.setRangeText(k === '␣' ? ' ' : el.dataset.art === 'fterm' && FT_TASTE[k] ? FT_TASTE[k] : k, s, en, 'end'); }
     if (el.dataset.art === 'menge' && mengeWahl) { mengeWahl = null; mengeKn(); }
     el.classList.remove('falsch');
     if (!GROB) el.focus();
@@ -700,7 +705,7 @@
   function bPassen() {
     var l = $('bLoesung'), A = $('bAufg'), z, zu = function () { return document.documentElement.scrollHeight > innerHeight + 1; };
     A.classList.toggle('kompakt', !!A.dataset.kb);
-    A.classList.remove('ohneOpt'); A.style.removeProperty('--bh');
+    A.classList.remove('ohneOpt'); A.style.removeProperty('--bh'); A.style.removeProperty('--bhk');
     if (l.hidden || $('sBeamer').hidden) { l.style.setProperty('--lz', 1); l.classList.remove('zwei'); return; }
     var versuch = function () {
       z = 1; l.style.setProperty('--lz', 1); l.classList.remove('zwei');
@@ -715,6 +720,9 @@
     if (zu() && $('bOpt').innerHTML) { A.classList.add('ohneOpt'); versuch(); }   // zuletzt die Auswahlliste ausblenden – die Lösung nennt die richtige Wahl
     if (zu() && A.querySelector('#bBild svg.fg, #bBild>.gwf')) {   // Skizze schrittweise kleiner, höchstens bis 30 % der Höhe (Beschriftung bleibt lesbar)
       for (var bh = 40, bmin = A.querySelector('#bBild>.gwf') ? 22 : 30; bh >= bmin && zu(); bh -= 2) { A.style.setProperty('--bh', bh + 'vh'); versuch(); }
+    }
+    if (zu() && A.classList.contains('kompakt') && !A.querySelector('#bBild>.gwf') && A.querySelector('#bBild .zr.bk svg.ks')) {   // Paket 17: Term oben, vier Graph-Kärtchen darunter – Kärtchen bis 22 % der Höhe
+      for (var bk = 34; bk >= 22 && zu(); bk -= 2) { A.style.setProperty('--bhk', bk + 'vh'); versuch(); }
     }
   }
   window.addEventListener('resize', function () { if (B && !$('sBeamer').hidden) bPassen(); });

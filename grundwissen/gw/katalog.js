@@ -58,8 +58,8 @@
       { lb: '4.2', titel: 'Untersuchung ganzrationaler Funktionen mit der Ableitung', typen: ['dg', 'dh', 'dj', 'dv'] } ] },
     { jg: 12, lbs: [
       { lb: '1.1', titel: 'Ganzrationale Funktionen mit Parametern, Stammfunktion', typen: ['g6', 'g7', 'g8', 'g9', 'gz', 'gk', 'gj', 'gw'] },
-      { lb: '1.2', titel: 'Natürliche Exponentialfunktion', typen: [], plan: ['Produkt- und Kettenregel'] },
-      { lb: '1.3', titel: 'Sinus- und Kosinusfunktion ableiten', typen: [] },
+      { lb: '1.2', titel: 'Natürliche Exponentialfunktion, Produkt- und Kettenregel', typen: ['ea', 'eb', 'ec', 'ed', 'eg', 'eh', 'ez', 'ek', 'ej', 'eu'] },
+      { lb: '1.3', titel: 'Sinus- und Kosinusfunktion ableiten', typen: ['c7', 'c8', 'c9', 'cg', 'ch'] },
       { lb: '2', titel: 'Zufallsgrößen und Binomialverteilung', typen: [], plan: ['Binomialverteilung'] },
       { lb: '3', titel: 'Einseitiger Signifikanztest', typen: [] },
       { lb: '4.1', titel: 'Gebrochen-rationale Funktionen, Quotientenregel', typen: [] },
