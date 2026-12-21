@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-21.2
+**Geometrie-Tafel Testseite: Koordinatensystem, Gradanzeige immer lesbar**
+- Neu (Luca 21.12. „Koordinaten System reinlegen fehlt“, „Standard 2 Kästchen pro LE“): Menü „Koordinatensystem“ blendet Achsen mit Pfeilen, Einteilung und Zahlen ein, Ursprung auf dem Kästchenkreuz in der Bildmitte (bzw. Blattmitte). Menü „1 LE = 2 Kästchen“ schaltet auf 4 oder 1 Kästchen je Längeneinheit um, Standard 2. Die Zahlen dünnen sich beim Herauszoomen aus. Einrasten auf Gitterpunkte geht auch ohne Karo. Das Koordinatensystem ist im PNG- und PDF-Export enthalten.
+- Neu (Luca 21.12. „Ablesbare grad Zahl ist auf dem Kopf“): Steht das Geodreieck auf dem Kopf, dreht sich die Gradanzeige um und bleibt lesbar. Das Geodreieck lässt sich weiter ganz herumdrehen.
+- Geprüft: Bildschirmfotos in Chromium und WebKit (2, 4 und 1 Kästchen je LE, herausgezoomt, A4-Blatt, Export-Vorschau, Geodreieck bei 179,5°), Funktionstests des Prototyps; `tests/check_site.py`, `werkzeuge/sicherheit.py`, `tests/geraete.py --klein`. Nicht geprüft: am iPad (macht Luca).
+
 ## 2026-12-21.1
 **Geometrie-Tafel Testseite: Radierer schneller, Neuzeichnen nur für den sichtbaren Ausschnitt**
 - Anlass: Luca 21.12. „Performance analysieren“. Messlauf mit schwerer Zeichnung (154 Schraffuren, 64 000 Punkte) in Chromium (Rechner 4-fach gedrosselt) und WebKit: Zeichnen selbst kostet unter 1 ms je Bild, der Radierer dagegen 56 bis 170 ms je Bild.
