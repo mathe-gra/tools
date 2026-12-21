@@ -2,6 +2,14 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-21.24
+**Geometrie-Tafel Testseite: Laser mit zwei Fingern zoomt**
+- Laserpointer: Ein zweiter Finger startet keinen zweiten Laser mehr (vorher verband die Spur beide Finger zu einer roten Fläche), sondern zoomt und verschiebt wie bei den Stiften. Spuren mehrerer Zeiger werden getrennt gezeichnet.
+
+## 2026-12-21.23
+**Geometrie-Tafel Testseite: Laserspur ohne Perlen**
+- Laserpointer: Spur jetzt deckend und wie ein Kometenschweif nach hinten dünner (vorher halbdurchsichtige Stücke, die an jeder Verbindung dunkle Perlen bildeten und beim schnellen Kritzeln flächig wurden); Spur verblasst nach knapp 1 s statt 1,3 s.
+
 ## 2026-12-21.22
 **Geometrie-Tafel Testseite: iPhone-Leiste auf zwei Zeilen, PDF beim Zoomen scharf**
 - iPhone (schmale Bildschirme): Leiste mit etwas kleineren Knöpfen in zwei statt drei Zeilen; Wiederholen, Blatt/Bild hinzufügen und Exportieren stehen dort im Menü unter „Bearbeiten“. Messzeile kleiner und oberhalb der Seitenleiste; lange Menüs lassen sich scrollen und liegen über der Seitenleiste.
