@@ -44,7 +44,7 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
 #pg-new{font-size:14px!important}
 #pg-lab{padding:0 6px;white-space:nowrap}
 #info{max-width:calc(100% - 270px);position:fixed;left:8px;bottom:6px;z-index:5;font-size:12px;color:#5b636c;background:#ffffffcc;padding:2px 6px;border-radius:6px;pointer-events:none}
-</style><meta name="build" content="2026-12-20.20"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head><body>
+</style><meta name="build" content="2026-12-21.1"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head><body>
 <div id="bar">
  <button id="b-pencil" aria-label="Bleistift" aria-pressed="true" data-kind="pencil"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/></svg></button>
  <button id="b-color" aria-label="Farbstift" aria-pressed="false" data-kind="color"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="var(--pc)"/><path d="M4 20l1-5 4 4z" fill="currentColor"/></svg></button>
@@ -300,15 +300,18 @@ let job=0,sv=0;const back=document.createElement('canvas'),bx=back.getContext('2
 function redraw(){clr(cx.live);clr(cx.pred);const id=++job,ver=sv,list=strokes,tr={Z,OX,OY};
  for(const[b,x]of[[back,bx],[backT,bxT]]){if(b.width!==cv.base.width||b.height!==cv.base.height){b.width=cv.base.width;b.height=cv.base.height}
   x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,b.width,b.height);x.setTransform(dpr*Z,0,0,dpr*Z,dpr*OX,dpr*OY);x.lineCap='round';x.lineJoin='round'}
- let i=0;const step=()=>{if(id!==job)return;const t=performance.now();
-  while(i<list.length&&performance.now()-t<9){const st=list[i++];drawStroke(onT(st)?bxT:bx,st)}
+ // nur Striche zeichnen, die im sichtbaren Ausschnitt liegen (bei starkem Zoom ist das ein kleiner Teil)
+ const vx0=-OX/Z,vy0=-OY/Z,vx1=(W-OX)/Z,vy1=(H-OY)/Z,t00=performance.now();let i=0,nSl=0,gap=0,tl=t00,drawn=0;
+ const step=()=>{if(id!==job)return;const t=performance.now();if(nSl++&&t-tl>gap)gap=t-tl;tl=t;
+  while(i<list.length&&performance.now()-t<9){const st=list[i++],b=bbOf(st),m=st.w*12+2;if(b[2]<vx0-m||b[0]>vx1+m||b[3]<vy0-m||b[1]>vy1+m)continue;drawn++;drawStroke(onT(st)?bxT:bx,st)}
   if(i<list.length){busy=true;requestAnimationFrame(step);return}
   busy=false;if(list!==strokes||ver!==sv){redraw();return}
+  if(nSl>1)rdInfo=`Neuzeichnen ${Math.round(performance.now()-t00)} ms in ${nSl} Bildern (längstes ${Math.round(gap)} ms, ${drawn} von ${list.length} Strichen)`;
   for(const[c,b]of[[cx.base,back],[cx.tex,backT]]){c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,b.width,b.height);c.drawImage(b,0,0);c.restore()}
   maskOf(cv.tex,true,tr.Z,tr.OX,tr.OY);
   V0=tr;if(tr.Z===Z&&tr.OX===OX&&tr.OY===OY){cv.tex.style.transform=cv.base.style.transform='';vdirty=false}else showView()};
  step()}
-let busy=false;
+let busy=false,rdInfo='';
 
 // ---------- Geodreieck ----------
 const gEl=$('geo'), cEl=$('comp');
@@ -609,6 +612,13 @@ function up(e){if(e.pointerType==='pen')lastPen=e.timeStamp;
  else if(a.k==='erase'){erc();if(!a.any)undo.pop();if(a.late)redraw()}
 }
 let erMode=0,erR=12;   // 0 ganzer Strich, 1 präzise (Fläche unter dem Kreis), 2 Teilstrich (bis zur nächsten Kreuzung)
+// Hüllrechteck eines Strichs (für freie Striche einmal berechnet und gemerkt): Radierer und Neuzeichnen überspringen damit alles, was weit weg liegt
+const bbC=new WeakMap();
+function bbOf(s){if(s.t==='line')return[Math.min(s.x0,s.x1),Math.min(s.y0,s.y1),Math.max(s.x0,s.x1),Math.max(s.y0,s.y1)];
+ if(s.t==='arc')return[s.cx-s.r,s.cy-s.r,s.cx+s.r,s.cy+s.r];
+ const P=s.pts;let b=bbC.get(s);if(b&&b[4]===P.length)return b;
+ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<P.length;i+=3){const x=P[i],y=P[i+1];if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+ b=[x0,y0,x1,y1,P.length];bbC.set(s,b);return b}
 function polyOf(s){if(s.t==='free'){const P=s.pts,o=[];for(let i=0;i<P.length;i+=3)o.push(P[i],P[i+1]);return o}
  if(s.t==='line')return[s.x0,s.y0,s.x1,s.y1];
  const n=Math.max(8,Math.ceil((s.a1-s.a0)/0.05)),o=[];for(let i=0;i<=n;i++){const a=s.a0+(s.a1-s.a0)*i/n;o.push(s.cx+s.r*Math.cos(a),s.cy+s.r*Math.sin(a))}return o}
@@ -616,8 +626,9 @@ function polyOf(s){if(s.t==='free'){const P=s.pts,o=[];for(let i=0;i<P.length;i+
 function cutX(s,x,y){const A=polyOf(s),na=A.length/2-1;if(na<1)return[];
  let u=0,bd=1e18;for(let i=0;i<na;i++){const ax=A[i*2],ay=A[i*2+1],dx=A[i*2+2]-ax,dy=A[i*2+3]-ay,l2=dx*dx+dy*dy||1e-9,t=clamp(((x-ax)*dx+(y-ay)*dy)/l2,0,1),d=(ax+dx*t-x)**2+(ay+dy*t-y)**2;if(d<bd){bd=d;u=i+t}}
  const X=[];
- for(const o of strokes){if(o===s)continue;const B=polyOf(o),nb=B.length/2-1;if(nb<1)continue;
-  let bx0=1e9,by0=1e9,bx1=-1e9,by1=-1e9;for(let j=0;j<=nb;j++){const qx=B[j*2],qy=B[j*2+1];if(qx<bx0)bx0=qx;if(qx>bx1)bx1=qx;if(qy<by0)by0=qy;if(qy>by1)by1=qy}
+ const sb=bbOf(s);
+ for(const o of strokes){if(o===s)continue;const ob=bbOf(o),bx0=ob[0],by0=ob[1],bx1=ob[2],by1=ob[3];if(bx0>sb[2]||bx1<sb[0]||by0>sb[3]||by1<sb[1])continue;
+  const B=polyOf(o),nb=B.length/2-1;if(nb<1)continue;
   for(let i=0;i<na;i++){const ax=A[i*2],ay=A[i*2+1],cx_=A[i*2+2],cy_=A[i*2+3];if(Math.max(ax,cx_)<bx0||Math.min(ax,cx_)>bx1||Math.max(ay,cy_)<by0||Math.min(ay,cy_)>by1)continue;
    const rx=cx_-ax,ry=cy_-ay;for(let j=0;j<nb;j++){const qx=B[j*2],qy=B[j*2+1],sx=B[j*2+2]-qx,sy=B[j*2+3]-qy,d=rx*sy-ry*sx;if(Math.abs(d)<1e-12)continue;
     const t=((qx-ax)*sy-(qy-ay)*sx)/d,v=((qx-ax)*ry-(qy-ay)*rx)/d;if(t>=0&&t<=1&&v>=0&&v<=1)X.push(i+t)}}}
@@ -635,6 +646,7 @@ function cutX(s,x,y){const A=polyOf(s),na=A.length/2-1;if(na<1)return[];
 let erF='all';const erOk=s=>erF==='all'||(erF==='marker'?!!s.marker:erF==='pencil'?!s.marker&&s.kind==='pencil':!s.marker&&s.kind!=='pencil');
 function erase1(x,y){const R=erR/Z;let ch=false;const out=[];
  for(const s of strokes){if(!erOk(s)){out.push(s);continue}
+  {const b=bbOf(s);if(x<b[0]-R||x>b[2]+R||y<b[1]-R||y>b[3]+R){out.push(s);continue}}
   if(s.t==='free'){const P=s.pts,n=P.length/3,T=s.tl,R2=R*R;
    if(n<2){if((P[0]-x)**2+(P[1]-y)**2<R2)ch=true;else out.push(s);continue}
    // genau das Stück unter dem Kreis: jedes Teilstück wird mit dem Kreis geschnitten, die Reste enden am Kreisrand
@@ -701,7 +713,7 @@ function frame(t){
  drewF=false;if(vNeed){vNeed=false;showView0()}for(const a of act.values())render(a);stiftFrame();
  requestAnimationFrame(frame);
 }
-setInterval(()=>{$('info').textContent=`Eingabe: ${ptype==='pen'?'Stift':ptype==='touch'?'Finger':ptype==='mouse'?'Maus':ptype} · ${frames} Bilder/s · längstes Bild ${Math.round(worst)} ms · Rechenzeit max ${hMax.toFixed(1)} ms · ${evs} Stiftpunkte/s · ${strokes.length} Striche${lastInfo?' · '+lastInfo:''}`;frames=0;worst=0;evs=0;hMax=0},1000);
+setInterval(()=>{$('info').textContent=`Eingabe: ${ptype==='pen'?'Stift':ptype==='touch'?'Finger':ptype==='mouse'?'Maus':ptype} · ${frames} Bilder/s · längstes Bild ${Math.round(worst)} ms · Rechenzeit max ${hMax.toFixed(1)} ms · ${evs} Stiftpunkte/s · ${strokes.length} Striche${lastInfo?' · '+lastInfo:''}${rdInfo?' · '+rdInfo:''}`;frames=0;worst=0;evs=0;hMax=0},1000);
 for(const[n,f]of[['pointerdown',down],['pointermove',move],['pointerup',up],['pointercancel',up]])stage.addEventListener(n,f,{passive:false});
 // keine touchstart/touchmove-Sperre: am iPad fiel die Anzeige damit beim Zeichnen mit dem Pencil auf 30 Bilder/s (Messung 20.12.); touch-action:none am Zeichenfeld genügt
 for(const n of['gesturestart','gesturechange','contextmenu','selectstart'])document.addEventListener(n,e=>{if(e.target.closest('#stage'))e.preventDefault()},{passive:false});
@@ -884,7 +896,7 @@ comp.x=Math.max(96,W*0.14);comp.y=Math.min(H-40,8.9*S);{const q=snapNeedle(comp.
 updGeo();updComp();
 addEventListener('resize',layout);
 requestAnimationFrame(frame);
-window.__gt={setView(z,x,y){Z=z;OX=x;OY=y;showView0()},setPage,get strokes(){return strokes},geo,comp,cPts,S,get view(){return{Z,OX,OY,fingerDraw}}};
+window.__gt={get busy(){return busy||vdirty},redraw,setView(z,x,y){Z=z;OX=x;OY=y;showView0()},apply(){applyCtx()},setPage,get strokes(){return strokes},geo,comp,cPts,S,get view(){return{Z,OX,OY,fingerDraw}}};
 }
 </script>
 </body></html>

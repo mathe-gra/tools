@@ -2,6 +2,14 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-21.1
+**Geometrie-Tafel Testseite: Radierer schneller, Neuzeichnen nur für den sichtbaren Ausschnitt**
+- Anlass: Luca 21.12. „Performance analysieren“. Messlauf mit schwerer Zeichnung (154 Schraffuren, 64 000 Punkte) in Chromium (Rechner 4-fach gedrosselt) und WebKit: Zeichnen selbst kostet unter 1 ms je Bild, der Radierer dagegen 56 bis 170 ms je Bild.
+- Neu: Jeder Strich merkt sich sein Hüllrechteck. Der Radierer prüft nur noch Striche in seiner Nähe (vorher jeden Punkt jedes Strichs bei jedem Schritt). Gemessen: Präzise 56 → 3,4 ms, Teilstrich 170 → 16 ms, Ganzer Strich 90 → 1,5 ms je Bild (Chromium gedrosselt); WebKit 15 → 1,1 / 54 → 4,6 / 36 → 0,1 ms.
+- Neu: Nach Zoom oder Verschieben werden nur Striche neu gezeichnet, die im sichtbaren Ausschnitt liegen.
+- Neu: Die Messzeile zeigt nach jedem Neuzeichnen Dauer, Zahl der Bilder, längstes Bild und Zahl der gezeichneten Striche.
+- Geprüft: Radier-Ergebnis in allen drei Arten Zahl für Zahl gleich wie vorher, neu gezeichnetes Bild in fünf Ansichten pixelgleich wie vorher (Chromium und WebKit); Funktionstests des Prototyps; `tests/check_site.py`, `werkzeuge/sicherheit.py`, `tests/geraete.py --klein`. Nicht geprüft: Wirkung am iPad (macht Luca).
+
 ## 2026-12-20.20
 **Geometrie-Tafel Testseite: Papierkorn fest im Blatt**
 - Enthält Build 2026-12-20.19 (PR #229, Radierer mit Filter, nicht einzeln gemergt).
