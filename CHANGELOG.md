@@ -2,6 +2,20 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-21.31
+**Technik: AMP-Case MID und Stagebox nach Schulfotos**
+- Geändert (Fotos Luca 21.12., L-11): Übung „Richtig verkabeln: Ton“ zeigt die echte Rückseite des AMP-Case MID: „XLR in A/B“ (Buchsen mit PUSH), je zwei Speakon „SpeakOn EV Bass“ und „SpeakOn EV Top“, roter Hauptschalter, Strom über powerCON; die Regler (vorher hinten gezeichnet) sind nicht auf der Rückseite. Rückmeldungen nennen die echten Schilder. Stagebox heißt jetzt „Stagebox Midas DL32“ (Modell am Foto bestätigt).
+- Geprüft: `tests/verkabeln.py` (Laptop, iPhone SE, iPad), Aufgabe Top/Bass angesehen.
+
+## 2026-12-21.30
+**GeoGebra: Knöpfe funktionieren wieder, Ansicht fest**
+- π annähern, Zufalls-Simulator, Ziegenproblem (GeoGebra-Fassung): Knöpfe meldeten auf dem iPad „Fehler in JavaScript (EvalError)“, im Zufalls-Simulator lagen Felder übereinander. Ursache war der Sicherheitsschutz der Seite (CSP), der GeoGebras Knopf-Skripte blockierte. Er erlaubt das jetzt nur auf den GeoGebra-Seiten.
+- Alle GeoGebra-Seiten (auch Würfelduell und die fünf Parabel-Selbsttests): Die Grafik lässt sich nicht mehr verschieben oder zoomen, kein Kontextmenü, Beschriftungen nicht ziehbar. Vorher konnte man sie verrutschen, dann lagen Texte unter den Knöpfen.
+
+## 2026-12-21.29
+**Technik: Lage der Regie**
+- Ergänzt (Info Luca 21.12.): Die Regie liegt oben am anderen Ende der Mehrzweckhalle, gegenüber der Bühne, mit Fenster in die Halle – im Trainer (Nachschlagen, Lager und feste Leitungen) und auf der Willkommen-Seite.
+
 ## 2026-12-21.28
 **Geometrie-Tafel Testseite: Lasso-Auswahl größer und kleiner ziehen**
 - Lasso: Eckgriff unten rechts am Rahmen zieht die Auswahl größer oder kleiner (10 % bis 1000 %, rastet bei 25-%-Schritten, Prozent wird angezeigt). Kreisbögen werden mitskaliert; die Strichstärke bleibt gleich.
