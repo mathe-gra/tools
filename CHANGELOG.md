@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-21.27
+**Geometrie-Tafel Testseite: Bleistift bleibt beim Schreiben schmal**
+- Bleistift/Farbstift: Die Neigung des Stifts macht den Strich erst bei deutlich flach gehaltenem Stift (unter etwa 34°) breit zum Schattieren; in normaler Schreibhaltung bleibt er schmal. Vorher wurden geschriebene Ziffern schon bei üblicher Haltung breit, grau und wolkig. Druck macht den Strich vor allem dunkler, nur noch etwas breiter.
+
 ## 2026-12-21.26
 **Geometrie-Tafel Testseite: Lasso**
 - Neues Werkzeug Lasso (neben dem Radierer): Schleife um Striche ziehen, dann Auswahl im Rahmen verschieben, am Griff oben drehen (rastet bei 15°-Schritten, Gradzahl wird angezeigt), Kopieren (0,5 cm versetzt), Löschen, Fertig. Rückgängig geht für alles; ein zweiter Finger zoomt.
