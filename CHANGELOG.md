@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-21.29
+**Technik: Lage der Regie**
+- Ergänzt (Info Luca 21.12.): Die Regie liegt oben am anderen Ende der Mehrzweckhalle, gegenüber der Bühne, mit Fenster in die Halle – im Trainer (Nachschlagen, Lager und feste Leitungen) und auf der Willkommen-Seite.
+
 ## 2026-12-21.28
 **Geometrie-Tafel Testseite: Lasso-Auswahl größer und kleiner ziehen**
 - Lasso: Eckgriff unten rechts am Rahmen zieht die Auswahl größer oder kleiner (10 % bis 1000 %, rastet bei 25-%-Schritten, Prozent wird angezeigt). Kreisbögen werden mitskaliert; die Strichstärke bleibt gleich.
