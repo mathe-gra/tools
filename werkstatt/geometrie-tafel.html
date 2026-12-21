@@ -52,7 +52,9 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
 #hint{position:fixed;left:50%;transform:translateX(-50%);bottom:34px;z-index:7;background:#15181c;color:#fff;padding:8px 14px;border-radius:10px;font-size:15px;pointer-events:none;max-width:calc(100vw - 24px);text-align:center}#hint[hidden]{display:none}
 @media(max-width:520px){#bar{gap:4px;padding:4px 5px}#bar button{width:36px;min-width:36px;height:36px;border-radius:9px}#bar button.more{width:40px}#bar span.sep,#b-redo,#b-add,#b-exp{display:none!important}#b-home img{width:34px;height:34px}body #info{left:6px;right:6px;max-width:none;bottom:58px;font-size:10px;line-height:1.25}}
 .narrow{display:none}@media(max-width:520px){.narrow{display:revert}}
-#selbar{position:fixed;z-index:6;display:flex;gap:6px;padding:6px;background:#fff;border:1px solid #cfd4da;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.18)}#selbar[hidden]{display:none}#selbar button{font:inherit;height:40px;padding:0 12px;border-radius:10px;border:2px solid #cfd4da;background:#fff;color:#15181c;cursor:pointer}#sel-del{color:#b42318}body.pres #selbar{display:none!important}
+#selbar{position:fixed;z-index:6;display:flex;flex-direction:column;gap:5px;max-width:min(440px,calc(100vw - 12px));padding:6px;background:#fff;border:1px solid #cfd4da;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.18)}#selbar[hidden]{display:none}body.selon #hint{bottom:auto;top:120px}#selbar .sr{display:flex;flex-wrap:wrap;gap:5px;align-items:center}#selbar .sr[hidden]{display:none}#selbar label{display:inline-flex;align-items:center;gap:4px;font-size:14px}#selbar input{font:inherit;width:56px;height:34px;border:2px solid #cfd4da;border-radius:8px;padding:0 4px}#selbar .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;background:var(--c,#15181c)}#selbar button.cs{width:36px;padding:0;border-radius:50%;background:var(--c)}#selbar button[aria-pressed=true]{border-color:#1d5fd1;background:#e8f0fd}#selbar button:disabled{opacity:.4}
+@media(max-width:520px){#selbar button{padding:0 7px!important;font-size:15px!important}}
+#selbar button{font:inherit;height:38px;padding:0 10px;border-radius:10px;border:2px solid #cfd4da;background:#fff;color:#15181c;cursor:pointer}#sel-del{color:#b42318}body.pres #selbar{display:none!important}
 #laser{pointer-events:none}body.pres #b-home,body.pres #b-add,body.pres #b-exp,body.pres #info,body.pres #pager,body.pres #bar .sep{display:none!important}body.pres #bar{background:#f1f3f5e8}
 #pager{position:fixed;right:8px;bottom:6px;z-index:6;display:flex;align-items:center;gap:4px;background:#ffffffee;border:1px solid #c9d1d9;border-radius:10px;padding:3px 5px;font-size:14px}
 #pager button{min-width:40px;height:40px;border:1px solid #c9d1d9;border-radius:8px;background:#fff;font-size:18px;color:#22262b;padding:0 8px}
@@ -60,7 +62,7 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
 #pg-new{font-size:14px!important}
 #pg-lab{padding:0 6px;white-space:nowrap}
 #info{max-width:calc(100% - 270px);position:fixed;left:8px;bottom:6px;z-index:5;font-size:12px;color:#5b636c;background:#ffffffcc;padding:2px 6px;border-radius:6px;pointer-events:none}
-</style><meta name="build" content="2026-12-21.31"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head><body>
+</style><meta name="build" content="2026-12-21.32"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head><body>
 <div id="bar">
  <a id="b-home" href="../" aria-label="Zur Übungsmaterial-Seite" title="Zur Übungsmaterial-Seite"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+PGRlZnM+PGNsaXBQYXRoIGlkPSJjMCI+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMTIwIiByPSIxMDgiLz48L2NsaXBQYXRoPjxjbGlwUGF0aCBpZD0iYzEiPjxjaXJjbGUgY3g9IjExMiIgY3k9IjI3MiIgcj0iMTA4Ii8+PC9jbGlwUGF0aD48Y2xpcFBhdGggaWQ9ImMyIj48Y2lyY2xlIGN4PSIyODgiIGN5PSIyNzIiIHI9IjEwOCIvPjwvY2xpcFBhdGg+PGxpbmVhckdyYWRpZW50IGlkPSJnMCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMzOTdEQjgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNzRDODYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZzEiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNEI5Mjc4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTc2NTUzIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImcyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzg5NUQ5QiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzU1MzQ2RiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEyMCIgcj0iMTA4IiBmaWxsPSJ1cmwoI2cwKSIvPjxjaXJjbGUgY3g9IjExMiIgY3k9IjI3MiIgcj0iMTA4IiBmaWxsPSJ1cmwoI2cxKSIvPjxjaXJjbGUgY3g9IjI4OCIgY3k9IjI3MiIgcj0iMTA4IiBmaWxsPSJ1cmwoI2cyKSIvPjxnIGNsaXAtcGF0aD0idXJsKCNjMCkiPjxjaXJjbGUgY3g9IjExMiIgY3k9IjI3MiIgcj0iMTA4IiBmaWxsPSIjNDU5QUIyIi8+PC9nPjxnIGNsaXAtcGF0aD0idXJsKCNjMCkiPjxjaXJjbGUgY3g9IjI4OCIgY3k9IjI3MiIgcj0iMTA4IiBmaWxsPSIjNzc4QkMzIi8+PC9nPjxnIGNsaXAtcGF0aD0idXJsKCNjMSkiPjxjaXJjbGUgY3g9IjI4OCIgY3k9IjI3MiIgcj0iMTA4IiBmaWxsPSIjNjM3RUFBIi8+PC9nPjxnIGNsaXAtcGF0aD0idXJsKCNjMCkiPjxnIGNsaXAtcGF0aD0idXJsKCNjMSkiPjxjaXJjbGUgY3g9IjI4OCIgY3k9IjI3MiIgcj0iMTA4IiBmaWxsPSIjOTNCMEQ1Ii8+PC9nPjwvZz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTE2IDEzOSBIMjgzIE0xNjUgMTcwIFY0MiIvPjwvZz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTY1IDMyIEwxNTYgNDkgTDE2NSA0NSBMMTc0IDQ5IFogTTI5NCAxMzkgTDI3NyAxMzAgTDI4MSAxMzkgTDI3NyAxNDggWiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xMjQgMTM4IEMxNDkgMTAyIDE3MyA3OSAxOTIgODggQzIxMyA5OCAyMjUgMTI3IDI0NiAxMTEgQzI2MiA5OSAyNzUgNzIgMjkyIDgzIEMyNzIgNzcgMjY0IDExMyAyNDUgMTE5IEMyMjAgMTM0IDIwNiAxMDMgMTkwIDk2IEMxNzEgODYgMTQ4IDEwOSAxMjQgMTM4IFoiLz48ZyBjbGlwLXBhdGg9InVybCgjYzEpIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTIgMjcyKSBzY2FsZSguNDk3Njk1ODUpIHRyYW5zbGF0ZSgtMzUxLjUgLTI0OSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjUuNSI+PHBhdGggZD0iTSAxNDIsMzE1IEMgMjAxLDI0OCAzMTksMjA3IDQ1NywxOTIgTCA1MjUsMTg0IE0gNTI1LDIwMSBMIDQ1NSwyMDkgQyAzNTAsMjIxIDIzNSwyNTYgMjA0LDMxMiBDIDE4NiwzNDIgMTk0LDM2MiAyMTgsMzkwIEMgMjMyLDQwNyAyNTAsNDI2IDI3OCw0NTUgTSA1MjUsMjEyIEwgNDQ5LDIyNiBDIDM2MCwyNDEgMjc1LDI3MCAyNjAsMzA0IEMgMjQ5LDMyNyAyNjgsMzQxIDI5MCwzNjQgTCAzOTUsNDcyIE0gNTI1LDIyNiBMIDQ0NSwyNDUgQyAzOTQsMjU3IDMzNywyNzcgMzI0LDMwMyBDIDMxNiwzMjMgMzQ1LDM0NSAzNjksMzY0IEwgNDgwLDQ1MCIvPjxwYXRoIGQ9Ik0gMjE4LDM5MCBIIDMxNS4yNzc3Nzc4IE0gMjkwLDM2NCBIIDM2OSIvPjwvZz48L2c+PGcgY2xpcC1wYXRoPSJ1cmwoI2MxKSI+PGNpcmNsZSBjeD0iMjg4IiBjeT0iMjcyIiByPSIxMDgiIGZpbGw9IiM2MzdFQUEiLz48ZyBjbGlwLXBhdGg9InVybCgjYzApIj48Y2lyY2xlIGN4PSIyODgiIGN5PSIyNzIiIHI9IjEwOCIgZmlsbD0iIzkzQjBENSIvPjwvZz48L2c+PGcgc3Ryb2tlPSJ3aGl0ZSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIj48cGF0aCBkPSJNMjc0IDI1MSBMMjQ3IDI3NCBMMjc0IDI5NyBNMzI4IDI1MSBMMzU1IDI3NCBMMzI4IDI5NyBNMzEyIDIzOCBMMjg3IDMxMCIvPjwvZz48L3N2Zz4=" alt="mathe-gra"></a>
  <button id="b-pencil" aria-label="Bleistift" aria-pressed="true" data-kind="pencil"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/></svg></button>
@@ -143,7 +145,22 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
  <button id="v-minus" aria-label="kleiner">−</button><input type="range" id="v-rng" aria-label="Wert einstellen"><button id="v-plus" aria-label="größer">+</button>
  <input type="text" id="v-num" inputmode="decimal" autocomplete="off" aria-label="Wert als Zahl eingeben"><span id="v-unit"></span>
 </div>
-<div id="selbar" hidden><button id="sel-copy">Kopieren</button><button id="sel-del">Löschen</button><button id="sel-ok">Fertig</button></div>
+<div id="selbar" hidden>
+ <div class="sr"><button id="sel-copy" aria-label="Auswahl versetzt verdoppeln">Kopieren</button><button id="sel-cut" aria-label="Ausschneiden, danach auf dieser oder einer anderen Seite einfügen">Ausschneiden</button><button id="sel-mul" aria-label="Mehrfach kopieren in gleichen Abständen">Mehrfach</button><button id="sel-del">Löschen</button></div>
+ <div class="sr"><button id="sel-col" aria-label="Farbe der Auswahl ändern"><i class="dot"></i>Farbe</button><button id="sel-dash" aria-label="Linienart der Auswahl ändern">Linie</button><button id="sel-mx" aria-label="Waagrecht spiegeln (links und rechts tauschen)">⇆</button><button id="sel-my" aria-label="Senkrecht spiegeln (oben und unten tauschen)">⇅</button><button id="sel-ml" aria-label="An einer gezeichneten Geraden spiegeln: danach die Gerade antippen">An Gerade</button></div>
+ <div class="sr" id="sel-cols" hidden></div>
+ <div class="sr" id="sel-mulp" hidden><label>Anzahl <input id="mul-n" type="number" min="1" max="30" value="3" inputmode="numeric"></label><label>Abstand <input id="mul-d" type="number" min="0" max="30" step="0.5" value="1" inputmode="decimal"> cm</label><button data-md="1,0" aria-label="nach rechts">→</button><button data-md="0,1" aria-label="nach unten">↓</button><button data-md="1,1" aria-label="schräg nach rechts unten">↘</button></div>
+ <div class="sr"><button id="sel-add" class="sw" aria-pressed="false" aria-label="Nächste Schleife oder nächstes Antippen fügt zur Auswahl hinzu">＋ dazu</button><button id="sel-sub" class="sw" aria-pressed="false" aria-label="Nächste Schleife oder nächstes Antippen nimmt aus der Auswahl heraus">− weg</button><button id="sel-grp">Gruppieren</button><button id="sel-ok">Fertig</button></div>
+</div>
+<div class="pop" id="pop-lz" hidden>
+ <b>Lasso-Form</b>
+ <span class="seg" role="group" aria-label="Lasso-Form"><button data-lzf="0" aria-pressed="true">Schleife</button><button data-lzf="1" aria-pressed="false">Rechteck</button></span>
+ <b>Nur auswählen</b>
+ <span class="seg" role="group" aria-label="Nur diese Stiftart auswählen"><button data-lzk="" aria-pressed="true">Alles</button><button data-lzk="pencil" aria-pressed="false">Bleistift</button><button data-lzk="color" aria-pressed="false">Farbstift</button><button data-lzk="kuli" aria-pressed="false">Kuli</button><button data-lzk="marker" aria-pressed="false">Textmarker</button></span>
+ <b>Seite</b>
+ <button id="lz-all">Alles auf der Seite auswählen</button><button id="lz-paste" disabled>Einfügen</button>
+ <p style="margin:2px 0 0;font-size:13px;color:#5b636c;flex-basis:100%">Einen Strich antippen wählt ihn allein aus.</p>
+</div>
 <div class="pop" id="pop-menu" hidden>
  <b class="narrow">Bearbeiten</b>
  <button class="narrow" id="m-redo" aria-label="Wiederholen">Wiederholen</button>
@@ -218,7 +235,7 @@ function size(){
  applyCtx();showView();
 }
 // ---------- Ansicht (Zoom, Verschieben) ----------
-let Z=1,OX=0,OY=0,V0=null,vdirty=false,page=null,pageMode=0,bg=false,curPdf=null;let sel=null;
+let Z=1,OX=0,OY=0,V0=null,vdirty=false,page=null,pageMode=0,bg=false,curPdf=null;let sel=null;let lzForm=+(localStorage.getItem('gt-lzf')||0),lzKind=localStorage.getItem('gt-lzk')||'',selMode=0,selPick=false,clip=null,clipPg=-1,grpN=1;
 function clr(c){c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,c.canvas.width,c.canvas.height);c.restore()}
 function applyCtx(){for(const k in cx)cx[k].setTransform(dpr*Z,0,0,dpr*Z,dpr*OX,dpr*OY);vdirty=false;redraw();warm()}
 // Körnung nach Zoom oder Stiftwechsel einmal vorab benutzen, damit der erste Strich nicht hakt
@@ -618,9 +635,9 @@ function down0(e){
  if(pen.kind==='lasso'&&!(e.pointerType==='touch'&&!fingerDraw&&penSeen)){
   if(e.pointerType==='touch'){let conv=false;for(const[id,v]of act)if((v.k==='lasso'||v.k==='sel-move'||v.k==='sel-rot'||v.k==='sel-scale')&&v.touch){selCancel(v);act.set(id,{k:'view',sx:v.sx,sy:v.sy});conv=true}
    if(conv||views.length){act.set(e.pointerId,{k:'view',sx,sy});return}}
-  const tc=e.pointerType==='touch',h=selHit(x,y);
+  const tc=e.pointerType==='touch';if(selPick){act.set(e.pointerId,{k:'ignore'});pickLine(x,y);return}const h=selMode?null:selHit(x,y);
   if(h){const a={k:h==='rot'?'sel-rot':h==='scale'?'sel-scale':'sel-move',x0:x,y0:y,touch:tc,sx,sy,dx:0,dy:0,th:0};if(h==='scale'){a.ax=sel.bb[0];a.ay=sel.bb[1];a.ux=sel.bb[2]-a.ax;a.uy=sel.bb[3]-a.ay;a.k2=1}if(h==='rot'){a.cx=(sel.bb[0]+sel.bb[2])/2;a.cy=(sel.bb[1]+sel.bb[3])/2;a.a0=Math.atan2(y-a.cy,x-a.cx)}selStart(a);act.set(e.pointerId,a);return}
-  selClear();act.set(e.pointerId,{k:'lasso',poly:[x,y],touch:tc,sx,sy});lzPath([x,y]);return}
+  if(!selMode)selClear();else $('selbar').hidden=true;act.set(e.pointerId,{k:'lasso',poly:[x,y],x0:x,y0:y,touch:tc,sx,sy});lzPath([x,y]);return}
  if(pen.kind==='laser'&&!(e.pointerType==='touch'&&!fingerDraw&&penSeen)){
   // zweiter Finger: kein zweiter Laser, sondern zoomen/verschieben wie bei den Stiften (Luca 21.12.: zwei Finger malten eine Fläche)
   if(e.pointerType==='touch'){let conv=false;for(const[id,v]of act)if(v.k==='laser'&&v.touch){laserEnd(id);act.set(id,{k:'view',sx:v.sx,sy:v.sy});conv=true}
@@ -666,7 +683,7 @@ function move0(e){
  const a=act.get(e.pointerId);if(a&&a.k==='ignore'){e.preventDefault();return}if(!a){if(e.pointerType!=='touch'&&pen.kind==='laser'){laserDot=[(e.clientX-SR.left-OX)/Z,(e.clientY-SR.top-OY)/Z,performance.now()];return}if(e.pointerType!=='touch'&&pen.kind==='eraser'){erc((e.clientX-SR.left-OX)/Z,(e.clientY-SR.top-OY)/Z);ercTm=setTimeout(erc,1500)}if(e.pointerType==='pen'&&pen.kind!=='eraser'&&pen.kind!=='hand'){stift((e.clientX-SR.left-OX)/Z,(e.clientY-SR.top-OY)/Z,true);penTm=setTimeout(stift,1500)}return}e.preventDefault();
  const r=SR,sx=e.clientX-r.left,sy=e.clientY-r.top,x=(sx-OX)/Z,y=(sy-OY)/Z;
  if(a.k==='laser'){laserAdd(x,y,false,e.pointerId);return}
- if(a.k==='lasso'){const P=a.poly,n=P.length;if(Math.hypot(x-P[n-2],y-P[n-1])*Z>=3){P.push(x,y);lzPath(P)}return}
+ if(a.k==='lasso'){if(lzForm===1){a.poly=[a.x0,a.y0,x,a.y0,x,y,a.x0,y];a.moved=(a.moved||0)+1;lzPath(a.poly);return}const P=a.poly,n=P.length;if(Math.hypot(x-P[n-2],y-P[n-1])*Z>=3){P.push(x,y);lzPath(P)}return}
  if(a.k==='sel-move'){a.dx=x-a.x0;a.dy=y-a.y0;selShow(a);return}
  if(a.k==='sel-scale'){let k=((x-a.ax)*a.ux+(y-a.ay)*a.uy)/(a.ux*a.ux+a.uy*a.uy);k=clamp(k,0.1,10);const pc=Math.round(k*100),m=Math.round(pc/25)*25;if(Math.abs(pc-m)<=3)k=m/100;a.k2=k;selShow(a);return}
  if(a.k==='sel-rot'){let t=(Math.atan2(y-a.cy,x-a.cx)-a.a0)*180/Math.PI;t=Math.round(t);const m=Math.round(t/15)*15;if(Math.abs(t-m)<=3)t=m;a.th=t*Math.PI/180;a.deg=t;selShow(a);return}
@@ -881,7 +898,7 @@ function syncPen(){
  $('bar').style.setProperty('--pc',pen.col);$('pen-title').textContent={pencil:'Bleistift',color:'Farbstift',kuli:'Kuli',marker:'Marker'}[k]||'Stift';stage.style.cursor=k==='eraser'?'cell':k==='hand'?'grab':'crosshair';warm();updComp();
 }
 document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>{const same=pen.kind===b.dataset.kind;pen.kind=b.dataset.kind;if(pen.kind!=='lasso')selClear();syncPen();
- if(b.closest('.pop'))pop();else if(pen.kind==='hand'||pen.kind==='laser'||pen.kind==='lasso'||!same)pop();else pop(pen.kind==='eraser'?'pop-er':pen.kind==='marker'?'pop-mk':'pop-pen',b)}));
+ if(b.closest('.pop'))pop();else if(pen.kind==='lasso'&&same)pop('pop-lz',b);else if(pen.kind==='hand'||pen.kind==='laser'||pen.kind==='lasso'||!same)pop();else pop(pen.kind==='eraser'?'pop-er':pen.kind==='marker'?'pop-mk':'pop-pen',b)}));
 // Textmarker-Farben: ausgewählte Farbe noch einmal antippen = eigene Farbe für dieses Feld (bleibt im Browser gespeichert)
 const MK0=[...document.querySelectorAll('[data-mk]')].map(b=>b.dataset.mk);let mkSlot=null;
 function mkSet(b,c){b.dataset.mk=c;b.style.setProperty('--c',c);b.setAttribute('aria-label','Textmarker '+c)}
@@ -1150,20 +1167,32 @@ function sampOf(st){if(st.t==='line'){const o=[];for(let i=0;i<=8;i++)o.push(st.
  if(st.t==='arc'){const o=[];for(let i=0;i<=12;i++){const a=st.a0+(st.a1-st.a0)*i/12;o.push(st.cx+st.r*Math.cos(a),st.cy+st.r*Math.sin(a))}return o}
  const P=st.pts,o=[],k=Math.max(1,Math.floor(P.length/3/60));for(let i=0;i<P.length;i+=3*k)o.push(P[i],P[i+1]);return o}
 function inPoly(x,y,P){let c=false;for(let i=0,j=P.length-2;i<P.length;j=i,i+=2){const xi=P[i],yi=P[i+1],xj=P[j],yj=P[j+1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
-function lzDone(a){lzPath(null);const P=a.poly;if(P.length<8){selClear();return}
- const L=[];for(const st of strokes){const q=sampOf(st);let n=0;for(let i=0;i<q.length;i+=2)if(inPoly(q[i],q[i+1],P))n++;if(n*2>=q.length/2&&n>0)L.push(st)}
- if(!L.length){tip('Nichts umkreist');return}sel={S:L};selUpd()}
+function lzDone(a){lzPath(null);const P=a.poly;let len=0;for(let i=2;i<P.length;i+=2)len+=Math.hypot(P[i]-P[i-2],P[i+1]-P[i-1]);
+ let L=[];
+ if(len*Z<8&&!(lzForm===1&&a.moved)){const t=nearStroke(a.x0,a.y0);if(t)L=[t]}   // Antippen: der nächste Strich allein
+ else for(const st of strokes){if(!kindOk(st))continue;const q=sampOf(st);let n=0;for(let i=0;i<q.length;i+=2)if(inPoly(q[i],q[i+1],P))n++;if(n*2>=q.length/2&&n>0)L.push(st)}
+ L=withGroups(L);
+ if(selMode&&sel){const cur=new Set(sel.S);if(selMode>0)for(const s of L)cur.add(s);else for(const s of L)cur.delete(s);L=strokes.filter(s=>cur.has(s));setSelMode(0)}
+ if(!L.length){if(sel){sel=null;selUpd()}tip(len*Z<8?'Kein Strich an dieser Stelle':'Nichts umkreist');return}sel={S:L};selUpd()}
+const kindOk=st=>!lzKind||st.kind===lzKind;
+function distTo(st,x,y){if(st.t==='line'){const dx=st.x1-st.x0,dy=st.y1-st.y0,l=dx*dx+dy*dy||1,t=clamp(((x-st.x0)*dx+(y-st.y0)*dy)/l,0,1);return Math.hypot(x-st.x0-t*dx,y-st.y0-t*dy)}
+ if(st.t==='arc'){let a=Math.atan2(y-st.cy,x-st.cx);const full=st.a1-st.a0>=6.28;while(a<st.a0)a+=6.2832;while(a>st.a0+6.2832)a-=6.2832;
+  if(full||a<=st.a1)return Math.abs(Math.hypot(x-st.cx,y-st.cy)-st.r);const e0=[st.cx+st.r*Math.cos(st.a0),st.cy+st.r*Math.sin(st.a0)],e1=[st.cx+st.r*Math.cos(st.a1),st.cy+st.r*Math.sin(st.a1)];return Math.min(Math.hypot(x-e0[0],y-e0[1]),Math.hypot(x-e1[0],y-e1[1]))}
+ const P=st.pts;let d=1e9;for(let i=0;i<P.length;i+=3){const v=Math.hypot(P[i]-x,P[i+1]-y);if(v<d)d=v}return d-(st.w||0)/2}
+function nearStroke(x,y,f){let best=null,bd=14/Z;for(let i=strokes.length-1;i>=0;i--){const st=strokes[i];if(!(f||kindOk)(st))continue;const b=bbOf(st);if(x<b[0]-bd||x>b[2]+bd||y<b[1]-bd||y>b[3]+bd)continue;const d=distTo(st,x,y);if(d<bd){bd=d;best=st}}return best}
+function withGroups(L){const g=new Set(L.map(s=>s.g).filter(Boolean));if(!g.size)return L;const set=new Set(L);return strokes.filter(s=>set.has(s)||(s.g&&g.has(s.g)))}
+function setSelMode(m){selMode=m;press($('sel-add'),m>0);press($('sel-sub'),m<0)}
 function selBox(L){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const st of L){const b=bbOf(st);x0=Math.min(x0,b[0]);y0=Math.min(y0,b[1]);x1=Math.max(x1,b[2]);y1=Math.max(y1,b[3])}const m=6/Z;return[x0-m,y0-m,x1+m,y1+m]}
-function selUpd(){const g=$('selg');if(!sel){g.setAttribute('visibility','hidden');$('selbar').hidden=true;return}
+function selUpd(){const g=$('selg');document.body.classList.toggle('selon',!!sel);if(!sel){g.setAttribute('visibility','hidden');$('selbar').hidden=true;return}
  sel.bb=selBox(sel.S);const b=sel.bb,hx=(b[0]+b[2])/2,hy=b[1]-30/Z;
  const r=$('sel-r');r.setAttribute('x',b[0]);r.setAttribute('y',b[1]);r.setAttribute('width',b[2]-b[0]);r.setAttribute('height',b[3]-b[1]);
  const l=$('sel-l');l.setAttribute('x1',hx);l.setAttribute('y1',b[1]);l.setAttribute('x2',hx);l.setAttribute('y2',hy);
  const c=$('sel-h');c.setAttribute('cx',hx);c.setAttribute('cy',hy);c.setAttribute('r',9/Z);const q=$('sel-s'),hs=8/Z;q.setAttribute('x',b[2]-hs);q.setAttribute('y',b[3]-hs);q.setAttribute('width',2*hs);q.setAttribute('height',2*hs);g.removeAttribute('transform');g.setAttribute('visibility','visible');selBar()}
-function selBar(){const B=$('selbar'),b=sel.bb;B.hidden=false;const R=SR||stage.getBoundingClientRect();
- let left=R.left+OX+(b[0]+b[2])/2*Z-B.offsetWidth/2,top=R.top+OY+b[3]*Z+10;
- if(top+B.offsetHeight>innerHeight-60)top=R.top+OY+b[1]*Z-40-B.offsetHeight;
- B.style.left=clamp(left,6,innerWidth-B.offsetWidth-6)+'px';B.style.top=clamp(top,R.top+4,innerHeight-B.offsetHeight-6)+'px'}
-function selClear(){if(!sel)return;sel=null;selUpd()}
+function selBar(){const B=$('selbar'),b=sel.bb;B.hidden=false;const gs=new Set(sel.S.map(s=>s.g));$('sel-grp').textContent=gs.size===1&&sel.S[0].g&&sel.S.length>1?'Gruppe lösen':'Gruppieren';$('sel-grp').disabled=sel.S.length<2&&!sel.S[0].g;
+ const d0=sel.S[0].dash||0;$('sel-dash').textContent='Linie '+['───','– – –','· · ·'][sel.S.every(s=>(s.dash||0)===d0)?d0:0];$('sel-col').querySelector('.dot').style.setProperty('--c',sel.S[0].color||'#15181c');const R=SR||stage.getBoundingClientRect();
+ // feste Stelle unten in der Mitte (über der Seitenleiste), damit die Leiste keine Striche verdeckt, die man noch antippen will
+ B.style.left=Math.max(6,(innerWidth-B.offsetWidth)/2)+'px';B.style.top=Math.max(R.top+4,innerHeight-B.offsetHeight-(presOn?10:62))+'px'}
+function selClear(){setSelMode(0);selPick=false;$('sel-cols').hidden=$('sel-mulp').hidden=true;if(!sel)return;sel=null;selUpd()}
 function selHit(x,y){if(!sel)return null;const b=sel.bb,hx=(b[0]+b[2])/2,hy=b[1]-30/Z;if(Math.hypot(x-hx,y-hy)<22/Z)return'rot';if(Math.hypot(x-b[2],y-b[3])<22/Z)return'scale';
  const m=8/Z;return x>b[0]-m&&x<b[2]+m&&y>b[1]-m&&y<b[3]+m?'move':null}
 // Beim Ziehen: Auswahl einmal auf eine Hilfsfläche, Rest der Seite ohne sie neu; dann nur noch die Hilfsfläche verschoben/gedreht zeigen
@@ -1176,8 +1205,8 @@ function selShow(a){const c=cx.live;c.save();c.setTransform(1,0,0,1,0,0);c.clear
  c.drawImage(selC,0,0);c.restore();
  $('selg').setAttribute('transform',a.k==='sel-move'?`translate(${a.dx},${a.dy})`:a.k==='sel-scale'?`translate(${a.ax} ${a.ay}) scale(${a.k2}) translate(${-a.ax} ${-a.ay})`:`rotate(${(a.deg||0)} ${a.cx} ${a.cy})`);
  if(a.k==='sel-rot')hint((a.deg||0)+'°');if(a.k==='sel-scale')hint(Math.round(a.k2*100)+' %')}
-function xfStroke(st,f,th,sc){const o={...st};if(st.t==='line'){[o.x0,o.y0]=f(st.x0,st.y0);[o.x1,o.y1]=f(st.x1,st.y1)}
- else if(st.t==='arc'){[o.cx,o.cy]=f(st.cx,st.cy);o.a0=st.a0+th;o.a1=st.a1+th;if(sc)o.r=st.r*sc;if(st.ao!=null)o.ao=st.ao+th}
+function xfStroke(st,f,th,sc,mir){const o={...st};if(st.t==='line'){[o.x0,o.y0]=f(st.x0,st.y0);[o.x1,o.y1]=f(st.x1,st.y1)}
+ else if(st.t==='arc'){[o.cx,o.cy]=f(st.cx,st.cy);if(mir!=null){o.a0=2*mir-st.a1;o.a1=2*mir-st.a0;o.ao=o.a0}else{o.a0=st.a0+th;o.a1=st.a1+th;if(st.ao!=null)o.ao=st.ao+th}if(sc)o.r=st.r*sc}
  else{const P=st.pts,Q=new Array(P.length);for(let i=0;i<P.length;i+=3){const q=f(P[i],P[i+1]);Q[i]=q[0];Q[i+1]=q[1];Q[i+2]=P[i+2]}o.pts=Q;if(st.tl)o.tl=st.tl.slice()}return o}
 function selXf(a){if(a.k==='sel-move'){const dx=a.dx,dy=a.dy;return[(x,y)=>[x+dx,y+dy],0]}
  if(a.k==='sel-scale'){const k=a.k2,X=a.ax,Y=a.ay;return[(x,y)=>[X+(x-X)*k,Y+(y-Y)*k],0,k]}
@@ -1186,9 +1215,43 @@ function selCommit(a){clr(cx.live);hint('');const still=a.k==='sel-move'?Math.hy
  if(still){strokes=a.old;redraw();selUpd();return}
  const[f,th,sc]=selXf(a),N=sel.S.map(st=>xfStroke(st,f,th,sc));strokes=a.old;change();strokes=a.rest.concat(N);sel.S=N;redraw();selUpd()}
 function selCancel(a){if(a.k!=='lasso'&&a.old){clr(cx.live);hint('');strokes=a.old;redraw();selUpd()}else lzPath(null)}
+
+// Auswahl verändern: immer neue Strich-Objekte (Rückgängig bleibt richtig), Auswahl zeigt danach auf die neuen
+function selReplace(N){const set=new Set(sel.S);change();const m=new Map(sel.S.map((s,i)=>[s,N[i]]));strokes=strokes.map(s=>m.get(s)||s);sel.S=N;redraw();selUpd()}
+function newGroups(L){const m=new Map();return L.map(s=>{if(!s.g)return s;if(!m.has(s.g))m.set(s.g,'g'+Date.now().toString(36)+(grpN++));return{...s,g:m.get(s.g)}})}
+function selMirror(kind,line){const b=sel.bb,cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;let f,mir;
+ if(kind==='x'){f=(x,y)=>[2*cx-x,y];mir=Math.PI/2}else if(kind==='y'){f=(x,y)=>[x,2*cy-y];mir=0}
+ else{const dx=line.x1-line.x0,dy=line.y1-line.y0,l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l;mir=Math.atan2(dy,dx);
+  f=(x,y)=>{const t=(x-line.x0)*ux+(y-line.y0)*uy,px=line.x0+t*ux,py=line.y0+t*uy;return[2*px-x,2*py-y]}}
+ selReplace(sel.S.map(st=>xfStroke(st,f,0,0,mir)))}
+function pickLine(x,y){selPick=false;press($('sel-ml'),false);const ln=nearStroke(x,y,st=>st.t==='line'&&!sel.S.includes(st));
+ if(!ln){tip('Keine Gerade getroffen. Erst eine Linie am Geodreieck zeichnen.');selUpd();return}selMirror('l',ln);tip('An der Geraden gespiegelt')}
+$('sel-mx').addEventListener('click',()=>sel&&selMirror('x'));$('sel-my').addEventListener('click',()=>sel&&selMirror('y'));
+$('sel-ml').addEventListener('click',()=>{if(!sel)return;selPick=!selPick;press($('sel-ml'),selPick);if(selPick)tip('Jetzt die Gerade antippen, an der gespiegelt wird')});
+$('sel-dash').addEventListener('click',()=>{if(!sel)return;const d=((sel.S[0].dash||0)+1)%3;selReplace(sel.S.map(st=>({...st,dash:d})))});
+{const CC=['#15181c','#6b7280','#d62828','#1d5fd1','#1f9d55','#f08c00','#8e44ad','#8a5a2b','#f2c200','#0aa5b8'];const box=$('sel-cols');
+ for(const c of CC){const b=document.createElement('button');b.className='cs';b.style.setProperty('--c',c);b.setAttribute('aria-label','Farbe '+c);b.addEventListener('click',()=>{if(!sel)return;selReplace(sel.S.map(st=>({...st,color:c})));box.hidden=true;selBar()});box.appendChild(b)}}
+$('sel-col').addEventListener('click',()=>{$('sel-cols').hidden=!$('sel-cols').hidden;$('sel-mulp').hidden=true;selBar()});
+$('sel-mul').addEventListener('click',()=>{$('sel-mulp').hidden=!$('sel-mulp').hidden;$('sel-cols').hidden=true;selBar()});
+document.querySelectorAll('[data-md]').forEach(b=>b.addEventListener('click',()=>{if(!sel)return;const[ux,uy]=b.dataset.md.split(',').map(Number),n=clamp(Math.round(+$('mul-n').value||1),1,30),d=Math.max(0,+$('mul-d').value||0)*S;
+ const bb=sel.bb,w=(bb[2]-bb[0])-12/Z,h=(bb[3]-bb[1])-12/Z,sx=ux*(w+d),sy=uy*(h+d);let all=[];
+ for(let i=1;i<=n;i++)all=all.concat(newGroups(sel.S.map(st=>xfStroke(st,(x,y)=>[x+sx*i,y+sy*i],0))));
+ change();strokes=strokes.concat(all);redraw();$('sel-mulp').hidden=true;selBar();tip(n+(n>1?' Kopien':' Kopie')+' angelegt')}));
+$('sel-cut').addEventListener('click',()=>{if(!sel)return;clip=sel.S.map(st=>xfStroke(st,(x,y)=>[x,y],0));clipPg=pi;const set=new Set(sel.S);change();strokes=strokes.filter(s=>!set.has(s));sel=null;selUpd();redraw();$('lz-paste').disabled=false;
+ tip('Ausgeschnitten. Einfügen: Lasso noch einmal antippen › Einfügen (auch auf einer anderen Seite)')});
+$('lz-paste').addEventListener('click',()=>{pop();if(!clip)return;const d=pi===clipPg?0.5*S:0,N=newGroups(clip.map(st=>xfStroke(st,(x,y)=>[x+d,y+d],0)));change();strokes=strokes.concat(N);redraw();
+ if(pen.kind!=='lasso')$('b-lasso').click();sel={S:N};selUpd();if(d)clip=clip.map(st=>xfStroke(st,(x,y)=>[x+d,y+d],0))});
+$('lz-all').addEventListener('click',()=>{pop();const L=strokes.filter(kindOk);if(!L.length){tip('Auf dieser Seite ist nichts'+(lzKind?' mit dieser Stiftart':''));return}if(pen.kind!=='lasso')$('b-lasso').click();sel={S:L};selUpd()});
+$('sel-add').addEventListener('click',()=>setSelMode(selMode>0?0:1));$('sel-sub').addEventListener('click',()=>setSelMode(selMode<0?0:-1));
+$('sel-grp').addEventListener('click',()=>{if(!sel)return;const gs=new Set(sel.S.map(s=>s.g));
+ if(gs.size===1&&sel.S[0].g&&sel.S.length>1){selReplace(sel.S.map(st=>{const o={...st};delete o.g;return o}));tip('Gruppe gelöst')}
+ else{const g='g'+Date.now().toString(36)+(grpN++);selReplace(sel.S.map(st=>({...st,g})));tip('Gruppiert: wird künftig immer zusammen ausgewählt')}});
+document.querySelectorAll('[data-lzf]').forEach(b=>b.addEventListener('click',()=>{lzForm=+b.dataset.lzf;localStorage.setItem('gt-lzf',lzForm);document.querySelectorAll('[data-lzf]').forEach(q=>press(q,q===b))}));
+document.querySelectorAll('[data-lzk]').forEach(b=>b.addEventListener('click',()=>{lzKind=b.dataset.lzk;localStorage.setItem('gt-lzk',lzKind);document.querySelectorAll('[data-lzk]').forEach(q=>press(q,q===b))}));
+document.querySelectorAll('[data-lzf]').forEach(q=>press(q,+q.dataset.lzf===lzForm));document.querySelectorAll('[data-lzk]').forEach(q=>press(q,q.dataset.lzk===lzKind));
 $('sel-ok').addEventListener('click',selClear);
 $('sel-del').addEventListener('click',()=>{if(!sel)return;const set=new Set(sel.S);change();strokes=strokes.filter(s=>!set.has(s));sel=null;selUpd();redraw()});
-$('sel-copy').addEventListener('click',()=>{if(!sel)return;const d=0.5*S,N=sel.S.map(st=>xfStroke(st,(x,y)=>[x+d,y+d],0));change();strokes=strokes.concat(N);sel.S=N;redraw();selUpd();tip('Kopie liegt versetzt darüber')});
+$('sel-copy').addEventListener('click',()=>{if(!sel)return;const d=0.5*S,N=newGroups(sel.S.map(st=>xfStroke(st,(x,y)=>[x+d,y+d],0)));clip=sel.S.map(st=>xfStroke(st,(x,y)=>[x,y],0));clipPg=pi;$('lz-paste').disabled=false;change();strokes=strokes.concat(N);sel.S=N;redraw();selUpd();tip('Kopie liegt versetzt darüber')});
 // ---------- Präsentationsmodus: schlanke Leiste, Vollbild (wo der Browser es erlaubt), Messzeile und Seitenleiste aus ----------
 let presOn=false;function setPres(on){presOn=on;document.body.classList.toggle('pres',on);press($('b-pres'),on);
  const d=document.documentElement,fs=document.fullscreenElement||document.webkitFullscreenElement;

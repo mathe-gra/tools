@@ -2,6 +2,15 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-21.32
+**Geometrie-Tafel Testseite: Lasso-Ausbau (Lucas Liste)**
+- Auswählen: einen Strich antippen wählt ihn allein; „＋ dazu“ und „− weg“ ändern die Auswahl mit der nächsten Schleife oder dem nächsten Antippen; Lasso-Optionen (Lasso-Knopf noch einmal antippen): Schleife oder Rechteck, nur eine Stiftart (Bleistift, Farbstift, Kuli, Textmarker), alles auf der Seite auswählen.
+- Aussehen: Farbe der Auswahl ändern (10 Farben), Linienart durchgezogen/gestrichelt/gepunktet.
+- Spiegeln: waagrecht (⇆), senkrecht (⇅) und an einer gezeichneten Geraden (antippen).
+- Ausschneiden und Einfügen, auch auf einer anderen Seite; Mehrfach kopieren (Anzahl, Abstand, Richtung →, ↓, ↘).
+- Gruppieren: Gruppen werden immer zusammen ausgewählt; „Gruppe lösen“ hebt das auf.
+- Auswahl-Leiste sitzt fest unten in der Mitte, damit sie keine Striche verdeckt.
+
 ## 2026-12-21.31
 **Technik: AMP-Case MID und Stagebox nach Schulfotos**
 - Geändert (Fotos Luca 21.12., L-11): Übung „Richtig verkabeln: Ton“ zeigt die echte Rückseite des AMP-Case MID: „XLR in A/B“ (Buchsen mit PUSH), je zwei Speakon „SpeakOn EV Bass“ und „SpeakOn EV Top“, roter Hauptschalter, Strom über powerCON; die Regler (vorher hinten gezeichnet) sind nicht auf der Rückseite. Rückmeldungen nennen die echten Schilder. Stagebox heißt jetzt „Stagebox Midas DL32“ (Modell am Foto bestätigt).
