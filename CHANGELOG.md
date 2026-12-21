@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-21.21
+**Geometrie-Tafel Testseite: Präsentationsmodus und Laserpointer**
+- Neues Werkzeug Laserpointer (neben der Hand): roter Leuchtpunkt mit Spur, die nach gut einer Sekunde verblasst; zeichnet nichts in die Seite. Mit Maus oder schwebendem Stift zeigt er auch ohne Klick.
+- Menü-Schalter „Präsentation“: Vollbild, schlanke Leiste ohne Import/Export/Seitenanzeige; Esc beendet.
+
 ## 2026-12-21.20
 **Geometrie-Tafel Testseite: Autospeichern, Arbeitsstand-Datei, Werkzeug-Optionen (korrigiert)**
 - Build .19 hatte auf der Testseite die Speicher-Anzeige im Menü verloren und den Messzeile-Schalter doppelt (Erzeugungsskript); behoben und mit WebKit nachgeprüft (Neuladen stellt alles wieder her, Datei speichern/öffnen, Neu beginnen).
