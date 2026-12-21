@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-21.10
+**Geometrie-Tafel Testseite: Hand am Zirkel, Kreisbewegung, Verschieben ohne Lücke**
+- Verschieben (Luca 21.12., PC: beim Ziehen endete die Zeichnung auf einer Höhe, erst nach dem Loslassen war alles da): Die Zeichenflächen sind so groß wie der Bildschirm; beim Ziehen wurde nur das alte Bild mitbewegt. Jetzt wird schon während des Verschiebens/Zoomens etwa 9-mal je Sekunde neu gezeichnet (in Zeitscheiben, nur wenn nichts anderes läuft).
+- Zirkel am Griff (Luca 21.12.: „mit dem Griff einen Kreis fahren fühlt sich echter an“, „immer oberhalb des Einstiches“, „kreisförmig und kleiner“): Statt waagrecht zu ziehen genügt eine kleine Kreisbewegung am Griff; ihre Richtung bestimmt, wohin die Mine läuft.
+- Hand statt angedeuteter Finger (Luca: „streng dich beim Zeichnen von Fingern mehr an, Daumen und Zeigefinger“): eigene Zeichnung einer Hand von rechts oben, Zeigefinger hinter dem Griff, Daumen mit Nagel vorn, Handrücken läuft weich aus; nur beim Drehen sichtbar, abschaltbar.
+- Geprüft in Chromium und WebKit: Linien bleiben beim Ziehen sichtbar; kleiner Kreis (20 Bildpunkte) am Griff ergibt einen ganzen Kreis; Hand-Bildschirmfoto; Funktionstests des Prototyps.
+
 ## 2026-12-21.9
 **Geometrie-Tafel Testseite: Vorhersage, Zirkelgriff, Maus**
 - Schreibverzögerung (Luca 21.12. „Schreib Verzögerung noch vorhanden“): Safari liefert keine Vorhersage des Stifts, die eigene lief nur 16 ms voraus. Jetzt Tempo aus den echten Punkten der letzten 24 ms, Richtung aus den letzten 8 ms, Standard 28 ms voraus (höchstens 40 Bildpunkte); in engen Kurven und an Umkehrpunkten nimmt sie sich zurück. Menü „Vorhersage: aus / 16 / 28 / 40 ms“ zum Vergleichen am iPad.
