@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-21.35
+**Geometrie-Tafel Testseite: Laserspur rund statt eckig**
+- Der Laserpointer nahm nur einen Punkt je Bild (60 je Sekunde) und verband sie mit geraden Stücken; bei schnellen Bewegungen und starkem Zoom sah die Spur eckig aus (Lucas iPhone-Bild 21.12.). Jetzt nimmt er alle Zwischenpunkte des Geräts und verbindet sie mit runden Kurven.
+
 ## 2026-12-21.34
 **Grundwissen Jgst. 12: e-Funktion und Sinus (Paket 17)**
 - Neu: Eingabe von Funktionstermen mit eigener Tastatur (eˣ, ln, sin, cos, √, π, Potenz), Vorschau wie im Heft; Antworten werden als Funktion verglichen, also zählt jede gleichwertige Schreibweise.
