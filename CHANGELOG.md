@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-21.11
+**Geometrie-Tafel Testseite: Zwei-Seiten-Ansicht, zeichnen auf beiden Seiten**
+- Neu (Luca 21.12.: „bei zwei Seiten Anzeige sollte das Werkzeug und die Stifte auch auf beiden Seiten gehen, je nachdem wo man sich gerade befindet“): Antippen der anderen Seite macht sie zur Zeichenseite; Stifte, Radierer, Geodreieck und Zirkel wandern mit, die bisherige Seite steht als Bild daneben. Die Kopfzeile zeigt „antippen zum Zeichnen“.
+- Geprüft in Chromium und WebKit: rechts zeichnen, links antippen, links zeichnen, zurück; Strichzahlen je Seite stimmen; Funktionstests des Prototyps.
+
 ## 2026-12-21.10
 **Geometrie-Tafel Testseite: Hand am Zirkel, Kreisbewegung, Verschieben ohne Lücke**
 - Verschieben (Luca 21.12., PC: beim Ziehen endete die Zeichnung auf einer Höhe, erst nach dem Loslassen war alles da): Die Zeichenflächen sind so groß wie der Bildschirm; beim Ziehen wurde nur das alte Bild mitbewegt. Jetzt wird schon während des Verschiebens/Zoomens etwa 9-mal je Sekunde neu gezeichnet (in Zeitscheiben, nur wenn nichts anderes läuft).
