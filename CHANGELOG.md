@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-21.17
+**Geometrie-Tafel Testseite: nur der Daumen vor dem Griff**
+- Luca 21.12. (Kommentar an der Vorschau: „das gehört noch zum Zeigefinger“): vordere Ebene folgt jetzt genau dem Daumenumriss, kein Stück Zeigefinger mehr vor dem Griff.
+- Geprüft in Chromium und WebKit (Bildschirmfoto beim Drehen).
+
 ## 2026-12-21.16
 **Geometrie-Tafel Testseite: Griff starr am Zirkel**
 - Luca 21.12.: „Zirkelgriff darf sich nicht wegbiegen vom Rest des Zirkels, der ist ja starr“ → der Griff liegt immer in der Achse von der Blattmitte zum Gelenk und neigt sich nur mit dem ganzen Zirkel.
