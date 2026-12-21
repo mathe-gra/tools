@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-21.33
+**Geometrie-Tafel Testseite: Zirkel-Griff am iPhone wieder sichtbar**
+- Auf kleinen Bildschirmen (iPhone) wird der Zirkel kleiner gezeichnet, Gelenk, Griff und Hand blieben aber gleich groß. Dadurch verschwand der Griff fast hinter dem Gelenk und der Daumen saß am Gelenk. Jetzt schrumpfen Gelenk, Griffbreite und Hand mit, nur halb so stark wie der Zirkel (Lucas Wunsch „irgendwas dazwischen“). Am iPad und PC bleibt alles wie bisher.
+
 ## 2026-12-21.32
 **Geometrie-Tafel Testseite: Lasso-Ausbau (Lucas Liste)**
 - Auswählen: einen Strich antippen wählt ihn allein; „＋ dazu“ und „− weg“ ändern die Auswahl mit der nächsten Schleife oder dem nächsten Antippen; Lasso-Optionen (Lasso-Knopf noch einmal antippen): Schleife oder Rechteck, nur eine Stiftart (Bleistift, Farbstift, Kuli, Textmarker), alles auf der Seite auswählen.
