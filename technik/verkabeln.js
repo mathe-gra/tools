@@ -64,8 +64,8 @@ const DEV={
   draw:()=>`<rect x="4" y="8" width="152" height="84" rx="8" fill="#1d1c22" stroke="#55545c"/><rect x="14" y="20" width="60" height="58" rx="3" fill="#26252c" stroke="#45444c"/><text x="44" y="40" font-size="7" fill="#a9a5b3" text-anchor="middle" ${F}>Crown</text><circle cx="30" cy="58" r="7" fill="#141318" stroke="#9a9aa3"/><circle cx="58" cy="58" r="7" fill="#141318" stroke="#9a9aa3"/><text x="44" y="74" font-size="6" fill="#a9a5b3" text-anchor="middle" ${F}>Regler</text>`},
  box:{w:160,h:110,t:'Box EV ELX112',socks:[['a','spk','','Speakon 1',55,44],['b','spk','','Speakon 2',105,44]],
   draw:()=>`<rect x="4" y="4" width="152" height="102" rx="8" fill="#1d1c22" stroke="#55545c"/><rect x="20" y="14" width="120" height="72" rx="6" fill="#26252c"/><text x="80" y="95" font-size="6.5" fill="#a9a5b3" text-anchor="middle" ${F}>1± parallel · 2± pass through</text><text x="80" y="104" font-size="7" fill="#c9c9cf" text-anchor="middle" font-weight="700" ${F}>Electro-Voice ELX112</text>`},
- /* Teil 3 Ton – ohne Schulfoto: Stagebox (Midas DL, DL16/DL32 offen, L-3), AMP-Case-Rückseite, ELX118 */
- sb:{w:340,h:110,t:'Stagebox',socks:[['i1','xlr3','f','In 1',28,40],['i2','xlr3','f','In 2',70,40],['o1','xlr3','m','Out 1 (L)',124,40],['o2','xlr3','m','Out 2 (R)',166,40],['o3','xlr3','m','Out 3 (Mon)',208,40],['aesA','rj45','','AES50 A',262,40],['aesB','rj45','','AES50 B',306,40]],
+ /* Teil 3 Ton: Stagebox = Midas DL32 (Foto Rückseite 21.12.2026; Ein-/Ausgänge sind vorn, AES50 hinten – hier vereinfacht auf einer Seite), AMP-Case MID nach Fotos 21.12.2026, ELX118 */
+ sb:{w:340,h:110,t:'Stagebox Midas DL32',socks:[['i1','xlr3','f','In 1',28,40],['i2','xlr3','f','In 2',70,40],['o1','xlr3','m','Out 1 (L)',124,40],['o2','xlr3','m','Out 2 (R)',166,40],['o3','xlr3','m','Out 3 (Mon)',208,40],['aesA','rj45','','AES50 A',262,40],['aesB','rj45','','AES50 B',306,40]],
   draw:()=>`<rect x="2" y="4" width="336" height="102" rx="6" fill="#1d1c22" stroke="#55545c"/><line x1="97" y1="14" x2="97" y2="84" stroke="#45444c"/><line x1="234" y1="14" x2="234" y2="84" stroke="#45444c"/><text x="49" y="98" font-size="7" fill="#a9a5b3" text-anchor="middle" ${F}>Eingänge</text><text x="166" y="98" font-size="7" fill="#a9a5b3" text-anchor="middle" ${F}>Ausgänge</text><text x="284" y="98" font-size="7" fill="#a9a5b3" text-anchor="middle" ${F}>zum Pult</text>`},
  dosebue:{w:110,h:100,t:'Netzwerkdose Bühne',socks:[['p','rj45','','Port 1',55,46]],
   draw:()=>`<rect x="14" y="8" width="82" height="84" rx="5" fill="#f3f1ee" stroke="#bbb"/><text x="55" y="22" font-size="8" fill="#17161b" text-anchor="middle" font-weight="700" ${F}>1 Bühne 2</text>`,ink:'#17161b'},
@@ -73,8 +73,10 @@ const DEV={
   draw:()=>`<rect x="14" y="8" width="82" height="84" rx="5" fill="#f3f1ee" stroke="#bbb"/><text x="55" y="22" font-size="8" fill="#17161b" text-anchor="middle" font-weight="700" ${F}>2 Bühne 1</text>`,ink:'#17161b'},
  m32r:{w:250,h:100,t:'M32 (Rückseite)',socks:[['aesA','rj45','','AES50 A',34,44],['aesB','rj45','','AES50 B',88,44],['eth','rj45','','Ethernet',150,44],['ultra','rj45','','Ultranet',210,44]],
   draw:()=>`<rect x="2" y="6" width="246" height="88" rx="6" fill="#26252c" stroke="#55545c"/><line x1="119" y1="16" x2="119" y2="80" stroke="#45444c"/><text x="125" y="90" font-size="7" fill="#c9c9cf" text-anchor="middle" font-weight="700" ${F}>Midas M32</text>`},
- ampmid:{w:290,h:110,t:'AMP-Case MID (Rückseite)',socks:[['inA','xlr3','f','In A (L)',34,40],['inB','xlr3','f','In B (R)',80,40],['top','spk','','Out Top',196,42],['bass','spk','','Out Bass',250,42]],
-  draw:()=>`<rect x="2" y="4" width="286" height="102" rx="8" fill="#1d1c22" stroke="#55545c"/><line x1="114" y1="14" x2="114" y2="86" stroke="#45444c"/><circle cx="140" cy="34" r="7" fill="#141318" stroke="#9a9aa3"/><circle cx="140" cy="58" r="7" fill="#141318" stroke="#9a9aa3"/><text x="140" y="78" font-size="6" fill="#a9a5b3" text-anchor="middle" ${F}>Regler</text><text x="57" y="98" font-size="7" fill="#a9a5b3" text-anchor="middle" ${F}>Signal rein (XLR)</text><text x="223" y="98" font-size="7" fill="#a9a5b3" text-anchor="middle" ${F}>zu den Boxen (Speakon)</text>`},
+ ampmid:{w:320,h:118,t:'AMP-Case MID (Rückseite)',socks:[['inA','xlr3','f','XLR in A',30,38],['inB','xlr3','f','XLR in B',74,38],['bass','spk','','Bass 1',130,40],['bass2','spk','','Bass 2',174,40],['top','spk','','Top 1',228,40],['top2','spk','','Top 2',272,40]],
+  /* nach Fotos Luca 21.12.2026 (IMG_8812–8814, 8817): Rückseite Adam Hall-Rack „KHG Technikteam AMP Rack MID“: 2× XLR-Buchse (PUSH) „XLR in“,
+     2× Speakon „SpeakOn EV Bass“, 2× Speakon „SpeakOn EV Top“, 5 Blindplatten, rechts powerCON 230 V/16 A, unten roter Hauptschalter. Keine Regler hinten. */
+  draw:()=>`<rect x="2" y="4" width="316" height="110" rx="8" fill="#1d1c22" stroke="#55545c"/><line x1="104" y1="12" x2="104" y2="74" stroke="#45444c"/><text x="152" y="80" font-size="7" fill="#c9c9cf" text-anchor="middle" ${F}>SpeakOn EV Bass</text><text x="250" y="80" font-size="7" fill="#c9c9cf" text-anchor="middle" ${F}>SpeakOn EV Top</text><text x="52" y="80" font-size="7" fill="#c9c9cf" text-anchor="middle" ${F}>XLR in</text><rect x="14" y="88" width="20" height="13" rx="2" fill="#c42a2a" stroke="#7a1414"/><line x1="24" y1="90" x2="24" y2="99" stroke="#fff" stroke-width="1.5"/><text x="40" y="98" font-size="6.5" fill="#a9a5b3" ${F}>Hauptschalter (rot)</text><text x="306" y="106" font-size="6.5" fill="#a9a5b3" text-anchor="end" ${F}>Strom: powerCON 230 V</text>`},
  sub:{w:160,h:110,t:'Bass EV ELX118',socks:[['a','spk','','Speakon 1',55,44],['b','spk','','Speakon 2',105,44]],
   draw:()=>`<rect x="4" y="4" width="152" height="102" rx="8" fill="#1d1c22" stroke="#55545c"/><rect x="20" y="14" width="120" height="72" rx="6" fill="#26252c"/><text x="80" y="95" font-size="6.5" fill="#a9a5b3" text-anchor="middle" ${F}>parallel · keine Weiche</text><text x="80" y="104" font-size="7" fill="#c9c9cf" text-anchor="middle" font-weight="700" ${F}>Electro-Voice ELX118</text>`},
  aktiv:{w:160,h:100,t:'Aktivbox (Monitor)',socks:[['in','xlr3','f','Input',50,44],['link','xlr3','m','Link Out',110,44]],
@@ -139,11 +141,11 @@ const TASKS=[
   check:s=>{const e=s.at('mic.x');if(!e)return{ok:false,msg:'Am Mikro steckt noch nichts. Stifte oder Löcher am Mikro?'};const o=s.other(e);if(!o)return{ok:false,msg:'Das andere Ende hängt noch in der Luft.'};if(!/^sb\.i/.test(o))return{ok:false,msg:'Am Pult kommt nichts an: Das Mikro gehört in einen Eingang (In 1 oder 2).'};s.lit.sb=true;return{ok:true}}},
  {id:'endstufe',grp:'ton',q:'Ton: Verbinde die Stagebox mit dem AMP-Case: Out 1 = Saal links, Out 2 = Saal rechts. (Vorher: Regler am AMP-Case auf 0.)',
   devs:[['sb','sb','Stagebox'],['amp','ampmid','AMP-Case MID']],cables:[C.xlr('L'),C.xlr('R')],lamps:['amp'],
-  info:'Die Ausgänge der Stagebox haben Stifte, die Eingänge der Endstufe Löcher: Loch-Ende an die Stagebox, Stifte-Ende ins AMP-Case. Links an In A, rechts an In B. Welcher Ausgang was führt, legt am echten Pult die Szene fest – hier gilt Out 1/2 = Saal, Out 3 = Monitor. Erst einstecken, dann die Regler langsam hochdrehen.',
+  info:'Die Ausgänge der Stagebox haben Stifte, die Eingänge der Endstufe Löcher: Loch-Ende an die Stagebox, Stifte-Ende ins AMP-Case. Links an „XLR in A“, rechts an „XLR in B“. Welcher Ausgang was führt, legt am echten Pult die Szene fest – hier gilt Out 1/2 = Saal, Out 3 = Monitor. Erst einstecken, dann die Regler langsam hochdrehen.',
   check:s=>ampCheck(s)},
  {id:'topbass',grp:'ton',q:'Ton: Schließe Top (ELX112) und Bass (ELX118) an das AMP-Case an.',
   devs:[['amp','ampmid','AMP-Case MID'],['top','box','Top'],['sub','sub','Bass']],cables:[C.spk('T'),C.spk('B')],lamps:['top','sub'],
-  info:'Der ELX118 ist ein passiver Bass ohne eingebaute Frequenzweiche: Seine zwei Speakon-Buchsen sind nur parallel. Die Trennung in hohe und tiefe Töne macht das AMP-Case – deshalb bekommt der Top den Top-Ausgang und der Bass den Bass-Ausgang. Am echten AMP-Case kann die Beschriftung anders lauten (z. B. Kanal A/B) – schau aufs Schild.',
+  info:'Der ELX118 ist ein passiver Bass ohne eingebaute Frequenzweiche: Seine zwei Speakon-Buchsen sind nur parallel. Die Trennung in hohe und tiefe Töne macht das AMP-Case – deshalb gehört der Top an „SpeakOn EV Top“ und der Bass an „SpeakOn EV Bass“ (so beschriftet am AMP-Case MID, je zwei Buchsen).',
   check:s=>tbCheck(s)},
  {id:'monitor',grp:'ton',q:'Ton: Die Band braucht einen Monitor auf der Bühne. Schließe die Aktivbox an den Monitor-Ausgang der Stagebox an.',
   devs:[['sb','sb','Stagebox'],['mon','aktiv','Monitor']],cables:[C.xlr('X')],lamps:['mon'],
@@ -206,18 +208,18 @@ function ampCheck(s){
  const a=src('amp.inA'),b=src('amp.inB');
  if(!a&&!b)return{ok:false,msg:'Am AMP-Case steckt noch nichts. Die Endstufe hat Eingänge mit Löchern – welches Ende passt?'};
  if(a==='luft'||b==='luft')return{ok:false,msg:'Ein Kabel hängt mit dem anderen Ende in der Luft.'};
- if(a==='sb.o2'&&b==='sb.o1')return{ok:false,msg:'Links und rechts sind vertauscht: Out 1 (L) gehört an In A (L), Out 2 (R) an In B (R).'};
+ if(a==='sb.o2'&&b==='sb.o1')return{ok:false,msg:'Links und rechts sind vertauscht: Out 1 (L) gehört an „XLR in A“, Out 2 (R) an „XLR in B“.'};
  if(a==='sb.o3'||b==='sb.o3')return{ok:false,msg:`${a==='sb.o3'?'Links':'Rechts'} läuft der Monitor-Mix (Out 3) statt des Saal-Tons. ${a==='sb.o3'?'Links = Out 1.':'Rechts = Out 2.'}`};
- if(a!=='sb.o1')return{ok:false,msg:'Links bleibt stumm: In A (L) braucht Out 1 (L).'};
- if(b!=='sb.o2')return{ok:false,msg:'Rechts bleibt stumm: In B (R) braucht Out 2 (R).'};
+ if(a!=='sb.o1')return{ok:false,msg:'Links bleibt stumm: „XLR in A“ braucht Out 1 (L).'};
+ if(b!=='sb.o2')return{ok:false,msg:'Rechts bleibt stumm: „XLR in B“ braucht Out 2 (R).'};
  s.lit.amp=true;return{ok:true}}
 function tbCheck(s){
  /* woher bekommt eine Box ihr Signal? (auch über die zweite Buchse einer anderen Box) */
  const src=(d,seen=[])=>{for(const k of ['a','b']){const e=s.at(d+'.'+k);if(!e)continue;const o=s.other(e);if(!o)continue;const [od,op]=o.split('.');if(od==='amp')return op;if(od!==d&&!seen.includes(od)){const r=src(od,seen.concat(d));if(r)return r}}return null};
- const t=src('top'),b=src('sub');if(t==='top')s.lit.top=true;if(b==='bass')s.lit.sub=true;
+ const n=x=>x&&x.replace(/2$/,''),t=n(src('top')),b=n(src('sub'));if(t==='top')s.lit.top=true;if(b==='bass')s.lit.sub=true;
  if(!t&&!b)return{ok:false,msg:'Beide Boxen sind stumm: Noch hängt keine am AMP-Case.'};
- if(t==='bass')return{ok:false,msg:'Der Top klingt dumpf: Er hängt am Bass-Ausgang (oder über die Buchse des Basses daran) und bekommt nur tiefe Töne. Der Top braucht „Out Top“.'};
- if(b==='top')return{ok:false,msg:'Der Bass hängt am Top-Ausgang: Er bekommt die hohen Töne, das klingt schlecht und kann ihm schaden. Der Bass braucht „Out Bass“.'};
+ if(t==='bass')return{ok:false,msg:'Der Top klingt dumpf: Er hängt am Bass-Ausgang (oder über die Buchse des Basses daran) und bekommt nur tiefe Töne. Der Top gehört an „SpeakOn EV Top“.'};
+ if(b==='top')return{ok:false,msg:'Der Bass hängt am Top-Ausgang: Er bekommt die hohen Töne, das klingt schlecht und kann ihm schaden. Der Bass gehört an „SpeakOn EV Bass“.'};
  if(!t)return{ok:false,msg:'Der Top bleibt stumm: Er hängt nicht am AMP-Case.'};
  if(!b)return{ok:false,msg:'Der Bass bleibt stumm: Er hängt nicht am AMP-Case.'};
  return{ok:true}}
