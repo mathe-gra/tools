@@ -2,6 +2,14 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-21.34
+**Grundwissen Jgst. 12: e-Funktion und Sinus (Paket 17)**
+- Neu: Eingabe von Funktionstermen mit eigener Tastatur (eˣ, ln, sin, cos, √, π, Potenz), Vorschau wie im Heft; Antworten werden als Funktion verglichen, also zählt jede gleichwertige Schreibweise.
+- Neu: 15 Aufgabentypen (nr 198–212), Texte mit „Sie“: LB 1.2 Kettenregel, Produktregel, Exponentialgleichungen, Grenzwerte, Extremstellen, Halbwerts-/Verdopplungszeit, Term → Graph, Fehler finden, Entscheiden + Begründen, Umkehraufgabe; LB 1.3 sin/cos ableiten, Steigung und Extremstellen exakt, Graph von f → f′, Fehler finden, Umkehraufgabe. Lehrplan-Links und serlo-Links ergänzt.
+- Geändert: Malpunkt mit negativem Faktor steht in Klammern (2x · (−2)); kein Zeilenumbruch mehr vor eˣ.
+- Beamer: bei Term + vier Graph-Kärtchen schrumpfen die Kärtchen, damit mit Lösung nichts scrollt.
+- Geprüft: unabhängiger SymPy-Prüfer (alle Typen), WebKit iPhone 13/iPad/iPhone SE (alle 15 Typen per Bildschirmtastatur gelöst), 320 px, Beamer 1280×720, Bedien-Test, Geräte, Lehrplan-Anker.
+
 ## 2026-12-21.33
 **Geometrie-Tafel Testseite: Zirkel-Griff am iPhone wieder sichtbar**
 - Auf kleinen Bildschirmen (iPhone) wird der Zirkel kleiner gezeichnet, Gelenk, Griff und Hand blieben aber gleich groß. Dadurch verschwand der Griff fast hinter dem Gelenk und der Daumen saß am Gelenk. Jetzt schrumpfen Gelenk, Griffbreite und Hand mit, nur halb so stark wie der Zirkel (Lucas Wunsch „irgendwas dazwischen“). Am iPad und PC bleibt alles wie bisher.
@@ -1260,7 +1268,6 @@ Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELE
 - Die Auswahl wird gemerkt; `planer.html#licht` bzw. `#ton` öffnet direkt den Teil (z. B. QR-Code am Licht-Laptop). „Planung speichern/öffnen“ gibt es in beiden Teilen und sichert Ton und Licht zusammen.
 - Neu im Licht-Teil: „Am Abend“ in vier Schritten und „Erst testen“ mit den häufigsten Fehlern.
 - Handy: Tabelle „Geräte und DMX-Adressen“ war unlesbar (Gerätenamen überlappten, Spalten gequetscht) – jetzt normale Tabelle mit kurzen Spaltenköpfen (Univ., Adresse, Kan.) bis 320 px Breite.
-
 
 ## 2026-12-12.26
 **Sicherheit (alle Seiten)**

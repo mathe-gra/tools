@@ -67,7 +67,8 @@
     },
     12: {
       '1': { a: '307220' }, '1.1': { a: '307213', ke: 'Ganzrationale Funktionen, auch mit Parametern (Funktionenscharen), mit der Differentialrechnung untersuchen; vom Graphen einer Funktion auf den Graphen einer Stammfunktion schließen und Stammfunktionen ganzrationaler Funktionen aus dem Term bestimmen.' },
-      '1.2': { a: '307218' }, '1.3': { a: '307219' }, '2': { a: '307214' }, '3': { a: '307216' }, '4': { a: '307221' },
+      '1.2': { a: '307218', ke: 'Die natürliche Exponentialfunktion als Funktion verstehen, deren Ableitung mit ihr übereinstimmt; mit Produkt- und Kettenregel ableiten; Grenzwerte im Vergleich mit Potenzfunktionen; Exponentialgleichungen mit dem natürlichen Logarithmus lösen; Wachstums- und Abklingvorgänge modellieren.' },
+      '1.3': { a: '307219', ke: 'Die Ableitungen der Sinus- und der Kosinusfunktion graphisch plausibel machen; einfache Verknüpfungen mit linearen Funktionen mit der Differentialrechnung untersuchen.' }, '2': { a: '307214' }, '3': { a: '307216' }, '4': { a: '307221' },
       '4.1': { a: '307223' }, '4.2': { a: '307224' }, '4.3': { a: '307225' }, '5': { a: '307222' }
     }
   };
@@ -80,6 +81,9 @@
     wende: ['Wendepunkte und Terrassenpunkte', S + '1653/wendepunkte-und-terrassenpunkte'], kruemm: ['Krümmungsverhalten', S + '1649/kruemmungsverhalten-eines-funktionsgraphen'],
     kurvA: ['Aufgaben zur Kurvendiskussion', S + '63324/aufgaben-zur-kurvendiskussion'], extrW: ['Extremum', S + '1579/extremum'],
     stamm: ['Stammfunktion finden', S + '1571/stammfunktion-finden'], stammA: ['Aufgaben zu Integral und Stammfunktionen', S + '85756/aufgaben-zu-integral-und-stammfunktionen'],
+    kette: ['Kettenregel', S + '1797/kettenregel'], prod: ['Produktregel', S + '1803/produktregel'], prodA: ['Aufgaben zur Produkt- und Quotientenregel', S + '91828/aufgaben-zur-produkt-und-quotientenregel'],
+    efkt: ['e-Funktion', S + '1601/e-funktion'], efktA: ['Aufgaben zu e-Funktion und ln-Funktion', S + '92240/aufgaben-zu-e-funktion-und-ln-funktion'], eln: ['Aufgaben zum Rechnen mit e und ln', S + '92241/aufgaben-zum-rechnen-mit-e-und-ln'],
+    wachs: ['Exponentielles Wachstum', S + '2035/exponentielles-wachstum'], trigA: ['Gemischte Aufgaben zur Ableitung von sin, cos, Wurzel und zur Kettenregel', S + '91920/gemischte-aufgaben-zur-ableitung-von-sin-cos-wurzel-und-zur-kettenregel'],
     integ: ['Bestimmtes und unbestimmtes Integral', S + '1829/bestimmtes-und-unbestimmtes-integral'], steckb: ['Steckbriefaufgabe', S + '2157/steckbriefaufgabe'],
     kuerzen: ['Brüche kürzen und erweitern', S + '1509/brueche-kuerzen-und-erweitern'], kuerzenA: ['Aufgaben zum Kürzen', S + '25771/aufgaben-zum-kuerzen-von-bruechen'],
     addB: ['Brüche addieren und subtrahieren', S + '1619/brueche-addieren-und-subtrahieren'], addBA: ['Aufgaben dazu', S + '25769/aufgaben-zur-addition-und-subtraktion-von-bruechen'],
@@ -195,6 +199,8 @@
     m7: [K.grundKA, K.koerperS], mf: [K.kegelVA, K.oberF, K.kugelA], me: [K.grundK, K.rotK], mu: [K.kegelVA, K.pyrVO],
     j1: [K.kreis, K.kreisA], j2: [K.kreisT, K.kreisA], j3: [K.zyl, K.zylA], j4: [K.zyl, K.zylA],
     da: [K.diffQ, K.diffA], db: [K.ablB, K.summR], dc: [K.abl, K.diffA], dd: [K.steigG, K.abl], dk: [K.abl, K.ablB], dg: [K.extr, K.mono], dh: [K.wende, K.kruemm], dj: [K.extrW, K.wende], dv: [K.steckb, K.kurvA],
-    g6: [K.stamm, K.stammA], g7: [K.stamm, K.stammA], g8: [K.kurvA, K.abl], g9: [K.kurvA, K.stamm], gz: [K.stamm, K.integ], gk: [K.stamm, K.stammA], gj: [K.stamm, K.integ], gw: [K.stamm, K.extr]
+    g6: [K.stamm, K.stammA], g7: [K.stamm, K.stammA], g8: [K.kurvA, K.abl], g9: [K.kurvA, K.stamm], gz: [K.stamm, K.integ], gk: [K.stamm, K.stammA], gj: [K.stamm, K.integ], gw: [K.stamm, K.extr],
+    ea: [K.kette, K.efkt], eb: [K.prod, K.prodA], ec: [K.eln, K.efkt], ed: [K.efkt, K.efktA], eg: [K.efktA, K.extr], eh: [K.wachs, K.eln], ez: [K.efkt, K.efktA], ek: [K.prodA, K.kette], ej: [K.efktA, K.efkt], eu: [K.efktA, K.extr],
+    c7: [K.trigA, K.kette], c8: [K.trigA, K.extr], c9: [K.trigA, K.abl], cg: [K.trigA, K.kette], ch: [K.trigA, K.kette]
   };
 })(typeof window !== 'undefined' ? window : globalThis);
