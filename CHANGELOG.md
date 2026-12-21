@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-21.25
+**Geometrie-Tafel Testseite: Laserspur bleibt beim Halten**
+- Laserpointer: Die Spur bleibt stehen, solange Stift oder Finger aufliegt, und verblasst erst nach dem Abheben als Ganzes (Wunsch Luca). Nach hinten dünner wie ein Kometenschweif.
+- Zweites Antippen des Laser-Knopfs öffnet nicht mehr das Stift-Menü.
+
 ## 2026-12-21.24
 **Geometrie-Tafel Testseite: Laser mit zwei Fingern zoomt**
 - Laserpointer: Ein zweiter Finger startet keinen zweiten Laser mehr (vorher verband die Spur beide Finger zu einer roten Fläche), sondern zoomt und verschiebt wie bei den Stiften. Spuren mehrerer Zeiger werden getrennt gezeichnet.
