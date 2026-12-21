@@ -2,6 +2,16 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-21.16
+**Geometrie-Tafel Testseite: Griff starr am Zirkel**
+- Luca 21.12.: „Zirkelgriff darf sich nicht wegbiegen vom Rest des Zirkels, der ist ja starr“ → der Griff liegt immer in der Achse von der Blattmitte zum Gelenk und neigt sich nur mit dem ganzen Zirkel.
+- Enthält Build 2026-12-21.15 (Griff zwischen Daumen und Zeigefinger, PR #245).
+
+## 2026-12-21.15
+**Geometrie-Tafel Testseite: Griff zwischen Daumen und Zeigefinger**
+- Luca 21.12.: „das ist Zeigefinger!“, „der Griff sollte zwischen Zeigefinger und Daumen sitzen“ → Hand so verschoben, dass der Zeigefinger hinter dem Griff liegt und die Daumenkuppe vorn auf dem Griff; Hand wieder etwas größer.
+- Geprüft in Chromium und WebKit (Bildschirmfoto beim Drehen).
+
 ## 2026-12-21.14
 **Geometrie-Tafel Testseite: Hand zurückhaltender**
 - Luca 21.12.: „nur Daumen vor dem Griff, der Rest dahinter“, „Hand nach rechts ausfaden, etwas zu viel Präsenz“, „man braucht nicht den Unterarm“ → vordere Ebene enthält nur noch den Daumen; Unterarm weggeschnitten, Hand blendet zum Handgelenk hin aus; etwas kleiner und leicht durchscheinend.
