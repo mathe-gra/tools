@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-21.13
+**Geometrie-Tafel Testseite: Lucas Hand am Zirkel, Griff gleich lang**
+- Hand am Zirkelgriff (Luca 21.12., eigene Vorlage „Chatti-Zeichnung“, mit ChatGPT erstellt): freigestellt, verkleinert (WebP, 18 KB) und in zwei Ebenen geteilt; Handrücken und Zeigefinger hinter dem Griff, Daumen davor. Erscheint nur beim Drehen, Schalter „Hand am Zirkel“ (Standard an). Die selbst gezeichnete Hand ist entfernt. Das zweite Bild (mit Zirkel) wurde nicht übernommen.
+- Griff (Luca: „der Griff wird aktuell länger und kürzer“): neigt sich beim Drehen mit, bleibt aber gleich lang.
+- Geprüft in Chromium und WebKit: Hand sitzt am Griff, Daumen vorn; Kreis per Griff; Funktionstests des Prototyps.
+
 ## 2026-12-21.12
 **Geometrie-Tafel Testseite: Hand am Zirkel aus**
 - Luca 21.12.: „das ist doch keine Hand“ → die selbst gezeichnete Hand ist standardmäßig aus (Schalter „Finger am Zirkel“ bleibt). Eine frei lizenzierte Handgrafik wird erst nach Lucas Auswahl eingebaut.
