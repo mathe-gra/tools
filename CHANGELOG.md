@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-21.14
+**Geometrie-Tafel Testseite: Hand zurückhaltender**
+- Luca 21.12.: „nur Daumen vor dem Griff, der Rest dahinter“, „Hand nach rechts ausfaden, etwas zu viel Präsenz“, „man braucht nicht den Unterarm“ → vordere Ebene enthält nur noch den Daumen; Unterarm weggeschnitten, Hand blendet zum Handgelenk hin aus; etwas kleiner und leicht durchscheinend.
+- Geprüft in Chromium und WebKit (Bildschirmfoto beim Drehen), Funktionstests des Prototyps.
+
 ## 2026-12-21.13
 **Geometrie-Tafel Testseite: Lucas Hand am Zirkel, Griff gleich lang**
 - Hand am Zirkelgriff (Luca 21.12., eigene Vorlage „Chatti-Zeichnung“, mit ChatGPT erstellt): freigestellt, verkleinert (WebP, 18 KB) und in zwei Ebenen geteilt; Handrücken und Zeigefinger hinter dem Griff, Daumen davor. Erscheint nur beim Drehen, Schalter „Hand am Zirkel“ (Standard an). Die selbst gezeichnete Hand ist entfernt. Das zweite Bild (mit Zirkel) wurde nicht übernommen.
