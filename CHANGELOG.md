@@ -2,6 +2,21 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-21.6
+**Geometrie-Tafel Testseite: Koordinatensystem verschiebbar, Zirkel zeichnet auch mit der Hand**
+- Enthält Build 2026-12-21.5 (PR #235, geordnetes Menü, Zoom-Knöpfe, Stift je Stiftart, scharfe Striche; nicht einzeln gemergt). Dort fehlte durch einen Fehler im Erzeugungsschritt die neue Testseite selbst; hier ist sie drin.
+- Neu (Luca 21.12. „KoSy verschiebbar?“): Mit der Hand den Ursprung greifen und ziehen, er rastet auf Kästchenkreuzen ein.
+- Neu (Luca 21.12. „ja“ zu: Zirkel zeichnet beim Drehen an der Mine immer): Auch mit der Hand gewählt zeichnet das Drehen an der Mine; Versetzen weiter am Gelenk bzw. Schenkel.
+- Geprüft: Ursprung verschieben und Zirkelbogen mit der Hand in Chromium und WebKit, Funktionstests des Prototyps; `tests/check_site.py`, `werkzeuge/sicherheit.py`, `tests/geraete.py --klein`.
+
+## 2026-12-21.5
+**Geometrie-Tafel Testseite: geordnetes Menü, Zoom-Knöpfe, Stift je Stiftart, scharfe Striche beim Zoomen**
+- Neu (Luca 21.12. „intuitive Bedienung, aktueller Standort, professionelle Optik“, „Seitengröße im Untermenü sinnvoll?“): Das Menü ist in Abschnitte geordnet: Blatt (A4 hoch, A4 quer, Bildschirm, unendlich als Auswahlleiste, die aktuelle Wahl ist dunkel), Hintergrund, Ansicht, Anlegen, Einstellungen. Schalter haben ein Häkchenkästchen und sind so von Auswahl- und Aktionsknöpfen zu unterscheiden. Neuer Schalter „Messzeile“.
+- Neu (Luca: „Schnelleinstellungen Zoom auf ganze Seite bzw. Breite sinnvoll?“): unten neben der Seitenanzeige Knöpfe „Ganze Seite“, „Seitenbreite“ und die Zoomstufe (antippen = 100 %). Ohne Blatt zeigen sie alles Gezeichnete. Kein Doppeltippen, weil das mit dem Punktesetzen kollidiert.
+- Neu (Luca: „Stiftanzeige soll je nach Bleistift, Kuli, Marker und Farbe anders aussehen“): Bleistift gelb mit Graphitspitze, Farbstift in seiner Farbe, Kuli schlank mit Clip, Textmarker breit mit Keilspitze in Markerfarbe.
+- Behoben (Luca: „Unschärfe beim Reinzoomen“): Der weiche Rand der Strichabdrücke war ein fester Anteil des Durchmessers und wurde beim Zoomen mitvergrößert. Jetzt ist er etwa 2 Bildpunkte breit; bei 100 % sieht der Strich gleich aus wie vorher.
+- Geprüft: Bildschirmfotos in Chromium und WebKit (PC 1910, iPad 1180, iPhone 390 Punkte), Stiftanzeige für alle vier Stifte, Seitenbreite bei A4, Funktionstests des Prototyps; `tests/check_site.py`, `werkzeuge/sicherheit.py`, `tests/geraete.py --klein`. Nicht geprüft: am iPad und am Windows-PC (macht Luca).
+
 ## 2026-12-21.4
 **Geometrie-Tafel Testseite: Striche am PC sofort sichtbar, kleinere Menüs, Logo**
 - Enthält Build 2026-12-21.3 (PR #233, Koordinatensystem und lesbare Gradzahl, nicht einzeln gemergt).
