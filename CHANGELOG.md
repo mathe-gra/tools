@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-21.8
+**Geometrie-Tafel Testseite: eigene Textmarker-Farben**
+- Neu (Luca 21.12. „Textmarker auch noch individuelle Farben einstellen“): Im Textmarker-Menü die ausgewählte Farbe noch einmal antippen öffnet die Farbwahl des Geräts; die neue Farbe ersetzt dieses Feld und bleibt im Browser gespeichert. Knopf „Standard“ stellt die fünf Ausgangsfarben wieder her.
+- OFFEN.md: Liste der offenen Punkte der Geometrie-Tafel nach Priorität, mit Lucas Wünschen vom 21.12.
+- Geprüft: Farbe ändern, Neuladen behält sie, Standard in Chromium und WebKit; Funktionstests des Prototyps; `tests/check_site.py`, `werkzeuge/sicherheit.py`, `tests/geraete.py --klein`. Nicht geprüft: Farbwahl-Fenster am iPad (macht Luca).
+
 ## 2026-12-21.7
 **Geometrie-Tafel Testseite: zwei Seiten nebeneinander, Einstellungen je Seite, Geodreieck umklappen**
 - Neu (Luca 21.12. „Zwei-Seiten-Ansicht? links die Aufgabe, rechts konstruieren“): Menü Ansicht → „Zwei Seiten“. Links steht eine Seite zum Ansehen (z. B. das importierte Arbeitsblatt), mit Blättern und Vergrößern; rechts wird gezeichnet. Gibt es nur eine Seite, legt der Schalter rechts eine neue an. Geodreieck und Zirkel kommen dabei in den sichtbaren Bereich.
