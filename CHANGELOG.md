@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-21.36
+**Grundwissen Jgst. 12: Stochastik (Paket 18)**
+- Neu: 19 Aufgabentypen (nr 213–231), Texte mit „Sie“. LB 2: Erwartungswert, Varianz und Standardabweichung, Anzahlen und Binomialkoeffizient, Ziehen ohne Zurücklegen, Bernoulli-Formel, mindestens/höchstens/zwischen, μ und σ der Binomialverteilung, Histogramm zuordnen, Fehler finden, Entscheiden + Begründen, Umkehraufgabe (n und p aus μ und σ²). LB 3: Hypothesen aufstellen, Ablehnungsbereich, Fehler 1. und 2. Art, Testentscheidung, Fehler finden, Entscheiden + Begründen, Umkehraufgabe (Entscheidungsregel angeben).
+- Neu: Tabellenauszug der kumulierten Binomialverteilung direkt in der Aufgabe (selbst berechnet, 4 Nachkommastellen, kein Tafelwerk), Histogramme als Grafik, Binomialkoeffizient im Formelsatz. Links auf serlo und die Mathe-12-Tools (Varianz üben, Roulette, Chuck-a-Luck).
+- Beamer: Tabellen stehen neben dem Text und werden bei eingeblendeter Lösung kleiner, Histogramm-Kärtchen schrumpfen wie die Graph-Kärtchen.
+- Geprüft: unabhängiger Prüfer mit exakten Brüchen (alle Typen, auch jeder Tabellenwert und jede Säule), WebKit iPhone 13/iPad/iPhone SE (alle 19 Typen per Bildschirmtastatur gelöst), 320 px, Beamer 1280×720, Bedien-Test, Geräte, Lehrplan-Anker.
+
 ## 2026-12-21.35
 **Geometrie-Tafel Testseite: Laserspur rund statt eckig**
 - Der Laserpointer nahm nur einen Punkt je Bild (60 je Sekunde) und verband sie mit geraden Stücken; bei schnellen Bewegungen und starkem Zoom sah die Spur eckig aus (Lucas iPhone-Bild 21.12.). Jetzt nimmt er alle Zwischenpunkte des Geräts und verbindet sie mit runden Kurven.
