@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-21.22
+**Geometrie-Tafel Testseite: iPhone-Leiste auf zwei Zeilen, PDF beim Zoomen scharf**
+- iPhone (schmale Bildschirme): Leiste mit etwas kleineren Knöpfen in zwei statt drei Zeilen; Wiederholen, Blatt/Bild hinzufügen und Exportieren stehen dort im Menü unter „Bearbeiten“. Messzeile kleiner und oberhalb der Seitenleiste; lange Menüs lassen sich scrollen und liegen über der Seitenleiste.
+- Importierte PDF-Blätter bleiben beim Hineinzoomen scharf: der sichtbare Ausschnitt wird kurz nach dem Zoomen in Bildschirmauflösung neu berechnet. Die PDF-Datei wird dafür mitgespeichert (Autospeichern und Arbeitsstand-Datei).
+
 ## 2026-12-21.21
 **Geometrie-Tafel Testseite: Präsentationsmodus und Laserpointer**
 - Neues Werkzeug Laserpointer (neben der Hand): roter Leuchtpunkt mit Spur, die nach gut einer Sekunde verblasst; zeichnet nichts in die Seite. Mit Maus oder schwebendem Stift zeigt er auch ohne Klick.

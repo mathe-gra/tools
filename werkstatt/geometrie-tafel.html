@@ -18,7 +18,7 @@ button.c i{display:block;width:22px;height:22px;border-radius:50%;background:var
 #bar button.more{width:46px}button.more i{width:16px;height:16px;border:1px dashed #9aa1a9}button.more[aria-pressed=true] i{border:0}button.more .chev{width:18px;height:18px}
 #bar span.sep{width:1px;height:26px;background:#cfd4da}
 .pop b{width:100%;font-size:14px;color:#5b636c;font-weight:600}
-.pop{position:fixed;z-index:6;align-items:center;max-width:min(460px,calc(100vw - 12px));display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#fff;border:1px solid #cfd4da;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.pop{position:fixed;z-index:7;align-items:center;max-width:min(460px,calc(100vw - 12px));display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#fff;border:1px solid #cfd4da;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
 .pop[hidden]{display:none}
 #pop-menu b{margin-top:4px}#pop-menu b:first-child{margin-top:0}
 .seg{display:inline-flex;border:2px solid #cfd4da;border-radius:10px;overflow:hidden;background:#fff}
@@ -36,7 +36,7 @@ body.two #stage{left:50%}body.two #info{left:calc(50% + 8px)}body.two.lft #stage
 .rng{display:flex;align-items:center;gap:8px;width:100%;height:40px}.rng input{flex:1;min-width:120px;height:40px;accent-color:#15181c}.rng output{min-width:58px;text-align:right;font-variant-numeric:tabular-nums}
 #stage{position:fixed;left:0;right:0;bottom:0;top:57px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:#e3e6ea;overflow:hidden;cursor:crosshair}
 #paper{position:absolute;background-color:#fff;pointer-events:none}
-#bg{position:absolute;pointer-events:none;display:none}
+#bg{position:absolute;pointer-events:none;display:none}#bghi{position:absolute;pointer-events:none;display:none}
 #mask{position:absolute;pointer-events:none;box-shadow:0 0 0 9999px #e3e6ea;outline:1px solid #aab1b9;display:none}
 canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;transform-origin:0 0}
 #tools text{font-family:system-ui,-apple-system,sans-serif;fill:#1d2a36}
@@ -50,6 +50,8 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
 #exp p{margin:0;font-size:14px;color:#5b636c}#exp span{display:flex;gap:8px;flex-wrap:wrap}#exp a{text-decoration:none}
 #exp button{font:inherit;height:40px;padding:0 14px;border-radius:10px;border:2px solid #cfd4da;background:#fff;color:#15181c;cursor:pointer}
 #hint{position:fixed;left:50%;transform:translateX(-50%);bottom:34px;z-index:7;background:#15181c;color:#fff;padding:8px 14px;border-radius:10px;font-size:15px;pointer-events:none;max-width:calc(100vw - 24px);text-align:center}#hint[hidden]{display:none}
+@media(max-width:520px){#bar{gap:4px;padding:4px 5px}#bar button{width:36px;min-width:36px;height:36px;border-radius:9px}#bar button.more{width:40px}#bar span.sep,#b-redo,#b-add,#b-exp{display:none!important}#b-home img{width:34px;height:34px}body #info{left:6px;right:6px;max-width:none;bottom:58px;font-size:10px;line-height:1.25}}
+.narrow{display:none}@media(max-width:520px){.narrow{display:revert}}
 #laser{pointer-events:none}body.pres #b-home,body.pres #b-add,body.pres #b-exp,body.pres #info,body.pres #pager,body.pres #bar .sep{display:none!important}body.pres #bar{background:#f1f3f5e8}
 #pager{position:fixed;right:8px;bottom:6px;z-index:6;display:flex;align-items:center;gap:4px;background:#ffffffee;border:1px solid #c9d1d9;border-radius:10px;padding:3px 5px;font-size:14px}
 #pager button{min-width:40px;height:40px;border:1px solid #c9d1d9;border-radius:8px;background:#fff;font-size:18px;color:#22262b;padding:0 8px}
@@ -57,7 +59,7 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
 #pg-new{font-size:14px!important}
 #pg-lab{padding:0 6px;white-space:nowrap}
 #info{max-width:calc(100% - 270px);position:fixed;left:8px;bottom:6px;z-index:5;font-size:12px;color:#5b636c;background:#ffffffcc;padding:2px 6px;border-radius:6px;pointer-events:none}
-</style><meta name="build" content="2026-12-21.21"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head><body>
+</style><meta name="build" content="2026-12-21.22"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head><body>
 <div id="bar">
  <a id="b-home" href="../" aria-label="Zur Übungsmaterial-Seite" title="Zur Übungsmaterial-Seite"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+PGRlZnM+PGNsaXBQYXRoIGlkPSJjMCI+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMTIwIiByPSIxMDgiLz48L2NsaXBQYXRoPjxjbGlwUGF0aCBpZD0iYzEiPjxjaXJjbGUgY3g9IjExMiIgY3k9IjI3MiIgcj0iMTA4Ii8+PC9jbGlwUGF0aD48Y2xpcFBhdGggaWQ9ImMyIj48Y2lyY2xlIGN4PSIyODgiIGN5PSIyNzIiIHI9IjEwOCIvPjwvY2xpcFBhdGg+PGxpbmVhckdyYWRpZW50IGlkPSJnMCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMzOTdEQjgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNzRDODYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZzEiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNEI5Mjc4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTc2NTUzIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImcyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzg5NUQ5QiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzU1MzQ2RiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEyMCIgcj0iMTA4IiBmaWxsPSJ1cmwoI2cwKSIvPjxjaXJjbGUgY3g9IjExMiIgY3k9IjI3MiIgcj0iMTA4IiBmaWxsPSJ1cmwoI2cxKSIvPjxjaXJjbGUgY3g9IjI4OCIgY3k9IjI3MiIgcj0iMTA4IiBmaWxsPSJ1cmwoI2cyKSIvPjxnIGNsaXAtcGF0aD0idXJsKCNjMCkiPjxjaXJjbGUgY3g9IjExMiIgY3k9IjI3MiIgcj0iMTA4IiBmaWxsPSIjNDU5QUIyIi8+PC9nPjxnIGNsaXAtcGF0aD0idXJsKCNjMCkiPjxjaXJjbGUgY3g9IjI4OCIgY3k9IjI3MiIgcj0iMTA4IiBmaWxsPSIjNzc4QkMzIi8+PC9nPjxnIGNsaXAtcGF0aD0idXJsKCNjMSkiPjxjaXJjbGUgY3g9IjI4OCIgY3k9IjI3MiIgcj0iMTA4IiBmaWxsPSIjNjM3RUFBIi8+PC9nPjxnIGNsaXAtcGF0aD0idXJsKCNjMCkiPjxnIGNsaXAtcGF0aD0idXJsKCNjMSkiPjxjaXJjbGUgY3g9IjI4OCIgY3k9IjI3MiIgcj0iMTA4IiBmaWxsPSIjOTNCMEQ1Ii8+PC9nPjwvZz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTE2IDEzOSBIMjgzIE0xNjUgMTcwIFY0MiIvPjwvZz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTY1IDMyIEwxNTYgNDkgTDE2NSA0NSBMMTc0IDQ5IFogTTI5NCAxMzkgTDI3NyAxMzAgTDI4MSAxMzkgTDI3NyAxNDggWiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xMjQgMTM4IEMxNDkgMTAyIDE3MyA3OSAxOTIgODggQzIxMyA5OCAyMjUgMTI3IDI0NiAxMTEgQzI2MiA5OSAyNzUgNzIgMjkyIDgzIEMyNzIgNzcgMjY0IDExMyAyNDUgMTE5IEMyMjAgMTM0IDIwNiAxMDMgMTkwIDk2IEMxNzEgODYgMTQ4IDEwOSAxMjQgMTM4IFoiLz48ZyBjbGlwLXBhdGg9InVybCgjYzEpIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTIgMjcyKSBzY2FsZSguNDk3Njk1ODUpIHRyYW5zbGF0ZSgtMzUxLjUgLTI0OSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjUuNSI+PHBhdGggZD0iTSAxNDIsMzE1IEMgMjAxLDI0OCAzMTksMjA3IDQ1NywxOTIgTCA1MjUsMTg0IE0gNTI1LDIwMSBMIDQ1NSwyMDkgQyAzNTAsMjIxIDIzNSwyNTYgMjA0LDMxMiBDIDE4NiwzNDIgMTk0LDM2MiAyMTgsMzkwIEMgMjMyLDQwNyAyNTAsNDI2IDI3OCw0NTUgTSA1MjUsMjEyIEwgNDQ5LDIyNiBDIDM2MCwyNDEgMjc1LDI3MCAyNjAsMzA0IEMgMjQ5LDMyNyAyNjgsMzQxIDI5MCwzNjQgTCAzOTUsNDcyIE0gNTI1LDIyNiBMIDQ0NSwyNDUgQyAzOTQsMjU3IDMzNywyNzcgMzI0LDMwMyBDIDMxNiwzMjMgMzQ1LDM0NSAzNjksMzY0IEwgNDgwLDQ1MCIvPjxwYXRoIGQ9Ik0gMjE4LDM5MCBIIDMxNS4yNzc3Nzc4IE0gMjkwLDM2NCBIIDM2OSIvPjwvZz48L2c+PGcgY2xpcC1wYXRoPSJ1cmwoI2MxKSI+PGNpcmNsZSBjeD0iMjg4IiBjeT0iMjcyIiByPSIxMDgiIGZpbGw9IiM2MzdFQUEiLz48ZyBjbGlwLXBhdGg9InVybCgjYzApIj48Y2lyY2xlIGN4PSIyODgiIGN5PSIyNzIiIHI9IjEwOCIgZmlsbD0iIzkzQjBENSIvPjwvZz48L2c+PGcgc3Ryb2tlPSJ3aGl0ZSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIj48cGF0aCBkPSJNMjc0IDI1MSBMMjQ3IDI3NCBMMjc0IDI5NyBNMzI4IDI1MSBMMzU1IDI3NCBMMzI4IDI5NyBNMzEyIDIzOCBMMjg3IDMxMCIvPjwvZz48L3N2Zz4=" alt="mathe-gra"></a>
  <button id="b-pencil" aria-label="Bleistift" aria-pressed="true" data-kind="pencil"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/></svg></button>
@@ -140,6 +142,10 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
  <input type="text" id="v-num" inputmode="decimal" autocomplete="off" aria-label="Wert als Zahl eingeben"><span id="v-unit"></span>
 </div>
 <div class="pop" id="pop-menu" hidden>
+ <b class="narrow">Bearbeiten</b>
+ <button class="narrow" id="m-redo" aria-label="Wiederholen">Wiederholen</button>
+ <button class="narrow" id="m-add" aria-label="Arbeitsblatt oder Bild hinzufügen">Blatt/Bild hinzufügen</button>
+ <button class="narrow" id="m-exp" aria-label="Exportieren">Exportieren</button>
  <b>Blatt</b>
  <span class="seg" role="group" aria-label="Blatt"><button data-pm="1" aria-pressed="false">A4 hoch</button><button data-pm="2" aria-pressed="false">A4 quer</button><button data-pm="3" aria-pressed="false">Bildschirm</button><button data-pm="0" aria-pressed="true">unendlich</button></span>
  <span id="b-page" hidden>Blatt: unendlich</span>
@@ -181,7 +187,7 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
 <div id="side" hidden><div id="side-h"><button id="sd-prev" aria-label="Vorherige Seite links">‹</button><span id="sd-lab">Seite 1</span><button id="sd-next" aria-label="Nächste Seite links">›</button><span style="flex:1"></span><button id="sd-out" aria-label="Linke Seite verkleinern">−</button><button id="sd-in" aria-label="Linke Seite vergrößern">+</button><button id="sd-x" aria-label="Zwei-Seiten-Ansicht schließen">✕</button></div><div id="side-v"><img id="sd-img" alt="Linke Seite"></div></div>
 <noscript><div style="padding:16px"><b>Hinweis:</b> Die Geometrie-Tafel braucht JavaScript. Bitte im Browser (z. B. Safari) öffnen – nicht in einer Dateivorschau.</div></noscript>
 <div id="stage">
- <div id="paper" class="karo"></div><canvas id="grid"></canvas><img id="bg" alt="">
+ <div id="paper" class="karo"></div><canvas id="grid"></canvas><img id="bg" alt=""><canvas id="bghi"></canvas>
  <canvas id="tex"></canvas><canvas id="base"></canvas><canvas id="live"></canvas><canvas id="pred"></canvas><canvas id="laser"></canvas>
  <div id="mask"></div>
  <svg id="tools" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hmg" gradientUnits="userSpaceOnUse" x1="80" x2="145" y1="0" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="hmk" maskUnits="userSpaceOnUse" x="-30" y="-120" width="200" height="160"><rect x="-30" y="-120" width="200" height="160" fill="url(#hmg)"/></mask><linearGradient id="met" x1="0" x2="1"><stop offset="0" stop-color="#eceff3"/><stop offset=".45" stop-color="#b6bdc6"/><stop offset="1" stop-color="#868e98"/></linearGradient><radialGradient id="knob" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8b919a"/><stop offset="1" stop-color="#2b2f35"/></radialGradient></defs><g id="view"><g id="geo"></g><g id="comp"></g><circle id="gsn" r="7" fill="none" stroke="#1a9a4a" visibility="hidden"/></g></svg>
@@ -209,7 +215,7 @@ function size(){
  applyCtx();showView();
 }
 // ---------- Ansicht (Zoom, Verschieben) ----------
-let Z=1,OX=0,OY=0,V0=null,vdirty=false,page=null,pageMode=0,bg=false;
+let Z=1,OX=0,OY=0,V0=null,vdirty=false,page=null,pageMode=0,bg=false,curPdf=null;
 function clr(c){c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,c.canvas.width,c.canvas.height);c.restore()}
 function applyCtx(){for(const k in cx)cx[k].setTransform(dpr*Z,0,0,dpr*Z,dpr*OX,dpr*OY);vdirty=false;redraw();warm()}
 // Körnung nach Zoom oder Stiftwechsel einmal vorab benutzen, damit der erste Strich nicht hakt
@@ -231,6 +237,7 @@ function showView0(){
  const pp=$('paper').style,mk=$('mask').style;
  if(page){pp.left=mk.left=OX+'px';pp.top=mk.top=OY+'px';pp.width=mk.width=page.w*Z+'px';pp.height=mk.height=page.h*Z+'px';mk.display='block'}
  const bs=$('bg').style;if(bg&&page){bs.display='block';bs.left=OX+'px';bs.top=OY+'px';bs.width=page.w*Z+'px';bs.height=page.h*Z+'px'}else bs.display='none';
+ hiPos();
  if(!page){pp.left=pp.top='0';pp.width=pp.height='100%';mk.display='none'}
  if(V0&&(V0.Z!==Z||V0.OX!==OX||V0.OY!==OY)){const k=Z/V0.Z;cv.tex.style.transform=cv.base.style.transform=`matrix(${k},0,0,${k},${OX-V0.OX*k},${OY-V0.OY*k})`;vdirty=true}
  $('b-zoom').textContent=$('pg-z').textContent=Math.round(Z*100)+' %';if(comp.tx)updComp();drawGrid();
@@ -871,7 +878,7 @@ document.querySelectorAll('[data-col]').forEach(b=>b.addEventListener('click',()
  pen.col=b.dataset.col;if(pen.kind!=='color'&&pen.kind!=='kuli')pen.kind='color';syncPen();
  if(inPop||!same)pop();else{slot=b;pop('pop-col',b,true)}}));
 function pop(id,btn,force){for(const q of document.querySelectorAll('.pop')){const show=q.id===id&&(force||q.hidden);q.hidden=!show;
-  if(show){q.style.top=$('bar').offsetHeight+4+'px';q.style.left='6px';const r=(btn||$('b-menu')).getBoundingClientRect();q.style.left=clamp(r.left,6,Math.max(6,innerWidth-q.offsetWidth-6))+'px'}}
+  if(show){q.style.top=$('bar').offsetHeight+4+'px';q.style.maxHeight=(innerHeight-$('bar').offsetHeight-12)+'px';q.style.overflowY='auto';q.style.left='6px';const r=(btn||$('b-menu')).getBoundingClientRect();q.style.left=clamp(r.left,6,Math.max(6,innerWidth-q.offsetWidth-6))+'px'}}
  if($('pop-col').hidden)slot=null;$('col-hint').hidden=$('b-colreset').hidden=!slot;
  press($('b-menu'),!$('pop-menu').hidden)}
 $('b-more').addEventListener('click',e=>{slot=null;pop('pop-col',e.currentTarget)});$('b-menu').addEventListener('click',e=>pop('pop-menu',e.currentTarget));
@@ -907,7 +914,7 @@ function loadFile(f){
  if(/\.geotafel$/i.test(f.name||'')){openStateFile(f);return}
  if(f.type==='application/pdf'||/\.pdf$/i.test(f.name||'')){loadPDF(f);return}
  if(!/^image\//.test(f.type)){$('info').textContent='Es gehen Bilder (Foto, Bildschirmfoto) und PDF.';return}
- const im=$('bg');im.onload=()=>{const w=(im.naturalWidth>im.naturalHeight?29.7:21)*S;bg=true;page={w,h:w*im.naturalHeight/im.naturalWidth};pageMode=0;
+ const im=$('bg');im.onload=()=>{const w=(im.naturalWidth>im.naturalHeight?29.7:21)*S;bg=true;curPdf=null;page={w,h:w*im.naturalHeight/im.naturalWidth};pageMode=0;
   $('b-page').textContent='Blatt: Arbeitsblatt';fit()};
  im.src=regBlob(f);
 }
@@ -917,24 +924,49 @@ $('b-add').addEventListener('click',()=>$('file').click());
 const pages=[null];let pi=0;
 function pgLab(){$('pg-lab').textContent=`Seite ${pi+1} / ${pages.length}`;$('pg-prev').disabled=pi===0;$('pg-next').disabled=pi>=pages.length-1}
 // Einstellungen gelten je Seite (Blatt, Karo, Koordinatensystem mit LE); eine neue Seite übernimmt die der aktuellen Seite
-const pgSave=()=>({strokes,undo,redo,src:bg?$('bg').src:'',page,pageMode,Z,OX,OY,lab:$('b-page').textContent,karo:$('paper').classList.contains('karo'),ks:ks&&{...ks},ksN});
+const pgSave=()=>({strokes,undo,redo,src:bg?$('bg').src:'',page,pageMode,Z,OX,OY,pdf:bg?curPdf:null,lab:$('b-page').textContent,karo:$('paper').classList.contains('karo'),ks:ks&&{...ks},ksN});
 function pgSet(q){$('paper').classList.toggle('karo',q.karo);press($('b-karo'),q.karo);ks=q.ks&&{...q.ks};ksN=q.ksN||2;press($('b-ks'),!!ks);$('b-ksn').textContent='1 LE = '+ksN+' Kästchen';pmSync();drawGrid()}
 function goPage(i,neu){if(act.size||i<0)return;pages[pi]=pgSave();
  if(neu)pages.splice(i,0,null);if(i>=pages.length)return;openPg(i)}
-function openPg(i){pi=i;const q=pages[i],im=$('bg');
+function openPg(i){pi=i;const q=pages[i],im=$('bg');curPdf=q&&q.pdf||null;hiGen++;$('bghi').style.display='none';
  if(q){strokes=q.strokes;undo=q.undo;redo=q.redo;page=q.page;pageMode=q.pageMode;Z=q.Z;OX=q.OX;OY=q.OY;$('b-page').textContent=q.lab;bg=!!q.src;if(bg&&im.src!==q.src){const f=im.onload;im.onload=()=>{im.onload=f};im.src=q.src}}
  else{strokes=[];undo=[];redo=[];if(bg){bg=false;$('b-page').textContent='Blatt: wie Arbeitsblatt'}}
  if(q&&q.karo!=null)pgSet(q);else pmSync();
  sv++;pgLab();showView();applyCtx();if(twoV)sideDraw()}
 // PDF: jede PDF-Seite wird ein eigenes Blatt in Originalgröße (maßstabstreu). Der PDF-Leser (pdf.js, Apache-2.0) liegt lokal bei und wird erst beim ersten PDF geladen.
+
+// Scharfes PDF beim Zoomen: Das Blatt liegt als Bild bei (bis 3200 px). Reicht das beim Zoomen nicht, rechnet pdf.js
+// den sichtbaren Ausschnitt in Bildschirmauflösung nach (kurz nach dem letzten Zoomen/Verschieben) und legt ihn über das Bild.
+const pdfB=new Map(),pdfDoc=new Map();let pdfL=null;
+const pdfLib=()=>pdfL||(pdfL=import('./pdfjs/pdf.min.mjs').then(L=>{L.GlobalWorkerOptions.workerSrc=new URL('./pdfjs/pdf.worker.min.mjs',location.href).href;return L}));
+function getDoc(id){if(!pdfDoc.has(id)){const b=pdfB.get(id);if(!b)return null;pdfDoc.set(id,pdfLib().then(async L=>L.getDocument({data:await b.arrayBuffer()}).promise))}return pdfDoc.get(id)}
+let hiGen=0,hiR=null,hiT=0,hiTask=null;
+function hiPos(){const c=$('bghi'),st=c.style;
+ if(!(bg&&page&&curPdf)){st.display='none';return}
+ if(hiR&&hiR.pi===pi){st.left=OX+hiR.x0*Z+'px';st.top=OY+hiR.y0*Z+'px';st.width=(hiR.x1-hiR.x0)*Z+'px';st.height=(hiR.y1-hiR.y0)*Z+'px'}
+ clearTimeout(hiT);hiT=setTimeout(hiRender,220)}
+async function hiRender(){if(!(bg&&page&&curPdf)||act.size){if(act.size){clearTimeout(hiT);hiT=setTimeout(hiRender,220)}return}
+ const im=$('bg'),k=Z*dpr,c=$('bghi');
+ if(!im.naturalWidth||page.w*k<=im.naturalWidth*1.15){c.style.display='none';hiR=null;return}
+ const x0=Math.max(0,-OX/Z),y0=Math.max(0,-OY/Z),x1=Math.min(page.w,(W-OX)/Z),y1=Math.min(page.h,(H-OY)/Z);if(x1<=x0||y1<=y0)return;
+ if(hiR&&hiR.pi===pi&&hiR.k===k&&hiR.x0<=x0+.5/k&&hiR.y0<=y0+.5/k&&hiR.x1>=x1-.5/k&&hiR.y1>=y1-.5/k)return;
+ const g0=++hiGen,id=curPdf.id,n=curPdf.n,myPi=pi;let doc;try{doc=await getDoc(id)}catch(_){return}if(!doc||g0!==hiGen)return;
+ const pg=await doc.getPage(n);if(g0!==hiGen)return;const v1=pg.getViewport({scale:1}),vp=pg.getViewport({scale:k*page.w/v1.width});
+ const cw=Math.min(4096,Math.ceil((x1-x0)*k)),ch=Math.min(4096,Math.ceil((y1-y0)*k)),o=document.createElement('canvas');o.width=cw;o.height=ch;const g=o.getContext('2d');
+ g.fillStyle='#fff';g.fillRect(0,0,cw,ch);
+ if(hiTask)try{hiTask.cancel()}catch(_){}
+ hiTask=pg.render({canvasContext:g,viewport:vp,canvas:o,transform:[1,0,0,1,-x0*k,-y0*k]});
+ try{await hiTask.promise}catch(_){return}if(g0!==hiGen||myPi!==pi)return;hiTask=null;
+ c.width=cw;c.height=ch;c.getContext('2d').drawImage(o,0,0);hiR={pi,k,x0,y0,x1:x0+cw/k,y1:y0+ch/k};c.style.display='block';
+ const st=c.style;st.left=OX+hiR.x0*Z+'px';st.top=OY+hiR.y0*Z+'px';st.width=cw/k*Z+'px';st.height=ch/k*Z+'px'}
 let pdfBusy=false;
 async function loadPDF(f){if(pdfBusy||act.size)return;pdfBusy=true;const info=t=>{$('info').textContent=t;lastInfo=''};info('PDF wird geladen …');
- try{const L=await import('./pdfjs/pdf.min.mjs');L.GlobalWorkerOptions.workerSrc=new URL('./pdfjs/pdf.worker.min.mjs',location.href).href;
-  const doc=await L.getDocument({data:await f.arrayBuffer()}).promise,n=Math.min(doc.numPages,40),made=[];
+ try{const L=await pdfLib();
+  const doc=await L.getDocument({data:await f.arrayBuffer()}).promise,n=Math.min(doc.numPages,40),made=[],pid='p'+Date.now().toString(36);pdfB.set(pid,f);pdfDoc.set(pid,Promise.resolve(doc));
   for(let i=1;i<=n;i++){info(`PDF: Seite ${i} von ${n} …`);const pg=await doc.getPage(i),v1=pg.getViewport({scale:1}),sc=Math.min(4,3200/Math.max(v1.width,v1.height)),vp=pg.getViewport({scale:sc}),c=document.createElement('canvas');
    c.width=Math.ceil(vp.width);c.height=Math.ceil(vp.height);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:g,viewport:vp,canvas:c}).promise;
    const blob=await new Promise(r=>c.toBlob(r,'image/png')),w=v1.width/72*2.54*S,h=v1.height/72*2.54*S,z=Math.min((W-24)/w,(H-24)/h,6);
-   made.push({strokes:[],undo:[],redo:[],src:regBlob(blob),page:{w,h},pageMode:0,Z:z,OX:(W-w*z)/2,OY:(H-h*z)/2,lab:'Blatt: PDF-Seite '+i})}
+   made.push({strokes:[],undo:[],redo:[],src:regBlob(blob),page:{w,h},pageMode:0,Z:z,OX:(W-w*z)/2,OY:(H-h*z)/2,lab:'Blatt: PDF-Seite '+i,pdf:{id:pid,n:i}})}
   if(!made.length)throw new Error('leer');
   if(!strokes.length&&!bg){pages.splice(pi,1,...made);openPg(pi)}else{pages[pi]=pgSave();pages.splice(pi+1,0,...made);openPg(pi+1)}
   info(`PDF geladen: ${n} Seite${n>1?'n':''}${doc.numPages>n?' (von '+doc.numPages+', mehr geht im Prototyp nicht)':''}. Blättern unten rechts.`)}
@@ -1088,6 +1120,7 @@ let presOn=false;function setPres(on){presOn=on;document.body.classList.toggle('
  try{if(on&&!fs)(d.requestFullscreen||d.webkitRequestFullscreen||(()=>{})).call(d);else if(!on&&fs)(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(_){}
  setTimeout(layout,60)}
 $('b-pres').addEventListener('click',()=>{pop();setPres(!presOn)});
+for(const[a,b]of[['m-redo','b-redo'],['m-add','b-add'],['m-exp','b-exp']])$(a).addEventListener('click',()=>{pop();$(b).click()});
 for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,()=>{if(presOn&&!(document.fullscreenElement||document.webkitFullscreenElement))setPres(false);else setTimeout(layout,60)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&presOn)setPres(false)});
 // ---------- Optionen für Geodreieck und Zirkel (Rechtsklick / lange drücken auf das Symbol) ----------
@@ -1109,8 +1142,10 @@ const tip=t=>{hint(t);setTimeout(()=>{if($('hint').textContent===t)hint('')},250
 const blobOf=new Map();function regBlob(b){const u=URL.createObjectURL(b);blobOf.set(u,b);return u}
 function snap(){pages[pi]=pgSave();
  return{v:1,pi,geo:{on:geo.on,x:geo.x,y:geo.y,rot:geo.rot},comp:{on:comp.on,x:comp.x,y:comp.y,r:comp.r,a:comp.a},
+  pdfs:Object.fromEntries([...new Set(pages.filter(q=>q&&q.pdf).map(q=>q.pdf.id))].filter(i=>pdfB.has(i)).map(i=>[i,pdfB.get(i)])),
   pages:pages.map(q=>q&&{...q,undo:(q.undo||[]).slice(-40),redo:(q.redo||[]).slice(-40),src:'',blob:q.src?blobOf.get(q.src)||null:null})}}
 function restore(d){if(!d||!d.pages||!d.pages.length)return false;
+ for(const[i,b]of Object.entries(d.pdfs||{}))if(b&&!pdfB.has(i))pdfB.set(i,b.ab?new Blob([b.ab],{type:b.type||'application/pdf'}):b);
  pages.length=0;for(const q of d.pages){if(q&&q.blob){q.src=regBlob(q.blob.ab?new Blob([q.blob.ab],{type:q.blob.type}):q.blob)}if(q){delete q.blob;q.undo=q.undo||[];q.redo=q.redo||[]}pages.push(q)}
  Object.assign(geo,d.geo||{});Object.assign(comp,d.comp||{});press($('b-geo'),geo.on);press($('b-comp'),comp.on);
  openPg(Math.min(d.pi||0,pages.length-1));updGeo();updComp();toolsIn();return true}
@@ -1121,7 +1156,8 @@ async function dbGet(){const d=await db();return new Promise((ok,no)=>{const r=d
 let savedSig='',saving=false,restoring=true;
 const sig=()=>[sv,pi,pages.length,geo.x,geo.y,geo.rot,geo.on,comp.x,comp.y,comp.r,comp.a,comp.on,pageMode,ks&&ks.x,ks&&ks.y,ksN,$('paper').classList.contains('karo'),bg].join('|');
 // Bilder als ArrayBuffer ablegen (Blob in IndexedDB klappt nicht in jedem WebKit)
-const bufCache=new WeakMap();async function snapDB(){const d=snap();for(const q of d.pages)if(q&&q.blob){const b=q.blob;let ab=bufCache.get(b);if(!ab){ab=await b.arrayBuffer();bufCache.set(b,ab)}q.blob={ab,type:b.type}}return d}
+const bufCache=new WeakMap();async function snapDB(){const d=snap();for(const q of d.pages)if(q&&q.blob){const b=q.blob;let ab=bufCache.get(b);if(!ab){ab=await b.arrayBuffer();bufCache.set(b,ab)}q.blob={ab,type:b.type}}
+ for(const i in d.pdfs){const b=d.pdfs[i];let ab=bufCache.get(b);if(!ab){ab=await b.arrayBuffer();bufCache.set(b,ab)}d.pdfs[i]={ab,type:b.type||'application/pdf'}}return d}
 async function autoSave(force){if(restoring||saving||act.size)return;const g=sig();if(!force&&g===savedSig)return;saving=true;
  try{await dbPut(await snapDB());savedSig=g;$('save-st').textContent='Automatisch gespeichert um '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr (nur in diesem Browser).'}
  catch(e){$('save-st').textContent='Automatisches Speichern geht hier nicht ('+(e&&e.name||'Fehler')+'). Bitte „Als Datei speichern“ nutzen.'}
@@ -1132,13 +1168,15 @@ addEventListener('pagehide',()=>autoSave());document.addEventListener('visibilit
 // Datei: JSON mit Bildern als data-URL, Endung .geotafel
 const toData=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r('');f.readAsDataURL(b)});
 async function saveFile(){const d=snap();for(const q of d.pages)if(q&&q.blob){q.img=await toData(q.blob);q.blob=null}
+ for(const i in d.pdfs)d.pdfs[i]=await toData(d.pdfs[i]);
  const b=new Blob([JSON.stringify(d)],{type:'application/json'}),name='geometrie-tafel-'+new Date().toISOString().slice(0,10)+'.geotafel';
  try{if(navigator.canShare&&navigator.canShare({files:[new File([b],name)]})&&/iP(ad|hone)|Macintosh/.test(navigator.userAgent)&&'ontouchend' in document){await navigator.share({files:[new File([b],name,{type:'application/json'})]});return}}catch(e){if(e&&e.name==='AbortError')return}
  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
 async function openStateFile(f){try{const d=JSON.parse(await f.text());if(!d||d.v!==1||!Array.isArray(d.pages))throw 0;
  for(const q of d.pages)if(q&&q.img){q.blob=await (await fetch(q.img)).blob();delete q.img}
+ for(const i in d.pdfs||{})if(typeof d.pdfs[i]==='string')d.pdfs[i]=await (await fetch(d.pdfs[i])).blob();
  if(restore(d)){tip('Arbeitsstand geöffnet');autoSave(true)}}catch(_){$('info').textContent='Diese Datei ist kein Arbeitsstand der Geometrie-Tafel.'}}
-function newStart(){pages.length=0;pages.push(null);pi=0;strokes=[];undo=[];redo=[];bg=false;openPg(0);setPage(0);redraw();autoSave(true);tip('Neues leeres Blatt')}
+function newStart(){curPdf=null;pages.length=0;pages.push(null);pi=0;strokes=[];undo=[];redo=[];bg=false;openPg(0);setPage(0);redraw();autoSave(true);tip('Neues leeres Blatt')}
 $('b-save').addEventListener('click',()=>{pop();saveFile()});
 $('b-open').addEventListener('click',()=>{pop();$('file').click()});
 $('b-new').addEventListener('click',()=>{pop();const q=$('pop-ask');q.hidden=false;q.style.left=Math.max(8,(innerWidth-q.offsetWidth)/2)+'px';q.style.top=Math.max(70,(innerHeight-q.offsetHeight)/3)+'px'});
