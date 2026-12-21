@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-21.7
+**Geometrie-Tafel Testseite: zwei Seiten nebeneinander, Einstellungen je Seite, Geodreieck umklappen**
+- Neu (Luca 21.12. „Zwei-Seiten-Ansicht? links die Aufgabe, rechts konstruieren“): Menü Ansicht → „Zwei Seiten“. Links steht eine Seite zum Ansehen (z. B. das importierte Arbeitsblatt), mit Blättern und Vergrößern; rechts wird gezeichnet. Gibt es nur eine Seite, legt der Schalter rechts eine neue an. Geodreieck und Zirkel kommen dabei in den sichtbaren Bereich.
+- Neu (Luca: „Einstellung bei nächster Seite nicht die gleiche wie bei der ersten? unabhängig einstellbar?“): Blatt, Karo und Koordinatensystem (mit LE) gelten je Seite. „+ Seite“ übernimmt die Einstellungen der aktuellen Seite, danach ist jede Seite unabhängig. PDF-Export und linke Seite zeigen je Seite ihre Einstellungen.
+- Neu (Idee Luca: Geodreieck an der Hypotenuse flippen): Menü „Geodreieck umklappen“ legt das Geodreieck mit einer kurzen Bewegung auf die andere Seite derselben Zeichenkante, der Nullpunkt bleibt.
+- Geprüft: Zwei Seiten an/aus, Zeichnen rechts, Bild links, Seitenwechsel mit Einstellungen, Umklappen (Kante und Nullpunkt bleiben) in Chromium und WebKit; Funktionstests des Prototyps; `tests/check_site.py`, `werkzeuge/sicherheit.py`, `tests/geraete.py --klein`. Nicht geprüft: am iPad (macht Luca).
+
 ## 2026-12-21.6
 **Geometrie-Tafel Testseite: Koordinatensystem verschiebbar, Zirkel zeichnet auch mit der Hand**
 - Enthält Build 2026-12-21.5 (PR #235, geordnetes Menü, Zoom-Knöpfe, Stift je Stiftart, scharfe Striche; nicht einzeln gemergt). Dort fehlte durch einen Fehler im Erzeugungsschritt die neue Testseite selbst; hier ist sie drin.

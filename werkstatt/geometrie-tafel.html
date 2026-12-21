@@ -26,6 +26,11 @@ button.c i{display:block;width:22px;height:22px;border-radius:50%;background:var
 .pop button.sw{gap:8px;padding:0 12px 0 10px}.pop button.sw::before{content:'';width:18px;height:18px;border:2px solid #8a939c;border-radius:5px;box-sizing:border-box;flex:0 0 auto}
 .pop button.sw[aria-pressed=true]{background:#e8f0fb;border-color:#1d5fd1;color:#15181c}.pop button.sw[aria-pressed=true]::before{background:#1d5fd1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;border-color:#1d5fd1}
 #pager .zb{font-size:14px;min-width:0}#pg-z{min-width:58px!important;font-size:14px!important}
+#side{position:fixed;left:0;bottom:0;top:57px;width:50%;z-index:4;background:#e3e6ea;border-right:2px solid #9aa3ad;display:flex;flex-direction:column}#side[hidden]{display:none}
+#side-h{display:flex;gap:4px;align-items:center;padding:4px 6px;background:#f1f3f5;border-bottom:1px solid #cfd4da;font-size:14px}
+#side-h button{min-width:36px;height:36px;border:1px solid #c9d1d9;border-radius:8px;background:#fff;font-size:17px;color:#22262b}
+#side-v{flex:1;overflow:auto;padding:10px;-webkit-overflow-scrolling:touch}#sd-img{display:block;margin:0 auto;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.18)}
+body.two #stage{left:50%}body.two #info{left:calc(50% + 8px)}
 #pop-col{max-width:min(292px,calc(100vw - 12px))}.free{display:flex;align-items:center;gap:8px;width:100%;font-size:14px;color:#5b636c;font-weight:600}.free input{width:56px;height:40px;padding:0;border:2px solid #cfd4da;border-radius:10px;background:#fff}
 #v-rng{width:170px;height:40px}#v-num{font:inherit;width:74px;height:40px;border:2px solid #cfd4da;border-radius:10px;text-align:right;padding:0 8px}#pop-val{max-width:min(380px,calc(100vw - 12px))}
 .rng{display:flex;align-items:center;gap:8px;width:100%;height:40px}.rng input{flex:1;min-width:120px;height:40px;accent-color:#15181c}.rng output{min-width:58px;text-align:right;font-variant-numeric:tabular-nums}
@@ -51,7 +56,7 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
 #pg-new{font-size:14px!important}
 #pg-lab{padding:0 6px;white-space:nowrap}
 #info{max-width:calc(100% - 270px);position:fixed;left:8px;bottom:6px;z-index:5;font-size:12px;color:#5b636c;background:#ffffffcc;padding:2px 6px;border-radius:6px;pointer-events:none}
-</style><meta name="build" content="2026-12-21.6"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head><body>
+</style><meta name="build" content="2026-12-21.7"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head><body>
 <div id="bar">
  <a id="b-home" href="../" aria-label="Zur Übungsmaterial-Seite" title="Zur Übungsmaterial-Seite"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+PGRlZnM+PGNsaXBQYXRoIGlkPSJjMCI+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMTIwIiByPSIxMDgiLz48L2NsaXBQYXRoPjxjbGlwUGF0aCBpZD0iYzEiPjxjaXJjbGUgY3g9IjExMiIgY3k9IjI3MiIgcj0iMTA4Ii8+PC9jbGlwUGF0aD48Y2xpcFBhdGggaWQ9ImMyIj48Y2lyY2xlIGN4PSIyODgiIGN5PSIyNzIiIHI9IjEwOCIvPjwvY2xpcFBhdGg+PGxpbmVhckdyYWRpZW50IGlkPSJnMCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMzOTdEQjgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNzRDODYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZzEiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNEI5Mjc4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTc2NTUzIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImcyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzg5NUQ5QiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzU1MzQ2RiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEyMCIgcj0iMTA4IiBmaWxsPSJ1cmwoI2cwKSIvPjxjaXJjbGUgY3g9IjExMiIgY3k9IjI3MiIgcj0iMTA4IiBmaWxsPSJ1cmwoI2cxKSIvPjxjaXJjbGUgY3g9IjI4OCIgY3k9IjI3MiIgcj0iMTA4IiBmaWxsPSJ1cmwoI2cyKSIvPjxnIGNsaXAtcGF0aD0idXJsKCNjMCkiPjxjaXJjbGUgY3g9IjExMiIgY3k9IjI3MiIgcj0iMTA4IiBmaWxsPSIjNDU5QUIyIi8+PC9nPjxnIGNsaXAtcGF0aD0idXJsKCNjMCkiPjxjaXJjbGUgY3g9IjI4OCIgY3k9IjI3MiIgcj0iMTA4IiBmaWxsPSIjNzc4QkMzIi8+PC9nPjxnIGNsaXAtcGF0aD0idXJsKCNjMSkiPjxjaXJjbGUgY3g9IjI4OCIgY3k9IjI3MiIgcj0iMTA4IiBmaWxsPSIjNjM3RUFBIi8+PC9nPjxnIGNsaXAtcGF0aD0idXJsKCNjMCkiPjxnIGNsaXAtcGF0aD0idXJsKCNjMSkiPjxjaXJjbGUgY3g9IjI4OCIgY3k9IjI3MiIgcj0iMTA4IiBmaWxsPSIjOTNCMEQ1Ii8+PC9nPjwvZz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTE2IDEzOSBIMjgzIE0xNjUgMTcwIFY0MiIvPjwvZz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTY1IDMyIEwxNTYgNDkgTDE2NSA0NSBMMTc0IDQ5IFogTTI5NCAxMzkgTDI3NyAxMzAgTDI4MSAxMzkgTDI3NyAxNDggWiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xMjQgMTM4IEMxNDkgMTAyIDE3MyA3OSAxOTIgODggQzIxMyA5OCAyMjUgMTI3IDI0NiAxMTEgQzI2MiA5OSAyNzUgNzIgMjkyIDgzIEMyNzIgNzcgMjY0IDExMyAyNDUgMTE5IEMyMjAgMTM0IDIwNiAxMDMgMTkwIDk2IEMxNzEgODYgMTQ4IDEwOSAxMjQgMTM4IFoiLz48ZyBjbGlwLXBhdGg9InVybCgjYzEpIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTIgMjcyKSBzY2FsZSguNDk3Njk1ODUpIHRyYW5zbGF0ZSgtMzUxLjUgLTI0OSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjUuNSI+PHBhdGggZD0iTSAxNDIsMzE1IEMgMjAxLDI0OCAzMTksMjA3IDQ1NywxOTIgTCA1MjUsMTg0IE0gNTI1LDIwMSBMIDQ1NSwyMDkgQyAzNTAsMjIxIDIzNSwyNTYgMjA0LDMxMiBDIDE4NiwzNDIgMTk0LDM2MiAyMTgsMzkwIEMgMjMyLDQwNyAyNTAsNDI2IDI3OCw0NTUgTSA1MjUsMjEyIEwgNDQ5LDIyNiBDIDM2MCwyNDEgMjc1LDI3MCAyNjAsMzA0IEMgMjQ5LDMyNyAyNjgsMzQxIDI5MCwzNjQgTCAzOTUsNDcyIE0gNTI1LDIyNiBMIDQ0NSwyNDUgQyAzOTQsMjU3IDMzNywyNzcgMzI0LDMwMyBDIDMxNiwzMjMgMzQ1LDM0NSAzNjksMzY0IEwgNDgwLDQ1MCIvPjxwYXRoIGQ9Ik0gMjE4LDM5MCBIIDMxNS4yNzc3Nzc4IE0gMjkwLDM2NCBIIDM2OSIvPjwvZz48L2c+PGcgY2xpcC1wYXRoPSJ1cmwoI2MxKSI+PGNpcmNsZSBjeD0iMjg4IiBjeT0iMjcyIiByPSIxMDgiIGZpbGw9IiM2MzdFQUEiLz48ZyBjbGlwLXBhdGg9InVybCgjYzApIj48Y2lyY2xlIGN4PSIyODgiIGN5PSIyNzIiIHI9IjEwOCIgZmlsbD0iIzkzQjBENSIvPjwvZz48L2c+PGcgc3Ryb2tlPSJ3aGl0ZSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIj48cGF0aCBkPSJNMjc0IDI1MSBMMjQ3IDI3NCBMMjc0IDI5NyBNMzI4IDI1MSBMMzU1IDI3NCBMMzI4IDI5NyBNMzEyIDIzOCBMMjg3IDMxMCIvPjwvZz48L3N2Zz4=" alt="mathe-gra"></a>
  <button id="b-pencil" aria-label="Bleistift" aria-pressed="true" data-kind="pencil"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/></svg></button>
@@ -142,7 +147,9 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
  <button id="m-fit" aria-label="Ganze Seite zeigen">Ganze Seite</button>
  <button id="m-fitw" aria-label="Seitenbreite zeigen">Seitenbreite</button>
  <button id="b-zoom" aria-label="Zoom auf 100 Prozent">100 %</button>
- <b>Anlegen</b>
+ <button class="sw" id="b-twov" aria-pressed="false" aria-label="Zwei Seiten nebeneinander: links eine Seite zum Ansehen, rechts zeichnen">Zwei Seiten</button>
+ <b>Geodreieck und Zirkel</b>
+ <button id="b-flip" aria-label="Geodreieck an der Zeichenkante umklappen">Geodreieck umklappen</button>
  <button id="b-two" aria-label="Geodreieck an zwei Punkte anlegen">Geodreieck an 2 Punkte</button>
  <button id="b-twoc" aria-label="Zirkel an zwei Punkte anlegen: Einstich und Mine">Zirkel an 2 Punkte</button>
  <b>Einstellungen</b>
@@ -152,6 +159,7 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
  <button class="sw" id="b-mess" aria-pressed="true" aria-label="Messzeile unten links ein oder aus">Messzeile</button>
  <p style="margin:8px 4px 2px;font-size:12px;color:#5b636c;max-width:210px">Testseite · Prototyp zum Ausprobieren, noch kein fertiges Werkzeug. Nichts wird gespeichert oder übertragen.<br><a href="../" style="color:inherit">Zur Übungsmaterial-Seite</a> · <a href="../impressum.html" style="color:inherit">Impressum</a> · <a href="../datenschutz.html" style="color:inherit">Datenschutz</a> · <a href="../lizenz.html" style="color:inherit">Lizenz</a></p>
 </div>
+<div id="side" hidden><div id="side-h"><button id="sd-prev" aria-label="Vorherige Seite links">‹</button><span id="sd-lab">Seite 1</span><button id="sd-next" aria-label="Nächste Seite links">›</button><span style="flex:1"></span><button id="sd-out" aria-label="Linke Seite verkleinern">−</button><button id="sd-in" aria-label="Linke Seite vergrößern">+</button><button id="sd-x" aria-label="Zwei-Seiten-Ansicht schließen">✕</button></div><div id="side-v"><img id="sd-img" alt="Linke Seite"></div></div>
 <noscript><div style="padding:16px"><b>Hinweis:</b> Die Geometrie-Tafel braucht JavaScript. Bitte im Browser (z. B. Safari) öffnen – nicht in einer Dateivorschau.</div></noscript>
 <div id="stage">
  <div id="paper" class="karo"></div><canvas id="grid"></canvas><img id="bg" alt="">
@@ -212,7 +220,7 @@ function showView0(){
 // Koordinatensystem: Ursprung ks (auf einem Kästchenkreuz), Einheit 1 cm = 2 Kästchen. Dieselbe Funktion zeichnet Bildschirm und Export.
 let ks=null,ksN=2;   // ksN: Kästchen je Längeneinheit
 const rasterOn=()=>!!ks||$('paper').classList.contains('karo');
-function drawKS(g,x0,y0,x1,y1,z){if(!ks)return;const px=1/z,f=clamp(S*0.3,10*px,16*px),U=ksN*S/2,pc=U*z,st=pc<11?5:pc<22?2:1,tk=Math.max(S*0.09,3*px),ar=Math.max(S*0.22,7*px),ox=ks.x,oy=ks.y,col='#3b4450';
+function drawKS(g,x0,y0,x1,y1,z,K=ks,N=ksN){if(!K)return;const px=1/z,f=clamp(S*0.3,10*px,16*px),U=N*S/2,pc=U*z,st=pc<11?5:pc<22?2:1,tk=Math.max(S*0.09,3*px),ar=Math.max(S*0.22,7*px),ox=K.x,oy=K.y,col='#3b4450';
  g.save();g.strokeStyle=g.fillStyle=col;g.lineWidth=Math.max(S*0.018,1.3*px);g.lineCap='butt';g.setLineDash([]);g.globalAlpha=1;g.beginPath();
  const hx=oy>=y0&&oy<=y1,hy=ox>=x0&&ox<=x1;
  if(hx){g.moveTo(x0,oy);g.lineTo(x1-ar*0.5,oy);for(let i=Math.ceil((x0-ox)/U);i<=(x1-ar*1.6-ox)/U;i++)if(i){g.moveTo(ox+i*U,oy-tk);g.lineTo(ox+i*U,oy+tk)}}
@@ -840,13 +848,16 @@ $('b-add').addEventListener('click',()=>$('file').click());
 // jede Seite hat eigene Striche, eigenen Hintergrund und eigenes Rückgängig; Werkzeuge bleiben liegen
 const pages=[null];let pi=0;
 function pgLab(){$('pg-lab').textContent=`Seite ${pi+1} / ${pages.length}`;$('pg-prev').disabled=pi===0;$('pg-next').disabled=pi>=pages.length-1}
-const pgSave=()=>({strokes,undo,redo,src:bg?$('bg').src:'',page,pageMode,Z,OX,OY,lab:$('b-page').textContent});
+// Einstellungen gelten je Seite (Blatt, Karo, Koordinatensystem mit LE); eine neue Seite übernimmt die der aktuellen Seite
+const pgSave=()=>({strokes,undo,redo,src:bg?$('bg').src:'',page,pageMode,Z,OX,OY,lab:$('b-page').textContent,karo:$('paper').classList.contains('karo'),ks:ks&&{...ks},ksN});
+function pgSet(q){$('paper').classList.toggle('karo',q.karo);press($('b-karo'),q.karo);ks=q.ks&&{...q.ks};ksN=q.ksN||2;press($('b-ks'),!!ks);$('b-ksn').textContent='1 LE = '+ksN+' Kästchen';pmSync();drawGrid()}
 function goPage(i,neu){if(act.size||i<0)return;pages[pi]=pgSave();
  if(neu)pages.splice(i,0,null);if(i>=pages.length)return;openPg(i)}
 function openPg(i){pi=i;const q=pages[i],im=$('bg');
  if(q){strokes=q.strokes;undo=q.undo;redo=q.redo;page=q.page;pageMode=q.pageMode;Z=q.Z;OX=q.OX;OY=q.OY;$('b-page').textContent=q.lab;bg=!!q.src;if(bg&&im.src!==q.src){const f=im.onload;im.onload=()=>{im.onload=f};im.src=q.src}}
  else{strokes=[];undo=[];redo=[];if(bg){bg=false;$('b-page').textContent='Blatt: wie Arbeitsblatt'}}
- sv++;pgLab();showView();applyCtx()}
+ if(q&&q.karo!=null)pgSet(q);else pmSync();
+ sv++;pgLab();showView();applyCtx();if(twoV)sideDraw()}
 // PDF: jede PDF-Seite wird ein eigenes Blatt in Originalgröße (maßstabstreu). Der PDF-Leser (pdf.js, Apache-2.0) liegt lokal bei und wird erst beim ersten PDF geladen.
 let pdfBusy=false;
 async function loadPDF(f){if(pdfBusy||act.size)return;pdfBusy=true;const info=t=>{$('info').textContent=t;lastInfo=''};info('PDF wird geladen …');
@@ -887,9 +898,9 @@ async function pageCanvas(q){ // q = gespeicherter Seitenzustand
  const c=document.createElement('canvas');c.width=Math.round(w*E);c.height=Math.round(h*E);const g=c.getContext('2d');g.lineCap='round';g.lineJoin='round';
  g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.setTransform(E,0,0,E,-x0*E,-y0*E);
  if(q.src&&q.page){const im=new Image();await new Promise(r=>{im.onload=im.onerror=r;im.src=q.src});try{g.drawImage(im,0,0,q.page.w,q.page.h)}catch(_){}}
- if($('paper').classList.contains('karo')&&!q.src){const k=S/2;g.strokeStyle='#d5e3f0';g.lineWidth=1/E;g.beginPath();
+ if((q.karo??$('paper').classList.contains('karo'))&&!q.src){const k=S/2;g.strokeStyle='#d5e3f0';g.lineWidth=1/E;g.beginPath();
   for(let x=Math.ceil(x0/k)*k;x<=x0+w;x+=k){g.moveTo(x,y0);g.lineTo(x,y0+h)}for(let y=Math.ceil(y0/k)*k;y<=y0+h;y+=k){g.moveTo(x0,y);g.lineTo(x0+w,y)}g.stroke()}
- if(!q.src)drawKS(g,x0,y0,x0+w,y0+h,1);
+ if(!q.src)drawKS(g,x0,y0,x0+w,y0+h,1,q.karo!=null?q.ks:ks,q.ksN||ksN);
  drawAll(g,q.strokes,E,x0,y0);
  return{c,wpt:w/S/2.54*72,hpt:h/S/2.54*72}}
 async function exportPDF(){if(act.size)return;$('exp-txt').textContent='PDF wird erstellt …';
@@ -924,6 +935,25 @@ function viewTo(mode){if(act.size)return;let bx;if(page)bx=[0,0,page.w,page.h];e
 $('b-zoom').addEventListener('click',()=>{pop();viewTo('100')});$('pg-z').addEventListener('click',()=>viewTo('100'));
 $('m-fit').addEventListener('click',()=>{pop();viewTo('p')});$('pg-fit').addEventListener('click',()=>viewTo('p'));
 $('m-fitw').addEventListener('click',()=>{pop();viewTo('w')});$('pg-fitw').addEventListener('click',()=>viewTo('w'));
+// Zwei Seiten: links eine Seite als Bild zum Ansehen (z. B. die Aufgabe), rechts wird gezeichnet
+let twoV=false,sideI=0,sideK=1,sideJob=0;
+async function sideDraw(){if(!twoV)return;const id=++sideJob,q=sideI===pi?pgSave():pages[sideI]||{strokes:[],src:'',page,pageMode,Z,OX,OY};
+ $('sd-lab').textContent=`Seite ${sideI+1}${sideI===pi?' (rechts offen)':''}`;$('sd-prev').disabled=sideI===0;$('sd-next').disabled=sideI>=pages.length-1;
+ const r=await pageCanvas(q);if(id!==sideJob)return;const im=$('sd-img'),v=$('side-v'),wv=v.clientWidth-20;im.src=r.c.toDataURL('image/jpeg',0.9);im.style.width=Math.round(wv*sideK)+'px'}
+function setTwoV(on){twoV=on;press($('b-twov'),on);document.body.classList.toggle('two',on);$('side').hidden=!on;$('side').style.top=$('bar').offsetHeight+'px';
+ if(on){if(pages.length<2){pages[pi]=pgSave();sideI=pi;goPage(pi+1,true)}else sideI=pi>0?pi-1:1}
+ size();if(page)fit();toolsIn();sideDraw()}
+// Geodreieck und Zirkel in den sichtbaren Bereich holen (z. B. wenn die Zeichenfläche schmaler wird)
+function toolsIn(){const a=-OX/Z,b=-OY/Z,c=(W-OX)/Z,d=(H-OY)/Z;
+ if(geo.x<a||geo.x>c||geo.y<b||geo.y>d){geo.x=(a+c)/2;geo.y=b+(d-b)*0.45;updGeo()}
+ if(comp.x<a||comp.x>c||comp.y<b||comp.y>d){comp.x=a+(c-a)*0.25;comp.y=b+(d-b)*0.6;updComp()}}
+// Umklappen an der Zeichenkante: das Geodreieck liegt danach auf der anderen Seite derselben Linie, der Nullpunkt bleibt
+let flipT=0;function flipGeo(){if(flipT||!geo.on)return;const r0=geo.rot,t0=performance.now();flipT=1;
+ const st=t=>{const k=Math.min(1,(t-t0)/260),e=k<.5?2*k*k:1-2*(1-k)*(1-k);geo.rot=r0+Math.PI*e;updGeo();if(k<1)requestAnimationFrame(st);else{geo.rot=((r0+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);updGeo();flipT=0}};requestAnimationFrame(st)}
+$('b-flip').addEventListener('click',()=>{pop();flipGeo()});
+$('b-twov').addEventListener('click',()=>{pop();setTwoV(!twoV)});$('sd-x').addEventListener('click',()=>setTwoV(false));
+$('sd-prev').addEventListener('click',()=>{if(sideI>0){sideI--;sideDraw()}});$('sd-next').addEventListener('click',()=>{if(sideI<pages.length-1){sideI++;sideDraw()}});
+$('sd-in').addEventListener('click',()=>{sideK=Math.min(3,sideK*1.25);sideDraw()});$('sd-out').addEventListener('click',()=>{sideK=Math.max(0.5,sideK/1.25);sideDraw()});
 $('b-mess').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';press(e.currentTarget,on);$('info').style.display=on?'':'none'});
 stage.addEventListener('pointerleave',e=>{if(e.pointerType==='pen'&&!act.has(e.pointerId))stift()});
 stage.addEventListener('wheel',e=>{e.preventDefault();const r=stage.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,Math.exp(-e.deltaY*(e.ctrlKey?0.01:0.0015)));showView();applyCtx()},{passive:false});
@@ -955,7 +985,7 @@ $('b-undo').addEventListener('click',()=>{if(undo.length){redo.push(strokes);str
 $('b-redo').addEventListener('click',()=>{if(redo.length){undo.push(strokes);strokes=redo.pop();redraw()}});
 $('b-clear').addEventListener('click',()=>{if(strokes.length){change();strokes=[];redraw()}pop()});
 // ---------- Start ----------
-function layout(){stage.style.top=$('bar').offsetHeight+'px';size()}
+function layout(){stage.style.top=$('side').style.top=$('bar').offsetHeight+'px';size();if(twoV)sideDraw()}
 buildGeo();buildComp();layout();
 geo.x=Math.max(8.3*S,W*0.55);geo.y=Math.min(H-8.4*S,9*S);if(geo.y<H*0.3)geo.y=H*0.5;
 comp.x=Math.max(96,W*0.14);comp.y=Math.min(H-40,8.9*S);{const q=snapNeedle(comp.x,comp.y,[]);comp.x=q[0];comp.y=q[1]}
