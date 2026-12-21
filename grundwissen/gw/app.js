@@ -721,7 +721,7 @@
     if (zu() && A.querySelector('#bBild svg.fg, #bBild>.gwf')) {   // Skizze schrittweise kleiner, höchstens bis 30 % der Höhe (Beschriftung bleibt lesbar)
       for (var bh = 40, bmin = A.querySelector('#bBild>.gwf') ? 22 : 30; bh >= bmin && zu(); bh -= 2) { A.style.setProperty('--bh', bh + 'vh'); versuch(); }
     }
-    if (zu() && A.classList.contains('kompakt') && !A.querySelector('#bBild>.gwf') && A.querySelector('#bBild .zr.bk svg.ks')) {   // Paket 17: Term oben, vier Graph-Kärtchen darunter – Kärtchen bis 22 % der Höhe
+    if (zu() && A.classList.contains('kompakt') && !A.querySelector('#bBild>.gwf') && A.querySelector('#bBild .zr.bk svg.ks, #bBild .zr.bk svg.hist')) {   // Paket 17: Term oben, vier Graph-Kärtchen darunter – Kärtchen bis 22 % der Höhe
       for (var bk = 34; bk >= 22 && zu(); bk -= 2) { A.style.setProperty('--bhk', bk + 'vh'); versuch(); }
     }
   }

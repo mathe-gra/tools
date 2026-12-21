@@ -68,7 +68,7 @@
     12: {
       '1': { a: '307220' }, '1.1': { a: '307213', ke: 'Ganzrationale Funktionen, auch mit Parametern (Funktionenscharen), mit der Differentialrechnung untersuchen; vom Graphen einer Funktion auf den Graphen einer Stammfunktion schließen und Stammfunktionen ganzrationaler Funktionen aus dem Term bestimmen.' },
       '1.2': { a: '307218', ke: 'Die natürliche Exponentialfunktion als Funktion verstehen, deren Ableitung mit ihr übereinstimmt; mit Produkt- und Kettenregel ableiten; Grenzwerte im Vergleich mit Potenzfunktionen; Exponentialgleichungen mit dem natürlichen Logarithmus lösen; Wachstums- und Abklingvorgänge modellieren.' },
-      '1.3': { a: '307219', ke: 'Die Ableitungen der Sinus- und der Kosinusfunktion graphisch plausibel machen; einfache Verknüpfungen mit linearen Funktionen mit der Differentialrechnung untersuchen.' }, '2': { a: '307214' }, '3': { a: '307216' }, '4': { a: '307221' },
+      '1.3': { a: '307219', ke: 'Die Ableitungen der Sinus- und der Kosinusfunktion graphisch plausibel machen; einfache Verknüpfungen mit linearen Funktionen mit der Differentialrechnung untersuchen.' }, '2': { a: '307214', ke: 'Zufallsgrößen und ihre Wahrscheinlichkeitsverteilung (auch als Histogramm) verstehen; Erwartungswert, Varianz und Standardabweichung bestimmen und deuten; Anzahlen mit Urnenmodellen und Binomialkoeffizienten bestimmen; mit Bernoulli-Ketten und der Binomialverteilung rechnen, μ und σ aus n und p.' }, '3': { a: '307216', ke: 'Vorgehen beim einseitigen Signifikanztest: Nullhypothese passend zur Zielsetzung wählen, Ablehnungsbereich zum Signifikanzniveau bestimmen, Fehler 1. und 2. Art berechnen, Ergebnisse im Sachzusammenhang deuten – ein Test sagt nichts über die Wahrscheinlichkeit der Nullhypothese.' }, '4': { a: '307221' },
       '4.1': { a: '307223' }, '4.2': { a: '307224' }, '4.3': { a: '307225' }, '5': { a: '307222' }
     }
   };
@@ -82,6 +82,12 @@
     kurvA: ['Aufgaben zur Kurvendiskussion', S + '63324/aufgaben-zur-kurvendiskussion'], extrW: ['Extremum', S + '1579/extremum'],
     stamm: ['Stammfunktion finden', S + '1571/stammfunktion-finden'], stammA: ['Aufgaben zu Integral und Stammfunktionen', S + '85756/aufgaben-zu-integral-und-stammfunktionen'],
     kette: ['Kettenregel', S + '1797/kettenregel'], prod: ['Produktregel', S + '1803/produktregel'], prodA: ['Aufgaben zur Produkt- und Quotientenregel', S + '91828/aufgaben-zur-produkt-und-quotientenregel'],
+    erw: ['Erwartungswert', S + '1591/erwartungswert'], erwA: ['Aufgaben zum Erwartungswert', S + '24547/aufgaben-zum-erwartungswert'], vari: ['Varianz', S + '1593/varianz'], sabw: ['Standardabweichung', S + '1635/standardabweichung'],
+    variA: ['Aufgaben zu Varianz und Standardabweichung', S + '24548/aufgaben-zu-varianz-und-standardabweichung'], kombi: ['Kombinatorik', S + '1751/kombinatorik'], kombiA: ['Aufgaben zur Kombinatorik', S + '25621/aufgaben-zur-kombinatorik-im-typischen-sinn'],
+    binkoeff: ['Binomialkoeffizienten', S + '1410/binomialkoeffizienten'], urne: ['Urnenmodell', S + '1997/urnenmodell'], hyper: ['Hypergeometrische Verteilung', S + '231848/hypergeometrische-verteilung'],
+    binv: ['Binomialverteilung', S + '1587/binomialverteilung'], bkette: ['Bernoulli-Kette', S + '2015/bernoulli-kette'], binA: ['Aufgaben zu Bernoulli-Kette und Binomialverteilung', S + '25631/aufgaben-zu-bernoulli-kette-und-binomialverteilung'],
+    mind: ['„Dreimal-mindestens“-Aufgaben', S + '93374/dreimal-mindestens-aufgaben'], hyp: ['Nullhypothese und Gegenhypothese', S + '2001/nullhypothese-und-gegenhypothese'], hypArt: ['Arten von Hypothesentests', S + '2007/hypothesentest-arten'],
+    eregel: ['Entscheidungsregel eines Hypothesentests', S + '2025/entscheidungsregel-eines-hypothesentests'], fehler12: ['Fehler erster und zweiter Art', S + '2027/fehler-erster-art-und-fehler-zweiter-art'], hypA: ['Aufgaben zu Hypothesentests', S + '25632/aufgaben-zu-hypothesentests'],
     efkt: ['e-Funktion', S + '1601/e-funktion'], efktA: ['Aufgaben zu e-Funktion und ln-Funktion', S + '92240/aufgaben-zu-e-funktion-und-ln-funktion'], eln: ['Aufgaben zum Rechnen mit e und ln', S + '92241/aufgaben-zum-rechnen-mit-e-und-ln'],
     wachs: ['Exponentielles Wachstum', S + '2035/exponentielles-wachstum'], trigA: ['Gemischte Aufgaben zur Ableitung von sin, cos, Wurzel und zur Kettenregel', S + '91920/gemischte-aufgaben-zur-ableitung-von-sin-cos-wurzel-und-zur-kettenregel'],
     integ: ['Bestimmtes und unbestimmtes Integral', S + '1829/bestimmtes-und-unbestimmtes-integral'], steckb: ['Steckbriefaufgabe', S + '2157/steckbriefaufgabe'],
@@ -200,6 +206,8 @@
     j1: [K.kreis, K.kreisA], j2: [K.kreisT, K.kreisA], j3: [K.zyl, K.zylA], j4: [K.zyl, K.zylA],
     da: [K.diffQ, K.diffA], db: [K.ablB, K.summR], dc: [K.abl, K.diffA], dd: [K.steigG, K.abl], dk: [K.abl, K.ablB], dg: [K.extr, K.mono], dh: [K.wende, K.kruemm], dj: [K.extrW, K.wende], dv: [K.steckb, K.kurvA],
     g6: [K.stamm, K.stammA], g7: [K.stamm, K.stammA], g8: [K.kurvA, K.abl], g9: [K.kurvA, K.stamm], gz: [K.stamm, K.integ], gk: [K.stamm, K.stammA], gj: [K.stamm, K.integ], gw: [K.stamm, K.extr],
+    ba: [K.erw, K.erwA], bb: [K.vari, K.sabw, K.variA], bc: [K.kombi, K.binkoeff, K.kombiA], bg: [K.urne, K.hyper], bh: [K.bkette, K.binv], bi: [K.binv, K.binA], bj: [K.binv, K.sabw], bl: [K.binv, K.binA], bm: [K.binv, K.binA], bn: [K.bkette, K.binv], bo: [K.binv, K.binA],
+    sa: [K.hyp, K.hypArt], sb: [K.eregel, K.hypA], sc: [K.fehler12, K.hypA], sd: [K.fehler12, K.hypA], sg: [K.eregel, K.fehler12], sh: [K.eregel, K.hypA], si: [K.fehler12, K.hyp], sj: [K.eregel, K.fehler12],
     ea: [K.kette, K.efkt], eb: [K.prod, K.prodA], ec: [K.eln, K.efkt], ed: [K.efkt, K.efktA], eg: [K.efktA, K.extr], eh: [K.wachs, K.eln], ez: [K.efkt, K.efktA], ek: [K.prodA, K.kette], ej: [K.efktA, K.efkt], eu: [K.efktA, K.extr],
     c7: [K.trigA, K.kette], c8: [K.trigA, K.extr], c9: [K.trigA, K.abl], cg: [K.trigA, K.kette], ch: [K.trigA, K.kette]
   };
