@@ -62,7 +62,22 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
 #pg-new{font-size:14px!important}
 #pg-lab{padding:0 6px;white-space:nowrap}
 #info{max-width:calc(100% - 270px);position:fixed;left:8px;bottom:6px;z-index:5;font-size:12px;color:#5b636c;background:#ffffffcc;padding:2px 6px;border-radius:6px;pointer-events:none}
-</style><meta name="build" content="2026-12-22.4"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head><body>
+#play{position:fixed;left:50%;transform:translateX(-50%);bottom:8px;z-index:6;width:min(720px,calc(100vw - 12px));background:#fff;border:1px solid #aab1b9;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.22);padding:8px 10px;display:flex;flex-direction:column;gap:6px;max-height:60vh;overflow:auto}#play[hidden],.dlg[hidden],#play [hidden]{display:none!important}
+#play button,.dlg button{font:inherit;min-width:44px;height:44px;padding:0 12px;border-radius:10px;border:2px solid #cfd4da;background:#fff;color:#15181c;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}#play button:disabled{opacity:.35}
+#play button[aria-pressed=true]:not(.sw){background:#15181c;border-color:#15181c;color:#fff}#play button.hi,.dlg button.hi{background:#15181c;border-color:#15181c;color:#fff}
+#play button.sw::before{content:'';width:18px;height:18px;border:2px solid #8a939c;border-radius:5px;box-sizing:border-box}#play button.sw[aria-pressed=true]{background:#e8f0fb;border-color:#1d5fd1}#play button.sw[aria-pressed=true]::before{content:'✓';background:#1d5fd1;border-color:#1d5fd1;color:#fff;font-size:13px;line-height:14px;text-align:center}
+#play .r1{display:flex;align-items:center;gap:10px}#pb-t{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pb-c{flex:1;color:#4b535c;white-space:nowrap;font-variant-numeric:tabular-nums}#play #pb-close{min-width:40px;height:36px;padding:0}
+#pb-tx{min-height:46px}#pb-tx p{margin:0;font-size:17px;line-height:1.35}#pb-tx #pb-w{display:flex;gap:8px;margin-top:5px;padding:5px 9px;font-size:15.5px;background:#fff4d6;border-left:5px solid #b45309;border-radius:6px}#pb-w b{font-size:19px;line-height:1.1}
+#pb-in{font:inherit;font-size:16px;width:100%;border:2px solid #cfd4da;border-radius:10px;padding:6px 8px;resize:none;-webkit-user-select:text;user-select:text}#pb-ed small{color:#5b636c}
+#play .r2{display:flex;gap:6px;align-items:center}#play .r2 button{font-size:22px;padding:0}#play #pb-play{min-width:60px;background:#15181c;border-color:#15181c;color:#fff}#pb-r{flex:1;min-width:60px;height:44px;accent-color:#15181c}#play .r3{display:flex;flex-wrap:wrap;gap:6px}
+body.pb #info,body.pb #pager{display:none!important}body.pb #hint{bottom:auto;top:120px}body.pbc #bg,body.pbc #bghi{display:none!important}
+body.pres #pb-tx p{font-size:21px}body.pres #pb-tx #pb-w{font-size:19px}
+.dlg{position:fixed;inset:0;z-index:21;background:#0009;display:flex;align-items:center;justify-content:center;padding:10px}.dlg>div{background:#fff;border-radius:14px;padding:16px;width:min(760px,100%);max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch}
+.dlg h2{margin:0;font-size:20px}.dlg p{margin:6px 0;line-height:1.4}.dlh{display:flex;justify-content:space-between;align-items:center}.dlb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#pbl p{-webkit-user-select:text;user-select:text;font-size:16px}#pbl>div,#intro>div{width:min(600px,100%)}
+#cd-box>b{display:block;margin:12px 0 6px;color:#4b535c;font-size:14px}.cdr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.dlg .cdr button{height:auto;min-height:44px;flex-direction:column;justify-content:flex-start;padding:8px;font-size:15px;line-height:1.25}.cdr svg{width:100%;height:84px}
+#intro ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}#intro li{display:flex;gap:12px;align-items:flex-start;line-height:1.35}#intro li i{flex:0 0 40px;height:40px;border:2px solid #cfd4da;border-radius:10px;display:flex;align-items:center;justify-content:center;--pc:#1d5fd1}
+@media(max-width:520px){#pb-tx p{font-size:16px}#pb-tx #pb-w{font-size:14.5px}#play{padding:6px 8px}.cdr{grid-template-columns:1fr 1fr!important}.cdr svg{height:64px}}
+</style><meta name="build" content="2026-12-22.5"><link rel="icon" type="image/svg+xml" href="../logo/favicon.svg"><style id="mg-touch16">@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:max(16px,1em)!important}}</style><link rel="license" href="../lizenz.html"></head><body>
 <div id="bar">
  <a id="b-home" href="../" aria-label="Zur Übungsmaterial-Seite" title="Zur Übungsmaterial-Seite"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+PGRlZnM+PGNsaXBQYXRoIGlkPSJjMCI+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMTIwIiByPSIxMDgiLz48L2NsaXBQYXRoPjxjbGlwUGF0aCBpZD0iYzEiPjxjaXJjbGUgY3g9IjExMiIgY3k9IjI3MiIgcj0iMTA4Ii8+PC9jbGlwUGF0aD48Y2xpcFBhdGggaWQ9ImMyIj48Y2lyY2xlIGN4PSIyODgiIGN5PSIyNzIiIHI9IjEwOCIvPjwvY2xpcFBhdGg+PGxpbmVhckdyYWRpZW50IGlkPSJnMCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMzOTdEQjgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNzRDODYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZzEiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNEI5Mjc4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTc2NTUzIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImcyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzg5NUQ5QiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzU1MzQ2RiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEyMCIgcj0iMTA4IiBmaWxsPSJ1cmwoI2cwKSIvPjxjaXJjbGUgY3g9IjExMiIgY3k9IjI3MiIgcj0iMTA4IiBmaWxsPSJ1cmwoI2cxKSIvPjxjaXJjbGUgY3g9IjI4OCIgY3k9IjI3MiIgcj0iMTA4IiBmaWxsPSJ1cmwoI2cyKSIvPjxnIGNsaXAtcGF0aD0idXJsKCNjMCkiPjxjaXJjbGUgY3g9IjExMiIgY3k9IjI3MiIgcj0iMTA4IiBmaWxsPSIjNDU5QUIyIi8+PC9nPjxnIGNsaXAtcGF0aD0idXJsKCNjMCkiPjxjaXJjbGUgY3g9IjI4OCIgY3k9IjI3MiIgcj0iMTA4IiBmaWxsPSIjNzc4QkMzIi8+PC9nPjxnIGNsaXAtcGF0aD0idXJsKCNjMSkiPjxjaXJjbGUgY3g9IjI4OCIgY3k9IjI3MiIgcj0iMTA4IiBmaWxsPSIjNjM3RUFBIi8+PC9nPjxnIGNsaXAtcGF0aD0idXJsKCNjMCkiPjxnIGNsaXAtcGF0aD0idXJsKCNjMSkiPjxjaXJjbGUgY3g9IjI4OCIgY3k9IjI3MiIgcj0iMTA4IiBmaWxsPSIjOTNCMEQ1Ii8+PC9nPjwvZz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTE2IDEzOSBIMjgzIE0xNjUgMTcwIFY0MiIvPjwvZz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTY1IDMyIEwxNTYgNDkgTDE2NSA0NSBMMTc0IDQ5IFogTTI5NCAxMzkgTDI3NyAxMzAgTDI4MSAxMzkgTDI3NyAxNDggWiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xMjQgMTM4IEMxNDkgMTAyIDE3MyA3OSAxOTIgODggQzIxMyA5OCAyMjUgMTI3IDI0NiAxMTEgQzI2MiA5OSAyNzUgNzIgMjkyIDgzIEMyNzIgNzcgMjY0IDExMyAyNDUgMTE5IEMyMjAgMTM0IDIwNiAxMDMgMTkwIDk2IEMxNzEgODYgMTQ4IDEwOSAxMjQgMTM4IFoiLz48ZyBjbGlwLXBhdGg9InVybCgjYzEpIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTIgMjcyKSBzY2FsZSguNDk3Njk1ODUpIHRyYW5zbGF0ZSgtMzUxLjUgLTI0OSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjUuNSI+PHBhdGggZD0iTSAxNDIsMzE1IEMgMjAxLDI0OCAzMTksMjA3IDQ1NywxOTIgTCA1MjUsMTg0IE0gNTI1LDIwMSBMIDQ1NSwyMDkgQyAzNTAsMjIxIDIzNSwyNTYgMjA0LDMxMiBDIDE4NiwzNDIgMTk0LDM2MiAyMTgsMzkwIEMgMjMyLDQwNyAyNTAsNDI2IDI3OCw0NTUgTSA1MjUsMjEyIEwgNDQ5LDIyNiBDIDM2MCwyNDEgMjc1LDI3MCAyNjAsMzA0IEMgMjQ5LDMyNyAyNjgsMzQxIDI5MCwzNjQgTCAzOTUsNDcyIE0gNTI1LDIyNiBMIDQ0NSwyNDUgQyAzOTQsMjU3IDMzNywyNzcgMzI0LDMwMyBDIDMxNiwzMjMgMzQ1LDM0NSAzNjksMzY0IEwgNDgwLDQ1MCIvPjxwYXRoIGQ9Ik0gMjE4LDM5MCBIIDMxNS4yNzc3Nzc4IE0gMjkwLDM2NCBIIDM2OSIvPjwvZz48L2c+PGcgY2xpcC1wYXRoPSJ1cmwoI2MxKSI+PGNpcmNsZSBjeD0iMjg4IiBjeT0iMjcyIiByPSIxMDgiIGZpbGw9IiM2MzdFQUEiLz48ZyBjbGlwLXBhdGg9InVybCgjYzApIj48Y2lyY2xlIGN4PSIyODgiIGN5PSIyNzIiIHI9IjEwOCIgZmlsbD0iIzkzQjBENSIvPjwvZz48L2c+PGcgc3Ryb2tlPSJ3aGl0ZSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIj48cGF0aCBkPSJNMjc0IDI1MSBMMjQ3IDI3NCBMMjc0IDI5NyBNMzI4IDI1MSBMMzU1IDI3NCBMMzI4IDI5NyBNMzEyIDIzOCBMMjg3IDMxMCIvPjwvZz48L3N2Zz4=" alt="mathe-gra"></a>
  <button id="b-pencil" aria-label="Bleistift" aria-pressed="true" data-kind="pencil"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/></svg></button>
@@ -166,6 +181,10 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
  <button class="narrow" id="m-redo" aria-label="Wiederholen">Wiederholen</button>
  <button class="narrow" id="m-add" aria-label="Arbeitsblatt oder Bild hinzufügen">Blatt/Bild hinzufügen</button>
  <button class="narrow" id="m-exp" aria-label="Exportieren">Exportieren</button>
+ <b>Lernen und zeigen</b>
+ <button id="b-cards" aria-label="Hilfekarten: Grundkonstruktionen Schritt für Schritt">Hilfekarten</button>
+ <button id="b-play" aria-label="Wiedergabe: die Zeichnung dieser Seite Schritt für Schritt zeigen">Wiedergabe</button>
+ <button id="b-intro" aria-label="Kurzanleitung ansehen">Kurzanleitung</button>
  <b>Blatt</b>
  <span class="seg" role="group" aria-label="Blatt"><button data-pm="1" aria-pressed="false">A4 hoch</button><button data-pm="2" aria-pressed="false">A4 quer</button><button data-pm="3" aria-pressed="false">Bildschirm</button><button data-pm="0" aria-pressed="true">unendlich</button></span>
  <span id="b-page" hidden>Blatt: unendlich</span>
@@ -210,7 +229,7 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
  <div id="paper" class="karo"></div><canvas id="grid"></canvas><img id="bg" alt=""><canvas id="bghi"></canvas>
  <canvas id="tex"></canvas><canvas id="base"></canvas><canvas id="live"></canvas><canvas id="pred"></canvas><canvas id="laser"></canvas>
  <div id="mask"></div>
- <svg id="tools" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hmg" gradientUnits="userSpaceOnUse" x1="80" x2="145" y1="0" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="hmk" maskUnits="userSpaceOnUse" x="-30" y="-120" width="200" height="160"><rect x="-30" y="-120" width="200" height="160" fill="url(#hmg)"/></mask><linearGradient id="met" x1="0" x2="1"><stop offset="0" stop-color="#eceff3"/><stop offset=".45" stop-color="#b6bdc6"/><stop offset="1" stop-color="#868e98"/></linearGradient><radialGradient id="knob" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8b919a"/><stop offset="1" stop-color="#2b2f35"/></radialGradient></defs><g id="view"><g id="geo"></g><g id="comp"></g><circle id="gsn" r="7" fill="none" stroke="#1a9a4a" visibility="hidden"/><path id="lz-path" fill="rgba(29,95,209,.07)" stroke="#1d5fd1" stroke-width="1.5" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" visibility="hidden"/><g id="selg" visibility="hidden"><rect id="sel-r" fill="rgba(29,95,209,.06)" stroke="#1d5fd1" stroke-width="1.5" stroke-dasharray="6 4" vector-effect="non-scaling-stroke"/><line id="sel-l" stroke="#1d5fd1" stroke-width="1.5" vector-effect="non-scaling-stroke"/><circle id="sel-h" fill="#fff" stroke="#1d5fd1" stroke-width="2" vector-effect="non-scaling-stroke"/><rect id="sel-s" fill="#fff" stroke="#1d5fd1" stroke-width="2" vector-effect="non-scaling-stroke"/></g></g></svg>
+ <svg id="tools" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hmg" gradientUnits="userSpaceOnUse" x1="80" x2="145" y1="0" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="hmk" maskUnits="userSpaceOnUse" x="-30" y="-120" width="200" height="160"><rect x="-30" y="-120" width="200" height="160" fill="url(#hmg)"/></mask><linearGradient id="met" x1="0" x2="1"><stop offset="0" stop-color="#eceff3"/><stop offset=".45" stop-color="#b6bdc6"/><stop offset="1" stop-color="#868e98"/></linearGradient><radialGradient id="knob" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8b919a"/><stop offset="1" stop-color="#2b2f35"/></radialGradient></defs><g id="view"><g id="pbn"></g><g id="geo"></g><g id="comp"></g><circle id="gsn" r="7" fill="none" stroke="#1a9a4a" visibility="hidden"/><path id="lz-path" fill="rgba(29,95,209,.07)" stroke="#1d5fd1" stroke-width="1.5" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" visibility="hidden"/><g id="selg" visibility="hidden"><rect id="sel-r" fill="rgba(29,95,209,.06)" stroke="#1d5fd1" stroke-width="1.5" stroke-dasharray="6 4" vector-effect="non-scaling-stroke"/><line id="sel-l" stroke="#1d5fd1" stroke-width="1.5" vector-effect="non-scaling-stroke"/><circle id="sel-h" fill="#fff" stroke="#1d5fd1" stroke-width="2" vector-effect="non-scaling-stroke"/><rect id="sel-s" fill="#fff" stroke="#1d5fd1" stroke-width="2" vector-effect="non-scaling-stroke"/></g></g></svg>
  <div id="hov" style="visibility:hidden"></div><div id="erc" style="visibility:hidden"></div><svg id="stift" xmlns="http://www.w3.org/2000/svg" width="1" height="1" style="visibility:hidden"><g id="st-pencil"><path d="M14,-5H96V5H14z" class="stb" stroke="#5b4a1c" stroke-width=".8"/><path d="M14,-1.7H96M14,1.7H96" stroke="#00000026" stroke-width=".6"/><path d="M96,-5h9a2,2 0 0 1 2,2v6a2,2 0 0 1 -2,2h-9z" fill="#c9ccd1" stroke="#555" stroke-width=".8"/><path d="M0,0L14,-5V5z" fill="#f0d9b0" stroke="#5b4a1c" stroke-width=".8" stroke-linejoin="round"/><path d="M0,0L5.2,-1.86V1.86z" class="stt"/></g>
 <g id="st-kuli"><path d="M16,-3.6H92a3.6,3.6 0 0 1 0,7.2H16z" class="stb" stroke="#222" stroke-width=".7"/><path d="M16,-3.6L4,-1.2V1.2L16,3.6z" fill="#d7dade" stroke="#555" stroke-width=".7" stroke-linejoin="round"/><path d="M0,0L4,-1.2V1.2z" fill="#555"/><path d="M60,-3.6V-6.2H88" fill="none" stroke="#9aa0a6" stroke-width="1.4"/><circle cx="0.6" cy="0" r="0.9" class="stt"/></g>
 <g id="st-marker"><path d="M22,-7H100a3,3 0 0 1 3,3V4a3,3 0 0 1 -3,3H22z" fill="#f4f5f7" stroke="#333" stroke-width=".8"/><path d="M22,-7H44V7H22z" class="stb" stroke="#333" stroke-width=".8"/><path d="M22,-5.5L8,-3.5V3.5L22,5.5z" fill="#e6e8eb" stroke="#555" stroke-width=".7" stroke-linejoin="round"/><path d="M8,-3.5L0,-2.6L2,3.5H8z" class="stt"/></g></svg>
@@ -218,6 +237,27 @@ canvas,#tools{position:absolute;left:0;top:0;width:100%;height:100%;pointer-even
 <div id="tip" hidden></div>
 <div id="exp" hidden><div><b id="exp-h">Export als Bild (PNG)</b><img id="exp-img" alt="Exportiertes Blatt"><p id="exp-txt"></p>
  <span><button id="exp-share">Teilen</button><a id="exp-dl" download="geometrie-tafel.png"><button type="button">Herunterladen</button></a><button id="exp-pdf">Alle Seiten als PDF</button><button id="exp-x">Schließen</button></span></div></div>
+<div id="play" hidden role="region" aria-label="Wiedergabe">
+ <div class="r1"><b id="pb-t"></b><span id="pb-c" aria-live="polite"></span><button id="pb-close" aria-label="Wiedergabe schließen">✕</button></div>
+ <div id="pb-tx" aria-live="polite"><p id="pb-x"></p><p id="pb-w" hidden><b aria-label="Achtung">⚠</b><span id="pb-wt"></span></p></div>
+ <div id="pb-ed" hidden><textarea id="pb-in" rows="2" maxlength="400" aria-label="Satz zu diesem Schritt"></textarea><small>Text nach dem Zeichen ⚠ erscheint als Warnhinweis.</small></div>
+ <div class="r2"><button id="pb-prev" aria-label="Einen Schritt zurück">‹</button><button id="pb-play" aria-label="Abspielen"></button><button id="pb-next" aria-label="Nächster Schritt">›</button><input type="range" id="pb-r" min="0" max="1" step="1" value="0" aria-label="Schritt wählen"><button id="pb-dots" aria-label="Weitere Einstellungen der Wiedergabe" aria-pressed="false">⋯</button></div>
+ <div class="r3" id="pb-end" hidden><button id="pb-try" class="hi">Selbst probieren</button><button id="pb-other">Andere Karte</button></div>
+ <div class="r3" id="pb-more" hidden><button id="pb-tool" class="sw" aria-pressed="true">Mit Werkzeug</button><button id="pb-num" class="sw" aria-pressed="true">Nummern</button><button id="pb-sp">Tempo: normal</button><button id="pb-list">Als Text</button>
+  <button data-pbo="own" id="pb-edit" aria-pressed="false">Satz ändern</button><button data-pbo="own" id="pb-join">Mit vorigem verbinden</button><button data-pbo="own" id="pb-split">Schritt aufteilen</button>
+  <button data-pbo="card" id="pb-try2">Selbst probieren</button><button data-pbo="card" id="pb-take">Auf ein Blatt übernehmen</button></div>
+</div>
+<div class="dlg" id="pbl" hidden role="dialog" aria-label="Konstruktionsbeschreibung"><div><h2 id="pbl-h"></h2><div id="pbl-ol"></div><div class="dlb"><button id="pbl-c">Text kopieren</button><button id="pbl-x">Schließen</button></div></div></div>
+<div class="dlg" id="cards" hidden role="dialog" aria-label="Hilfekarten"><div><div class="dlh"><h2>Hilfekarten</h2><button id="cd-x" aria-label="Hilfekarten schließen">✕</button></div><p>Tippe eine Konstruktion an. Sie wird Schritt für Schritt vorgezeichnet, dein Blatt bleibt unverändert.</p><div id="cd-box"></div></div></div>
+<div class="dlg" id="intro" hidden role="dialog" aria-label="Kurzanleitung"><div><h2>So geht die Geometrie-Tafel</h2>
+ <ul>
+  <li><i data-ic="b-pencil"></i><span><b>Zeichnen</b> mit Stift, Finger oder Maus. Tippst du das Symbol noch einmal an, stellst du Stärke und Linienart ein.</span></li>
+  <li><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20L20 4M4 20v-6M4 20h6M20 4v6M20 4h-6"/></svg></i><span><b>Verschieben und zoomen</b> mit zwei Fingern. Am PC: rechte Maustaste ziehen, Strg und Mausrad.</span></li>
+  <li><i data-ic="b-geo"></i><span><b>Geodreieck:</b> An einer Kante entlang ziehen ergibt eine gerade Linie. Der weiße Kreis verschiebt, der blaue Punkt dreht.</span></li>
+  <li><i data-ic="b-comp"></i><span><b>Zirkel:</b> An der Mine oder oben am Griff ziehen zeichnet den Bogen. Das gelbe Rad stellt den Radius ein, das Gelenk verschiebt.</span></li>
+  <li><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="12" cy="12" r="8.5" stroke-dasharray="3 3"/></svg></i><span><b>Symbol lange drücken</b> zeigt seinen Namen, bei Geodreieck und Zirkel weitere Möglichkeiten.</span></li>
+  <li><i data-ic="b-menu"></i><span>Im <b>Menü</b> findest du die Hilfekarten, die Wiedergabe deiner Zeichnung und das Speichern.</span></li>
+ </ul><div class="dlb"><button id="in-x" class="hi">Los geht’s</button><button id="in-c">Hilfekarten ansehen</button></div><p>Diese Anleitung steht auch im Menü.</p></div></div>
 <div id="info">Bereit</div>
 <div id="pager" role="group" aria-label="Seiten"><button id="pg-prev" aria-label="Vorherige Seite">‹</button><span id="pg-lab">Seite 1 / 1</span><button id="pg-next" aria-label="Nächste Seite">›</button><button id="pg-new" aria-label="Neue Seite">+ Seite</button><span style="width:6px"></span><button class="zb" id="pg-fit" aria-label="Ganze Seite zeigen" title="Ganze Seite"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2.5" width="10" height="15" rx="1"/><path d="M2 6V2h4M18 6V2h-4M2 14v4h4M18 14v4h-4"/></svg></button><button class="zb" id="pg-fitw" aria-label="Seitenbreite zeigen" title="Seitenbreite"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="12" height="13" rx="1"/><path d="M1 10h3M16 10h3M2.5 8.5 1 10l1.5 1.5M17.5 8.5 19 10l-1.5 1.5"/></svg></button><button id="pg-z" aria-label="Zoom auf 100 Prozent">100 %</button></div><div id="hint" hidden></div>
 <script>
@@ -235,7 +275,7 @@ function size(){
  applyCtx();showView();
 }
 // ---------- Ansicht (Zoom, Verschieben) ----------
-let Z=1,OX=0,OY=0,V0=null,vdirty=false,page=null,pageMode=0,bg=false,curPdf=null;let sel=null;let lzForm=+(localStorage.getItem('gt-lzf')||0),lzKind=localStorage.getItem('gt-lzk')||'',selMode=0,selPick=false,clip=null,clipPg=-1,grpN=1;
+let Z=1,OX=0,OY=0,V0=null,vdirty=false,page=null,pageMode=0,bg=false,curPdf=null;let sel=null,pb=null;const cur=()=>pb?pb.list:strokes,PN=()=>pb?pb.pn:pen;let lzForm=+(localStorage.getItem('gt-lzf')||0),lzKind=localStorage.getItem('gt-lzk')||'',selMode=0,selPick=false,clip=null,clipPg=-1,grpN=1;
 function clr(c){c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,c.canvas.width,c.canvas.height);c.restore()}
 function applyCtx(){for(const k in cx)cx[k].setTransform(dpr*Z,0,0,dpr*Z,dpr*OX,dpr*OY);vdirty=false;redraw();warm()}
 // Körnung nach Zoom oder Stiftwechsel einmal vorab benutzen, damit der erste Strich nicht hakt
@@ -265,7 +305,7 @@ function showView0(){
  hiPos();if(sel)selUpd();
  if(!page){pp.left=pp.top='0';pp.width=pp.height='100%';mk.display='none'}
  if(V0&&(V0.Z!==Z||V0.OX!==OX||V0.OY!==OY)){const k=Z/V0.Z;cv.tex.style.transform=cv.base.style.transform=`matrix(${k},0,0,${k},${OX-V0.OX*k},${OY-V0.OY*k})`;vdirty=true}
- $('b-zoom').textContent=$('pg-z').textContent=Math.round(Z*100)+' %';if(comp.tx)updComp();drawGrid();
+ $('b-zoom').textContent=$('pg-z').textContent=Math.round(Z*100)+' %';if(comp.tx)updComp();drawGrid();if(pb)pbNums();
 }
 // Karo auf eigener Fläche: jede Linie sitzt genau auf ihrem Platz im Blatt und ist immer gleich dünn. (Als CSS-Hintergrund rundete der Browser
 // die Kästchenbreite beim Zoomen auf ganze Punkte, dadurch sprangen die Kästchen.)
@@ -291,7 +331,7 @@ function setKS(on){if(on){const q=S/2,cx0=page?clamp((W/2-OX)/Z,q*2,page.w-q*2):
  press($('b-ks'),!!ks);drawGrid()}
 function drawGrid(){const g=gridX,w=gridC.width,h=gridC.height;g.clearRect(0,0,w,h);
  if(ks){const a0=page?Math.max(0,-OX/Z):-OX/Z,b0=page?Math.max(0,-OY/Z):-OY/Z,a1=page?Math.min(page.w,(W-OX)/Z):(W-OX)/Z,b1=page?Math.min(page.h,(H-OY)/Z):(H-OY)/Z;
-  if(a1>a0&&b1>b0){g.save();g.setTransform(dpr*Z,0,0,dpr*Z,dpr*OX,dpr*OY);drawKS(g,a0,b0,a1,b1,Z);g.restore()}}
+  if(a1>a0&&b1>b0){g.save();g.setTransform(dpr*Z,0,0,dpr*Z,dpr*OX,dpr*OY);if(!(pb&&pb.card))drawKS(g,a0,b0,a1,b1,Z);g.restore()}}
  if(!$('paper').classList.contains('karo'))return;g.globalCompositeOperation='destination-over';try{drawKaro(g)}finally{g.globalCompositeOperation='source-over'}}
 function drawKaro(g){
  const q=S/2,x0=page?Math.max(0,OX):0,y0=page?Math.max(0,OY):0,x1=page?Math.min(W,OX+page.w*Z):W,y1=page?Math.min(H,OY+page.h*Z):H;if(x1<=x0||y1<=y0)return;
@@ -305,6 +345,7 @@ let pen={kind:'pencil',mk:'#ffd43b',col:'#1d5fd1',color:'#33363b',w:1,dash:0};
 let penSeen=false,fingerDraw=true;
 const dashOf=st=>st.dash===1?[st.w*4+5,st.w*2.5+4]:st.dash===2?[0.01,st.w*2+3.5]:[];
 const geo={on:true,x:0,y:0,rot:0}, comp={on:true,x:0,y:0,r:4,a:0};
+let idn=0;const stamp=st=>{st.id=Date.now().toString(36)+(idn++).toString(36);st.tm=Date.now();return st};
 function change(){sv++;undo.push(strokes.slice());if(undo.length>200)undo.shift();redo=[]}
 // ---------- Zeichnen ----------
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -426,7 +467,7 @@ let job=0,sv=0;const back=document.createElement('canvas'),bx=back.getContext('2
 let hold=[],jobVer=-1;
 function reLive(){clr(cx.live);clr(cx.pred);for(const st of hold)drawStroke(cx.live,st);
  for(const a of act.values())if(a.st&&(a.k==='free'||a.k==='line'||a.k==='c-draw')){a.done=0;a.jr=a.lc=a.dirty=null;a.need=true;render(a)}}
-let rdT=-1e9;function redraw(){rdT=performance.now();if(hold.length)hold=hold.filter(st=>strokes.includes(st));reLive();const id=++job,list=strokes,tr={Z,OX,OY};
+let rdT=-1e9;function redraw(){rdT=performance.now();if(hold.length)hold=hold.filter(st=>strokes.includes(st));reLive();const id=++job,list=cur(),tr={Z,OX,OY};
  for(const[b,x]of[[back,bx],[backT,bxT]]){if(b.width!==cv.base.width||b.height!==cv.base.height){b.width=cv.base.width;b.height=cv.base.height}
   x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,b.width,b.height);x.setTransform(dpr*Z,0,0,dpr*Z,dpr*OX,dpr*OY);x.lineCap='round';x.lineJoin='round'}
  // nur Striche zeichnen, die im sichtbaren Ausschnitt liegen (bei starkem Zoom ist das ein kleiner Teil)
@@ -434,7 +475,7 @@ let rdT=-1e9;function redraw(){rdT=performance.now();if(hold.length)hold=hold.fi
  const step=()=>{if(id!==job)return;const t=performance.now();if(nSl++&&t-tl>gap)gap=t-tl;tl=t;
   while(i<list.length&&performance.now()-t<9){const st=list[i++],b=bbOf(st),m=st.w*12+2;if(b[2]<vx0-m||b[0]>vx1+m||b[3]<vy0-m||b[1]>vy1+m)continue;drawn++;drawStroke(onT(st)?bxT:bx,st)}
   if(i<list.length){busy=true;requestAnimationFrame(step);return}
-  busy=false;if(list!==strokes||jobVer!==sv){redraw();return}
+  busy=false;if(list!==cur()||jobVer!==sv){redraw();return}
   if(nSl>1)rdInfo=`Neuzeichnen ${Math.round(performance.now()-t00)} ms in ${nSl} Bildern (längstes ${Math.round(gap)} ms, ${drawn} von ${list.length} Strichen)`;
   for(const[c,b]of[[cx.base,back],[cx.tex,backT]]){c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,b.width,b.height);c.drawImage(b,0,0);c.restore()}
   maskOf(cv.tex,true,tr.Z,tr.OX,tr.OY);if(hold.length){hold=[];reLive()}
@@ -521,7 +562,7 @@ function legPoly(hx,hy,tx,ty,f0,f1,w0,w1){ // Trapez entlang H->Spitze von Antei
  return`${ax+qx*w0},${ay+qy*w0} ${bx+qx*w1},${by+qy*w1} ${bx-qx*w1},${by-qy*w1} ${ax-qx*w0},${ay-qy*w0}`}
 function updComp(){
  cEl.style.display=comp.on?'':'none';if(!comp.on)return;const p=cPts(),A=(o,a)=>{for(const k in a)o.setAttribute(k,a[k])};
- const col=pen.kind==='eraser'?'#33363b':pen.color, k=S/40, u=1/Z;
+ const Q=PN(),col=Q.kind==='eraser'?'#33363b':Q.color, k=S/40, u=1/Z;
  // Die Schenkel setzen am Gelenkkopf nebeneinander an (wie beim echten Zirkel). So überdecken sie sich oben nicht,
  // und beim Wechsel vorn/hinten springt am Gelenk nichts.
  const ro=6.8*k,ax=p.hx-p.u[0]*ro,ay=p.hy-p.u[1]*ro,bx=p.hx+p.u[0]*ro,by=p.hy+p.u[1]*ro;
@@ -602,17 +643,17 @@ function ring(x,y){const g=$('gsn');if(x==null){g.setAttribute('visibility','hid
 // gezeichneter Stift, der beim Zeichnen mitläuft (für den Beamer)
 // eigenes Element, nur per transform bewegt und nur einmal pro Bild: kostet beim Zeichnen keine Rechenzeit
 let stW=null,stOn=false,stCol='';
-function stift(x,y,up){clearTimeout(penTm);if(x==null||pen.kind==='eraser'||pen.kind==='hand'||pen.kind==='laser'||(!showPen&&!up)){stW=null;if(stOn){$('stift').style.visibility='hidden';stOn=false}if(hvOn){$('hov').style.visibility='hidden';hvOn=false}return}
+function stift(x,y,up){clearTimeout(penTm);if(x==null||PN().kind==='eraser'||PN().kind==='hand'||PN().kind==='laser'||(!showPen&&!up)){stW=null;if(stOn){$('stift').style.visibility='hidden';stOn=false}if(hvOn){$('hov').style.visibility='hidden';hvOn=false}return}
  stW=[x,y,!!up]}
 // schwebt der Pencil knapp über dem Blatt: Punkt an der Stelle, an der er aufsetzen würde; der gezeichnete Stift ist dabei angehoben
 let hvOn=false;
 function stiftFrame(){if(!stW)return;const g=$('stift'),h=$('hov'),px=stW[0]*Z+OX,py=stW[1]*Z+OY,up=stW[2];
- if(stCol!==pen.kind+pen.color){stCol=pen.kind+pen.color;
+ if(stCol!==PN().kind+PN().color){stCol=PN().kind+PN().color;
   // Bleistift gelb mit Graphitspitze, Farbstift in seiner Farbe, Kuli schlank mit Clip, Textmarker breit mit Keilspitze
-  const k=pen.kind==='kuli'?'kuli':pen.kind==='marker'?'marker':'pencil',tip=pen.kind==='marker'?pen.mk||pen.color:pen.color;
+  const k=PN().kind==='kuli'?'kuli':PN().kind==='marker'?'marker':'pencil',tip=PN().kind==='marker'?(PN().mk||PN().color):PN().color;
   for(const n of['pencil','kuli','marker'])$('st-'+n).style.display=n===k?'':'none';
   const G=$('st-'+k);for(const e of G.querySelectorAll('.stt'))e.setAttribute('fill',tip);
-  for(const e of G.querySelectorAll('.stb'))e.setAttribute('fill',pen.kind==='pencil'?'#e2b33c':tip);h.style.borderColor=tip}
+  for(const e of G.querySelectorAll('.stb'))e.setAttribute('fill',PN().kind==='pencil'?'#e2b33c':tip);h.style.borderColor=tip}
  if(showPen){g.style.transform=`translate(${px+(up?8:0)}px,${py-(up?13:0)}px) rotate(-56deg) scale(1.25)`;if(!stOn){g.style.visibility='visible';stOn=true}}
  else if(stOn){g.style.visibility='hidden';stOn=false}
  if(up){h.style.transform=`translate(${px-5}px,${py-5}px)`;if(!hvOn){h.style.visibility='visible';hvOn=true}}
@@ -661,6 +702,7 @@ function down0(e){
  const views=[...act.values()].filter(v=>v.k==='view');
  if(vdirty&&!views.length)applyCtx();
  const x=(sx-OX)/Z,y=(sy-OY)/Z;
+ if(pb&&(pen.kind!=='laser'||(e.pointerType==='touch'&&!fingerDraw&&penSeen))){try{stage.setPointerCapture(e.pointerId)}catch(_){}act.set(e.pointerId,{k:'view',sx,sy});if(!views.length&&!pb.told&&pen.kind!=='hand'&&e.pointerType!=='touch'){pb.told=true;tip('Zum Zeichnen die Wiedergabe mit ✕ schließen')}return}
  if(two){tapTwo(x,y);return}
  try{stage.setPointerCapture(e.pointerId)}catch(_){}
  if(e.pointerType==='mouse'&&(e.button===2||e.button===1)){act.set(e.pointerId,{k:'view',sx,sy});return}   // Maus: rechte (oder mittlere) Taste verschiebt das Blatt, nur die linke zeichnet
@@ -714,7 +756,7 @@ let resumed=0,hMax=0,ageS=0,ageN=0,ageM=0,predKind='–';function move(e){if(e.p
 function move0(e){
  // Der Stift liegt auf, aber das Aufsetzen kam nicht an oder das System hat den Strich abgebrochen: einfach weiterzeichnen
  if(e.pointerType==='pen'&&!two&&!act.has(e.pointerId)&&(e.buttons&1)&&e.pressure>0&&pen.kind!=='hand'){resumed++;down(e);return}
- const a=act.get(e.pointerId);if(a&&a.k==='ignore'){e.preventDefault();return}if(!a){if(e.pointerType!=='touch'&&pen.kind==='laser'){laserDot=[(e.clientX-SR.left-OX)/Z,(e.clientY-SR.top-OY)/Z,performance.now()];return}if(e.pointerType!=='touch'&&pen.kind==='eraser'){erc((e.clientX-SR.left-OX)/Z,(e.clientY-SR.top-OY)/Z);ercTm=setTimeout(erc,1500)}if(e.pointerType==='pen'&&pen.kind!=='eraser'&&pen.kind!=='hand'){stift((e.clientX-SR.left-OX)/Z,(e.clientY-SR.top-OY)/Z,true);penTm=setTimeout(stift,1500)}return}e.preventDefault();
+ const a=act.get(e.pointerId);if(a&&a.k==='ignore'){e.preventDefault();return}if(!a){if(pb&&pen.kind!=='laser')return;if(e.pointerType!=='touch'&&pen.kind==='laser'){laserDot=[(e.clientX-SR.left-OX)/Z,(e.clientY-SR.top-OY)/Z,performance.now()];return}if(e.pointerType!=='touch'&&pen.kind==='eraser'){erc((e.clientX-SR.left-OX)/Z,(e.clientY-SR.top-OY)/Z);ercTm=setTimeout(erc,1500)}if(e.pointerType==='pen'&&pen.kind!=='eraser'&&pen.kind!=='hand'){stift((e.clientX-SR.left-OX)/Z,(e.clientY-SR.top-OY)/Z,true);penTm=setTimeout(stift,1500)}return}e.preventDefault();
  const r=SR,sx=e.clientX-r.left,sy=e.clientY-r.top,x=(sx-OX)/Z,y=(sy-OY)/Z;
  if(a.k==='laser'){const L=e.getCoalescedEvents?e.getCoalescedEvents():[];if(L.length>1){const r=stage.getBoundingClientRect();for(const q of L)laserAdd((q.clientX-r.left-OX)/Z,(q.clientY-r.top-OY)/Z,false,e.pointerId)}else laserAdd(x,y,false,e.pointerId);return}   // Sammelpunkte: sonst nur 60 Punkte/s und eckige Spur
  if(a.k==='lasso'){if(lzForm===1){a.poly=[a.x0,a.y0,x,a.y0,x,y,a.x0,y];a.moved=(a.moved||0)+1;lzPath(a.poly);return}const P=a.poly,n=P.length;if(Math.hypot(x-P[n-2],y-P[n-1])*Z>=3){P.push(x,y);lzPath(P)}return}
@@ -789,7 +831,7 @@ function up(e){if(e.pointerType==='pen')lastPen=e.timeStamp;
  if(a.k==='g-move'&&a.hd&&a.mv<4&&![...act.values()].some(v=>v.k==='g-move')){startTwo();return}if(a.k==='free'||a.k==='line'){clearTimeout(penTm);penTm=setTimeout(stift,900)}
  if(a.k==='view'){if(![...act.values()].some(v=>v.k==='view'))applyCtx();return}
  if(a.k==='free'){const P=a.st.pts,n=P.length;if(n>3&&Math.hypot(a.rx-P[n-3],a.ry-P[n-2])>0.3/Z)addPt(a,a.rx,a.ry,P[n-1],a.st.tl[a.st.tl.length-1])
-  change();strokes.push(a.st);const q0=performance.now(),st=a.st,m=P.length/3;
+  change();strokes.push(stamp(a.st));const q0=performance.now(),st=a.st,m=P.length/3;
   if(busy){ // Strich bleibt sichtbar stehen; das laufende Neuzeichnen nimmt ihn am Ende noch mit (früher begann es von vorn und der Strich war so lange weg)
    hold.push(st);if(jobVer===sv-1)jobVer=sv;reLive()}
   else if([...act.values()].some(v=>v.k==='free'||v.k==='line'||v.k==='c-draw'))drawStroke(lay(st),st);
@@ -801,8 +843,8 @@ function up(e){if(e.pointerType==='pen')lastPen=e.timeStamp;
  else if(a.k==='line'){if(a.lx!=null){const E=a.e,q=proj(E,a.lx,a.ly,a.pts),tq=(q[0]-E.x)*E.ux+(q[1]-E.y)*E.uy,eps=0.5/Z;
    // das Ende, an dem der Stift absetzt, rastet ein; das andere bleibt, wo der Stift war
    if(a.tL>=a.tB-eps&&tq>a.tA){a.st.x1=q[0];a.st.y1=q[1]}else if(a.tL<=a.tA+eps&&tq<a.tB){a.st.x0=q[0];a.st.y0=q[1]}}   // Ende rastet erst beim Absetzen ein, damit die Linie beim Ziehen nicht stockt
-  if(Math.hypot(a.st.x1-a.st.x0,a.st.y1-a.st.y0)>1.5){change();strokes.push(a.st);drawStroke(lay(a.st),a.st)}hold.length?reLive():clr(cx.live)}
- else if(a.k==='c-draw'){if(a.mx-a.mn>0.01){strokes.push(a.st);drawStroke(lay(a.st),a.st)}else undo.pop();hold.length?reLive():clr(cx.live)}
+  if(Math.hypot(a.st.x1-a.st.x0,a.st.y1-a.st.y0)>1.5){change();strokes.push(stamp(a.st));drawStroke(lay(a.st),a.st)}hold.length?reLive():clr(cx.live)}
+ else if(a.k==='c-draw'){if(a.mx-a.mn>0.01){strokes.push(stamp(a.st));drawStroke(lay(a.st),a.st)}else undo.pop();hold.length?reLive():clr(cx.live)}
  else if(a.k==='erase'){erc();if(!a.any)undo.pop();if(a.late)redraw()}
 }
 let erMode=0,erR=12;   // 0 ganzer Strich, 1 präzise (Fläche unter dem Kreis), 2 Teilstrich (bis zur nächsten Kreuzung)
@@ -905,7 +947,7 @@ function render(a){if(!a.need)return;a.need=false;if(a.st)liveKorn(onT(a.st));
 let drewF=false,vNeed=false;
 function frame(t){
  const dt=t-lastT;lastT=t;frames++;if(dt>worst)worst=dt;
- drewF=false;if(vNeed){vNeed=false;showView0()}for(const a of act.values())render(a);stiftFrame();laserDraw();
+ drewF=false;if(vNeed){vNeed=false;showView0()}pbTick(t);for(const a of act.values())render(a);stiftFrame();laserDraw();
  // Beim Verschieben/Zoomen schon während der Bewegung neu zeichnen (sonst bleibt der neu sichtbare Rand leer, bis man loslässt; Luca 21.12.)
  if(vdirty&&!busy&&t-rdT>110&&![...act.values()].some(a=>a.k!=='view'&&a.k!=='ignore'))applyCtx();
  requestAnimationFrame(frame);
@@ -997,11 +1039,11 @@ $('b-add').addEventListener('click',()=>$('file').click());
 const pages=[null];let pi=0;
 function pgLab(){$('pg-lab').textContent=`Seite ${pi+1} / ${pages.length}`;$('pg-prev').disabled=pi===0;$('pg-next').disabled=pi>=pages.length-1}
 // Einstellungen gelten je Seite (Blatt, Karo, Koordinatensystem mit LE); eine neue Seite übernimmt die der aktuellen Seite
-const pgSave=()=>({strokes,undo,redo,src:bg?$('bg').src:'',page,pageMode,Z,OX,OY,pdf:bg?curPdf:null,lab:$('b-page').textContent,karo:$('paper').classList.contains('karo'),ks:ks&&{...ks},ksN});
+const pgSave=()=>({strokes,undo,redo,src:bg?$('bg').src:'',page,pageMode,...(pb?pb.v0:{Z,OX,OY}),pdf:bg?curPdf:null,lab:$('b-page').textContent,karo:$('paper').classList.contains('karo'),ks:ks&&{...ks},ksN});
 function pgSet(q){$('paper').classList.toggle('karo',q.karo);press($('b-karo'),q.karo);ks=q.ks&&{...q.ks};ksN=q.ksN||2;press($('b-ks'),!!ks);$('b-ksn').textContent='1 LE = '+ksN+' Kästchen';pmSync();drawGrid()}
 function goPage(i,neu){if(act.size||i<0)return;pages[pi]=pgSave();
  if(neu)pages.splice(i,0,null);if(i>=pages.length)return;openPg(i)}
-function openPg(i){if(typeof selClear==='function')selClear();pi=i;const q=pages[i],im=$('bg');curPdf=q&&q.pdf||null;hiGen++;$('bghi').style.display='none';
+function openPg(i){if(pb)pbEnd();if(typeof selClear==='function')selClear();pi=i;const q=pages[i],im=$('bg');curPdf=q&&q.pdf||null;hiGen++;$('bghi').style.display='none';
  if(q){strokes=q.strokes;undo=q.undo;redo=q.redo;page=q.page;pageMode=q.pageMode;Z=q.Z;OX=q.OX;OY=q.OY;$('b-page').textContent=q.lab;bg=!!q.src;if(bg&&im.src!==q.src){const f=im.onload;im.onload=()=>{im.onload=f};im.src=q.src}}
  else{strokes=[];undo=[];redo=[];if(bg){bg=false;$('b-page').textContent='Blatt: wie Arbeitsblatt'}}
  if(q&&q.karo!=null)pgSet(q);else pmSync();
@@ -1163,8 +1205,8 @@ $('b-stift').addEventListener('click',e=>{showPen=!showPen;press(e.currentTarget
 $('b-karo').addEventListener('click',e=>{press(e.currentTarget,$('paper').classList.toggle('karo'));drawGrid()});
 $('b-ks').addEventListener('click',()=>setKS(!ks));
 $('b-ksn').addEventListener('click',e=>{ksN=ksN===2?4:ksN===4?1:2;e.currentTarget.textContent='1 LE = '+ksN+' Kästchen';drawGrid()});
-$('b-undo').addEventListener('click',()=>{selClear();if(undo.length){redo.push(strokes);strokes=undo.pop();redraw()}});
-$('b-redo').addEventListener('click',()=>{selClear();if(redo.length){undo.push(strokes);strokes=redo.pop();redraw()}});
+$('b-undo').addEventListener('click',()=>{if(pb){pbPrev();return}selClear();if(undo.length){redo.push(strokes);strokes=undo.pop();redraw()}});
+$('b-redo').addEventListener('click',()=>{if(pb){pbNext();return}selClear();if(redo.length){undo.push(strokes);strokes=redo.pop();redraw()}});
 $('b-clear').addEventListener('click',()=>{if(strokes.length){change();strokes=[];redraw()}pop()});
 // ---------- Start ----------
 function layout(){stage.style.top=$('side').style.top=$('bar').offsetHeight+'px';size();if(twoV)sideDraw()}
@@ -1246,7 +1288,7 @@ function selShow(a){const c=cx.live;c.save();c.setTransform(1,0,0,1,0,0);c.clear
  c.drawImage(selC,0,0);c.restore();
  $('selg').setAttribute('transform',a.k==='sel-move'?`translate(${a.dx},${a.dy})`:a.k==='sel-scale'?`translate(${a.ax} ${a.ay}) scale(${a.k2}) translate(${-a.ax} ${-a.ay})`:`rotate(${(a.deg||0)} ${a.cx} ${a.cy})`);
  if(a.k==='sel-rot')hint((a.deg||0)+'°');if(a.k==='sel-scale')hint(Math.round(a.k2*100)+' %')}
-function xfStroke(st,f,th,sc,mir){const o={...st};if(st.t==='line'){[o.x0,o.y0]=f(st.x0,st.y0);[o.x1,o.y1]=f(st.x1,st.y1)}
+function xfStroke(st,f,th,sc,mir){const o={...st};delete o.gp;delete o.gr;delete o.go;if(st.t==='line'){[o.x0,o.y0]=f(st.x0,st.y0);[o.x1,o.y1]=f(st.x1,st.y1)}
  else if(st.t==='arc'){[o.cx,o.cy]=f(st.cx,st.cy);if(mir!=null){o.a0=2*mir-st.a1;o.a1=2*mir-st.a0;o.ao=o.a0}else{o.a0=st.a0+th;o.a1=st.a1+th;if(st.ao!=null)o.ao=st.ao+th}if(sc)o.r=st.r*sc}
  else{const P=st.pts,Q=new Array(P.length);for(let i=0;i<P.length;i+=3){const q=f(P[i],P[i+1]);Q[i]=q[0];Q[i+1]=q[1];Q[i+2]=P[i+2]}o.pts=Q;if(st.tl)o.tl=st.tl.slice()}return o}
 function selXf(a){if(a.k==='sel-move'){const dx=a.dx,dy=a.dy;return[(x,y)=>[x+dx,y+dy],0]}
@@ -1259,7 +1301,7 @@ function selCancel(a){if(a.k!=='lasso'&&a.old){clr(cx.live);hint('');strokes=a.o
 
 // Auswahl verändern: immer neue Strich-Objekte (Rückgängig bleibt richtig), Auswahl zeigt danach auf die neuen
 function selReplace(N){const set=new Set(sel.S);change();const m=new Map(sel.S.map((s,i)=>[s,N[i]]));strokes=strokes.map(s=>m.get(s)||s);sel.S=N;redraw();selUpd()}
-function newGroups(L){const m=new Map();return L.map(s=>{if(!s.g)return s;if(!m.has(s.g))m.set(s.g,'g'+Date.now().toString(36)+(grpN++));return{...s,g:m.get(s.g)}})}
+function newGroups(L){const m=new Map();for(const s of L){delete s.id;delete s.tx;delete s.nb;delete s.gp}return L.map(s=>{if(!s.g)return s;if(!m.has(s.g))m.set(s.g,'g'+Date.now().toString(36)+(grpN++));return{...s,g:m.get(s.g)}})}
 function selMirror(kind,line){const b=sel.bb,cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;let f,mir;
  if(kind==='x'){f=(x,y)=>[2*cx-x,y];mir=Math.PI/2}else if(kind==='y'){f=(x,y)=>[x,2*cy-y];mir=0}
  else{const dx=line.x1-line.x0,dy=line.y1-line.y0,l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l;mir=Math.atan2(dy,dx);
@@ -1320,7 +1362,7 @@ $('oc-hand').addEventListener('click',()=>{$('b-fing').click();press($('oc-hand'
 const tip=t=>{hint(t);setTimeout(()=>{if($('hint').textContent===t)hint('')},2500)};
 const blobOf=new Map();function regBlob(b){const u=URL.createObjectURL(b);blobOf.set(u,b);return u}
 function snap(){pages[pi]=pgSave();
- return{v:1,pi,geo:{on:geo.on,x:geo.x,y:geo.y,rot:geo.rot},comp:{on:comp.on,x:comp.x,y:comp.y,r:comp.r,a:comp.a},
+ const G=pb?pb.geo:geo,C=pb?pb.comp:comp;return{v:1,pi,geo:{on:G.on,x:G.x,y:G.y,rot:G.rot},comp:{on:C.on,x:C.x,y:C.y,r:C.r,a:C.a},
   pdfs:Object.fromEntries([...new Set(pages.filter(q=>q&&q.pdf).map(q=>q.pdf.id))].filter(i=>pdfB.has(i)).map(i=>[i,pdfB.get(i)])),
   pages:pages.map(q=>q&&{...q,undo:(q.undo||[]).slice(-40),redo:(q.redo||[]).slice(-40),src:'',blob:q.src?blobOf.get(q.src)||null:null})}}
 function restore(d){if(!d||!d.pages||!d.pages.length)return false;
@@ -1337,7 +1379,7 @@ const sig=()=>[sv,pi,pages.length,geo.x,geo.y,geo.rot,geo.on,comp.x,comp.y,comp.
 // Bilder als ArrayBuffer ablegen (Blob in IndexedDB klappt nicht in jedem WebKit)
 const bufCache=new WeakMap();async function snapDB(){const d=snap();for(const q of d.pages)if(q&&q.blob){const b=q.blob;let ab=bufCache.get(b);if(!ab){ab=await b.arrayBuffer();bufCache.set(b,ab)}q.blob={ab,type:b.type}}
  for(const i in d.pdfs){const b=d.pdfs[i];let ab=bufCache.get(b);if(!ab){ab=await b.arrayBuffer();bufCache.set(b,ab)}d.pdfs[i]={ab,type:b.type||'application/pdf'}}return d}
-async function autoSave(force){if(restoring||saving||act.size)return;const g=sig();if(!force&&g===savedSig)return;saving=true;
+async function autoSave(force){if(restoring||saving||act.size||(pb&&!pb.dirty))return;if(pb)pb.dirty=false;const g=sig();if(!force&&g===savedSig)return;saving=true;
  try{await dbPut(await snapDB());savedSig=g;$('save-st').textContent='Automatisch gespeichert um '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr (nur in diesem Browser).'}
  catch(e){$('save-st').textContent='Automatisches Speichern geht hier nicht ('+(e&&e.name||'Fehler')+'). Bitte „Als Datei speichern“ nutzen.'}
  saving=false}
@@ -1360,7 +1402,257 @@ $('b-save').addEventListener('click',()=>{pop();saveFile()});
 $('b-open').addEventListener('click',()=>{pop();$('file').click()});
 $('b-new').addEventListener('click',()=>{pop();const q=$('pop-ask');q.hidden=false;q.style.left=Math.max(8,(innerWidth-q.offsetWidth)/2)+'px';q.style.top=Math.max(70,(innerHeight-q.offsetHeight)/3)+'px'});
 $('ask-no').addEventListener('click',()=>{$('pop-ask').hidden=true});$('ask-yes').addEventListener('click',()=>{$('pop-ask').hidden=true;newStart()});
-window.__gt={get busy(){return busy||vdirty},redraw,setView(z,x,y){Z=z;OX=x;OY=y;showView0()},apply(){applyCtx()},setPage,get strokes(){return strokes},geo,comp,cPts,S,get view(){return{Z,OX,OY,fingerDraw}}};
+// ---------- Wiedergabe: Konstruktion Schritt für Schritt (Luca 22.12.) ----------
+// Jeder Strich der Seite gehört zu einem Schritt: Linien am Geodreieck und Zirkelbögen einzeln, zusammenhängend Geschriebenes gemeinsam.
+// Während der Wiedergabe zeichnet redraw() nur pb.list; die Striche der Seite bleiben unverändert. Hilfekarten nutzen dasselbe Abspielen.
+const PBS='gt-pb';let pbO={tool:true,num:true,sp:1};try{Object.assign(pbO,JSON.parse(localStorage.getItem(PBS)||'{}'))}catch(_){}
+const pbSaveO=()=>{try{localStorage.setItem(PBS,JSON.stringify(pbO))}catch(_){}};
+const cmT=v=>v.toFixed(1).replace('.',',').replace(/,0$/,'')+' cm';
+function stepsOf(L){const out=[];let p=null;
+ for(const s of L){let j=false;
+  if(p){if(s.nb===1)j=false;else if(s.nb===0||(s.id&&s.id===p.id))j=true;
+   else j=s.t==='free'&&p.t==='free'&&s.kind===p.kind&&!(s.tm&&p.tm&&s.tm-p.tm>6000)}
+  if(j)out[out.length-1].S.push(s);else out.push({S:[s]});p=s}
+ for(const q of out){const t=q.S.find(s=>s.tx);q.tx=t?t.tx:'';const g=q.S.find(s=>s.gp);if(g)q.gp=g.gp}
+ return out}
+// Vorschlag für den Satz, solange noch keiner geschrieben ist
+function autoTx(q,i,all){const s=q.S[0];if(!s)return'';
+ if(s.t==='line')return`Zeichne eine Linie am Geodreieck (${cmT(Math.hypot(s.x1-s.x0,s.y1-s.y0)/S)} lang).`;
+ if(s.t==='arc'){let r=null;for(let k=i-1;k>=0&&r==null;k--)for(const o of all[k].S)if(o.t==='arc'){r=o.r;break}
+  const v=s.a1-s.a0>6.27?'Zeichne mit dem Zirkel einen Kreis':'Zeichne mit dem Zirkel einen Bogen';return r!=null&&Math.abs(r-s.r)<0.02*S?v+` mit demselben Radius (r = ${cmT(s.r/S)}).`:v+` mit dem Radius r = ${cmT(s.r/S)}.`}
+ return s.marker?'Markiere die Stelle.':'Beschrifte die Zeichnung.'}
+const txOf=(q,i)=>q.tx||autoTx(q,i,pb.steps);
+const pbN=()=>pb.steps.length;
+// Nummer eines Schritts: „Gegeben“ zählt nicht mit
+const nrOf=i=>pb.steps[0]&&pb.steps[0].giv?i:i+1;
+function pbStart(steps,card){if(act.size)return;if(pb)pbEnd();selClear();pop();two=null;hint('');ring(null);stift();
+ if(vdirty)applyCtx();
+ pb={steps,card:card||null,i:0,cur:-1,list:[],run:false,q:[],qt:0,last:0,wait:0,edit:false,dirty:false,v0:{Z,OX,OY},geo:{on:geo.on,x:geo.x,y:geo.y,rot:geo.rot},comp:{on:comp.on,x:comp.x,y:comp.y,r:comp.r,a:comp.a},pn:{...pen},showPen};
+ hold=[];document.body.classList.add('pb');document.body.classList.toggle('pbc',!!card);comp.snap='';comp.turn=false;comp.lean=0;pbHide();
+ $('pb-more').hidden=true;press($('pb-dots'),false);$('play').hidden=false;pbJump(steps[0]&&steps[0].giv?1:0);pbFit(!!card)}
+function pbEnd(){if(!pb)return;const o=pb;pb=null;document.body.classList.remove('pb','pbc');$('play').hidden=true;$('pbn').textContent='';clr(cx.live);showPen=o.showPen;stCol='';stift();
+ for(const v of act.keys())act.set(v,{k:'ignore'});
+ Object.assign(geo,o.geo);Object.assign(comp,o.comp,{turn:false,lean:0,fr:null});press($('b-geo'),geo.on);press($('b-comp'),comp.on);Z=o.v0.Z;OX=o.v0.OX;OY=o.v0.OY;updGeo();updComp();showView();applyCtx();if(o.dirty)autoSave(true)}
+const pbHide=()=>{geo.on=comp.on=false;updGeo();updComp();stift()};
+// Ansicht: alles, was in der Wiedergabe vorkommt, über dem Bedienfeld zeigen
+function pbBox(){let b=null;for(const q of pb.steps)for(const s of q.S){const c=s.t==='arc'?arcBox(s):bbOf(s);b=b?[Math.min(b[0],c[0]),Math.min(b[1],c[1]),Math.max(b[2],c[2]),Math.max(b[3],c[3])]:c.slice(0,4);if(pb.card&&pbO.tool&&s.t==='arc')b[1]=Math.min(b[1],s.cy-5*S)}return b}   // beim Zirkel Platz nach oben, damit man ihn arbeiten sieht
+function arcBox(s){const P=polyOf(s);let b=[1e9,1e9,-1e9,-1e9];for(let i=0;i<P.length;i+=2)b=[Math.min(b[0],P[i]),Math.min(b[1],P[i+1]),Math.max(b[2],P[i]),Math.max(b[3],P[i+1])];return b}
+// höchster Stand des Bedienfelds (längster Satz mit Warnhinweis, am Ende zusätzliche Knöpfe), damit später nichts verdeckt wird
+function pbMaxH(){if(!pb.card)return $('play').offsetHeight;let m=0;const i=pb.i,q=pb.q;pb.q=[];for(let k=1;k<=pbN();k++){pb.i=k;pbUI();m=Math.max(m,$('play').offsetHeight)}pb.i=i;pb.q=q;pbUI();return m}
+function pbFit(force){const b=pbBox();if(!b)return;const m=Math.min(34,W*0.05),h=H-pbMaxH()-14,x0=b[0]*Z+OX,y0=b[1]*Z+OY,x1=b[2]*Z+OX,y1=b[3]*Z+OY;
+ if(!force&&x0>=0&&y0>=0&&x1<=W&&y1<=h)return;
+ const w=Math.max(b[2]-b[0],S),hh=Math.max(b[3]-b[1],S);Z=clamp(Math.min((W-2*m)/w,(h-2*m)/hh,force?56/S:Math.max(Z,1)),0.25,6);
+ OX=W/2-(b[0]+b[2])/2*Z;OY=h/2-(b[1]+b[3])/2*Z;showView();applyCtx()}
+// ---- Abspielen ----
+const ease=t=>t<.5?2*t*t:1-2*(1-t)*(1-t);
+function geoTo(x,y,rot,q){q.push({d:850,on(){this.v=[geo.x,geo.y,geo.rot];if(!pb.seenG){pb.seenG=true;this.v=[x+Math.sin(rot)*-2*S,y+Math.cos(rot)*2*S,rot]}
+  let d=rot-this.v[2];d-=2*Math.PI*Math.round(d/(2*Math.PI));this.dr=d;comp.on=false;updComp();geo.on=true},
+  f(t){const e=ease(t),f=this.v;geo.x=f[0]+(x-f[0])*e;geo.y=f[1]+(y-f[1])*e;geo.rot=f[2]+this.dr*e;updGeo()}});q.push({d:250,f(){}})}
+function strokeQ(st,q,sc){
+ if(st.t==='free'){let l=0;const P=st.pts,n=P.length/3;for(let i=1;i<n;i++)l+=Math.hypot(P[i*3]-P[i*3-3],P[i*3+1]-P[i*3-2]);
+  q.push({d:clamp(l/S*110,90,2500)*sc,st,part:t=>{const k=Math.max(1,Math.ceil(n*t));return{...st,pts:P.slice(0,k*3),tl:st.tl?st.tl.slice(0,k):undefined}},tip(p){const Q=p.pts;return[Q[Q.length-3],Q[Q.length-2]]}});q.push({d:70*sc,f(){}});return}
+ if(st.t==='line'){const l=Math.hypot(st.x1-st.x0,st.y1-st.y0);
+  if(pbO.tool){let t=Math.atan2(st.y1-st.y0,st.x1-st.x0);if(st.gr!=null)t=st.gr;else{const r0=pb.seenG?geo.rot:0,d=t-r0,k=d-2*Math.PI*Math.round(d/(2*Math.PI));if(Math.abs(k)>Math.PI/2+1e-6)t+=Math.PI}
+   const far=l>7.9*S,go=st.go||(far?[(st.x0+st.x1)/2,(st.y0+st.y1)/2]:[st.x0,st.y0]);geoTo(go[0],go[1],t,q)}
+  q.push({d:clamp(l/S*150,450,1700),st,part:t=>({...st,x1:st.x0+(st.x1-st.x0)*t,y1:st.y0+(st.y1-st.y0)*t}),tip:p=>[p.x1,p.y1]});return}
+ const rev=st.ao!=null&&Math.abs(st.ao-st.a1)<Math.abs(st.ao-st.a0),sp=st.a1-st.a0,A=rev?st.a1:st.a0;
+ if(pbO.tool){const r=st.r/S;
+  q.push({d:800,on(){geo.on=false;updGeo();stift();if(!pb.seenC){pb.seenC=true;comp.x=st.cx-1.5*S;comp.y=st.cy-1.5*S;comp.r=r;comp.a=A}comp.on=true;comp.fr=null;this.v=[comp.x,comp.y]},f(t){const e=ease(t);comp.x=this.v[0]+(st.cx-this.v[0])*e;comp.y=this.v[1]+(st.cy-this.v[1])*e;updComp()}});
+  q.push({d:650,on(){this.r=comp.r;let d=A-comp.a;d-=2*Math.PI*Math.round(d/(2*Math.PI));this.a=comp.a;this.da=d},f(t){const e=ease(t);comp.r=this.r+(r-this.r)*e;comp.a=this.a+this.da*e;updComp()}});q.push({d:200,f(){}})}
+ q.push({d:clamp(sp*650,600,2800),st,arc:true,part:t=>{const w=sp*t;return rev?{...st,a0:st.a1-w}:{...st,a1:st.a0+w}},
+  on(){if(pbO.tool){cancelAnimationFrame(leanRaf);comp.turn=true}},f(t){if(pbO.tool){comp.a=A+(rev?-1:1)*sp*t;comp.lean=(rev?-1:1)*Math.min(1,t*6,(1-t)*6);updComp()}},off(){comp.turn=false;comp.lean=0;updComp()}})}
+function pbPlayStep(i){const s=pb.steps[i];pb.cur=i;pb.q=[];pb.qt=0;pb.done=0;
+ if(s.gp&&pbO.tool)geoTo(s.gp[0],s.gp[1],s.gp[2],pb.q);
+ let free=0;for(const st of s.S)if(st.t==='free'){const P=st.pts;let l=0;for(let k=3;k<P.length;k+=3)l+=Math.hypot(P[k]-P[k-3],P[k+1]-P[k-2]);free+=clamp(l/S*110,90,2500)+70}
+ const sc=Math.min(1,3000/Math.max(1,free));for(const st of s.S)strokeQ(st,pb.q,sc);if(!pb.q.length)pb.q.push({d:400,f(){}});
+ pbUI()}
+// einen Strich fest auf die Ebenen übernehmen (ohne Neuzeichnen der ganzen Seite)
+function pbPut(st){pb.list.push(st);drawStroke(lay(st),st);pb.done++}
+function pbFinish(){const s=pb.steps[pb.cur];for(const e of pb.q)if(e.off)e.off();clr(cx.live);for(let k=pb.done;k<s.S.length;k++)pbPut(s.S[k]);pb.q=[];pb.i=pb.cur+1;stift();
+ if(!s.gp&&s.S.every(q=>q.t==='free'))pbHide();pbNums();pbUI()}
+function pbTick(now){if(!pb)return;const dt=Math.min(60,now-pb.last)*pbO.sp;pb.last=now;
+ if(pb.q.length){let e=pb.q[0];if(!e.go){e.go=true;if(e.on)e.on()}pb.qt+=dt;const t=clamp(pb.qt/e.d,0,1);if(e.f)e.f(t);
+  if(e.st){if(t<1){const p=e.part(Math.max(t,0.002));clr(cx.live);liveKorn(onT(e.st));drawStroke(cx.live,p);if(!e.arc&&pbO.tool){const g=e.tip(p);pb.pn={kind:e.st.kind||'pencil',color:e.st.color,mk:e.st.color};showPen=true;stift(g[0],g[1])}else if(e.arc)pb.pn={kind:'pencil',color:e.st.color}}
+   else{clr(cx.live);pbPut(e.st)}}
+  if(t>=1){if(e.off)e.off();pb.q.shift();pb.qt=0;if(!pb.q.length){pbFinish();pb.wait=clamp(txOf(pb.steps[pb.cur],pb.cur).length*38,1300,5200)}}
+  return}
+ if(pb.run){if(pb.i>=pbN()){pb.run=false;pbUI();return}pb.wait-=dt;if(pb.wait<=0)pbPlayStep(pb.i)}}
+function pbJump(i){for(const e of pb.q)if(e.go&&e.off)e.off();pb.q=[];pb.i=clamp(i,0,pbN());pb.cur=pb.i-1;pb.list=[];pb.wait=0;for(let k=0;k<pb.i;k++)pb.list.push(...pb.steps[k].S);clr(cx.live);pbHide();pb.seenG=pb.seenC=false;redraw();pbNums();pbUI()}
+function pbNext(){pb.run=false;if(pb.q.length)pbFinish();else if(pb.i<pbN())pbPlayStep(pb.i);pbUI()}
+function pbPrev(){pb.run=false;pbJump(pb.q.length?pb.cur:Math.max(pb.steps[0].giv?1:0,pb.i-1))}
+function pbToggle(){if(pb.i>=pbN()&&!pb.q.length)pbJump(pb.steps[0].giv?1:0);pb.run=!pb.run;pb.wait=0;pbUI()}
+// Nummern auf dem Blatt: kleine Kreise neben dem Strich, möglichst nicht übereinander
+function pbNums(){const g=$('pbn');g.textContent='';if(!pb||!pbO.num)return;const u=1/Z,used=[];let nf=0;for(const s of pb.list)if(s.t==='free'&&!s.marker&&nf++<400){const b=bbOf(s);used.push([(b[0]+b[2])/2,(b[1]+b[3])/2,Math.min(9,Math.max(b[2]-b[0],b[3]-b[1])*Z/2)-7])}
+ for(let i=0;i<pb.i;i++){const q=pb.steps[i];if(q.giv||!q.S.length)continue;const c=[];const s=q.S.find(s=>s.t!=='free')||q.S[0],o=17*u;
+  if(s.t==='line'){const l=Math.hypot(s.x1-s.x0,s.y1-s.y0)||1,nx=-(s.y1-s.y0)/l*o,ny=(s.x1-s.x0)/l*o;for(const t of[.5,.32,.68,.18,.82,.05,.95])for(const k of[-1,1])c.push([s.x0+(s.x1-s.x0)*t+nx*k,s.y0+(s.y1-s.y0)*t+ny*k])}
+  else if(s.t==='arc')for(const t of[.5,.3,.7,.12,.88])for(const k of[1,-1]){const a=s.a0+(s.a1-s.a0)*t,r=s.r+o*k;c.push([s.cx+r*Math.cos(a),s.cy+r*Math.sin(a)])}
+  else{const b=[1e9,1e9,-1e9,-1e9];for(const f of q.S){const d=bbOf(f);b[0]=Math.min(b[0],d[0]);b[1]=Math.min(b[1],d[1]);b[2]=Math.max(b[2],d[2]);b[3]=Math.max(b[3],d[3])}const my=(b[1]+b[3])/2;c.push([b[0]-o,my],[b[2]+o,my],[b[0],b[1]-o],[b[2],b[3]+o])}
+  let best=c[0],bd=-1;for(const p of c){let d=1e9;for(const w of used)d=Math.min(d,Math.hypot(p[0]-w[0],p[1]-w[1])*Z-(w[2]||0));if(d>27){best=p;break}if(d>bd){bd=d;best=p}}
+  used.push(best);const now=i===pb.i-1,r=11.5*u,e=el('g',{transform:`translate(${best[0]},${best[1]})`},g);
+  el('circle',{r,fill:now?'#15181c':'#fff',stroke:'#15181c','stroke-width':1.6*u},e);const t=el('text',{y:4.6*u,'font-size':13*u,'font-weight':700,'text-anchor':'middle'},e);t.style.fill=now?'#fff':'#15181c';t.textContent=nrOf(i)}}
+// ---- Bedienfeld ----
+function pbUI(){if(!pb)return;const n=pbN(),i=pb.q.length?pb.cur:pb.i-1,s=pb.steps[i],giv=!!pb.steps[0].giv,tot=giv?n-1:n;
+ $('pb-t').textContent=pb.card?pb.card.name:'Wiedergabe';$('pb-c').textContent=i<0?tot+(tot===1?' Schritt':' Schritte'):s.giv?'Gegeben':`Schritt ${nrOf(i)} von ${tot}`;
+ const tx=i<0?'▶ spielt alles ab, › zeigt den nächsten Schritt.':txOf(s,i),k=tx.indexOf('⚠');$('pb-x').textContent=(k<0?tx:tx.slice(0,k)).trim();$('pb-w').hidden=k<0;$('pb-wt').textContent=k<0?'':tx.slice(k+1).replace(/^\uFE0F/,'').trim();
+ const ed=pb.edit&&!pb.card&&i>=0;$('pb-ed').hidden=!ed;$('pb-tx').hidden=ed;if(ed&&document.activeElement!==$('pb-in')){$('pb-in').value=s.tx||'';$('pb-in').placeholder=autoTx(s,i,pb.steps)}
+ $('pb-play').innerHTML=pb.run?'<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>':'<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>';$('pb-play').setAttribute('aria-label',pb.run?'Anhalten':'Abspielen');
+ $('pb-prev').disabled=pb.i<=(giv?1:0)&&!pb.q.length;$('pb-next').disabled=pb.i>=n&&!pb.q.length;
+ const r=$('pb-r');r.min=giv?1:0;r.max=n;r.value=i+1;r.setAttribute('aria-valuetext',$('pb-c').textContent);
+ press($('pb-tool'),pbO.tool);press($('pb-num'),pbO.num);$('pb-sp').textContent='Tempo: '+(pbO.sp<1?'langsam':pbO.sp>1?'schnell':'normal');
+ for(const e of document.querySelectorAll('[data-pbo]'))e.hidden=(e.dataset.pbo==='card')!==!!pb.card;
+ $('pb-join').disabled=i<1;$('pb-split').disabled=i<0||!s||s.S.length<2;press($('pb-edit'),ed);$('pb-edit').disabled=i<0;
+ $('pb-end').hidden=!(pb.card&&pb.i>=n&&!pb.q.length)}
+const pbOwn=k=>{pb.steps=stepsOf(strokes);pb.dirty=true;sv++;pbJump(k)};
+$('pb-prev').addEventListener('click',pbPrev);$('pb-next').addEventListener('click',pbNext);$('pb-play').addEventListener('click',pbToggle);$('pb-close').addEventListener('click',()=>pbEnd());
+$('pb-r').addEventListener('input',e=>{pb.run=false;pbJump(+e.target.value)});
+$('pb-dots').addEventListener('click',e=>{const m=$('pb-more');m.hidden=!m.hidden;press(e.currentTarget,!m.hidden)});
+$('pb-tool').addEventListener('click',()=>{pbO.tool=!pbO.tool;if(!pbO.tool&&!pb.q.length)pbHide();pbSaveO();pbUI()});$('pb-num').addEventListener('click',()=>{pbO.num=!pbO.num;pbSaveO();pbNums();pbUI()});
+$('pb-sp').addEventListener('click',()=>{pbO.sp=pbO.sp<1?1:pbO.sp>1?0.5:2;pbSaveO();pbUI()});
+$('pb-edit').addEventListener('click',()=>{pb.run=false;if(pb.q.length)pbFinish();pb.edit=!pb.edit;pbUI();if(pb.edit)$('pb-in').focus()});
+$('pb-in').addEventListener('input',e=>{const s=pb.steps[pb.i-1];if(!s)return;s.tx=e.target.value;for(const q of s.S)delete q.tx;if(s.tx.trim())s.S[0].tx=s.tx;pb.dirty=true;sv++});
+$('pb-join').addEventListener('click',()=>{pb.run=false;if(pb.q.length)pbFinish();const i=pb.i-1;if(i<1)return;const a=pb.steps[i-1],b=pb.steps[i];b.S[0].nb=0;if(b.tx){const t=[a.tx,b.tx].filter(Boolean).join(' ');for(const q of[...a.S,...b.S])delete q.tx;a.S[0].tx=t}pbOwn(i)});
+$('pb-split').addEventListener('click',()=>{pb.run=false;if(pb.q.length)pbFinish();const i=pb.i-1,s=pb.steps[i];if(!s||s.S.length<2)return;s.S.forEach((q,k)=>{if(k)q.nb=1});pbOwn(i+1)});
+$('pb-list').addEventListener('click',()=>{pb.run=false;if(pb.q.length)pbFinish();const o=$('pbl-ol');o.textContent='';$('pbl-h').textContent=pb.card?pb.card.name:'Konstruktionsbeschreibung';
+ pb.steps.forEach((s,i)=>{const p=document.createElement('p'),b=document.createElement('b');b.textContent=s.giv?'Gegeben: ':nrOf(i)+'. ';p.append(b,txOf(s,i).replace(/^Gegeben: /,''));o.appendChild(p)});$('pbl').hidden=false});
+$('pbl-x').addEventListener('click',()=>{$('pbl').hidden=true});
+$('pbl-c').addEventListener('click',async()=>{const t=[...$('pbl-ol').children].map(p=>p.textContent).join('\n');let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(_){}$('pbl-c').textContent=ok?'Kopiert ✓':'Bitte markieren und kopieren';setTimeout(()=>{$('pbl-c').textContent='Text kopieren'},2500)});
+$('b-play').addEventListener('click',()=>{pop();if(!strokes.length){tip('Auf dieser Seite ist noch nichts gezeichnet. Beispiele findest du unter Hilfekarten.');return}pbStart(stepsOf(strokes))});
+// Wer in der Leiste oder im Menü etwas zum Zeichnen wählt, verlässt die Wiedergabe; Laser, Hand, Ansicht und Schritt zurück/vor gehen weiter
+const PBOK=new Set(['b-home','b-laser','b-hand','b-undo','b-redo','m-redo','b-menu','m-fit','m-fitw','b-zoom','b-pres','b-karo','b-play','b-cards','b-intro','b-mess','b-fing','b-korn','b-pred','b-snap','b-finger','b-stift']);
+document.addEventListener('click',e=>{if(!pb)return;const b=e.target.closest('#bar button,.pop button,#pager button');if(b&&!PBOK.has(b.id)&&!b.closest('#pager .zb'))pbEnd()},true);
+addEventListener('keydown',e=>{if(!pb||e.target.closest('input,textarea')||!$('pbl').hidden)return;const f={ArrowRight:pbNext,ArrowLeft:pbPrev,' ':pbToggle,Escape:presOn?null:pbEnd}[e.key];if(f&&!(e.key===' '&&e.target.closest('button'))){e.preventDefault();f()}});
+addEventListener('resize',()=>{if(pb)setTimeout(()=>pb&&pbFit(!!pb.card),120)});
+
+// ---------- Hilfekarten: Grundkonstruktionen, mit denselben Strichen und Werkzeugen gezeichnet ----------
+// Maße in cm auf dem Blatt (y nach unten). Buchstaben sind einfache Handschrift-Züge, damit sie beim Übernehmen normale Striche sind.
+const GL={A:'0,1 .4,0|.4,0 .8,1|.15,.65 .65,.65',B:'0,0 0,1|0,0 .4,.02 .55,.22 .4,.45 0,.47|0,.47 .45,.5 .65,.73 .45,.98 0,1',C:'.7,.15 .45,0 .15,.15 0,.5 .15,.85 .45,1 .7,.85',M:'0,1 .05,0|.05,0 .4,.6|.4,.6 .75,0|.75,0 .8,1',P:'0,0 0,1|0,0 .45,.03 .6,.27 .42,.5 0,.53',Q:'.4,0 .08,.2 .02,.6 .3,1 .65,.8 .7,.3 .4,0|.42,.7 .8,1.05',S:'.6,.12 .35,0 .08,.12 .08,.35 .35,.5 .6,.65 .6,.88 .3,1 .02,.87',W:'0,0 .2,1|.2,1 .4,.3|.4,.3 .6,1|.6,1 .8,0',F:'0,0 0,1|0,0 .55,0|0,.47 .42,.47',
+ a:'.5,.5 .25,.4 .03,.6 .1,.95 .35,.95 .5,.65|.5,.42 .52,1',b:'0,0 0,1|0,.6 .25,.42 .5,.6 .45,.92 .2,1 0,.9',c:'.45,.5 .22,.42 .02,.65 .12,.95 .45,.92',g:'.5,.5 .25,.4 .03,.6 .1,.92 .35,.95 .5,.7|.5,.42 .5,1.15 .3,1.38 .05,1.28',h:'0,0 0,1|0,.65 .2,.45 .42,.52 .45,1',k:'0,0 0,1|.42,.45 .02,.72|.1,.68 .45,1',m:'0,.42 .02,1|.02,.6 .18,.42 .32,.5 .34,1|.34,.6 .52,.42 .66,.5 .68,1',n:'0,.42 .02,1|.02,.6 .2,.42 .4,.52 .42,1',w:'0,.42 .15,1|.15,1 .3,.55|.3,.55 .45,1|.45,1 .6,.42',
+ α:'.6,.42 .4,.85 .18,1 .02,.75 .15,.45 .35,.5 .5,.85 .65,1',β:'0,1.35 .02,.3 .2,.02 .42,.15 .3,.42 .12,.48|.12,.48 .5,.55 .5,.88 .25,1 .02,.9',0:'.3,0 .05,.25 .05,.75 .3,1 .55,.75 .55,.25 .3,0',6:'.5,.05 .15,.4 .02,.75 .25,1 .5,.8 .35,.55 .08,.65',4:'.4,0 0,.65|0,.65 .6,.65|.45,.4 .45,1',5:'.1,0 .06,.42|.1,0 .5,0|.06,.42 .35,.36 .55,.65 .35,.97 .02,.9','=':'0,.55 .45,.55|0,.78 .45,.78',',':'.08,.9 0,1.2','°':'.12,0 0,.12 .12,.24 .24,.12 .12,0'};
+const DK='#33363b',BL='#1d5fd1',RT='#d62828',rad=Math.PI/180;
+const mk=(o,c,mm)=>({kind:c===DK?'pencil':'color',color:c,w:mm*S/10,pr:true,marker:false,dash:0,...o});
+const fr=(P,c=DK,mm=.34)=>{const q=[];for(const p of P)q.push(p[0]*S,p[1]*S,.55);return mk({t:'free',pts:q,tl:P.map(()=>0)},c,mm)};
+const wr=(t,x,y,h=.5,c=DK)=>{const o=[];for(const z of t){const g=GL[z];if(g){let m=0;for(const s of g.split('|')){const P=s.split(' ').map(p=>p.split(',').map(Number));for(const p of P)m=Math.max(m,p[0]);o.push(fr(P.map(p=>[x+p[0]*h,y+p[1]*h]),c))}x+=(m+.22)*h}else x+=.3*h}return o};
+const pt=(p,t,dx,dy)=>[fr([[p[0]-.11,p[1]-.11],[p[0]+.11,p[1]+.11]]),fr([[p[0]-.11,p[1]+.11],[p[0]+.11,p[1]-.11]]),...(t?wr(t,p[0]+dx,p[1]+dy):[])];
+const ln=(a,b,c=DK,mm=.34,o)=>{const q=mk({t:'line',x0:a[0]*S,y0:a[1]*S,x1:b[0]*S,y1:b[1]*S,...o},c,mm);if(q.go)q.go=[q.go[0]*S,q.go[1]*S];return q};
+const ar=(m,r,a,b,c=BL,mm=.38)=>mk({t:'arc',cx:m[0]*S,cy:m[1]*S,r:r*S,a0:a*rad,a1:b*rad,ao:a*rad},c,mm);
+const bow=(m,r,a,b)=>{const P=[],n=Math.max(4,Math.ceil(Math.abs(b-a)/9));for(let i=0;i<=n;i++){const t=(a+(b-a)*i/n)*rad;P.push([m[0]+r*Math.cos(t),m[1]+r*Math.sin(t)])}return fr(P)};
+const dirA=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])/rad,go=(p,w,l)=>[p[0]+Math.cos(w*rad)*l,p[1]+Math.sin(w*rad)*l],dst=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+const cut=(a,b,c,d)=>{const rx=b[0]-a[0],ry=b[1]-a[1],sx=d[0]-c[0],sy=d[1]-c[1],t=((c[0]-a[0])*sy-(c[1]-a[1])*sx)/(rx*sy-ry*sx);return[a[0]+rx*t,a[1]+ry*t]};
+const foot=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy);return[a[0]+dx*t,a[1]+dy*t]};
+const rw=(f,w)=>[bow(f,.55,w,w+90),fr([go(f,w+45,.28),[go(f,w+45,.28)[0]+.03,go(f,w+45,.28)[1]+.03]],DK,.5)];   // rechter Winkel: Viertelbogen mit Punkt
+const gp=(p,w)=>[p[0]*S,p[1]*S,w*rad];
+// Mittelsenkrechte als zwei Bogenpaare: liefert Bögen und die beiden Schnittpunkte
+function msk(A,B,r){const w=dirA(A,B),h=dst(A,B)/2,k=Math.acos(h/r)/rad,e=9;const X=go(A,w-k,r),Y=go(A,w+k,r);return{a:[ar(A,r,w-k-e,w-k+e),ar(A,r,w+k-e,w+k+e)],b:[ar(B,r,w+180-k-e,w+180-k+e),ar(B,r,w+180+k-e,w+180+k+e)],full:[ar(A,r,w-k-e,w+k+e),ar(B,r,w+180-k-e,w+180+k+e)],X,Y}}
+// Winkelhalbierende im Scheitel P zwischen den Richtungen w0<w1
+function whb(P,w0,w1,r,q){const U=go(P,w0,r),V=go(P,w1,r),m=(w0+w1)/2,H=go(P,m,r*Math.cos((w1-w0)/2*rad)+Math.sqrt(q*q-(dst(U,V)/2)**2)),e=11;return{k:ar(P,r,w0-7,w1+7),u:ar(U,q,dirA(U,H)-e,dirA(U,H)+e),v:ar(V,q,dirA(V,H)-e,dirA(V,H)+e),H,U,V,m}}
+const tri=(A,B,C,c=DK,mm=.34)=>[ln(A,B,c,mm),ln(B,C,c,mm),ln(C,A,c,mm)];
+const CARDS=[
+{id:'par',g:'Mit dem Geodreieck',name:'Parallele durch einen Punkt',f(){const a=[1,7],b=[13,5.8],w=dirA(a,b),F=go(a,w,6.2),P=go(F,w-90,2),l=go(P,w,-5),r=go(P,w,5.4);return[
+ {giv:1,tx:'Gegeben: die Gerade g und der Punkt P.',S:[ln(a,b),...wr('g',12.7,6.05),...pt(P,'P',-.2,-.8)]},
+ {gp:gp(P,w),S:[],tx:'Lege das Geodreieck so an, dass eine seiner Parallellinien genau auf g liegt. Schiebe es, bis P an der langen Kante liegt. ⚠ Richte dich nach den Parallellinien, nicht nach Augenmaß: Liegt keine genau auf g, ist h schief.'},
+ {S:[ln(l,r,RT,.6,{gr:w*rad,go:P})],tx:'Halte das Geodreieck fest und zeichne die Gerade durch P.'},
+ {S:wr('h',r[0]-.35,r[1]-.8),tx:'Beschrifte die neue Gerade mit h. Schreibe: g ∥ h.'}]}},
+{id:'senk',g:'Mit dem Geodreieck',name:'Senkrechte durch einen Punkt',f(){const a=[1.5,7.2],b=[13,6],w=dirA(a,b),F=go(a,w,5.6),P=go(F,w-90,3.2),o=go(F,w-90,4.6),u=go(F,w+90,1.6);return[
+ {giv:1,tx:'Gegeben: die Gerade g und der Punkt P.',S:[ln(a,b),...wr('g',12.6,6.25),...pt(P,'P',-.75,-.35)]},
+ {gp:gp(F,w-90),S:[],tx:'Lege die Mittellinie des Geodreiecks genau auf g. Schiebe es auf g entlang, bis P an der langen Kante liegt. ⚠ Auf g liegt die Mittellinie (90°), nicht die Kante.'},
+ {S:[ln(o,u,RT,.6,{gr:(w-90)*rad,go:F})],tx:'Zeichne an der langen Kante durch P bis über g hinaus.'},
+ {S:[...rw(F,w-90),...wr('h',u[0]+.25,u[1]-.5)],tx:'Kennzeichne den rechten Winkel und beschrifte die Senkrechte mit h. Schreibe: h ⊥ g.'}]}},
+{id:'wink',g:'Mit dem Geodreieck',name:'Winkel von 60° zeichnen',f(){const P=[10.5,8],b=[1.5,8],M=go(P,-120,8/(Math.cos(60*rad)+Math.sin(60*rad))),M1=go(P,-120,5.68),M2=go(P,-120,6.05);return[
+ {giv:1,tx:'Gegeben: der Scheitel S und der erste Schenkel.',S:[ln(P,b),...pt(P,'S',.2,.2)]},
+ {gp:gp(P,180),S:[],tx:'Lege die lange Kante an den Schenkel. Die Null liegt genau auf dem Scheitel S. ⚠ Nicht die Ecke des Geodreiecks an S legen, sondern die Null in der Mitte der Kante.'},
+ {S:[fr([M1,M2],BL,.5)],tx:'Zähle am Schenkel bei 0° los und mache bei 60° einen kleinen Strich. ⚠ Viele Geodreiecke haben zwei Skalen. Prüfe: 60° ist spitz, 120° wäre stumpf.'},
+ {S:[ln(P,go(P,-120,7),RT,.6)],tx:'Verbinde S mit dem kleinen Strich. Das ist der zweite Schenkel.'},
+ {S:[bow(P,1.3,-180,-120),...wr('60°',8,6.95,.45)],tx:'Zeichne den Winkelbogen ein und beschrifte ihn mit 60°.'}]}},
+{id:'ms',g:'Mit dem Zirkel',name:'Mittelsenkrechte',f(){const A=[3,6.4],B=[10,5.2],q=msk(A,B,4.6),w=dirA(q.X,q.Y);return[
+ {giv:1,tx:'Gegeben: die Strecke [AB].',S:[ln(A,B),...pt(A,'A',-.75,-.1),...pt(B,'B',.3,-.2)]},
+ {S:[q.full[0]],tx:'Stich in A ein. Der Radius ist größer als die halbe Strecke. Zeichne einen Bogen über und unter [AB]. ⚠ Ist der Radius zu klein, schneiden sich die Bögen später nicht.'},
+ {S:[q.full[1]],tx:'Stich in B ein und zeichne den zweiten Bogen. ⚠ Verstelle den Zirkel nicht: Beide Bögen brauchen denselben Radius.'},
+ {S:[...pt(q.X,'P',.3,-.3),...pt(q.Y,'Q',.3,-.2)],tx:'Markiere die beiden Schnittpunkte P und Q der Bögen.'},
+ {S:[ln(go(q.X,w,-1.1),go(q.Y,w,1.1),RT,.6)],tx:'Zeichne die Gerade durch P und Q.'},
+ {S:[...rw(mid(A,B),dirA(A,B)-90),...wr('m',q.Y[0]+.75,q.Y[1]+.55)],tx:'Das ist die Mittelsenkrechte m. Sie halbiert [AB] und steht senkrecht darauf. Jeder Punkt auf m ist von A und B gleich weit entfernt.'}]}},
+{id:'wh',g:'Mit dem Zirkel',name:'Winkelhalbierende',f(){const P=[2.5,8],w0=-64,w1=-4,q=whb(P,w0,w1,3.4,3),h=go(P,q.m,8);return[
+ {giv:1,tx:'Gegeben: ein Winkel mit dem Scheitel S.',S:[ln(P,go(P,w1,8.5)),ln(P,go(P,w0,7)),...pt(P,'S',-.65,.05)]},
+ {S:[q.k],tx:'Stich in S ein und zeichne einen Bogen, der beide Schenkel schneidet.'},
+ {S:[...pt(q.V,'P',.1,.3),...pt(q.U,'Q',-.75,-.4)],tx:'Markiere die beiden Schnittpunkte P und Q.'},
+ {S:[q.v,q.u],tx:'Stich in P ein und zeichne einen Bogen, dann mit demselben Radius in Q. ⚠ Verstelle den Zirkel zwischen P und Q nicht, sonst liegt der Schnittpunkt nicht in der Mitte.'},
+ {S:[ln(P,h,RT,.6)],tx:'Zeichne die Halbgerade von S durch den Schnittpunkt der Bögen.'},
+ {S:wr('w',h[0]-.2,h[1]+.45),tx:'Das ist die Winkelhalbierende w. Jeder Punkt auf w hat von beiden Schenkeln denselben Abstand.'}]}},
+{id:'lot',g:'Mit dem Zirkel',name:'Lot von einem Punkt fällen',f(){const a=[1.5,6.2],b=[13,5.4],w=dirA(a,b),F=go(a,w,5.8),P=go(F,w-90,3),r=4.2,k=Math.sqrt(r*r-9),A=go(F,w,-k),B=go(F,w,k),t=3.8,H=go(F,w+90,Math.sqrt(t*t-k*k)),d=dirA(P,F),x=Math.acos(3/r)/rad;return[
+ {giv:1,tx:'Gegeben: die Gerade g und der Punkt P, der nicht auf g liegt.',S:[ln(a,b),...wr('g',12.6,5.65),...pt(P,'P',.25,-.6)]},
+ {S:[ar(P,r,d-x-9,d+x+9)],tx:'Stich in P ein und zeichne einen Bogen, der g zweimal schneidet. ⚠ Der Radius muss größer sein als der Abstand von P zu g, sonst gibt es keine zwei Schnittpunkte.'},
+ {S:[...pt(A,'A',-.7,-.75),...pt(B,'B',.3,-.75)],tx:'Markiere die Schnittpunkte A und B.'},
+ {S:[ar(A,t,dirA(A,H)-11,dirA(A,H)+11),ar(B,t,dirA(B,H)-11,dirA(B,H)+11)],tx:'Zeichne um A und um B je einen Bogen mit demselben Radius auf der anderen Seite von g.'},
+ {S:[ln(P,go(H,w+90,.7),RT,.6)],tx:'Verbinde P mit dem Schnittpunkt dieser Bögen.'},
+ {S:[...rw(F,w-90),...wr('F',F[0]-.7,F[1]+.25)],tx:'Das ist das Lot von P auf g mit dem Lotfußpunkt F. Der Abstand von P zu g ist die Länge der Strecke [PF]. ⚠ Miss den Abstand immer entlang des Lots, nie schräg.'}]}},
+{id:'sss',g:'Dreiecke',name:'Dreieck aus drei Seiten (SSS)',f(){const A=[4,8.5],B=[10,8.5],x=(16-25+36)/12,C=[4+x,8.5-Math.sqrt(16-x*x)];return[
+ {giv:1,tx:'Gegeben: a = 5 cm, b = 4 cm und c = 6 cm. Zeichne zuerst eine Planfigur. ⚠ Zwei Seiten müssen zusammen immer länger sein als die dritte, sonst gibt es kein Dreieck.',S:wr('a = 5 cm   b = 4 cm   c = 6 cm',2.2,3.2,.45)},
+ {S:[ln(A,B),...pt(A,'A',-.75,0),...pt(B,'B',.3,0),...wr('c',7,8.65)],tx:'Zeichne die Seite c = 6 cm mit den Endpunkten A und B.'},
+ {S:[ar(A,4,dirA(A,C)-16,dirA(A,C)+16)],tx:'Stelle den Zirkel auf b = 4 cm ein und zeichne einen Bogen um A. ⚠ b liegt gegenüber von B. Deshalb misst du b von A aus.'},
+ {S:[ar(B,5,dirA(B,C)-13,dirA(B,C)+13)],tx:'Stelle den Zirkel auf a = 5 cm ein und zeichne einen Bogen um B.'},
+ {S:pt(C,'C',-.2,-.85),tx:'Der Schnittpunkt der Bögen ist C.'},
+ {S:[ln(A,C,RT,.6),ln(B,C,RT,.6),...wr('b',4,6.3),...wr('a',8.7,6.2)],tx:'Verbinde C mit A und mit B. Fertig ist das Dreieck ABC.'}]}},
+{id:'sws',g:'Dreiecke',name:'Dreieck aus zwei Seiten und dem Winkel dazwischen (SWS)',f(){const A=[3,8.5],B=[9,8.5],C=go(A,-50,4.5),E=go(A,-50,6.4);return[
+ {giv:1,tx:'Gegeben: b = 4,5 cm, c = 6 cm und α = 50°. Zeichne zuerst eine Planfigur.',S:wr('b = 4,5 cm   c = 6 cm   α = 50°',1.2,2.8,.45)},
+ {S:[ln(A,B),...pt(A,'A',-.75,0),...pt(B,'B',.3,0),...wr('c',6,8.65)],tx:'Zeichne die Seite c = 6 cm mit den Endpunkten A und B.'},
+ {gp:gp(A,-50),S:[],tx:'Lege die Null des Geodreiecks auf A. Drehe es, bis die Seite c bei 50° liegt.'},
+ {S:[ln(A,E,DK,.34,{gr:-50*rad,go:A}),bow(A,1.1,-50,0),...wr('α',4.2,7.85,.45)],tx:'Zeichne an der langen Kante den zweiten Schenkel von α. ⚠ Der Winkel α liegt zwischen b und c, also am Punkt A.'},
+ {S:[ar(A,4.5,-63,-37)],tx:'Stelle den Zirkel auf b = 4,5 cm und trage die Länge von A aus auf dem Schenkel ab.'},
+ {S:pt(C,'C',-.55,-.75),tx:'Der Schnittpunkt ist C.'},
+ {S:[ln(A,C,RT,.6),ln(B,C,RT,.6),...wr('b',3.6,6.3)],tx:'Zeichne die Seiten [AC] und [BC] ein. Fertig ist das Dreieck ABC.'}]}},
+{id:'wsw',g:'Dreiecke',name:'Dreieck aus einer Seite und zwei Winkeln (WSW)',f(){const A=[3,8.8],B=[9.5,8.8],b=65,C=cut(A,go(A,-50,1),B,go(B,-180+b,1)),t=8/(Math.cos(b*rad)+Math.sin(b*rad)),v=-180+b;return[
+ {giv:1,tx:'Gegeben: c = 6,5 cm, α = 50° und β = 65°. Zeichne zuerst eine Planfigur. ⚠ Beide Winkel müssen zusammen kleiner als 180° sein, sonst treffen sich die Schenkel nicht.',S:wr('c = 6,5 cm   α = 50°   β = 65°',1.4,1.6,.45)},
+ {S:[ln(A,B),...pt(A,'A',-.75,0),...pt(B,'B',.3,0),...wr('c',6,8.95)],tx:'Zeichne die Seite c = 6,5 cm mit den Endpunkten A und B.'},
+ {S:[ln(A,go(A,-50,dst(A,C)+.9),DK,.34,{gr:-50*rad,go:A}),bow(A,1.1,-50,0),...wr('α',4.2,8.15,.45)],tx:'Trage in A den Winkel α = 50° an: Null auf A, dann drehen, bis c bei 50° liegt. Zeichne an der langen Kante.'},
+ {gp:gp(B,180),S:[fr([go(B,v,t-.15),go(B,v,t+.25)],BL,.5)],tx:'Lege die lange Kante an c, die Null auf B. Mache bei β = 65° einen kleinen Strich. ⚠ Zähle bei 0° auf der Seite c los, sonst nimmst du die falsche Skala.'},
+ {S:[ln(B,go(B,v,dst(B,C)+.9)),bow(B,1.1,-180,v),...wr('β',7.95,8,.45)],tx:'Zeichne von B aus durch den kleinen Strich.'},
+ {S:pt(C,'C',.35,-.35),tx:'Der Schnittpunkt der beiden Schenkel ist C.'},
+ {S:[ln(A,C,RT,.6),ln(B,C,RT,.6)],tx:'Zeichne die Seiten [AC] und [BC] ein. Fertig ist das Dreieck ABC.'}]}},
+{id:'um',g:'Besondere Kreise',name:'Umkreis eines Dreiecks',f(){const A=[3.6,8.6],B=[10.6,8.6],C=[8.4,2.8],p=msk(A,B,5),q=msk(A,C,5.2),L=(o,x)=>{const w=dirA(o.X,o.Y);return ln(go(o.X,w,-x),go(o.Y,w,x),DK,.34)},M=cut(p.X,p.Y,q.X,q.Y),r=dst(M,A);return[
+ {giv:1,tx:'Gegeben: das Dreieck ABC.',S:[...tri(A,B,C),...wr('A',A[0]-.75,A[1]),...wr('B',B[0]+.3,B[1]),...wr('C',C[0]+.2,C[1]-.75)]},
+ {S:[...p.a,...p.b],tx:'Zeichne um A und um B Bögen mit demselben Radius. ⚠ Der Radius muss größer sein als die halbe Seite.'},
+ {S:[L(p,.6)],tx:'Zeichne die Mittelsenkrechte der Seite [AB].'},
+ {S:[...q.a,...q.b],tx:'Mache dasselbe mit der Seite [AC].'},
+ {S:[L(q,.6)],tx:'Zeichne die Mittelsenkrechte der Seite [AC]. Zwei genügen, die dritte ist eine gute Kontrolle.'},
+ {S:pt(M,'M',.3,-.15),tx:'Der Schnittpunkt M ist von A, B und C gleich weit entfernt. ⚠ Bei stumpfwinkligen Dreiecken liegt M außerhalb. Das ist richtig so.'},
+ {S:[ar(M,r,dirA(M,A),dirA(M,A)+360,RT,.6)],tx:'Stich in M ein, stelle den Radius bis A ein und zeichne den Umkreis. Er geht durch alle drei Ecken.'}]}},
+{id:'in',g:'Besondere Kreise',name:'Inkreis eines Dreiecks',f(){const A=[2,9],B=[12,9],C=[5.6,2],a1=dirA(A,C),b1=dirA(B,C)-360*(dirA(B,C)>0),p=whb(A,a1,0,2.4,2),q=whb(B,-180,b1,2.4,2),M=cut(A,p.H,B,q.H),F=foot(M,A,B),r=dst(M,F);return[
+ {giv:1,tx:'Gegeben: das Dreieck ABC.',S:[...tri(A,B,C),...wr('A',A[0]-.75,A[1]),...wr('B',B[0]+.3,B[1]),...wr('C',C[0]-.2,C[1]-.8)]},
+ {S:[p.k,p.v,p.u],tx:'Konstruiere die Winkelhalbierende bei A: ein Bogen um A, dann zwei Bögen mit gleichem Radius.'},
+ {S:[ln(A,go(A,p.m,dst(A,M)+1.6))],tx:'Zeichne die Winkelhalbierende von A aus.'},
+ {S:[q.k,q.u,q.v],tx:'Mache dasselbe bei B.'},
+ {S:[ln(B,go(B,q.m,dst(B,M)+1.6))],tx:'Zeichne die Winkelhalbierende von B aus.'},
+ {S:pt(M,'M',-.2,-.95),tx:'Der Schnittpunkt M hat von allen drei Seiten denselben Abstand.'},
+ {S:[ln(M,F,DK,.34,{gr:90*rad,go:F}),...rw(F,-90),...wr('F',F[0]-.2,F[1]+.25)],tx:'Fälle das Lot von M auf die Seite [AB]. Der Lotfußpunkt ist F.'},
+ {S:[ar(M,r,90,450,RT,.6)],tx:'Stich in M ein, stelle den Radius bis F ein und zeichne den Inkreis. ⚠ Der Radius reicht bis zum Lotfußpunkt, nicht bis zu einer Ecke und nicht bis zu einer Winkelhalbierenden.'}]}},
+{id:'thales',g:'Besondere Kreise',name:'Thaleskreis: rechtwinkliges Dreieck',f(){const A=[3,8],B=[11,8],M=[7,8],C=go(M,-65,4);return[
+ {giv:1,tx:'Gegeben: die Strecke [AB]. Sie soll die Hypotenuse werden.',S:[ln(A,B),...pt(A,'A',-.75,0),...pt(B,'B',.3,0)]},
+ {S:pt(M,'M',-.2,.3),tx:'Markiere die Mitte M von [AB]. Du kannst messen oder die Mittelsenkrechte konstruieren.'},
+ {S:[ar(M,4,-180,0)],tx:'Stich in M ein, stelle den Radius bis A ein und zeichne einen Halbkreis. ⚠ M muss genau in der Mitte liegen, sonst geht der Halbkreis nicht durch A und B.'},
+ {S:pt(C,'C',.1,-.85),tx:'Wähle einen beliebigen Punkt C auf dem Halbkreis, aber nicht A oder B.'},
+ {S:[ln(A,C,RT,.6),ln(B,C,RT,.6)],tx:'Verbinde C mit A und mit B.'},
+ {S:rw(C,dirA(C,B)),tx:'Bei C entsteht immer ein rechter Winkel, egal wo C auf dem Halbkreis liegt. Das ist der Satz des Thales.'}]}}];
+function openCard(id){const c=CARDS.find(c=>c.id===id);$('cards').hidden=true;pbStart(c.f(),c)}
+// kleine Vorschau: dieselben Striche als SVG
+function thumb(st){let b=[1e9,1e9,-1e9,-1e9],d='';const L=[];for(const s of st){const P=polyOf(s);let p='M';for(let i=0;i<P.length;i+=2){const x=P[i]/S,y=P[i+1]/S;b=[Math.min(b[0],x),Math.min(b[1],y),Math.max(b[2],x),Math.max(b[3],y)];p+=(i?'L':'')+x.toFixed(2)+','+y.toFixed(2)}L.push(`<path d="${p}" stroke="${s.color}" stroke-width="${s.w*10/S>.5?.24:.13}"/>`)}
+ return`<svg viewBox="${b[0]-.3} ${b[1]-.3} ${b[2]-b[0]+.6} ${b[3]-b[1]+.6}" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${L.join('')}</svg>`}
+function showCards(){if(pb)pbEnd();pop();const box=$('cd-box');if(!box.childElementCount){let g='',row=null;for(const c of CARDS){if(c.g!==g){g=c.g;const h=document.createElement('b');h.textContent=g;box.appendChild(h);row=document.createElement('div');row.className='cdr';box.appendChild(row)}
+  const b=document.createElement('button');b.innerHTML=thumb(c.f().flatMap(s=>s.S));const t=document.createElement('span');t.textContent=c.name;b.appendChild(t);b.addEventListener('click',()=>openCard(c.id));row.appendChild(b)}}$('cards').hidden=false;$('cards').firstElementChild.scrollTop=0}
+$('b-cards').addEventListener('click',showCards);$('cd-x').addEventListener('click',()=>{$('cards').hidden=true});
+// Karte auf ein Blatt holen: ganz (mit Sätzen, dort wieder abspielbar) oder nur die Vorgabe zum Selbermachen
+function cardToPage(all){const src=pb.steps,out=[];let lead='',pose=null;
+ for(const s of src){if(!all&&!s.giv)break;const t=(lead?lead+' ':'')+(s.tx||'');if(!s.S.length){lead=t;pose=s.gp;continue}lead='';const id='k'+Date.now().toString(36)+(grpN++);
+  s.S.forEach((q,k)=>{const o={...q,id};if(!k){o.nb=1;o.tx=t;const g=s.gp||pose;if(g)o.gp=g}out.push(o)});pose=null}
+ const name=pb.card.name;pbEnd();if(strokes.length||bg)goPage(pi+1,true);if(page&&!bg){/* Blattformat bleibt */}
+ change();strokes=strokes.concat(out);pbView(out);tip(all?'Übernommen: '+name:'Jetzt du: '+name)}
+function pbView(L){pb={steps:[{S:L}],card:true,v0:0};const b=pbBox();pb=null;const x0=b[0]*Z+OX,y0=b[1]*Z+OY,x1=b[2]*Z+OX,y1=b[3]*Z+OY;if(x0<4||y0<4||x1>W-4||y1>H-60){Z=clamp(Math.min((W-40)/(b[2]-b[0]),(H-110)/(b[3]-b[1]),1),0.4,6);OX=W/2-(b[0]+b[2])/2*Z;OY=(H-50)/2-(b[1]+b[3])/2*Z;showView()}applyCtx();toolsIn()}
+for(const i of['pb-try','pb-try2'])$(i).addEventListener('click',()=>cardToPage(false));$('pb-take').addEventListener('click',()=>cardToPage(true));$('pb-other').addEventListener('click',showCards);
+// ---------- Kurzanleitung beim ersten Öffnen ----------
+function showIntro(){pop();for(const e of document.querySelectorAll('[data-ic]'))if(!e.childElementCount){const s=$(e.dataset.ic).querySelector('svg');if(s)e.appendChild(s.cloneNode(true))}$('intro').hidden=false;$('intro').firstElementChild.scrollTop=0}
+function endIntro(){$('intro').hidden=true;try{localStorage.setItem('gt-intro','1')}catch(_){}}
+$('b-intro').addEventListener('click',showIntro);$('in-x').addEventListener('click',endIntro);$('in-c').addEventListener('click',()=>{endIntro();showCards()});
+{let s='1';try{s=localStorage.getItem('gt-intro')}catch(_){}if(!s)showIntro()}
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('intro').hidden)endIntro();$('cards').hidden=$('pbl').hidden=true}});
+window.__gt={get pb(){return pb},openCard,CARDS,stepsOf,get busy(){return busy||vdirty},redraw,setView(z,x,y){Z=z;OX=x;OY=y;showView0()},apply(){applyCtx()},setPage,get strokes(){return strokes},geo,comp,cPts,S,get view(){return{Z,OX,OY,fingerDraw}}};
 }
 </script>
 </body></html>
