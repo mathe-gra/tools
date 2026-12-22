@@ -689,12 +689,17 @@
   //   1 Bit „ganze Jgst.“ oder 0 + je Lernbereich 1 Bit (Reihenfolge wie GW.katalog), dann 1 Bit Filter (+ AFB I/II/III 3 Bit + K1–K6 6 Bit).
   //   Gemeint sind alle gebauten Typen dieser Lernbereiche zum Stand des Trainers – für die laufende Stunde gedacht (kommen später Typen
   //   dazu, liefert ein alter Code andere Aufgaben). Typisch 9–10 Zeichen; nur bei einzeln an-/abgewählten Typen gelten Version 2–4.
+  // Version 6 (Wunsch Luca 22.12.2026, freie Mischungen): Rahmen wie Version 4 mit Anzahl-Feld 32 (sonst ungültig) als Kennung, dann
+  //   Anzahl − 1 (5 Bit), gestaffelt (1), Startwert (15); 1 Bit „so viele Typen wie Aufgaben“ (sonst 0 + Typenzahl − 1, 5 Bit); kleinste nr − 1
+  //   (9 Bit); Rest = Rang der übrigen nr (kombinatorisches Zahlensystem). Nur für Runden mit höchstens so vielen Typen wie Aufgaben:
+  //   GW.code.kurz zieht die Typen vorher aus der Auswahl. Hängt nur an den festen nr, nicht am Stand des Katalogs.
   // Base32 ohne verwechselbare Zeichen (kein 0/O, 1/I), plus Prüfzeichen gegen Tippfehler. Alte Codes (Version 1) bleiben lesbar
   // und ergeben dieselben Aufgaben wie vorher (ungestaffelt, 5 oder 10 Aufgaben).
   var ALPH = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
   /* Gewicht der Prüfziffer je Stelle: bis Stelle 13 wie bisher (i + 3, alte Codes bleiben gültig); ab Stelle 14 ungerade
      (2i + 1), sonst bliebe dort jeder zweite Tippfehler unbemerkt (Gewicht 16). Codes ab 14 Zeichen gibt es erst seit nr 39+. */
   function gew(i) { return i < 13 ? i + 3 : 2 * i + 1; }
+  function binom(m, k) { if (m < k) return BigInt(0); var x = BigInt(1); for (var i = 1; i <= k; i++) x = x * BigInt(m - k + i) / BigInt(i); return x; }   // exakt, Safari ab 14
   GW.code = {
     ALPH: ALPH,
     enc: function (o) {
@@ -704,12 +709,14 @@
         var c4 = GW.code.bloecke(o.nrs).length <= 32 ? GW.code.enc(Object.assign({}, o, { v: 4 })) : null;
         if (c4 && c4.length < c.length) c = c4;
         var c5 = GW.code.lehrplan(o.nrs) ? GW.code.enc(Object.assign({}, o, { v: 5 })) : null;
-        return c5 && c5.length < c.length ? c5 : c;
+        if (c5 && c5.length < c.length) c = c5;
+        var c6 = o.nrs.length && o.nrs.length <= o.n ? GW.code.enc(Object.assign({}, o, { v: 6 })) : null;
+        return c6 && c6.length < c.length ? c6 : c;
       }
       var min = Math.min.apply(null, o.nrs.concat([1]).filter(function (x) { return x > 0; })), start = 1;
       function zahl(x, k) { for (var j = k - 1; j >= 0; j--) bits.push((x >> j) & 1); }
       if (o.v === 1) bits = [0, 1, o.n === 10 ? 1 : 0];
-      else if (o.v === 5) { bits = [0, 0, 1, 1, 1, 1, 0]; zahl(o.n - 1, 5); bits.push(o.st === false ? 0 : 1); }
+      else if (o.v === 5 || o.v === 6) { bits = [0, 0, 1, 1, 1, 1, o.v - 5]; zahl(o.n - 1, 5); bits.push(o.st === false ? 0 : 1); }
       else { bits = o.v === 4 ? [0, 0] : o.v === 3 ? [1, 1] : [1, 0]; for (i = 4; i >= 0; i--) bits.push(((o.n - 1) >> i) & 1); bits.push(o.st === false ? 0 : 1); }
       for (i = 14; i >= 0; i--) bits.push((o.seed >> i) & 1);
       if (o.v === 5) {
@@ -723,14 +730,56 @@
         if (L.afb) { bits.push(1); ['I', 'II', 'III'].forEach(function (a) { bits.push(L.afb.indexOf(a) >= 0 ? 1 : 0); }); ['K1', 'K2', 'K3', 'K4', 'K5', 'K6'].forEach(function (k) { bits.push(L.k.indexOf(k) >= 0 ? 1 : 0); }); }
         else bits.push(0);
       }
+      if (o.v === 6) {
+        var a6 = o.nrs.slice().sort(function (x, y) { return x - y; }), k6 = a6.length;
+        if (k6 === o.n) bits.push(1); else { bits.push(0); zahl(k6 - 1, 5); }
+        zahl(a6[0] - 1, 9);
+        var rang = BigInt(0), rb;
+        for (i = 1; i < k6; i++) rang += binom(a6[i] - a6[0] - 1, i);
+        rb = rang > BigInt(0) ? rang.toString(2) : '';
+        while ((bits.length + rb.length) % 5) rb = '0' + rb;   // vorne auffüllen: der Rest ist eine Zahl
+        for (i = 0; i < rb.length; i++) bits.push(+rb[i]);
+      }
       if (o.v === 3) { start = Math.min.apply(null, o.nrs); if (start > 128) start = 128; for (i = 6; i >= 0; i--) bits.push(((start - 1) >> i) & 1); }
       if (o.v === 4) { var bl = GW.code.bloecke(o.nrs); zahl(bl.length - 1, 5); bl.forEach(function (b) { bits.push(b.m ? 1 : 0); zahl(b.a - 1, 9); zahl(b.e - b.a, 9); if (b.m) for (var x = b.a; x <= b.e; x++) bits.push(o.nrs.indexOf(x) >= 0 ? 1 : 0); }); }
-      else if (o.v !== 5) { var max = Math.max.apply(null, o.nrs.concat([0])); for (i = start; i <= max; i++) bits.push(o.nrs.indexOf(i) >= 0 ? 1 : 0); }
+      else if (o.v < 5) { var max = Math.max.apply(null, o.nrs.concat([0])); for (i = start; i <= max; i++) bits.push(o.nrs.indexOf(i) >= 0 ? 1 : 0); }
       while (bits.length % 5) bits.push(0);
       var s = '', sum = 7;
       for (i = 0; i < bits.length; i += 5) { var v = bits[i] * 16 + bits[i + 1] * 8 + bits[i + 2] * 4 + bits[i + 3] * 2 + bits[i + 4]; s += ALPH[v]; sum = (sum * 31 + v * gew(i / 5)) % 32; }
       s += ALPH[sum];
       return s.replace(/(.{4})(?=.)/g, '$1-');
+    },
+    /* Kürzester Code für eine neue Runde aus einer beliebigen Auswahl (Wunsch Luca 22.12.2026) → { code, n, st, seed, nrs }. Die Runde
+       immer aus dem Ergebnis erzeugen (nrs, seed), nicht aus der Auswahl. Drei Wege, der kürzeste gewinnt:
+       1. Auswahl direkt (ganze Lernbereiche: Version 5), 2. ganze Lernbereiche/Jgst. um die Auswahl herum und dazu ein Startwert, der nur
+       gewählte Typen zieht (nur wenn mindestens 20 solche Runden zu erwarten sind, sonst käme immer dieselbe), 3. Typen vorab ziehen: Version 6. */
+    kurz: function (o) {
+      var nrs = o.nrs.slice().sort(function (a, b) { return a - b; }), n = o.n, st = o.st, seed = GW.zufallsStart(15), best = null, drin = {};
+      nrs.forEach(function (x) { drin[x] = 1; });
+      function nimm(s, liste) { var c = GW.code.enc({ n: n, st: st, seed: s, nrs: liste }); if (!best || c.length < best.code.length) best = { code: c, n: n, st: st, seed: s, nrs: liste }; }
+      nimm(seed, nrs);
+      if (nrs.length < n || !GW.katalog) return best;   // jeder Typ kommt vor: nichts wegzulassen
+      var lbs = [], jgs = [], afb = [], p;
+      GW.katalog.forEach(function (j) { j.lbs.forEach(function (l) {
+        if (l.typen.some(function (t) { return GW.typen[t] && drin[GW.typen[t].nr]; })) { lbs.push(l); jgs.push(j.jg); }
+      }); });
+      for (p in GW.typen) if (drin[GW.typen[p].nr] && afb.indexOf(GW.typen[p].afb) < 0) afb.push(GW.typen[p].afb);
+      function stufen(passt) { var x = []; GW.katalog.forEach(function (j) { if (passt(j.jg)) x = x.concat(j.lbs); }); return x; }
+      [GW.code.ausLehrplan(lbs, null, null), GW.code.ausLehrplan(lbs, afb, null),
+        GW.code.ausLehrplan(stufen(function (g) { return jgs.indexOf(g) >= 0; }), null, null),
+        GW.code.ausLehrplan(stufen(function (g) { return g >= Math.min.apply(null, jgs) && g <= Math.max.apply(null, jgs); }), null, null)
+      ].forEach(function (ober) {
+        var N = ober.length, treffer = 32768, i, s, z;
+        for (i = 0; i < n; i++) treffer *= (nrs.length - i) / (N - i);
+        if (N <= nrs.length || treffer < 20) return;
+        if (GW.code.enc({ n: n, st: st, seed: 0, nrs: ober }).length >= best.code.length) return;
+        for (i = 0; i < 32768; i++) {   // im Mittel höchstens rund 1600 Versuche
+          s = (seed + i) % 32768; z = GW.rng(s).shuffle(ober);   // wie GW.runde: erste n der gemischten, nach nr sortierten Typen
+          if (z.slice(0, n).every(function (x) { return drin[x]; })) { nimm(s, ober); return; }
+        }
+      });
+      nimm(seed, GW.rng(GW.zufallsStart(32)).shuffle(nrs).slice(0, n).sort(function (a, b) { return a - b; }));
+      return best;
     },
     bereiche: function (nrs) {   // sortierte zusammenhängende Bereiche [erste, letzte]
       var a = nrs.slice().sort(function (x, y) { return x - y; }), br = [];
@@ -798,6 +847,21 @@
         for (i = p; i < bits.length; i++) if (bits[i]) return null;
         var nrs5 = GW.code.ausLehrplan(lbs, afb, ks);
         return nrs5.length ? { v: 5, n: n, st: st, seed: seed, nrs: nrs5 } : null;
+      }
+      else if (bits[0] === 0 && bits[1] === 0 && bits.slice(2, 7).join('') === '11111') {   // Version 6
+        if (bits.length < 7 + 6 + 15 + 10) return null;
+        p = 7;
+        var lies6 = function (k) { var x = 0; for (var j = 0; j < k; j++) x = x * 2 + (bits[p++] || 0); return x; };
+        n = lies6(5) + 1; st = !!lies6(1); seed = lies6(15); if (n > GW.MAXN) return null;
+        var k6 = lies6(1) ? n : lies6(5) + 1, erste = lies6(9) + 1, rest = BigInt(0), nrs6 = [];
+        if (k6 > n || p > bits.length) return null;
+        for (; p < bits.length; p++) rest = rest * BigInt(2) + BigInt(bits[p]);
+        for (i = k6 - 1; i >= 1; i--) {   // größte Zahl m mit binom(m, i) ≤ Rest
+          var m6 = i - 1; while (m6 < 512 && binom(m6 + 1, i) <= rest) m6++;
+          rest -= binom(m6, i); nrs6.unshift(erste + 1 + m6);
+        }
+        if (rest !== BigInt(0) || (nrs6.length && nrs6[nrs6.length - 1] > 512)) return null;
+        return { v: 6, n: n, st: st, seed: seed, nrs: [erste].concat(nrs6) };
       }
       else if (bits[0] === 1 || (bits[0] === 0 && bits[1] === 0)) { v = bits[0] ? (bits[1] ? 3 : 2) : 4; n = 0; for (i = 2; i < 7; i++) n = n * 2 + bits[i]; n++; st = !!bits[7]; p = 8; if (n > GW.MAXN) return null; }
       else return null;
