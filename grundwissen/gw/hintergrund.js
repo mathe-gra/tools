@@ -69,7 +69,9 @@
       '1': { a: '307220' }, '1.1': { a: '307213', ke: 'Ganzrationale Funktionen, auch mit Parametern (Funktionenscharen), mit der Differentialrechnung untersuchen; vom Graphen einer Funktion auf den Graphen einer Stammfunktion schließen und Stammfunktionen ganzrationaler Funktionen aus dem Term bestimmen.' },
       '1.2': { a: '307218', ke: 'Die natürliche Exponentialfunktion als Funktion verstehen, deren Ableitung mit ihr übereinstimmt; mit Produkt- und Kettenregel ableiten; Grenzwerte im Vergleich mit Potenzfunktionen; Exponentialgleichungen mit dem natürlichen Logarithmus lösen; Wachstums- und Abklingvorgänge modellieren.' },
       '1.3': { a: '307219', ke: 'Die Ableitungen der Sinus- und der Kosinusfunktion graphisch plausibel machen; einfache Verknüpfungen mit linearen Funktionen mit der Differentialrechnung untersuchen.' }, '2': { a: '307214', ke: 'Zufallsgrößen und ihre Wahrscheinlichkeitsverteilung (auch als Histogramm) verstehen; Erwartungswert, Varianz und Standardabweichung bestimmen und deuten; Anzahlen mit Urnenmodellen und Binomialkoeffizienten bestimmen; mit Bernoulli-Ketten und der Binomialverteilung rechnen, μ und σ aus n und p.' }, '3': { a: '307216', ke: 'Vorgehen beim einseitigen Signifikanztest: Nullhypothese passend zur Zielsetzung wählen, Ablehnungsbereich zum Signifikanzniveau bestimmen, Fehler 1. und 2. Art berechnen, Ergebnisse im Sachzusammenhang deuten – ein Test sagt nichts über die Wahrscheinlichkeit der Nullhypothese.' }, '4': { a: '307221' },
-      '4.1': { a: '307223' }, '4.2': { a: '307224' }, '4.3': { a: '307225' }, '5': { a: '307222' }
+      '4.1': { a: '307223', ke: 'Einfache gebrochen-rationale Funktionen (Zähler und Nenner höchstens vom Grad 2, vollständig gekürzt) mit der Quotientenregel ableiten und mit den Methoden der Differentialrechnung untersuchen; auch Quotienten mit e-Funktion oder Sinus.' },
+      '4.2': { a: '307224', ke: 'Mit strenger Monotonie auf Umkehrbarkeit schließen; Graph der Umkehrfunktion durch Spiegeln an y = x; in einfachen Fällen den Term der Umkehrfunktion bestimmen; Potenzfunktionen mit rationalen Exponenten und Wurzelfunktionen mit Produkt-, Quotienten- und Kettenregel ableiten.' },
+      '4.3': { a: '307225', ke: 'Die natürliche Logarithmusfunktion als Umkehrfunktion der e-Funktion verstehen, (ln x)′ = 1/x; Rechenregeln für Logarithmen anwenden; Verknüpfungen mit ln ableiten und untersuchen, Definitionsmenge und Grenzwerte (z. B. x · ln x für x → 0) bestimmen.' }, '5': { a: '307222' }
     }
   };
   var S = 'https://de.serlo.org/mathe/';
@@ -89,6 +91,12 @@
     mind: ['„Dreimal-mindestens“-Aufgaben', S + '93374/dreimal-mindestens-aufgaben'], hyp: ['Nullhypothese und Gegenhypothese', S + '2001/nullhypothese-und-gegenhypothese'], hypArt: ['Arten von Hypothesentests', S + '2007/hypothesentest-arten'],
     eregel: ['Entscheidungsregel eines Hypothesentests', S + '2025/entscheidungsregel-eines-hypothesentests'], fehler12: ['Fehler erster und zweiter Art', S + '2027/fehler-erster-art-und-fehler-zweiter-art'], hypA: ['Aufgaben zu Hypothesentests', S + '25632/aufgaben-zu-hypothesentests'],
     efkt: ['e-Funktion', S + '1601/e-funktion'], efktA: ['Aufgaben zu e-Funktion und ln-Funktion', S + '92240/aufgaben-zu-e-funktion-und-ln-funktion'], eln: ['Aufgaben zum Rechnen mit e und ln', S + '92241/aufgaben-zum-rechnen-mit-e-und-ln'],
+    quot: ['Quotientenregel', S + '1801/quotientenregel'], quotA: ['Aufgaben zur Quotientenregel', S + '24524/aufgaben-zur-quotientenregel'], gebr: ['Gebrochen-rationale Funktionen', S + '1741/gebrochen-rationale-funktionen'],
+    pol: ['Polstelle', S + '1523/polstelle'], asym: ['Asymptote', S + '1833/asymptote'], gebrA: ['Aufgaben zur Kurvendiskussion bei gebrochen-rationalen Funktionen', S + '58495/aufgaben-zur-kurvendiskussion-bei-gebrochen-rationalen-funktionen'],
+    umk: ['Umkehrfunktion', S + '1815/umkehrfunktion'], wurzF: ['Wurzelfunktion', S + '1757/wurzelfunktion'], wurzAbl: ['Ableitungsregel der Wurzelfunktion', S + '117722/ableitungsregel-der-wurzelfunktion'],
+    wurzA: ['Aufgaben zum Ableiten von Wurzelfunktionen', S + '117371/aufgaben-zum-ableiten-von-wurzelfunktionen'], potW: ['Potenz- und Wurzelfunktionen', S + '1443/potenz-und-wurzelfunktionen'],
+    lnF: ['ln-Funktion', S + '1617/ln-funktion'], logR: ['Rechnen mit Logarithmus', S + '1551/rechnen-mit-logarithmus'], lnA: ['Aufgaben zur Diskussion von ln-Funktionen', S + '24504/aufgaben-zur-diskussion-von-ln-funktionen'],
+    elnA: ['Gemischte Aufgaben zur e- und ln-Funktion', S + '79675/gemischte-aufgaben-zur-e-und-ln-funktion'], defB: ['Definitionsbereich einer Funktion', S + '1575/definitionsbereich-einer-funktion'],
     wachs: ['Exponentielles Wachstum', S + '2035/exponentielles-wachstum'], trigA: ['Gemischte Aufgaben zur Ableitung von sin, cos, Wurzel und zur Kettenregel', S + '91920/gemischte-aufgaben-zur-ableitung-von-sin-cos-wurzel-und-zur-kettenregel'],
     integ: ['Bestimmtes und unbestimmtes Integral', S + '1829/bestimmtes-und-unbestimmtes-integral'], steckb: ['Steckbriefaufgabe', S + '2157/steckbriefaufgabe'],
     kuerzen: ['Brüche kürzen und erweitern', S + '1509/brueche-kuerzen-und-erweitern'], kuerzenA: ['Aufgaben zum Kürzen', S + '25771/aufgaben-zum-kuerzen-von-bruechen'],
@@ -209,6 +217,9 @@
     ba: [K.erw, K.erwA], bb: [K.vari, K.sabw, K.variA], bc: [K.kombi, K.binkoeff, K.kombiA], bg: [K.urne, K.hyper], bh: [K.bkette, K.binv], bi: [K.binv, K.binA], bj: [K.binv, K.sabw], bl: [K.binv, K.binA], bm: [K.binv, K.binA], bn: [K.bkette, K.binv], bo: [K.binv, K.binA],
     sa: [K.hyp, K.hypArt], sb: [K.eregel, K.hypA], sc: [K.fehler12, K.hypA], sd: [K.fehler12, K.hypA], sg: [K.eregel, K.fehler12], sh: [K.eregel, K.hypA], si: [K.fehler12, K.hyp], sj: [K.eregel, K.fehler12],
     ea: [K.kette, K.efkt], eb: [K.prod, K.prodA], ec: [K.eln, K.efkt], ed: [K.efkt, K.efktA], eg: [K.efktA, K.extr], eh: [K.wachs, K.eln], ez: [K.efkt, K.efktA], ek: [K.prodA, K.kette], ej: [K.efktA, K.efkt], eu: [K.efktA, K.extr],
-    c7: [K.trigA, K.kette], c8: [K.trigA, K.extr], c9: [K.trigA, K.abl], cg: [K.trigA, K.kette], ch: [K.trigA, K.kette]
+    c7: [K.trigA, K.kette], c8: [K.trigA, K.extr], c9: [K.trigA, K.abl], cg: [K.trigA, K.kette], ch: [K.trigA, K.kette],
+    ra: [K.quot, K.quotA], rb: [K.gebrA, K.extr], rc: [K.quot, K.prodA], rd: [K.quot, K.quotA], rg: [K.pol, K.asym, K.gebr],
+    wa: [K.umk, K.wurzF], wb: [K.wurzAbl, K.potW], wc: [K.wurzAbl, K.wurzA], wd: [K.umk, K.mono], wy: [K.umk, K.lnF], wg: [K.wurzA, K.umk], wh: [K.umk],
+    na: [K.logR, K.eln], nb: [K.lnF, K.kette], nc: [K.eln, K.logR], nd: [K.defB, K.lnA], ng: [K.logR, K.lnF], nh: [K.logR, K.lnF], ni: [K.lnF, K.elnA]
   };
 })(typeof window !== 'undefined' ? window : globalThis);

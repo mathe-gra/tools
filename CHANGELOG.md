@@ -2,6 +2,19 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-21.38
+**Grundwissen Jgst. 12: Quotientenregel, Umkehr-/Wurzelfunktion, ln (Paket 19)**
+- Neu: 19 Aufgabentypen (nr 232–250), Texte mit „Sie“. LB 4.1: Quotientenregel, Extremstellen gebrochen-rationaler Funktionen, Quotient mit eˣ/sin, Fehler finden, Entscheiden + Begründen. LB 4.2: Umkehrfunktion bestimmen, rationale Exponenten ableiten, Kettenregel mit Wurzel, umkehrbar auf welchem Intervall, Graph der Umkehrfunktion zuordnen, Fehler finden, Umkehraufgabe (Funktion = eigene Umkehrfunktion). LB 4.3: Logarithmus-Regeln, ln ableiten, Gleichungen mit ln, Definitionsmenge und Grenzwerte, Fehler finden, Entscheiden + Begründen, Umkehraufgabe (Funktion zu f′ = a/x).
+- Gebrochen-rationale Terme nach Lehrplan (Zähler und Nenner höchstens Grad 2, vollständig gekürzt). Lehrplan-Kurztexte, serlo-Links und Funktionenplotter-Link ergänzt.
+- Geprüft: unabhängiger SymPy-Prüfer (alle Typen, auch Intervalle, Graph-Kärtchen und Definitionsmengen), WebKit iPhone 13/iPad/iPhone SE (alle 19 Typen gelöst, auch per Bildschirmtastatur), 320 px, Beamer 1280×720, Bedien-Test, Geräte, Lehrplan-Anker.
+
+## 2026-12-21.37
+**Geometrie-Tafel Testseite: rundere Striche, Farbstift und Schraffur mit Papierstruktur**
+- Alle Stifte: Punkte werden vor dem Zeichnen mit ihren Nachbarn ausgeglichen (Finger stärker, Stift schwach), echte Spitzen bleiben spitz. Vorher wurden kleine Bögen mit dem Finger zu Vielecken.
+- Kuli: Strich wird als eine Fläche gefüllt, der Rand ist nicht mehr gezackt.
+- Farbstift und Bleistift: gleichmäßiger Farbauftrag ohne Flecken; feine Papierstruktur statt einzelner heller Punkte; schräg gehaltener Stift schattiert mit weichem Rand.
+- Geprüft: Chromium und WebKit, Bild beim Zeichnen gleich dem neu gezeichneten Bild, Bildrate wie vorher, Lasso, Radierer, Laser, PDF, Speichern.
+
 ## 2026-12-21.36
 **Grundwissen Jgst. 12: Stochastik (Paket 18)**
 - Neu: 19 Aufgabentypen (nr 213–231), Texte mit „Sie“. LB 2: Erwartungswert, Varianz und Standardabweichung, Anzahlen und Binomialkoeffizient, Ziehen ohne Zurücklegen, Bernoulli-Formel, mindestens/höchstens/zwischen, μ und σ der Binomialverteilung, Histogramm zuordnen, Fehler finden, Entscheiden + Begründen, Umkehraufgabe (n und p aus μ und σ²). LB 3: Hypothesen aufstellen, Ablehnungsbereich, Fehler 1. und 2. Art, Testentscheidung, Fehler finden, Entscheiden + Begründen, Umkehraufgabe (Entscheidungsregel angeben).
