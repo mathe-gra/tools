@@ -74,7 +74,7 @@
       '4.3': { a: '307225', ke: 'Die natürliche Logarithmusfunktion als Umkehrfunktion der e-Funktion verstehen, (ln x)′ = 1/x; Rechenregeln für Logarithmen anwenden; Verknüpfungen mit ln ableiten und untersuchen, Definitionsmenge und Grenzwerte (z. B. x · ln x für x → 0) bestimmen.' }, '5': { a: '307222', ke: 'Punkte und Körper im dreidimensionalen Koordinatensystem darstellen (Schrägbild), symmetrische Punkte zu Koordinatenebenen, Achsen und Ursprung; mit Vektoren rechnen (Summe, Vielfache); Längen und Winkel mit dem Skalarprodukt; Vektorprodukt für senkrechte Vektoren, Flächeninhalte von Parallelogramm und Dreieck und mit dem Skalarprodukt Volumina von Spat und Pyramide.' }
     },
     13: {
-      '1': { a: '312160', ke: 'Das bestimmte Integral als Flächenbilanz und als Gesamtänderung deuten; Integralfunktionen beschreiben und von Stammfunktionen unterscheiden; mit dem Hauptsatz Integrale berechnen, auch mit den Integrationsregeln für f′/f, f′ · e^f und f(ax + b); Flächeninhalte, uneigentliche Integrale und das Volumen von Rotationskörpern um die x-Achse bestimmen.' }, '2': { a: '312161' }, '3': { a: '312162' }, '4': { a: '312169' }
+      '1': { a: '312160', ke: 'Das bestimmte Integral als Flächenbilanz und als Gesamtänderung deuten; Integralfunktionen beschreiben und von Stammfunktionen unterscheiden; mit dem Hauptsatz Integrale berechnen, auch mit den Integrationsregeln für f′/f, f′ · e^f und f(ax + b); Flächeninhalte, uneigentliche Integrale und das Volumen von Rotationskörpern um die x-Achse bestimmen.' }, '2': { a: '312161', ke: 'Diskrete und stetige Zufallsgrößen unterscheiden; Eigenschaften der Dichtefunktion und der kumulativen Verteilungsfunktion einer normalverteilten Zufallsgröße erläutern; Erwartungswert und Standardabweichung aus dem Term entnehmen; Wahrscheinlichkeiten für Intervalle und passende (symmetrische) Intervalle bestimmen, auch mit den Sigma-Regeln.' }, '3': { a: '312162' }, '4': { a: '312169' }
     }
   };
   var S = 'https://de.serlo.org/mathe/';
@@ -87,6 +87,7 @@
     kurvA: ['Aufgaben zur Kurvendiskussion', S + '63324/aufgaben-zur-kurvendiskussion'], extrW: ['Extremum', S + '1579/extremum'],
     stamm: ['Stammfunktion finden', S + '1571/stammfunktion-finden'], stammA: ['Aufgaben zu Integral und Stammfunktionen', S + '85756/aufgaben-zu-integral-und-stammfunktionen'],
     kette: ['Kettenregel', S + '1797/kettenregel'], prod: ['Produktregel', S + '1803/produktregel'], prodA: ['Aufgaben zur Produkt- und Quotientenregel', S + '91828/aufgaben-zur-produkt-und-quotientenregel'],
+    nvA: ['Normalverteilung', S + '2133/normalverteilung'], nvU: ['Aufgaben zur Normalverteilung', S + '30081/aufgaben-zur-normalverteilung'],
     erw: ['Erwartungswert', S + '1591/erwartungswert'], erwA: ['Aufgaben zum Erwartungswert', S + '24547/aufgaben-zum-erwartungswert'], vari: ['Varianz', S + '1593/varianz'], sabw: ['Standardabweichung', S + '1635/standardabweichung'],
     variA: ['Aufgaben zu Varianz und Standardabweichung', S + '24548/aufgaben-zu-varianz-und-standardabweichung'], kombi: ['Kombinatorik', S + '1751/kombinatorik'], kombiA: ['Aufgaben zur Kombinatorik', S + '25621/aufgaben-zur-kombinatorik-im-typischen-sinn'],
     binkoeff: ['Binomialkoeffizienten', S + '1410/binomialkoeffizienten'], urne: ['Urnenmodell', S + '1997/urnenmodell'], hyper: ['Hypergeometrische Verteilung', S + '231848/hypergeometrische-verteilung'],
@@ -235,6 +236,7 @@
     va: [K.ks3d, K.vpktA], vb: [K.vspieg, K.ks3d], vc: [K.vrech, K.vgrund], vd: [K.vlen, K.vrech], vg: [K.skal, K.vwink], vh: [K.vwink, K.skal], vi: [K.kreuzP],
     vj: [K.vflae, K.kreuzP], vk: [K.vvol, K.kreuzP], vl: [K.vrech, K.kreuzP], vm: [K.skal, K.kreuzP], vn: [K.skal, K.vwink],
     ia: [K.intB, K.haupts], ib: [K.intB, K.stammA], ic: [K.stamm, K.stammA], id: [K.bilanzA, K.integ], ig: [K.intB, K.haupts], ih: [K.intF, K.haupts], ij: [K.intF, K.bilanzA], ik: [K.flInt, K.flIntA],
-    il: [K.flInt, K.flIntA], im: [K.uneig, K.intB], io: [K.integ, K.haupts], ip: [K.rotInt], iq: [K.intB, K.flInt], ir: [K.intF, K.haupts], it: [K.bilanzA, K.stammA]
+    il: [K.flInt, K.flIntA], im: [K.uneig, K.intB], io: [K.integ, K.haupts], ip: [K.rotInt], iq: [K.intB, K.flInt], ir: [K.intF, K.haupts], it: [K.bilanzA, K.stammA],
+    nj: [K.erw, K.nvA], nk: [K.nvA, K.sabw], nl: [K.nvA, K.nvU], nm: [K.nvA, K.nvU], no: [K.nvA, K.nvU], np: [K.nvA, K.nvU], nq: [K.nvA, K.nvU], ns: [K.intB, K.nvA], nt: [K.nvA, K.sabw], nv: [K.nvA, K.nvU], nw: [K.nvA, K.sabw], nx: [K.nvA, K.nvU]
   };
 })(typeof window !== 'undefined' ? window : globalThis);
