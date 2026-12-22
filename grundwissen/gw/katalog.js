@@ -65,7 +65,7 @@
       { lb: '4.1', titel: 'Gebrochen-rationale Funktionen, Quotientenregel', typen: ['ra', 'rb', 'rc', 'rd', 'rg'] },
       { lb: '4.2', titel: 'Wurzelfunktion, Umkehrfunktion', typen: ['wa', 'wb', 'wc', 'wd', 'wy', 'wg', 'wh'] },
       { lb: '4.3', titel: 'Natürliche Logarithmusfunktion', typen: ['na', 'nb', 'nc', 'nd', 'ng', 'nh', 'ni'] },
-      { lb: '5', titel: 'Koordinatengeometrie im Raum', typen: [], plan: ['Vektoren: Länge, Skalarprodukt'] } ] },
+      { lb: '5', titel: 'Koordinatengeometrie im Raum', typen: ['va', 'vb', 'vc', 'vd', 'vg', 'vh', 'vi', 'vj', 'vk', 'vl', 'vm', 'vn'] } ] },
     { jg: 13, lbs: [
       { lb: '1', titel: 'Flächeninhalt und bestimmtes Integral', typen: [], plan: ['Stammfunktionen und Integrale'] },
       { lb: '2', titel: 'Normalverteilung', typen: [] },

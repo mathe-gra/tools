@@ -71,7 +71,7 @@
       '1.3': { a: '307219', ke: 'Die Ableitungen der Sinus- und der Kosinusfunktion graphisch plausibel machen; einfache Verknüpfungen mit linearen Funktionen mit der Differentialrechnung untersuchen.' }, '2': { a: '307214', ke: 'Zufallsgrößen und ihre Wahrscheinlichkeitsverteilung (auch als Histogramm) verstehen; Erwartungswert, Varianz und Standardabweichung bestimmen und deuten; Anzahlen mit Urnenmodellen und Binomialkoeffizienten bestimmen; mit Bernoulli-Ketten und der Binomialverteilung rechnen, μ und σ aus n und p.' }, '3': { a: '307216', ke: 'Vorgehen beim einseitigen Signifikanztest: Nullhypothese passend zur Zielsetzung wählen, Ablehnungsbereich zum Signifikanzniveau bestimmen, Fehler 1. und 2. Art berechnen, Ergebnisse im Sachzusammenhang deuten – ein Test sagt nichts über die Wahrscheinlichkeit der Nullhypothese.' }, '4': { a: '307221' },
       '4.1': { a: '307223', ke: 'Einfache gebrochen-rationale Funktionen (Zähler und Nenner höchstens vom Grad 2, vollständig gekürzt) mit der Quotientenregel ableiten und mit den Methoden der Differentialrechnung untersuchen; auch Quotienten mit e-Funktion oder Sinus.' },
       '4.2': { a: '307224', ke: 'Mit strenger Monotonie auf Umkehrbarkeit schließen; Graph der Umkehrfunktion durch Spiegeln an y = x; in einfachen Fällen den Term der Umkehrfunktion bestimmen; Potenzfunktionen mit rationalen Exponenten und Wurzelfunktionen mit Produkt-, Quotienten- und Kettenregel ableiten.' },
-      '4.3': { a: '307225', ke: 'Die natürliche Logarithmusfunktion als Umkehrfunktion der e-Funktion verstehen, (ln x)′ = 1/x; Rechenregeln für Logarithmen anwenden; Verknüpfungen mit ln ableiten und untersuchen, Definitionsmenge und Grenzwerte (z. B. x · ln x für x → 0) bestimmen.' }, '5': { a: '307222' }
+      '4.3': { a: '307225', ke: 'Die natürliche Logarithmusfunktion als Umkehrfunktion der e-Funktion verstehen, (ln x)′ = 1/x; Rechenregeln für Logarithmen anwenden; Verknüpfungen mit ln ableiten und untersuchen, Definitionsmenge und Grenzwerte (z. B. x · ln x für x → 0) bestimmen.' }, '5': { a: '307222', ke: 'Punkte und Körper im dreidimensionalen Koordinatensystem darstellen (Schrägbild), symmetrische Punkte zu Koordinatenebenen, Achsen und Ursprung; mit Vektoren rechnen (Summe, Vielfache); Längen und Winkel mit dem Skalarprodukt; Vektorprodukt für senkrechte Vektoren, Flächeninhalte von Parallelogramm und Dreieck und mit dem Skalarprodukt Volumina von Spat und Pyramide.' }
     }
   };
   var S = 'https://de.serlo.org/mathe/';
@@ -91,6 +91,11 @@
     mind: ['„Dreimal-mindestens“-Aufgaben', S + '93374/dreimal-mindestens-aufgaben'], hyp: ['Nullhypothese und Gegenhypothese', S + '2001/nullhypothese-und-gegenhypothese'], hypArt: ['Arten von Hypothesentests', S + '2007/hypothesentest-arten'],
     eregel: ['Entscheidungsregel eines Hypothesentests', S + '2025/entscheidungsregel-eines-hypothesentests'], fehler12: ['Fehler erster und zweiter Art', S + '2027/fehler-erster-art-und-fehler-zweiter-art'], hypA: ['Aufgaben zu Hypothesentests', S + '25632/aufgaben-zu-hypothesentests'],
     efkt: ['e-Funktion', S + '1601/e-funktion'], efktA: ['Aufgaben zu e-Funktion und ln-Funktion', S + '92240/aufgaben-zu-e-funktion-und-ln-funktion'], eln: ['Aufgaben zum Rechnen mit e und ln', S + '92241/aufgaben-zum-rechnen-mit-e-und-ln'],
+    ks3d: ['Dreidimensionales Koordinatensystem', S + '1432/dreidimensionales-koordinatensystem'], vrech: ['Addition, Subtraktion, skalare Multiplikation', S + '1433/addition-subtraktion-skalare-multiplikation-und-vektorketten'],
+    vlen: ['Länge eines Vektors', S + '1474/laenge-eines-vektors'], skal: ['Skalarprodukt', S + '46048/skalarprodukt'], vwink: ['Winkel zwischen zwei Vektoren', S + '1435/winkel-zwischen-zwei-vektoren'],
+    kreuzP: ['Vektorprodukt (Kreuzprodukt)', S + '1436/vektorprodukt-kreuzprodukt'], vflae: ['Flächenberechnung in der analytischen Geometrie', S + '1477/flaechenberechnung-in-der-analytischen-geometrie'],
+    vvol: ['Volumenberechnung in der analytischen Geometrie', S + '1476/volumenberechnung-in-der-analytischen-geometrie'], vspieg: ['Spiegelungen in der analytischen Geometrie', S + '242995/spiegelungen-in-der-analytischen-geometrie'],
+    vpktA: ['Aufgaben zu Punkten', S + '239344/aufgaben-zu-punkten'], vgrund: ['Grundbegriffe der Vektorrechnung', S + '24442/grundbegriffe-der-vektorrechnung'],
     quot: ['Quotientenregel', S + '1801/quotientenregel'], quotA: ['Aufgaben zur Quotientenregel', S + '24524/aufgaben-zur-quotientenregel'], gebr: ['Gebrochen-rationale Funktionen', S + '1741/gebrochen-rationale-funktionen'],
     pol: ['Polstelle', S + '1523/polstelle'], asym: ['Asymptote', S + '1833/asymptote'], gebrA: ['Aufgaben zur Kurvendiskussion bei gebrochen-rationalen Funktionen', S + '58495/aufgaben-zur-kurvendiskussion-bei-gebrochen-rationalen-funktionen'],
     umk: ['Umkehrfunktion', S + '1815/umkehrfunktion'], wurzF: ['Wurzelfunktion', S + '1757/wurzelfunktion'], wurzAbl: ['Ableitungsregel der Wurzelfunktion', S + '117722/ableitungsregel-der-wurzelfunktion'],
@@ -220,6 +225,8 @@
     c7: [K.trigA, K.kette], c8: [K.trigA, K.extr], c9: [K.trigA, K.abl], cg: [K.trigA, K.kette], ch: [K.trigA, K.kette],
     ra: [K.quot, K.quotA], rb: [K.gebrA, K.extr], rc: [K.quot, K.prodA], rd: [K.quot, K.quotA], rg: [K.pol, K.asym, K.gebr],
     wa: [K.umk, K.wurzF], wb: [K.wurzAbl, K.potW], wc: [K.wurzAbl, K.wurzA], wd: [K.umk, K.mono], wy: [K.umk, K.lnF], wg: [K.wurzA, K.umk], wh: [K.umk],
-    na: [K.logR, K.eln], nb: [K.lnF, K.kette], nc: [K.eln, K.logR], nd: [K.defB, K.lnA], ng: [K.logR, K.lnF], nh: [K.logR, K.lnF], ni: [K.lnF, K.elnA]
+    na: [K.logR, K.eln], nb: [K.lnF, K.kette], nc: [K.eln, K.logR], nd: [K.defB, K.lnA], ng: [K.logR, K.lnF], nh: [K.logR, K.lnF], ni: [K.lnF, K.elnA],
+    va: [K.ks3d, K.vpktA], vb: [K.vspieg, K.ks3d], vc: [K.vrech, K.vgrund], vd: [K.vlen, K.vrech], vg: [K.skal, K.vwink], vh: [K.vwink, K.skal], vi: [K.kreuzP],
+    vj: [K.vflae, K.kreuzP], vk: [K.vvol, K.kreuzP], vl: [K.vrech, K.kreuzP], vm: [K.skal, K.kreuzP], vn: [K.skal, K.vwink]
   };
 })(typeof window !== 'undefined' ? window : globalThis);
