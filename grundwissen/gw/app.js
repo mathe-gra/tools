@@ -31,7 +31,7 @@
   $('ansLk').addEventListener('click', function () { ansicht(true); });
 
   /* ---------- Auswahl ---------- */
-  var A = { von: 5, bis: 8, sel: {}, n: 5, st: true, afb: { I: true, II: true, III: true }, kf: {} };
+  var A = { von: 5, bis: 8, sel: {}, n: 5, st: true, afb: { I: true, II: true, III: true }, kf: {}, th: '', fa: '', ff: false };
   function gebaut(jg) { var out = []; KAT.forEach(function (j) { if (jg == null || j.jg === jg) j.lbs.forEach(function (l) { l.typen.forEach(function (t) { if (TYP[t]) out.push(t); }); }); }); return out; }
   function imBereich() { var out = []; KAT.forEach(function (j) { if (j.jg >= A.von && j.jg <= A.bis) out = out.concat(gebaut(j.jg)); }); return out; }
   function filterAktiv() { return LK && (!A.afb.I || !A.afb.II || !A.afb.III || Object.keys(A.kf).some(function (k) { return A.kf[k]; })); }
@@ -53,9 +53,17 @@
     }
     return e;
   }
+  /* Selbst üben (Luca 22.12.2026): Thema quer über die Jgst., typische Fehler, nur „Fehler finden“ – nur in der Schüler-Ansicht */
+  var THEMA = {}, FART = {};
+  KAT.forEach(function (j) { j.lbs.forEach(function (l) { var th = GW.themaVon(j.jg, l.lb); l.typen.forEach(function (t) { THEMA[t] = th; }); }); });
+  (GW.fehlerArten || []).forEach(function (f) { FART[f.id] = f.typen.split(' '); });
+  function istFF(t) { return /^Fehler finden/.test(TYP[t].titel); }
+  function susPasst(t, ohne) {
+    return (!A.th || ohne === 'th' || THEMA[t] === A.th) && (!A.fa || ohne === 'fa' || (FART[A.fa] || []).indexOf(t) >= 0) && (!A.ff || ohne === 'ff' || istFF(t));
+  }
   function passt(t) {   // Schwierigkeit in beiden Ansichten, Kompetenz-Filter nur in der Lehrkraft-Ansicht
     var T = TYP[t], e = effAfb();
-    if (!LK) return !!e[T.afb];
+    if (!LK) return !!e[T.afb] && susPasst(t);
     var ks = Object.keys(A.kf).filter(function (k) { return A.kf[k]; });
     return e[T.afb] && (!ks.length || T.k.some(function (k) { return ks.indexOf(k) >= 0; }));
   }
@@ -78,9 +86,9 @@
   }
   function schreibHash() {
     var t = gewaehlt(), alleT = imBereich().filter(passt), stS = STUFEN.filter(function (x) { return A.afb[x]; }), roh = imBereich().filter(function (x) { return A.sel[x]; });
-    var h = 'j=' + A.von + '-' + A.bis + (t.length === alleT.length && !filterAktiv() ? '' : '&t=' + t.join(',')) + (A.n === 5 ? '' : '&n=' + A.n) + (LK || stS.length === 3 ? '' : '&s=' + stS.join('.'));
+    var h = 'j=' + A.von + '-' + A.bis + (t.length === alleT.length && !filterAktiv() ? '' : '&t=' + t.join(',')) + (A.n === 5 ? '' : '&n=' + A.n) + (LK || stS.length === 3 ? '' : '&s=' + stS.join('.')) + (LK ? '' : (A.th ? '&th=' + A.th : '') + (A.fa ? '&fa=' + A.fa : '') + (A.ff ? '&ff=1' : ''));
     try { history.replaceState(null, '', '#' + h); } catch (e) {}
-    SP.schreib('auswahl', { von: A.von, bis: A.bis, t: roh, n: A.n, st: A.st, afb: A.afb });
+    SP.schreib('auswahl', { von: A.von, bis: A.bis, t: roh, n: A.n, st: A.st, afb: A.afb, th: A.th, fa: A.fa, ff: A.ff });
   }
   function clamp(v) { v = parseInt(v, 10); return isNaN(v) ? 5 : Math.max(5, Math.min(13, v)); }
 
@@ -144,7 +152,8 @@
     });
     $('bisKap').innerHTML = opt; $('susKap').innerHTML = opt;
     $('bisKapL').textContent = 'Alles ab Jgst. ' + A.von + ' bis einschließlich';
-    $('susJg').value = A.bis;
+    $('susJg').value = A.bis; $('susVon').value = A.von;
+    zeichneSelbst();
     schreibHash();
   }
   function planHTML(l) { return l.plan && l.plan.length ? '<ul class="plan">' + l.plan.map(function (p) { return '<li class="grau">' + GW.esc(p) + ' <span class="kommt">kommt</span></li>'; }).join('') + '</ul>' : ''; }
@@ -181,7 +190,49 @@
   }
   $('bisKap').addEventListener('change', function () { if (this.value !== '') bisKapitel(this.value); });
   $('susKap').addEventListener('change', function () { bisKapitel(this.value); });
-  $('susJg').addEventListener('change', function () { A.von = 5; A.bis = clamp(this.value); alleWaehlen(true); zeichneAuswahl(); });
+  /* Schnellwahl, Thema, typische Fehler und Fehlerprofil im Kasten „Selbst üben“ */
+  function zeichneSelbst() {
+    var b = A.bis, q = A.von === b ? 'nur' : A.von === b - 1 ? 'vor' : A.von === 5 ? 'alle' : '';
+    alle('#susSchnell [data-q]').forEach(function (x) {
+      var k = x.dataset.q; x.hidden = (k === 'vor' && b === 5) || (k === 'alle' && b <= 6);
+      x.textContent = k === 'nur' ? 'Nur Jgst. ' + b : k === 'vor' ? 'Jgst. ' + (b - 1) + ' + ' + b : 'Alles bis Jgst. ' + b;
+      x.setAttribute('aria-pressed', q === k ? 'true' : 'false');
+    });
+    var basis = imBereich();
+    $('susThema').innerHTML = '<option value="">alle Themen</option>' + GW.themen.map(function (th) {
+      var n = basis.filter(function (t) { return THEMA[t] === th.id && susPasst(t, 'th'); }).length;
+      return n || A.th === th.id ? '<option value="' + th.id + '">' + GW.esc(th.name) + ' (' + n + ')</option>' : '';
+    }).join('');
+    $('susThema').value = A.th;
+    $('susFehler').innerHTML = '<option value="">– aus –</option>' + GW.fehlerArten.map(function (f) {
+      var n = basis.filter(function (t) { return FART[f.id].indexOf(t) >= 0 && susPasst(t, 'fa'); }).length;
+      return n || A.fa === f.id ? '<option value="' + f.id + '">' + GW.esc(f.name) + ' (' + n + ')</option>' : '';
+    }).join('');
+    $('susFehler').value = A.fa;
+    $('susFF').checked = A.ff;
+    // B4 Fehlerprofil: Typen im Bereich, die auf diesem Gerät oft nicht beim ersten Versuch geklappt haben
+    var pr = basis.filter(function (t) { var f = FP[t]; return f && f.n >= 3 && f.r1 / f.n < 0.7; })
+      .sort(function (x, y) { return FP[x].r1 / FP[x].n - FP[y].r1 / FP[y].n || FP[y].n - FP[x].n; }).slice(0, 6);
+    $('susProfil').hidden = !pr.length;
+    $('profilListe').innerHTML = pr.map(function (t) { var f = FP[t]; return '<li>' + GW.esc(TYP[t].titel) + ' <small>Jgst. ' + TYP[t].jg + ' · ' + f.r1 + ' von ' + f.n + ' gleich richtig</small></li>'; }).join('');
+    $('profilUeben').dataset.ids = pr.join(',');
+  }
+  function susFilter() { alleWaehlen(true); zeichneAuswahl(); }
+  $('susSchnell').addEventListener('click', function (e) {
+    var x = e.target.closest('[data-q]'); if (!x) return;
+    A.von = x.dataset.q === 'nur' ? A.bis : x.dataset.q === 'vor' ? Math.max(5, A.bis - 1) : 5; susFilter();
+  });
+  $('susThema').addEventListener('change', function () { A.th = this.value; susFilter(); });
+  $('susFehler').addEventListener('change', function () { A.fa = this.value; susFilter(); });
+  $('susFF').addEventListener('change', function () { A.ff = this.checked; susFilter(); });
+  $('profilUeben').addEventListener('click', function () { if (this.dataset.ids) neueRunde(this.dataset.ids.split(','), Math.max(5, A.n), GW.zufallsStart(32), null, true); });
+  // Selbst üben: Bereich von–bis (Wunsch Luca 22.12.2026), die andere Grenze rückt bei Überschneidung nach
+  function susBereich(e) {
+    var v = clamp($('susVon').value), b = clamp($('susJg').value);
+    if (v > b) { if (e.target.id === 'susVon') b = v; else v = b; }
+    A.von = v; A.bis = b; alleWaehlen(true); zeichneAuswahl();
+  }
+  $('susVon').addEventListener('change', susBereich); $('susJg').addEventListener('change', susBereich);
   $('rundenl').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; A.n = +b.dataset.n; zeichneAuswahl(); });
   $('nEigen').addEventListener('change', function () { if (this.value === '') return; A.n = nGueltig(this.value); zeichneAuswahl(); });
   $('staffel').addEventListener('change', function () { A.st = this.checked; schreibHash(); });
@@ -807,10 +858,16 @@
       A.von = clamp(m[1]); A.bis = clamp(m[2] ? m[2] : m[1]); if (A.von > A.bis) { var x = A.von; A.von = A.bis; A.bis = x; }
       if (h.t) h.t.split(',').forEach(function (t) { if (TYP[t]) A.sel[t] = true; }); else alleWaehlen(true);
       if (h.n) A.n = nGueltig(h.n);
+      if (GW.themen.some(function (x) { return x.id === h.th; })) A.th = h.th;
+      if (FART[h.fa]) A.fa = h.fa;
+      A.ff = h.ff === '1';
       if (h.s) { var st = {}; h.s.split('.').forEach(function (x) { if (STUFE_NAME[x]) st[x] = true; }); if (st.I || st.II || st.III) A.afb = { I: !!st.I, II: !!st.II, III: !!st.III }; }
     } else if (s) {
       A.von = clamp(s.von); A.bis = clamp(s.bis); (s.t || []).forEach(function (t) { if (TYP[t]) A.sel[t] = true; }); A.n = nGueltig(s.n || 5); A.st = s.st !== false;
       if (s.afb && (s.afb.I || s.afb.II || s.afb.III)) A.afb = { I: !!s.afb.I, II: !!s.afb.II, III: !!s.afb.III };
+      if (GW.themen.some(function (x) { return x.id === s.th; })) A.th = s.th;
+      if (FART[s.fa]) A.fa = s.fa;
+      A.ff = s.ff === true;
     } else alleWaehlen(true);
     if (SP.lies('schmier', false)) $('schmier').open = true;
     ansicht(LK);

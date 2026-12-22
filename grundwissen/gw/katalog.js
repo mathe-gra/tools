@@ -75,4 +75,33 @@
   /* Buchkapitel (Lambacher Schweizer) je Jgst. und Lernbereich – wird beim Bauen der Seite aus der
      Kapitelzuordnung der Seite erzeugt (gw/kapitel.js); hier nur der Platzhalter. */
   GW.kapitel = GW.kapitel || {};
+
+  /* Selbst üben (Luca 22.12.2026, Fragebogen A5/B1): Themen quer über die Jahrgangsstufen und typische Fehler.
+     Themen gehen nach Lernbereich („Jgst|LB“, LB auch nur Hauptnummer); jeder Lernbereich mit Aufgaben braucht ein Thema (Test). */
+  GW.themen = [
+    { id: 'zahl', name: 'Zahlen, Größen, Prozent', lb: ['5|4.1', '6|1', '6|3'] },
+    { id: 'term', name: 'Terme und Gleichungen', lb: ['7|1', '7|3', '8|4', '8|6', '9|1'] },
+    { id: 'fkt', name: 'Funktionen und Ableitung', lb: ['8|2', '8|3', '9|2', '9|5', '10|1', '10|3', '10|4', '11|4', '12|1', '12|4', '13|1', '13|4'] },
+    { id: 'geo', name: 'Geometrie und Vektoren', lb: ['6|2', '8|7', '9|4', '9|6', '9|7', '10|5', '12|5', '13|3'] },
+    { id: 'sto', name: 'Daten und Zufall', lb: ['7|4', '8|5', '9|3', '10|2', '12|2', '12|3', '13|2'] }
+  ];
+  GW.themaVon = function (jg, lb) {
+    var a = jg + '|' + lb, b = jg + '|' + String(lb).split('.')[0], r = null;
+    GW.themen.forEach(function (t) { if (t.lb.indexOf(a) >= 0 || t.lb.indexOf(b) >= 0) r = t.id; });
+    return r;
+  };
+  /* Typische Fehler: Aufgabentypen, in denen genau diese Falle steckt („Fehler finden“ mit dieser Fehlerart
+     oder Aufgaben, deren Prüfung die typische Falschantwort erkennt). Geübt wird nur im gewählten Jgst.-Bereich. */
+  GW.fehlerArten = [
+    { id: 'vz', name: 'Vorzeichen und Minus vor der Klammer', typen: 'b2 t1 t2 tf g1 g2 gf l1 lf k3 kf i2 i3 if c3 cf cg c7 vc vl' },
+    { id: 'br', name: 'Brüche (Kehrwert, Hauptnenner, Kürzen)', typen: 'b1 b2 b3 b4 bf be bu q3 s3 n3 n4 nf hf w1 wf uf zf ra rd' },
+    { id: 'kl', name: 'Klammern und Punkt vor Strich', typen: 'b4 bf t1 t2 tf g2 gf l1 lf q1 q2 eb ek' },
+    { id: 'bi', name: 'Quadrat und binomische Formeln', typen: 't3 t4 tf s4 sf y1 yf k1 k3 mf vd vl' },
+    { id: 'wu', name: 'Wurzeln', typen: 's1 s2 s3 s4 sf se su y1 yf n3 nf wb wc wg vd vl' },
+    { id: 'po', name: 'Potenzen und Logarithmus', typen: 'q1 q2 q3 qf qe qu n3 n4 nf x4 x5 xf na ng' },
+    { id: 'gl', name: 'Gleichungen umformen (durch x geteilt, Lösung verloren)', typen: 'g1 g2 gf gu l1 lf n2 k3 kf i3 i4 if x5 xf of ec nc' },
+    { id: 'ei', name: 'Einheiten', typen: 'e1 e2 ef ee v1 v2 vz a1 a2 af j1 j2 j3 j4 m2 m3 m4 mf c1' },
+    { id: 'ws', name: 'Wahrscheinlichkeit (Pfadregeln, Gegenereignis)', typen: 'w1 w2 wf u2 u3 uf z1 z3 z4 zf bh bi bm sh' },
+    { id: 'ab', name: 'Ableiten (innere Ableitung, Produkt-, Quotientenregel)', typen: 'db dc dk ea eb ek c7 c8 cg ra rc rd wb wc wg nb ng g6 gk' }
+  ];
 })(typeof window !== 'undefined' ? window : globalThis);

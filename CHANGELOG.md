@@ -2,6 +2,15 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-22.2
+**Grundwissen-Trainer: Selbst üben mit Bereich von–bis, Themen und typischen Fehlern**
+- Schüler-Ansicht „Selbst üben“ (Lucas Auswahl 22.12.): Jahrgangsstufe von–bis statt nur „bis“, Schnellwahl „Nur Jgst. 12“ · „Jgst. 11 + 12“ · „Alles bis Jgst. 12“; „bis einschließlich Lernbereich“ bleibt.
+- Neu: Thema quer über die gewählten Jahrgangsstufen (Zahlen/Größen/Prozent, Terme und Gleichungen, Funktionen und Ableitung, Geometrie und Vektoren, Daten und Zufall).
+- Neu: „Typische Fehler üben“ in 10 Kategorien (z. B. Vorzeichen und Minus vor der Klammer, Brüche, binomische Formeln, Gleichungen umformen, Ableiten) – es kommen „Fehler finden“-Aufgaben und Aufgaben, deren Prüfung genau diese Falschantwort erkennt, auf dem gewählten Niveau. Dazu „nur Aufgaben ‚Fehler finden‘“.
+- Neu: „Deine Fehler-Schwerpunkte“ – Aufgabentypen, die auf diesem Gerät oft nicht im ersten Versuch geklappt haben, mit Knopf zum gezielten Üben (nur lokal gespeichert, löschbar über „Fortschritt zurücksetzen“). Am Rundenende heißt der Knopf jetzt „Meine Fehler nochmal üben“.
+- Auswahl bleibt im Link und beim nächsten Besuch erhalten. Lehrkraft-Ansicht und Klassen-Codes unverändert.
+- Geprüft: WebKit iPhone 13/iPhone SE/iPad und 320 px (alle neuen Knöpfe und Listen, Neuladen, Runde starten), Bedien-Test, Geräte, Gesamtprüfung aller 262 Typen.
+
 ## 2026-12-22.1
 **Grundwissen Jgst. 12: Vektoren und Koordinatengeometrie (Paket 20, Jgst. 12 komplett)**
 - Neu: 12 Aufgabentypen LB 5 (nr 251–262), Texte mit „Sie“: Punkte im Schrägbild ablesen, Spiegeln an Koordinatenebenen/Achsen/Ursprung, Verbindungsvektor/Mittelpunkt/Linearkombination/Parallelogramm, Länge und Abstand (exakt mit Wurzel), Skalarprodukt und Orthogonalität, Winkel zwischen Vektoren, Vektorprodukt, Flächeninhalt von Dreieck und Parallelogramm, Volumen von Spat und Pyramide, Fehler finden, Entscheiden + Begründen, Umkehraufgabe (Punkt C mit rechtem Winkel – jeder passende Punkt gilt).
