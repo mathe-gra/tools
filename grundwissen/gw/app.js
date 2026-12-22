@@ -568,7 +568,8 @@
     (R.code ? $('abgeben') : $('nochmal')).focus();
   }
   $('gezielt').addEventListener('click', function () { neueRunde(this.dataset.ids.split(','), Math.max(5, R.n), GW.zufallsStart(32), null, true); });
-  $('nochmal').addEventListener('click', function () { neueRunde(R.ids, R.n, GW.zufallsStart(32), null, R.st); });
+  // Nach einem Klassen-Code: die Typen dieser Runde (der Code kann für ganze Lernbereiche stehen, auch für von der Lehrkraft abgewählte Typen)
+  $('nochmal').addEventListener('click', function () { neueRunde(R.code ? R.ids.filter(function (t) { return R.auf.some(function (a) { return a.typ === t; }); }) : R.ids, R.n, GW.zufallsStart(32), null, R.st); });
   $('zurAuswahl').addEventListener('click', function () { if (R && R.code) { try { history.replaceState(null, '', location.pathname); } catch (e) {} } zeige('sAuswahl'); zeichneAuswahl(); });
 
   /* ---------- Abgeben: Ticket (nur Klassen-Code + Ergebnisse, kein Name) ---------- */
@@ -711,7 +712,7 @@
   $('codeAbbr').addEventListener('click', function () { $('dCode').hidden = true; });
   function codeLos() {
     var c = GW.code.dec($('codeIn').value);
-    if (!c) { $('codeFehler').textContent = 'Code ungültig – bitte genau abtippen (Bindestriche sind egal).'; return; }
+    if (!c) { $('codeFehler').textContent = 'Code ungültig – bitte genau abtippen (Bindestriche sind egal). Stimmt alles, die Seite einmal neu laden.'; return; }
     codeRunde(c, $('codeIn').value);
   }
   $('codeOk').addEventListener('click', codeLos);
@@ -723,14 +724,15 @@
   var B = null, wake = null, tim = null;
   $('beamer').addEventListener('click', function () {
     var ids = gewaehlt(); if (!ids.length) return;
-    var seed = GW.zufallsStart(15), nrs = ids.map(function (t) { return TYP[t].nr; }), code = GW.code.enc({ n: A.n, st: A.st, seed: seed, nrs: nrs });
-    B = { auf: GW.runde(ids, A.n, seed, A.st), i: -1, code: code, offen: false };
+    // Kurzer Code (22.12.2026): kurz() legt fest, aus welchen Typen und mit welchem Startwert gezogen wird – daraus auch die Beamer-Runde
+    var k = GW.code.kurz({ n: A.n, st: A.st, nrs: ids.map(function (t) { return TYP[t].nr; }) }), code = k.code;
+    B = { auf: GW.runde(k.nrs.map(function (nr) { return GW.nachNr(nr).id; }), k.n, k.seed, k.st), i: -1, code: code, offen: false };
     zeige('sBeamer'); $('bCode').textContent = code; $('bCodeKlein').textContent = 'Code ' + code;
     // M2 (17.12.2026): Mitmachen per QR-Code – Kurzlink k/gw/ reicht #c=… an den Trainer weiter, Code ohne Bindestriche (kürzer, gröberer QR)
     var mitmachen = new URL('../k/gw/', location.href).href + '#c=' + code.replace(/-/g, '');
     $('bQr').innerHTML = GW.qrSvg(mitmachen, 'QR-Code: mit dem Klassen-Code mitmachen');
-    // Code-Schrift nach Länge: bis 22 Zeichen (mit Bindestrichen) 5,2vw, längere Codes kleiner – bleibt einzeilig (Paket 5)
-    $('bCode').style.fontSize = code.length > 22 ? 'max(' + (5.2 * 22 / code.length).toFixed(2) + 'vw, 22px)' : '';
+    // Über 12 Zeichen: QR-Code groß, Code klein darunter (Wunsch Luca 22.12.2026) – Größen im CSS (.bintro.lang)
+    $('bIntro').classList.toggle('lang', code.replace(/-/g, '').length > 12);
     beamerZeig();
     try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (w) { wake = w; }, function () {}); } catch (e) {}
   });

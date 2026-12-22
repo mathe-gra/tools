@@ -2,6 +2,14 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-22.4
+**Grundwissen-Trainer: kurze Klassen-Codes auch für frei angeklickte Mischungen**
+- Der Trainer sucht zu einer Mischung eine Runde, die sich mit dem kurzen Code für ganze Lernbereiche beschreiben lässt und nur angekreuzte Aufgabentypen enthält. Geht das nicht, stehen nur noch die gezogenen Typen im Code (neue Code-Version 6). Beispiele: Jgst. 12 zur Hälfte angekreuzt, 5 Aufgaben: 9 statt 25 Zeichen; 10 einzelne Typen, 5 Aufgaben: 12–13 statt 23; Jgst. 5–12 zur Hälfte, 10 Aufgaben: 10–19 statt 58.
+- Beamer: Bei Codes über 12 Zeichen steht der QR-Code groß, der Code klein darunter.
+- „Neue Runde“ nach einem Klassen-Code übt die Aufgabentypen der eben bearbeiteten Runde mit neuen Zahlen.
+- Alte Codes bleiben gültig. Hinweis bei ungültigem Code: Seite einmal neu laden (Geräte mit älterem Stand kennen Version 6 nicht).
+- Test: Prüfung der kurzen Codes (Beamer = iPad, nur gewählte Typen, nie länger als vorher); `tests/grundwissen.py` lief bei 262 Typen × 1000 in die Größengrenze von Node, jetzt über eine Datei und auf Wunsch in parallelen Teilen.
+
 ## 2026-12-22.3
 **Geometrie-Tafel Testseite: Striche setzen nicht mehr aus**
 - Neuzeichnen im Hintergrund (nach Zoomen, Verschieben, aufgelegter Hand) wischt den laufenden und gerade fertige Striche nicht mehr weg; sie bleiben durchgehend sichtbar.
