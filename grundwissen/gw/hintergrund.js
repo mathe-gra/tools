@@ -72,6 +72,9 @@
       '4.1': { a: '307223', ke: 'Einfache gebrochen-rationale Funktionen (Zähler und Nenner höchstens vom Grad 2, vollständig gekürzt) mit der Quotientenregel ableiten und mit den Methoden der Differentialrechnung untersuchen; auch Quotienten mit e-Funktion oder Sinus.' },
       '4.2': { a: '307224', ke: 'Mit strenger Monotonie auf Umkehrbarkeit schließen; Graph der Umkehrfunktion durch Spiegeln an y = x; in einfachen Fällen den Term der Umkehrfunktion bestimmen; Potenzfunktionen mit rationalen Exponenten und Wurzelfunktionen mit Produkt-, Quotienten- und Kettenregel ableiten.' },
       '4.3': { a: '307225', ke: 'Die natürliche Logarithmusfunktion als Umkehrfunktion der e-Funktion verstehen, (ln x)′ = 1/x; Rechenregeln für Logarithmen anwenden; Verknüpfungen mit ln ableiten und untersuchen, Definitionsmenge und Grenzwerte (z. B. x · ln x für x → 0) bestimmen.' }, '5': { a: '307222', ke: 'Punkte und Körper im dreidimensionalen Koordinatensystem darstellen (Schrägbild), symmetrische Punkte zu Koordinatenebenen, Achsen und Ursprung; mit Vektoren rechnen (Summe, Vielfache); Längen und Winkel mit dem Skalarprodukt; Vektorprodukt für senkrechte Vektoren, Flächeninhalte von Parallelogramm und Dreieck und mit dem Skalarprodukt Volumina von Spat und Pyramide.' }
+    },
+    13: {
+      '1': { a: '312160', ke: 'Das bestimmte Integral als Flächenbilanz und als Gesamtänderung deuten; Integralfunktionen beschreiben und von Stammfunktionen unterscheiden; mit dem Hauptsatz Integrale berechnen, auch mit den Integrationsregeln für f′/f, f′ · e^f und f(ax + b); Flächeninhalte, uneigentliche Integrale und das Volumen von Rotationskörpern um die x-Achse bestimmen.' }, '2': { a: '312161' }, '3': { a: '312162' }, '4': { a: '312169' }
     }
   };
   var S = 'https://de.serlo.org/mathe/';
@@ -103,6 +106,9 @@
     lnF: ['ln-Funktion', S + '1617/ln-funktion'], logR: ['Rechnen mit Logarithmus', S + '1551/rechnen-mit-logarithmus'], lnA: ['Aufgaben zur Diskussion von ln-Funktionen', S + '24504/aufgaben-zur-diskussion-von-ln-funktionen'],
     elnA: ['Gemischte Aufgaben zur e- und ln-Funktion', S + '79675/gemischte-aufgaben-zur-e-und-ln-funktion'], defB: ['Definitionsbereich einer Funktion', S + '1575/definitionsbereich-einer-funktion'],
     wachs: ['Exponentielles Wachstum', S + '2035/exponentielles-wachstum'], trigA: ['Gemischte Aufgaben zur Ableitung von sin, cos, Wurzel und zur Kettenregel', S + '91920/gemischte-aufgaben-zur-ableitung-von-sin-cos-wurzel-und-zur-kettenregel'],
+    intB: ['Bestimmtes Integral berechnen', S + '1883/bestimmtes-integral-berechnen'], haupts: ['Hauptsatz der Differential- und Integralrechnung', S + '2049/hauptsatz-der-differential-und-integralrechnung'],
+    intF: ['Integralfunktion', S + '2045/integralfunktion'], flInt: ['Flächenberechnung mit Integralen', S + '1827/flaechenberechnung-mit-integralen'], flIntA: ['Aufgaben zur Flächenberechnung mittels Integral', S + '85757/aufgaben-zur-flaechenberechnung-mittels-integral'],
+    uneig: ['Uneigentliches Integral', S + '2061/uneigentliches-integral'], bilanzA: ['Aufgaben zu Integral und Flächenbilanz', S + '85760/aufgaben-zu-integral-und-flaechenbilanz'], rotInt: ['Rotationskörper berechnen mittels Integration', S + '2155/rotationskoerper-berechnen-mittels-integration'],
     integ: ['Bestimmtes und unbestimmtes Integral', S + '1829/bestimmtes-und-unbestimmtes-integral'], steckb: ['Steckbriefaufgabe', S + '2157/steckbriefaufgabe'],
     kuerzen: ['Brüche kürzen und erweitern', S + '1509/brueche-kuerzen-und-erweitern'], kuerzenA: ['Aufgaben zum Kürzen', S + '25771/aufgaben-zum-kuerzen-von-bruechen'],
     addB: ['Brüche addieren und subtrahieren', S + '1619/brueche-addieren-und-subtrahieren'], addBA: ['Aufgaben dazu', S + '25769/aufgaben-zur-addition-und-subtraktion-von-bruechen'],
@@ -227,6 +233,8 @@
     wa: [K.umk, K.wurzF], wb: [K.wurzAbl, K.potW], wc: [K.wurzAbl, K.wurzA], wd: [K.umk, K.mono], wy: [K.umk, K.lnF], wg: [K.wurzA, K.umk], wh: [K.umk],
     na: [K.logR, K.eln], nb: [K.lnF, K.kette], nc: [K.eln, K.logR], nd: [K.defB, K.lnA], ng: [K.logR, K.lnF], nh: [K.logR, K.lnF], ni: [K.lnF, K.elnA],
     va: [K.ks3d, K.vpktA], vb: [K.vspieg, K.ks3d], vc: [K.vrech, K.vgrund], vd: [K.vlen, K.vrech], vg: [K.skal, K.vwink], vh: [K.vwink, K.skal], vi: [K.kreuzP],
-    vj: [K.vflae, K.kreuzP], vk: [K.vvol, K.kreuzP], vl: [K.vrech, K.kreuzP], vm: [K.skal, K.kreuzP], vn: [K.skal, K.vwink]
+    vj: [K.vflae, K.kreuzP], vk: [K.vvol, K.kreuzP], vl: [K.vrech, K.kreuzP], vm: [K.skal, K.kreuzP], vn: [K.skal, K.vwink],
+    ia: [K.intB, K.haupts], ib: [K.intB, K.stammA], ic: [K.stamm, K.stammA], id: [K.bilanzA, K.integ], ig: [K.intB, K.haupts], ih: [K.intF, K.haupts], ij: [K.intF, K.bilanzA], ik: [K.flInt, K.flIntA],
+    il: [K.flInt, K.flIntA], im: [K.uneig, K.intB], io: [K.integ, K.haupts], ip: [K.rotInt], iq: [K.intB, K.flInt], ir: [K.intF, K.haupts], it: [K.bilanzA, K.stammA]
   };
 })(typeof window !== 'undefined' ? window : globalThis);

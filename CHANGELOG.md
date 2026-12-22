@@ -2,6 +2,19 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-22.6
+**Grundwissen Jgst. 13: Flächeninhalt und bestimmtes Integral (Paket 21)**
+- Neu: 15 Aufgabentypen (nr 263–277, M13 LB 1), Texte mit „Sie“: bestimmtes Integral (ganzrational; mit eˣ, sin, cos, 1/x), Stammfunktion mit den drei Integrationsregeln des Lehrplans, Flächenbilanz am Graphen, obere Grenze gesucht, Integralfunktion (Term, Nullstellen, Graph zuordnen), Fläche mit der x-Achse und zwischen zwei Graphen, uneigentliches Integral, Gesamtänderung, Rotationsvolumen, Fehler finden, Entscheiden + Begründen, Umkehraufgabe.
+- „Selbst üben“: neue Fehler-Kategorie „Integrieren“.
+- Behoben: Der Link zum Funktionenplotter (GeoGebra) hieß bei Jgst. 11/12 „Selbsttest Mathe 9: …“; er heißt jetzt nur „Funktionenplotter (GeoGebra)“ und öffnet in einem neuen Tab.
+
+## 2026-12-22.5
+**Geometrie-Tafel Testseite: Wiedergabe, Hilfekarten und Kurzanleitung**
+- Wiedergabe (Menü): zeigt die Zeichnung der Seite Schritt für Schritt, mit Geodreieck, Zirkel und Stift oder nur die Linien, mit Nummern und einem Satz je Schritt. Sätze lassen sich ändern (Text nach ⚠ wird Warnhinweis), Schritte verbinden und aufteilen, alles als Text kopieren. Rückgängig/Wiederholen gehen dabei je Schritt, das Blatt bleibt unverändert.
+- Hilfekarten (Menü): 12 Grundkonstruktionen (Parallele, Senkrechte, Winkel, Mittelsenkrechte, Winkelhalbierende, Lot, Dreiecke SSS/SWS/WSW, Umkreis, Inkreis, Thaleskreis) mit Warnhinweisen zu typischen Fehlern. „Selbst probieren“ legt nur die Vorgabe auf ein neues Blatt, „Auf ein Blatt übernehmen“ die ganze Konstruktion.
+- Kurzanleitung beim ersten Öffnen, später im Menü.
+- Test: Chromium und WebKit in iPhone-, iPad-, PC- und Board-Größe; bisherige Funktionen erneut geprüft.
+
 ## 2026-12-22.4
 **Grundwissen-Trainer: kurze Klassen-Codes auch für frei angeklickte Mischungen**
 - Der Trainer sucht zu einer Mischung eine Runde, die sich mit dem kurzen Code für ganze Lernbereiche beschreiben lässt und nur angekreuzte Aufgabentypen enthält. Geht das nicht, stehen nur noch die gezogenen Typen im Code (neue Code-Version 6). Beispiele: Jgst. 12 zur Hälfte angekreuzt, 5 Aufgaben: 9 statt 25 Zeichen; 10 einzelne Typen, 5 Aufgaben: 12–13 statt 23; Jgst. 5–12 zur Hälfte, 10 Aufgaben: 10–19 statt 58.
