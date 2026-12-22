@@ -75,6 +75,9 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   GW.esc = esc;
   GW.frac = function (z, n) { return '<span class="fr"><span>' + z + '</span><span>' + n + '</span></span>'; };
+  /* Integral mit Grenzen (HTML), Paket 21: u unten, o oben, f = Integrand (HTML), v = Integrationsvariable */
+  GW.integral = function (u, o, f, v) { return '<span class="nw"><span class="ig">∫<span class="igg"><span>' + o + '</span><span>' + u + '</span></span></span>' + f + '\u202Fd<i>' + (v || 'x') + '</i></span>'; };
+  GW.stammGrenzen = function (F, u, o) { return '<span class="nw">[' + F + ']<span class="igg"><span>' + o + '</span><span>' + u + '</span></span></span>'; };
   GW.zahl = function (x) { // Zahl/Q → Text mit Dezimalkomma, Minuszeichen
     if (x instanceof Q) x = x.val();
     var s = (Math.round(x * 1e8) / 1e8).toString();
@@ -659,6 +662,10 @@
     for (i = x0; i <= x1; i++) g += '<line x1="' + X(i) + '" y1="0" x2="' + X(i) + '" y2="' + H + '" class="gl"/>';
     for (i = y0; i <= y1; i++) g += '<line x1="0" y1="' + Y(i) + '" x2="' + B + '" y2="' + Y(i) + '" class="gl"/>';
     var ox = X(0), oy = Y(0);
+    (o.fl || []).forEach(function (a) {   // Paket 21: gefärbtes Flächenstück zwischen Graph und x-Achse
+      var p = [X(a.a) + ',' + oy]; for (var k = 0; k <= 40; k++) { var x = a.a + (a.b - a.a) * k / 40; p.push(X(x) + ',' + Y(Math.max(y0, Math.min(y1, a.f(x))))); } p.push(X(a.b) + ',' + oy);
+      g += '<polygon points="' + p.join(' ') + '" class="fli"/>';
+    });
     g += '<line x1="0" y1="' + oy + '" x2="' + B + '" y2="' + oy + '" class="ax"/><line x1="' + ox + '" y1="0" x2="' + ox + '" y2="' + H + '" class="ax"/>';
     g += '<path d="M' + (B - 8) + ' ' + (oy - 5) + 'L' + B + ' ' + oy + 'L' + (B - 8) + ' ' + (+oy + 5) + 'M' + (ox - 5) + ' 8L' + ox + ' 0L' + (+ox + 5) + ' 8" class="ax" fill="none"/>';
     g += '<text x="' + (B - 10) + '" y="' + (+oy + 18) + '" class="lb">x</text><text x="' + (+ox + 8) + '" y="14" class="lb">y</text>';
@@ -673,8 +680,9 @@
       }
       flush();
     });
+    (o.fl || []).forEach(function (a) { if (a.t) g += '<text x="' + X(a.tx) + '" y="' + (+Y(a.ty) + 6) + '" class="flt" text-anchor="middle">' + a.t + '</text>'; });
     (o.pkt || []).forEach(function (q) { g += '<circle cx="' + X(q[0]) + '" cy="' + Y(q[1]) + '" r="5" class="pt"/>'; });
-    return '<svg class="ks"' + (o.piTeil ? ' data-pi="' + o.piTeil + '"' : '') + ' viewBox="0 0 ' + B + ' ' + H + '" role="img" aria-label="' + (o.label || 'Graph im Koordinatensystem') + '">' + g + '</svg>';
+    return '<svg class="ks"' + (o.piTeil ? ' data-pi="' + o.piTeil + '"' : '') + (o.fl ? ' data-fl="1"' : '') + ' viewBox="0 0 ' + B + ' ' + H + '" role="img" aria-label="' + (o.label || 'Graph im Koordinatensystem') + '">' + g + '</svg>';
   };
 
   /* ---------- Klassen-Code ---------- */
