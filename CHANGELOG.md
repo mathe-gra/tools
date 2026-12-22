@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-22.1
+**Grundwissen Jgst. 12: Vektoren und Koordinatengeometrie (Paket 20, Jgst. 12 komplett)**
+- Neu: 12 Aufgabentypen LB 5 (nr 251–262), Texte mit „Sie“: Punkte im Schrägbild ablesen, Spiegeln an Koordinatenebenen/Achsen/Ursprung, Verbindungsvektor/Mittelpunkt/Linearkombination/Parallelogramm, Länge und Abstand (exakt mit Wurzel), Skalarprodukt und Orthogonalität, Winkel zwischen Vektoren, Vektorprodukt, Flächeninhalt von Dreieck und Parallelogramm, Volumen von Spat und Pyramide, Fehler finden, Entscheiden + Begründen, Umkehraufgabe (Punkt C mit rechtem Winkel – jeder passende Punkt gilt).
+- Neu: Vektoren als Spalten mit Klammern, Eingabe in drei Feldern in Spaltenform (Punkte nebeneinander); Schrägbild des Koordinatensystems selbst gezeichnet. Links auf serlo und GeoGebra 3D.
+- Geprüft: unabhängiger SymPy-Prüfer (alle Typen, Schrägbild wird aus der Zeichnung zurückgerechnet), WebKit iPhone 13/iPad/iPhone SE (alle 12 Typen per Bildschirmtastatur gelöst), 320 px, Beamer 1280×720, Bedien-Test, Geräte, Lehrplan-Anker. Fehler finden scrollt am Beamer mit Lösung noch etwas (bekannter Rest M8).
+
 ## 2026-12-21.38
 **Grundwissen Jgst. 12: Quotientenregel, Umkehr-/Wurzelfunktion, ln (Paket 19)**
 - Neu: 19 Aufgabentypen (nr 232–250), Texte mit „Sie“. LB 4.1: Quotientenregel, Extremstellen gebrochen-rationaler Funktionen, Quotient mit eˣ/sin, Fehler finden, Entscheiden + Begründen. LB 4.2: Umkehrfunktion bestimmen, rationale Exponenten ableiten, Kettenregel mit Wurzel, umkehrbar auf welchem Intervall, Graph der Umkehrfunktion zuordnen, Fehler finden, Umkehraufgabe (Funktion = eigene Umkehrfunktion). LB 4.3: Logarithmus-Regeln, ln ableiten, Gleichungen mit ln, Definitionsmenge und Grenzwerte, Fehler finden, Entscheiden + Begründen, Umkehraufgabe (Funktion zu f′ = a/x).

@@ -257,7 +257,7 @@
     $('frage').innerHTML = a.frage;
     $('term').innerHTML = a.term || ''; $('term').hidden = !a.term; $('term').classList.toggle('satz', !!a.satz);
     $('bild').innerHTML = a.bild || ''; $('bild').hidden = !a.bild;
-    $('felder').innerHTML = a.felder.map(feldHTML).join('');
+    $('felder').innerHTML = felderHTML(a.felder);
     $('felder').classList.toggle('mitWahl', a.felder.some(function (f) { return f.art === 'wahl'; }));
     alle('#felder .eigen').forEach(function (el) {
       var f = a.felder.filter(function (x) { return x.id === el.dataset.id; })[0];
@@ -271,6 +271,24 @@
     aktFeld = erstes || null; if (erstes && !GROB) erstes.focus();
     tastatur();
   }
+  /* Paket 20 (Vektoren): aufeinanderfolgende Felder mit gleichem f.vek bilden eine Gruppe – Spaltenvektor in großer Klammer
+     oder (f.zeile) Punkt P( | | ). Jedes Feld bleibt ein eigenes Eingabefeld mit eigener id. */
+  function felderHTML(fs) {
+    var h = '', i = 0;
+    while (i < fs.length) {
+      if (!fs[i].vek) { h += feldHTML(fs[i]); i++; continue; }
+      var g = [], k = fs[i].vek;
+      while (i < fs.length && fs[i].vek === k) g.push(fs[i++]);
+      var z = g[0].zeile;
+      h += '<div class="feld vek' + (z ? ' zeile' : '') + '" role="group" aria-label="' + GW.esc(txt(g[0].vekVor || 'Vektor')) + '">' + (g[0].vekVor ? '<span class="vor">' + g[0].vekVor + '</span>' : '') +
+        '<span class="vk">' + g.map(function (f) { return inpHTML(f); }).join(z ? '<span class="vs">|</span>' : '') + '</span></div>';
+    }
+    return h;
+  }
+  function inpHTML(f) {
+    var im = GROB ? ' inputmode="none"' : (f.art === 'term' || f.art === 'fterm' || f.art === 'gleichung' || f.art === 'wurzel' || (f.art === 'menge' && f.mehr) ? '' : ' inputmode="decimal"');
+    return '<input id="f_' + f.id + '" data-art="' + f.art + '" data-id="' + f.id + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"' + im + ' aria-label="' + (f.vor ? txt(f.vor) : f.art === 'gleichung' ? 'Gleichung' : 'Antwort') + '">';
+  }
   function feldHTML(f) {
     if (f.art === 'eigen') {   // eigene Zeichenfläche des Aufgabentyps (Paket 7: Boxplot ziehen, Punkte stapeln); Wert in WA
       return '<div class="feld eigen" data-id="' + f.id + '" data-w="' + f.w + '">' + (f.vor ? '<span class="vor">' + f.vor + '</span>' : '') + GW.eingaben[f.w].html(f) + '</div>';
@@ -281,8 +299,7 @@
           return '<button type="button" role="radio" aria-checked="false" data-f="' + f.id + '" data-w="' + GW.esc(o.w) + '">' + (f.klein ? '' : '<b class="ob">' + GW.buchst(i) + '</b>') + '<span>' + o.h + '</span></button>';
         }).join('') + '</div></div>';
     }
-    var im = GROB ? ' inputmode="none"' : (f.art === 'term' || f.art === 'fterm' || f.art === 'gleichung' || f.art === 'wurzel' || (f.art === 'menge' && f.mehr) ? '' : ' inputmode="decimal"');
-    var inp = '<input id="f_' + f.id + '" data-art="' + f.art + '" data-id="' + f.id + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"' + im + ' aria-label="' + (f.vor ? txt(f.vor) : f.art === 'gleichung' ? 'Gleichung' : 'Antwort') + '">';
+    var inp = inpHTML(f);
     if (f.art === 'menge') return '<div class="feld menge' + (f.mehr ? ' breit' : '') + '"><span class="vor">L = {</span>' + inp + '<span class="nach">}</span></div>' + (f.mehr ? '<p class="mengeHin">Mehrere Lösungen mit ; trennen, z. B. ' + (f.pi ? 'π/6; 5π/6' : '3; ' + M + '3') + '</p>' : '') +
       '<div class="mengeKn" role="group" aria-label="Sonderfälle"><button type="button" data-m="LEER" aria-pressed="false">keine Lösung: L = { }</button>' + (f.ohneAlle ? '' : '<button type="button" data-m="ALLE" aria-pressed="false">alle Zahlen: L = ' + (f.reell ? 'ℝ' : 'ℚ') + '</button>') + '</div>';
     return '<label class="feld' + (f.art === 'term' || f.art === 'fterm' || f.art === 'gleichung' || (f.art === 'wurzel' && !f.schmal) ? ' breit' : '') + '">' + (f.vor ? '<span class="vor">' + f.vor + '</span>' : '') + inp + (f.nach ? '<span class="nach">' + f.nach + '</span>' : '') + '</label>';

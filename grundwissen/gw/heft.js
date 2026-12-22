@@ -76,7 +76,8 @@
       sa: [12, 'IV'], sb: [12, 'IV'], sc: [12, 'IV'], sd: [12, 'IV'], sg: [12, 'IV'], sh: [12, 'IV'], si: [12, 'IV'], sj: [12, 'IV'],
       ra: [12, 'V'], rb: [12, 'V'], rc: [12, 'V'], rd: [12, 'V'], rg: [12, 'V'],
       wa: [12, 'VI'], wb: [12, 'VI'], wc: [12, 'VI'], wd: [12, 'VI'], wy: [12, 'VI'], wg: [12, 'VI'], wh: [12, 'VI'],
-      na: [12, 'VII'], nb: [12, 'VII'], nc: [12, 'VII'], nd: [12, 'VII'], ng: [12, 'VII'], nh: [12, 'VII'], ni: [12, 'VII']
+      na: [12, 'VII'], nb: [12, 'VII'], nc: [12, 'VII'], nd: [12, 'VII'], ng: [12, 'VII'], nh: [12, 'VII'], ni: [12, 'VII'],
+      va: [12, 'VIII'], vb: [12, 'VIII'], vc: [12, 'VIII'], vd: [12, 'VIII'], vg: [12, 'VIII'], vh: [12, 'VIII'], vi: [12, 'VIII'], vj: [12, 'VIII'], vk: [12, 'VIII'], vl: [12, 'VIII'], vm: [12, 'VIII'], vn: [12, 'VIII']
     }
   };
   /* Heft-Kapitel eines Lernbereichs: [[Kap., Titel, Seite], …] oder null */
