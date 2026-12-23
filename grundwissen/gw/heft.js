@@ -80,7 +80,9 @@
       va: [12, 'VIII'], vb: [12, 'VIII'], vc: [12, 'VIII'], vd: [12, 'VIII'], vg: [12, 'VIII'], vh: [12, 'VIII'], vi: [12, 'VIII'], vj: [12, 'VIII'], vk: [12, 'VIII'], vl: [12, 'VIII'], vm: [12, 'VIII'], vn: [12, 'VIII'],
       /* Jgst. 13 hat kein Heft: Verweis auf die Grundlagen im Heft 11/12 */
       ia: [12, 'I'], ib: [12, 'II'], ic: [12, 'I'], id: [12, 'I'], ig: [12, 'I'], ih: [12, 'I'], ij: [12, 'I'], ik: [12, 'I'], il: [12, 'I'], im: [12, 'II'], io: [12, 'I'], ip: [12, 'I'], iq: [12, 'I'], ir: [12, 'I'], it: [12, 'I'],
-      nj: [12, 'III'], nk: [12, 'III'], nl: [12, 'III'], nm: [12, 'III'], no: [12, 'III'], np: [12, 'III'], nq: [12, 'III'], ns: [12, 'III'], nt: [12, 'III'], nv: [12, 'III'], nw: [12, 'III'], nx: [12, 'III']
+      nj: [12, 'III'], nk: [12, 'III'], nl: [12, 'III'], nm: [12, 'III'], no: [12, 'III'], np: [12, 'III'], nq: [12, 'III'], ns: [12, 'III'], nt: [12, 'III'], nv: [12, 'III'], nw: [12, 'III'], nx: [12, 'III'],
+      ja: [12, 'VIII'], jb: [12, 'VIII'], jc: [12, 'VIII'], jd: [12, 'VIII'], jg: [12, 'VIII'], jh: [12, 'VIII'], ji: [12, 'VIII'], jk: [12, 'VIII'], jl: [12, 'VIII'], jm: [12, 'VIII'], jn: [12, 'VIII'], jp: [12, 'VIII'], jq: [12, 'VIII'], jr: [12, 'VIII'], js: [12, 'VIII'], jt: [12, 'VIII'], ju: [12, 'VIII'], jv: [12, 'VIII'], jw: [12, 'VIII'], jx: [12, 'VIII'], jy: [12, 'VIII'], jz: [12, 'VIII'],
+      la: [11, 'V'], lb: [12, 'I'], lc: [11, 'V'], ld: [12, 'II'], lh: [11, 'V'], li: [11, 'V'], lj: [11, 'V'], lk: [12, 'I'], lm: [11, 'V'], lo: [11, 'V']
     }
   };
   /* Heft-Kapitel eines Lernbereichs: [[Kap., Titel, Seite], …] oder null */

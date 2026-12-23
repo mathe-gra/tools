@@ -2,6 +2,14 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-23.2
+**Grundwissen Jgst. 13: Geraden und Ebenen, Gleichungen und Lage (Paket 23)**
+- Neu: 11 Aufgabentypen (nr 290–300, M13 LB 3), Texte mit „Sie“: Geradengleichung und Punktprobe, lineare Abhängigkeit und Linearkombination, Ebene aus drei Punkten, Parameterform → Koordinatenform, besondere Lage einer Ebene, Lage zweier Geraden mit Schnittpunkt, Lage Gerade/Ebene mit Durchstoßpunkt, Lage zweier Ebenen mit Schnittgerade, Sachaufgabe (Schattenpunkt, Bohrung, Lichtstrahl), Fehler finden, Umkehraufgabe. Bei Aufgaben mit vielen Lösungen zählt jede richtige.
+**Grundwissen Jgst. 13: Winkel, Abstand, Kugel (Paket 24)**
+- Neu: 11 Aufgabentypen (nr 301–311, M13 LB 3), Texte mit „Sie“: Schnittwinkel (30°, 45°, 60°, 90°), Abstand Punkt/Ebene mit Hesse’scher Normalform, Abstand Punkt/Gerade, parallele Geraden und Ebenen, windschiefe Geraden, Punkt an einer Ebene spiegeln, Kugelgleichung, Lage von Kugel und Ebene bzw. Gerade mit Schnittkreis, Fehler finden, Entscheiden + Begründen, Umkehraufgabe.
+**Grundwissen Jgst. 13: Anwendungen der Differential- und Integralrechnung (Paket 25)**
+- Neu: 10 Aufgabentypen (nr 312–321, M13 LB 4), Texte mit „Sie“: Extrempunkt verknüpfter Funktionen und von Funktionenscharen, Funktion aus Bedingungen, Exponentialfunktion durch zwei Punkte, größtes Rechteck unter einem Graphen, Extremwertprobleme im Sachzusammenhang, größter und kleinster Wert auf einem Intervall, Bestand und Änderungsrate, Fehler finden, Umkehraufgabe. Die Bildschirmtastatur für Funktionsterme hat jetzt eine eigene Taste „e“ (vorher nur „eˣ“) und bei Scharen die Taste „a“.
+
 ## 2026-12-23.1
 **Geometrie-Tafel Testseite: Vorlagen und richtiger Maßstab zwischen Geräten**
 - Vorlagen (Menü): 10 Stück – A4 kariert, A4 blanko, Konstruktionsblatt, zwei Koordinatensysteme, Zahlengerade, Dreieck, rechtwinkliges Dreieck, Parallelogramm und Kreis mit Bezeichnungen. Ist die Seite schon benutzt, kommt die Vorlage auf eine neue Seite.

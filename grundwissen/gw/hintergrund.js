@@ -74,7 +74,7 @@
       '4.3': { a: '307225', ke: 'Die natürliche Logarithmusfunktion als Umkehrfunktion der e-Funktion verstehen, (ln x)′ = 1/x; Rechenregeln für Logarithmen anwenden; Verknüpfungen mit ln ableiten und untersuchen, Definitionsmenge und Grenzwerte (z. B. x · ln x für x → 0) bestimmen.' }, '5': { a: '307222', ke: 'Punkte und Körper im dreidimensionalen Koordinatensystem darstellen (Schrägbild), symmetrische Punkte zu Koordinatenebenen, Achsen und Ursprung; mit Vektoren rechnen (Summe, Vielfache); Längen und Winkel mit dem Skalarprodukt; Vektorprodukt für senkrechte Vektoren, Flächeninhalte von Parallelogramm und Dreieck und mit dem Skalarprodukt Volumina von Spat und Pyramide.' }
     },
     13: {
-      '1': { a: '312160', ke: 'Das bestimmte Integral als Flächenbilanz und als Gesamtänderung deuten; Integralfunktionen beschreiben und von Stammfunktionen unterscheiden; mit dem Hauptsatz Integrale berechnen, auch mit den Integrationsregeln für f′/f, f′ · e^f und f(ax + b); Flächeninhalte, uneigentliche Integrale und das Volumen von Rotationskörpern um die x-Achse bestimmen.' }, '2': { a: '312161', ke: 'Diskrete und stetige Zufallsgrößen unterscheiden; Eigenschaften der Dichtefunktion und der kumulativen Verteilungsfunktion einer normalverteilten Zufallsgröße erläutern; Erwartungswert und Standardabweichung aus dem Term entnehmen; Wahrscheinlichkeiten für Intervalle und passende (symmetrische) Intervalle bestimmen, auch mit den Sigma-Regeln.' }, '3': { a: '312162' }, '4': { a: '312169' }
+      '1': { a: '312160', ke: 'Das bestimmte Integral als Flächenbilanz und als Gesamtänderung deuten; Integralfunktionen beschreiben und von Stammfunktionen unterscheiden; mit dem Hauptsatz Integrale berechnen, auch mit den Integrationsregeln für f′/f, f′ · e^f und f(ax + b); Flächeninhalte, uneigentliche Integrale und das Volumen von Rotationskörpern um die x-Achse bestimmen.' }, '2': { a: '312161', ke: 'Diskrete und stetige Zufallsgrößen unterscheiden; Eigenschaften der Dichtefunktion und der kumulativen Verteilungsfunktion einer normalverteilten Zufallsgröße erläutern; Erwartungswert und Standardabweichung aus dem Term entnehmen; Wahrscheinlichkeiten für Intervalle und passende (symmetrische) Intervalle bestimmen, auch mit den Sigma-Regeln.' }, '3': { a: '312162', ke: 'Gleichungen von Geraden und Ebenen in Parameterform sowie von Ebenen in Normalen- und Koordinatenform aufstellen; lineare Abhängigkeit deuten und Linearkombinationen angeben; besondere Lagen von Ebenen im Koordinatensystem erkennen; die gegenseitige Lage von Geraden und Ebenen untersuchen, Schnittpunkte, Schnittgeraden und Schnittwinkel bestimmen; Abstände zwischen Punkten, Geraden und Ebenen berechnen, auch mit der Hesse’schen Normalform; Kugelgleichungen aufstellen und die Lage von Kugeln zu Geraden und Ebenen untersuchen.' }, '4': { a: '312169', ke: 'Verknüpfte Funktionen, auch mit Parametern, mit der Differential- und Integralrechnung untersuchen; Parameter eines Funktionsterms aus gegebenen Bedingungen bestimmen; Extremwertprobleme inner- und außerhalb der Mathematik lösen; die Methoden in Sachzusammenhängen anwenden und Ergebnisse deuten.' }
     }
   };
   var S = 'https://de.serlo.org/mathe/';
@@ -87,6 +87,39 @@
     kurvA: ['Aufgaben zur Kurvendiskussion', S + '63324/aufgaben-zur-kurvendiskussion'], extrW: ['Extremum', S + '1579/extremum'],
     stamm: ['Stammfunktion finden', S + '1571/stammfunktion-finden'], stammA: ['Aufgaben zu Integral und Stammfunktionen', S + '85756/aufgaben-zu-integral-und-stammfunktionen'],
     kette: ['Kettenregel', S + '1797/kettenregel'], prod: ['Produktregel', S + '1803/produktregel'], prodA: ['Aufgaben zur Produkt- und Quotientenregel', S + '91828/aufgaben-zur-produkt-und-quotientenregel'],
+    gE2: ['Verschiedene Lagebeziehungen (Inzidenzen)', S + '2127/verschiedene-lagebeziehungen-inzidenzen'],
+    gLagP: ['Aufgaben zur Lage von Punkten', S + '30689/aufgaben-zur-lage-von-punkten'],
+    gLU: ['Lineare Unabhängigkeit', S + '1434/lineare-unabhaengigkeit'],
+    gLK: ['Linearkombination', S + '1987/linearkombination'],
+    gE3: ['Ebene aus drei Punkten', S + '2069/ebene-aus-drei-punkten'],
+    gEA: ['Aufgaben zur Aufstellung von Ebenengleichung', S + '30684/aufgaben-zur-aufstellung-von-ebenengleichung'],
+    gPK: ['Ebene von Parameterform in Koordinatenform umwandeln', S + '1901/ebene-von-parameterform-in-koordinatenform-umwandeln'],
+    gUA: ['Aufgaben zur Umwandlung der Ebenendarstellung', S + '30685/aufgaben-zur-umwandlung-der-ebenendarstellung'],
+    gKN: ['Koordinatenform und Normalenform der Ebene', S + '106621/koordinatenform-und-normalenform-der-ebene'],
+    gSp: ['Spurpunkte und Spurgeraden einer Ebene', S + '253443/spurpunkte-und-spurgeraden-einer-ebene'],
+    gGG: ['Lagebeziehung von Geraden im Raum', S + '154017/lagebeziehung-von-geraden-im-raum'],
+    gGGA: ['Aufgaben zur Lagebeziehung zweier Geraden', S + '30686/aufgaben-zur-lagebeziehung-zweier-geraden'],
+    gGE: ['Lagebeziehung von Gerade und Ebene', S + '2037/lagebeziehung-von-gerade-und-ebene'],
+    gGEA: ['Aufgaben zur Lagebeziehung von Geraden und Ebenen', S + '30687/aufgaben-zur-lagebeziehung-von-geraden-und-ebenen'],
+    gEE: ['Lagebeziehungen von zwei Ebenen ', S + '2041/lagebeziehungen-von-zwei-ebenen'],
+    gEEA: ['Aufgaben zur Lagebeziehung zweier Ebenen', S + '30688/aufgaben-zur-lagebeziehung-zweier-ebenen'],
+    gWi: ['Schnittwinkel in der analytischen Geometrie', S + '2109/schnittwinkel-in-der-analytischen-geometrie'],
+    gWiA: ['Aufgaben zum Schnittwinkel von Geraden und Ebenen', S + '30690/aufgaben-zum-schnittwinkel-von-geraden-und-ebenen'],
+    gHe: ['Hessesche Normalenform', S + '244476/hessesche-normalenform'],
+    gAbA: ['Aufgaben zum Abstand', S + '46046/aufgaben-zum-abstand'],
+    gAPG: ['Abstand eines Punktes zu einer Geraden berechnen (Analytische Geometrie)', S + '2137/abstand-eines-punktes-zu-einer-geraden-berechnen-analytische-geometrie'],
+    gAEE: ['Abstand zweier Ebenen bestimmen', S + '2141/abstand-zweier-ebenen-bestimmen'],
+    gAGG: ['Abstand zweier Geraden', S + '2145/abstand-zweier-geraden'],
+    gSpE: ['Punkt an Ebene spiegeln', S + '2147/punkt-an-ebene-spiegeln'],
+    gKu: ['Kugeln in der analytischen Geometrie', S + '224867/kugeln-in-der-analytischen-geometrie'],
+    gKuA: ['Aufgaben zur Kugelgleichung', S + '230930/aufgaben-zur-kugelgleichung'],
+    gKE: ['Lagebeziehung zwischen Kugeln und Ebenen', S + '226224/lagebeziehung-zwischen-kugeln-und-ebenen'],
+    gKG: ['Lagebeziehung zwischen Kugeln und Geraden', S + '226215/lagebeziehung-zwischen-kugeln-und-geraden'],
+    aSch: ['Funktionenschar', S + '1613/funktionenschar'],
+    aStA: ['Steckbriefaufgaben', S + '24691/steckbriefaufgaben'],
+    aEw: ['Extremwertaufgaben', S + '1427/extremwertaufgaben'],
+    aEwA: ['Weitere Aufgaben zu Extremwertproblemen', S + '26419/weitere-aufgaben-zu-extremwertproblemen'],
+    aEwK: ['Aufgaben zu Extremwertproblemen im Koordinatensystem', S + '159258/aufgaben-zu-extremwertproblemen-im-koordinatensystem'],
     nvA: ['Normalverteilung', S + '2133/normalverteilung'], nvU: ['Aufgaben zur Normalverteilung', S + '30081/aufgaben-zur-normalverteilung'],
     erw: ['Erwartungswert', S + '1591/erwartungswert'], erwA: ['Aufgaben zum Erwartungswert', S + '24547/aufgaben-zum-erwartungswert'], vari: ['Varianz', S + '1593/varianz'], sabw: ['Standardabweichung', S + '1635/standardabweichung'],
     variA: ['Aufgaben zu Varianz und Standardabweichung', S + '24548/aufgaben-zu-varianz-und-standardabweichung'], kombi: ['Kombinatorik', S + '1751/kombinatorik'], kombiA: ['Aufgaben zur Kombinatorik', S + '25621/aufgaben-zur-kombinatorik-im-typischen-sinn'],
@@ -237,6 +270,9 @@
     vj: [K.vflae, K.kreuzP], vk: [K.vvol, K.kreuzP], vl: [K.vrech, K.kreuzP], vm: [K.skal, K.kreuzP], vn: [K.skal, K.vwink],
     ia: [K.intB, K.haupts], ib: [K.intB, K.stammA], ic: [K.stamm, K.stammA], id: [K.bilanzA, K.integ], ig: [K.intB, K.haupts], ih: [K.intF, K.haupts], ij: [K.intF, K.bilanzA], ik: [K.flInt, K.flIntA],
     il: [K.flInt, K.flIntA], im: [K.uneig, K.intB], io: [K.integ, K.haupts], ip: [K.rotInt], iq: [K.intB, K.flInt], ir: [K.intF, K.haupts], it: [K.bilanzA, K.stammA],
-    nj: [K.erw, K.nvA], nk: [K.nvA, K.sabw], nl: [K.nvA, K.nvU], nm: [K.nvA, K.nvU], no: [K.nvA, K.nvU], np: [K.nvA, K.nvU], nq: [K.nvA, K.nvU], ns: [K.intB, K.nvA], nt: [K.nvA, K.sabw], nv: [K.nvA, K.nvU], nw: [K.nvA, K.sabw], nx: [K.nvA, K.nvU]
+    nj: [K.erw, K.nvA], nk: [K.nvA, K.sabw], nl: [K.nvA, K.nvU], nm: [K.nvA, K.nvU], no: [K.nvA, K.nvU], np: [K.nvA, K.nvU], nq: [K.nvA, K.nvU], ns: [K.intB, K.nvA], nt: [K.nvA, K.sabw], nv: [K.nvA, K.nvU], nw: [K.nvA, K.sabw], nx: [K.nvA, K.nvU],
+    ja: [K.gE2, K.gLagP], jb: [K.gLU, K.gLK], jc: [K.gE3, K.gEA], jd: [K.gPK, K.gUA], jg: [K.gKN, K.gSp], jh: [K.gGG, K.gGGA], ji: [K.gGE, K.gGEA], jk: [K.gEE, K.gEEA], jl: [K.gGE, K.gGEA], jm: [K.gGE, K.gGG], jn: [K.gGE, K.gKN],
+    jp: [K.gWi, K.gWiA], jq: [K.gHe, K.gAbA], jr: [K.gAPG, K.gAbA], js: [K.gAEE, K.gAGG], jt: [K.gAGG, K.gAbA], ju: [K.gSpE], jv: [K.gKu, K.gKuA], jw: [K.gKE, K.gKG], jx: [K.gWi, K.gHe], jy: [K.gGG, K.gGE], jz: [K.gAEE, K.gKE],
+    la: [K.extr, K.prod], lb: [K.aSch, K.extr], lc: [K.steckb, K.aStA], ld: [K.wachs, K.expA], lh: [K.aEw, K.aEwK], li: [K.aEw, K.aEwA], lj: [K.extr, K.extrW], lk: [K.integ, K.mono], lm: [K.steckb, K.extr], lo: [K.extr, K.extrW]
   };
 })(typeof window !== 'undefined' ? window : globalThis);

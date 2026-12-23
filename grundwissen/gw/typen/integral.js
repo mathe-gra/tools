@@ -555,4 +555,5 @@
     nr: 277, titel: 'Umkehraufgabe: Funktion zu einem Integralwert', jg: 13, lb: '1', thema: 'Integralrechnung', make: it,
     gen: function (r) { var u = r.int(-3, 2), o = u + r.int(1, 5); return r.chance(0.5) ? it({ v: 'null', u: u, o: o, W: 0 }) : it({ v: 'wert', u: u, o: o, W: r.int(1, 12) }); } });
   GW.mehr.it = GTR;
+  GW.A3 = { S: S, kz: kz, H: H, z: z, zk: zk, pT: pT, pW: pW, pFn: pFn, mm: mm, FK: FK, FT: FT, leerOder: leerOder, nah: nah, wertK: wertK, GTR: GTR };   // auch für anwendung.js
 })(typeof window !== 'undefined' ? window : globalThis);

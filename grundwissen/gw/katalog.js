@@ -69,8 +69,8 @@
     { jg: 13, lbs: [
       { lb: '1', titel: 'Flächeninhalt und bestimmtes Integral', typen: ['ia', 'ib', 'ic', 'id', 'ig', 'ih', 'ij', 'ik', 'il', 'im', 'io', 'ip', 'iq', 'ir', 'it'] },
       { lb: '2', titel: 'Normalverteilung', typen: ['nj', 'nk', 'nl', 'nm', 'no', 'np', 'nq', 'ns', 'nt', 'nv', 'nw', 'nx'] },
-      { lb: '3', titel: 'Geraden und Ebenen im Raum', typen: [] },
-      { lb: '4', titel: 'Anwendungen der Differential- und Integralrechnung', typen: [] } ] }
+      { lb: '3', titel: 'Geraden und Ebenen im Raum', typen: ['ja', 'jb', 'jc', 'jd', 'jg', 'jh', 'ji', 'jk', 'jl', 'jm', 'jn', 'jp', 'jq', 'jr', 'js', 'jt', 'ju', 'jv', 'jw', 'jx', 'jy', 'jz'] },
+      { lb: '4', titel: 'Anwendungen der Differential- und Integralrechnung', typen: ['la', 'lb', 'lc', 'ld', 'lh', 'li', 'lj', 'lk', 'lm', 'lo'] } ] }
   ];
   /* Buchkapitel (Lambacher Schweizer) je Jgst. und Lernbereich – wird beim Bauen der Seite aus der
      Kapitelzuordnung der Seite erzeugt (gw/kapitel.js); hier nur der Platzhalter. */
@@ -93,16 +93,16 @@
   /* Typische Fehler: Aufgabentypen, in denen genau diese Falle steckt („Fehler finden“ mit dieser Fehlerart
      oder Aufgaben, deren Prüfung die typische Falschantwort erkennt). Geübt wird nur im gewählten Jgst.-Bereich. */
   GW.fehlerArten = [
-    { id: 'vz', name: 'Vorzeichen und Minus vor der Klammer', typen: 'b2 t1 t2 tf g1 g2 gf l1 lf k3 kf i2 i3 if c3 cf cg c7 vc vl ia ib' },
+    { id: 'vz', name: 'Vorzeichen und Minus vor der Klammer', typen: 'b2 t1 t2 tf g1 g2 gf l1 lf k3 kf i2 i3 if c3 cf cg c7 vc vl ia ib ja jd ji jv jx' },
     { id: 'br', name: 'Brüche (Kehrwert, Hauptnenner, Kürzen)', typen: 'b1 b2 b3 b4 bf be bu q3 s3 n3 n4 nf hf w1 wf uf zf ra rd' },
     { id: 'kl', name: 'Klammern und Punkt vor Strich', typen: 'b4 bf t1 t2 tf g2 gf l1 lf q1 q2 eb ek' },
     { id: 'bi', name: 'Quadrat und binomische Formeln', typen: 't3 t4 tf s4 sf y1 yf k1 k3 mf vd vl' },
-    { id: 'wu', name: 'Wurzeln', typen: 's1 s2 s3 s4 sf se su y1 yf n3 nf wb wc wg vd vl' },
+    { id: 'wu', name: 'Wurzeln', typen: 's1 s2 s3 s4 sf se su y1 yf n3 nf wb wc wg vd vl jr js jx' },
     { id: 'po', name: 'Potenzen und Logarithmus', typen: 'q1 q2 q3 qf qe qu n3 n4 nf x4 x5 xf na ng' },
     { id: 'gl', name: 'Gleichungen umformen (durch x geteilt, Lösung verloren)', typen: 'g1 g2 gf gu l1 lf n2 k3 kf i3 i4 if x5 xf of ec nc' },
     { id: 'ei', name: 'Einheiten', typen: 'e1 e2 ef ee v1 v2 vz a1 a2 af j1 j2 j3 j4 m2 m3 m4 mf c1' },
     { id: 'ws', name: 'Wahrscheinlichkeit (Pfadregeln, Gegenereignis)', typen: 'w1 w2 wf u2 u3 uf z1 z3 z4 zf bh bi bm sh nm no np nv' },
-    { id: 'ab', name: 'Ableiten (innere Ableitung, Produkt-, Quotientenregel)', typen: 'db dc dk ea eb ek c7 c8 cg ra rc rd wb wc wg nb ng g6 gk' },
-    { id: 'in', name: 'Integrieren (Stammfunktion, Grenzen, Vorzeichen der Fläche)', typen: 'g6 g7 gk ia ib ic id ik il ip iq' }
+    { id: 'ab', name: 'Ableiten (innere Ableitung, Produkt-, Quotientenregel)', typen: 'db dc dk ea eb ek c7 c8 cg ra rc rd wb wc wg nb ng g6 gk la lb lm' },
+    { id: 'in', name: 'Integrieren (Stammfunktion, Grenzen, Vorzeichen der Fläche)', typen: 'g6 g7 gk ia ib ic id ik il ip iq lk' }
   ];
 })(typeof window !== 'undefined' ? window : globalThis);
