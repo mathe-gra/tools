@@ -20,11 +20,12 @@
 
   /* ---------- Baumdiagramm (zweistufig, je zwei Äste) ----------
      o = { l: ['R', 'B'] (Knoten-Beschriftung), p: [a1, a2] (1. Stufe), q: [[b11, b12], [b21, b22]] (2. Stufe nach 1. bzw. 2. Ast),
+           l2: andere Beschriftung der 2. Stufe (Jgst. 11: erst A/Ā, dann B/B̄; dann ohne Pfad-Kürzel rechts),
            luecke: { '0': 1, '1.0': 2 } (Ast → Nummer der Lücke) }
      Äste: <g class="ast" data-ast="0|1|0.0|…">, darin die Beschriftung (Bruch: class="pz"/"pn", Dezimalzahl: class="pd", Lücke: class="lk").
      Der Prüfer liest den Baum aus diesen Texten zurück. */
   GW.svgBaum = function (o) {
-    var W = 420, H = 290, x0 = 14, x1 = 176, x2 = 338, g = '';
+    var W = o.l2 ? 360 : 420, H = 290, x0 = 14, x1 = 176, x2 = 338, g = '';
     var y1 = [H * 0.27, H * 0.73], y2 = [H * 0.08, H * 0.38, H * 0.62, H * 0.92];
     function f1(v) { return v.toFixed(1); }
     function beschr(a, key, xa, ya, xb, yb, oben) {
@@ -43,7 +44,10 @@
       }
       return '<g class="ast" data-ast="' + key + '"><line class="al" x1="' + f1(xa) + '" y1="' + f1(ya) + '" x2="' + f1(xb) + '" y2="' + f1(yb) + '"/>' + t + '</g>';
     }
-    function knoten(x, y, t, k) { return '<circle class="kk" cx="' + f1(x) + '" cy="' + f1(y) + '" r="13"/><text class="kn" data-k="' + k + '" x="' + f1(x) + '" y="' + f1(y + 6) + '" text-anchor="middle">' + t + '</text>'; }
+    function knoten(x, y, t, k) {
+      if (o.l2) return '<circle class="kk" cx="' + f1(x) + '" cy="' + f1(y) + '" r="15"/><text class="kn" style="font-size:16px" data-k="' + k + '" x="' + f1(x) + '" y="' + f1(y + 7.5) + '" text-anchor="middle">' + t + '</text>' + (/ovl/.test(t) ? '<rect class="kn" x="' + f1(x - 5.5) + '" y="' + f1(y - 8.5) + '" width="11" height="1.8"/>' : '');   // Überstrich als eigene Linie (sonst klebt er am Kreis)
+      return '<circle class="kk" cx="' + f1(x) + '" cy="' + f1(y) + '" r="13"/><text class="kn" data-k="' + k + '" x="' + f1(x) + '" y="' + f1(y + 6) + '" text-anchor="middle">' + t + '</text>';
+    }
     for (var i = 0; i < 2; i++) {
       g += beschr(o.p[i], String(i), x0 + 4, H / 2, x1 - 14, y1[i], i === 0);
       for (var j = 0; j < 2; j++) g += beschr(o.q[i][j], i + '.' + j, x1 + 14, y1[i], x2 - 14, y2[2 * i + j], j === 0);
@@ -51,7 +55,7 @@
     g += '<circle class="kw" cx="' + x0 + '" cy="' + H / 2 + '" r="5"/>';
     for (i = 0; i < 2; i++) {
       g += knoten(x1, y1[i], o.l[i], String(i));
-      for (j = 0; j < 2; j++) g += knoten(x2, y2[2 * i + j], o.l[j], i + '.' + j) + '<text class="pf" x="' + (x2 + 22) + '" y="' + f1(y2[2 * i + j] + 6) + '">' + o.l[i] + o.l[j] + '</text>';
+      for (j = 0; j < 2; j++) g += knoten(x2, y2[2 * i + j], (o.l2 || o.l)[j], i + '.' + j) + (o.l2 ? '' : '<text class="pf" x="' + (x2 + 22) + '" y="' + f1(y2[2 * i + j] + 6) + '">' + o.l[i] + o.l[j] + '</text>');
     }
     return '<svg class="fg baum" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + (o.label || 'Baumdiagramm mit zwei Stufen') + '">' + g + '</svg>';
   };

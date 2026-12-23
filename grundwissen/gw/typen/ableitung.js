@@ -53,6 +53,7 @@
   function ung(t) { return { ungueltig: true, tipp: t + '.' }; }
   function leerOder(l) { return l.leer ? { ungueltig: true, leer: true, tipp: 'Noch nichts eingegeben.' } : ung(l.fehler); }
 
+  GW.poly = { pl: pl, grad: grad, koef: koef, pAdd: pAdd, pAbl: pAbl, pW: pW, pGleich: pGleich, pFn: pFn, pH: pH, pTxt: pTxt, lies: lies };   // auch für ableitung11.js (Paket 29)
   var TERM = function (vor, mitC) { return { id: 'a', art: 'term', vars: mitC ? ['x', 'C'] : ['x'], vor: vor }; };
   var GTR = [['Funktionenplotter (GeoGebra)', 'https://www.geogebra.org/graphing']];
   GW.mehr = GW.mehr || {};

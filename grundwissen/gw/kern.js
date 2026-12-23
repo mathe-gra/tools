@@ -672,7 +672,7 @@
     for (i = x0 + 1; i < x1; i++) if (i && i % xst === 0 && (!o.piTeil || i <= x1 - 2)) g += '<text x="' + X(i) + '" y="' + (+oy + 16) + '" class="nb" text-anchor="middle">' + (o.piTeil ? piLab(i, o.piTeil) : (i < 0 ? MINUS : '') + Math.abs(i)) + '</text>';
     for (i = y0 + 1; i < y1; i++) if (i && i % st === 0) g += '<text x="' + (ox - 5) + '" y="' + (+Y(i) + 4) + '" class="nb" text-anchor="end">' + (i < 0 ? MINUS : '') + Math.abs(i) + '</text>';
     (o.fs || []).forEach(function (f) {
-      var seg = [], n = Math.round((x1 - x0) * 20);
+      var seg = [], n = Math.round((x1 - x0) * (o.fein || 20));   // o.fein: Stützstellen je Einheit (Polstellen: 80, sonst enden steile Äste zu früh)
       var flush = function () { if (seg.length > 1) g += '<polyline points="' + seg.join(' ') + '" class="gr" fill="none"/>'; seg = []; };
       for (var k = 0; k <= n; k++) {
         var x = x0 + k * (x1 - x0) / n, y = f(x * xu);
@@ -1028,8 +1028,8 @@
       var j = rechts.map(function (x) { return x.zu; }).indexOf(i); soll['z' + (i + 1)] = GW.buchst(j);
       return GW.wahl('z' + (i + 1), '(' + (i + 1) + ') gehört zu', opt, { klein: true, beamer: false });
     });
-    var bild = '<div class="zuord"><ol class="zl">' + o.links.map(function (l, i) { return '<li><b>(' + (i + 1) + ')</b> ' + l + '</li>'; }).join('') + '</ol>' +
-      '<div class="zr' + (o.bildKarten ? ' bk' : '') + '">' + rechts.map(function (x, i) { return '<div class="zk"><b>' + GW.buchst(i) + '</b>' + x.h + '</div>'; }).join('') + '</div></div>';
+    var bild = '<div class="zuord' + (o.lang ? ' lang' : '') + '"><ol class="zl">' + o.links.map(function (l, i) { return '<li><b>(' + (i + 1) + ')</b> ' + l + '</li>'; }).join('') + '</ol>' +
+      '<div class="zr' + (o.bildKarten ? ' bk' : '') + '">' + rechts.map(function (x, i) { return '<div class="zk"><b>' + GW.buchst(i) + '</b>' + (o.bildKarten ? x.h : '<span class="zt">' + x.h + '</span>') + '</div>'; }).join('') + '</div></div>';   // Text in einer Hülle, sonst zerreißt display:flex den Term (x³ → x 3)
     return {
       frage: o.frage, term: '', bild: bild, felder: felder, tipp: o.tipp,
       pruefe: function (w) {
