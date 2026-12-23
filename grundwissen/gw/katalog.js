@@ -51,11 +51,11 @@
       { lb: '4', titel: 'Ganzrationale Funktionen', typen: ['i1', 'i2', 'i3', 'i4', 'i5', 'iz', 'if', 'ie', 'iu'] },
       { lb: '5', titel: 'Raumgeometrie', typen: ['m1', 'mz', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'mf', 'me', 'mu'] } ] },
     { jg: 11, lbs: [
-      { lb: '1', titel: 'Spezielle Eigenschaften von Funktionen', typen: [] },
-      { lb: '2', titel: 'Gebrochen-rationale Funktionen: Grenzwerte und Asymptoten', typen: [] },
-      { lb: '3', titel: 'Bedingte Wahrscheinlichkeit, Unabhängigkeit', typen: [] },
-      { lb: '4.1', titel: 'Lokales und globales Differenzieren', typen: ['da', 'db', 'dc', 'dd', 'dk'] },
-      { lb: '4.2', titel: 'Untersuchung ganzrationaler Funktionen mit der Ableitung', typen: ['dg', 'dh', 'dj', 'dv'] } ] },
+      { lb: '1', titel: 'Spezielle Eigenschaften von Funktionen', typen: ['fa', 'fb', 'fc', 'fd', 'fg', 'fh', 'fi', 'fj', 'fk', 'fl', 'fm', 'fo', 'fp'] },
+      { lb: '2', titel: 'Gebrochen-rationale Funktionen: Grenzwerte und Asymptoten', typen: ['qa', 'qb', 'qc', 'qd', 'qg', 'qh', 'qi', 'qj', 'qk', 'ql', 'qm', 'qn', 'qo'] },
+      { lb: '3', titel: 'Bedingte Wahrscheinlichkeit, Unabhängigkeit', typen: ['ua', 'ub', 'uc', 'ud', 'ug', 'uh', 'ui', 'uj', 'uk', 'ul', 'um', 'un', 'uo'] },
+      { lb: '4.1', titel: 'Lokales und globales Differenzieren', typen: ['da', 'dl', 'dm', 'db', 'dc', 'dn', 'dd', 'dp', 'dq', 'dk'] },
+      { lb: '4.2', titel: 'Untersuchung ganzrationaler Funktionen mit der Ableitung', typen: ['dg', 'dh', 'dr', 'ds', 'dt', 'dw', 'dx', 'dy', 'dj', 'dv'] } ] },
     { jg: 12, lbs: [
       { lb: '1.1', titel: 'Ganzrationale Funktionen mit Parametern, Stammfunktion', typen: ['g6', 'g7', 'g8', 'g9', 'gz', 'gk', 'gj', 'gw'] },
       { lb: '1.2', titel: 'Natürliche Exponentialfunktion, Produkt- und Kettenregel', typen: ['ea', 'eb', 'ec', 'ed', 'eg', 'eh', 'ez', 'ek', 'ej', 'eu'] },
@@ -81,9 +81,9 @@
   GW.themen = [
     { id: 'zahl', name: 'Zahlen, Größen, Prozent', lb: ['5|4.1', '6|1', '6|3'] },
     { id: 'term', name: 'Terme und Gleichungen', lb: ['7|1', '7|3', '8|4', '8|6', '9|1'] },
-    { id: 'fkt', name: 'Funktionen und Ableitung', lb: ['8|2', '8|3', '9|2', '9|5', '10|1', '10|3', '10|4', '11|4', '12|1', '12|4', '13|1', '13|4'] },
+    { id: 'fkt', name: 'Funktionen und Ableitung', lb: ['8|2', '8|3', '9|2', '9|5', '10|1', '10|3', '10|4', '11|1', '11|2', '11|4', '12|1', '12|4', '13|1', '13|4'] },
     { id: 'geo', name: 'Geometrie und Vektoren', lb: ['6|2', '8|7', '9|4', '9|6', '9|7', '10|5', '12|5', '13|3'] },
-    { id: 'sto', name: 'Daten und Zufall', lb: ['7|4', '8|5', '9|3', '10|2', '12|2', '12|3', '13|2'] }
+    { id: 'sto', name: 'Daten und Zufall', lb: ['7|4', '8|5', '9|3', '10|2', '11|3', '12|2', '12|3', '13|2'] }
   ];
   GW.themaVon = function (jg, lb) {
     var a = jg + '|' + lb, b = jg + '|' + String(lb).split('.')[0], r = null;
@@ -93,16 +93,16 @@
   /* Typische Fehler: Aufgabentypen, in denen genau diese Falle steckt („Fehler finden“ mit dieser Fehlerart
      oder Aufgaben, deren Prüfung die typische Falschantwort erkennt). Geübt wird nur im gewählten Jgst.-Bereich. */
   GW.fehlerArten = [
-    { id: 'vz', name: 'Vorzeichen und Minus vor der Klammer', typen: 'b2 t1 t2 tf g1 g2 gf l1 lf k3 kf i2 i3 if c3 cf cg c7 vc vl ia ib ja jd ji jv jx' },
+    { id: 'vz', name: 'Vorzeichen und Minus vor der Klammer', typen: 'b2 t1 t2 tf g1 g2 gf l1 lf k3 kf i2 i3 if c3 cf cg c7 vc vl ia ib ja jd ji jv jx fc fd fh fm qb qg qj' },
     { id: 'br', name: 'Brüche (Kehrwert, Hauptnenner, Kürzen)', typen: 'b1 b2 b3 b4 bf be bu q3 s3 n3 n4 nf hf w1 wf uf zf ra rd' },
     { id: 'kl', name: 'Klammern und Punkt vor Strich', typen: 'b4 bf t1 t2 tf g2 gf l1 lf q1 q2 eb ek' },
     { id: 'bi', name: 'Quadrat und binomische Formeln', typen: 't3 t4 tf s4 sf y1 yf k1 k3 mf vd vl' },
     { id: 'wu', name: 'Wurzeln', typen: 's1 s2 s3 s4 sf se su y1 yf n3 nf wb wc wg vd vl jr js jx' },
     { id: 'po', name: 'Potenzen und Logarithmus', typen: 'q1 q2 q3 qf qe qu n3 n4 nf x4 x5 xf na ng' },
-    { id: 'gl', name: 'Gleichungen umformen (durch x geteilt, Lösung verloren)', typen: 'g1 g2 gf gu l1 lf n2 k3 kf i3 i4 if x5 xf of ec nc' },
+    { id: 'gl', name: 'Gleichungen umformen (durch x geteilt, Lösung verloren)', typen: 'g1 g2 gf gu l1 lf n2 k3 kf i3 i4 if x5 xf of ec nc qa qk ql qm' },
     { id: 'ei', name: 'Einheiten', typen: 'e1 e2 ef ee v1 v2 vz a1 a2 af j1 j2 j3 j4 m2 m3 m4 mf c1' },
-    { id: 'ws', name: 'Wahrscheinlichkeit (Pfadregeln, Gegenereignis)', typen: 'w1 w2 wf u2 u3 uf z1 z3 z4 zf bh bi bm sh nm no np nv' },
-    { id: 'ab', name: 'Ableiten (innere Ableitung, Produkt-, Quotientenregel)', typen: 'db dc dk ea eb ek c7 c8 cg ra rc rd wb wc wg nb ng g6 gk la lb lm' },
+    { id: 'ws', name: 'Wahrscheinlichkeit (Pfadregeln, Gegenereignis)', typen: 'w1 w2 wf u2 u3 uf z1 z3 z4 zf bh bi bm sh nm no np nv ua ub ud ug uh um' },
+    { id: 'ab', name: 'Ableiten (innere Ableitung, Produkt-, Quotientenregel)', typen: 'db dc dk ea eb ek c7 c8 cg ra rc rd wb wc wg nb ng g6 gk la lb lm dl dq dy' },
     { id: 'in', name: 'Integrieren (Stammfunktion, Grenzen, Vorzeichen der Fläche)', typen: 'g6 g7 gk ia ib ic id ik il ip iq lk' }
   ];
 })(typeof window !== 'undefined' ? window : globalThis);

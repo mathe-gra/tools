@@ -2,6 +2,14 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-23.3
+**Grundwissen Jgst. 11: Eigenschaften von Funktionen, gebrochen-rationale Funktionen, bedingte Wahrscheinlichkeit, Ableitung (Pakete 26 bis 29)**
+- Neu: 13 Aufgabentypen (nr 330–342, M11 LB 1): Grenzverhalten, Funktionstyp und Eigenschaften zuordnen, Symmetrie mit f(−x), Term nach Verschieben/Strecken/Spiegeln, Veränderung am Term ablesen, Bildpunkt, Reihenfolge der Veränderungen, Term und Graph zuordnen, Abstand zur Asymptote, Stetigkeit abschnittsweise definierter Funktionen, Fehler finden, Entscheiden + Begründen, Umkehraufgabe.
+- Neu (Paket 27): 13 Aufgabentypen (nr 343–355, M11 LB 2, gebrochen-rationale Funktionen): Definitionsmenge und Nullstellen, Linearfaktoren, waagrechte und schräge Asymptote, Verhalten an der Polstelle, Term umformen, Term und Graph zuordnen, Term aus dem Graphen ablesen, Schnittpunkte mit einer Geraden und zweier Graphen, Fehler finden, Entscheiden + Begründen, Umkehraufgabe.
+- Neu (Paket 28): 13 Aufgabentypen (nr 356–368, M11 LB 3): bedingte Wahrscheinlichkeit aus Vierfeldertafel und Baumdiagramm, Aussagen zuordnen, Baum umkehren, Test mit absoluten Häufigkeiten, Unabhängigkeit prüfen und in der Tafel nutzen, Unabhängigkeit beim Würfeln, Teilgruppen und Gesamtheit, Daten kritisch lesen, Fehler finden, Entscheiden + Begründen, Umkehraufgabe.
+- Neu (Paket 29): 11 Aufgabentypen (nr 369–379, M11 LB 4, Ergänzung der 9 vorhandenen): Differentialquotient als Grenzwert, momentane Änderungsrate im Sachzusammenhang, Steigungswinkel, nicht differenzierbare Stellen am Graphen, Stellen mit vorgegebener Steigung, Monotonie-Intervalle, größtes Wachstum, Funktion untersuchen, Newton-Verfahren (ein Schritt), hinreichende Bedingungen zuordnen, Fehler finden bei Extrem- und Wendestellen.
+- Behoben: In Zuordnungsaufgaben mit Termen (z. B. Jgst. 7) standen Hochzahlen und Variablen auf den Kärtchen zu weit auseinander; auf schmalen iPhones brachen Terme mitten im Ausdruck um.
+
 ## 2026-12-23.2
 **Grundwissen Jgst. 13: Geraden und Ebenen, Gleichungen und Lage (Paket 23)**
 - Neu: 11 Aufgabentypen (nr 290–300, M13 LB 3), Texte mit „Sie“: Geradengleichung und Punktprobe, lineare Abhängigkeit und Linearkombination, Ebene aus drei Punkten, Parameterform → Koordinatenform, besondere Lage einer Ebene, Lage zweier Geraden mit Schnittpunkt, Lage Gerade/Ebene mit Durchstoßpunkt, Lage zweier Ebenen mit Schnittgerade, Sachaufgabe (Schattenpunkt, Bohrung, Lichtstrahl), Fehler finden, Umkehraufgabe. Bei Aufgaben mit vielen Lösungen zählt jede richtige.
