@@ -388,4 +388,6 @@
       return vnA({ A: vek(r, -3, 4), u: u, w: w });
     } });
   GW.mehr.vn = GEO;
+  /* Hilfen für die Jgst. 13 (geraden.js, abstand.js) */
+  GW.R3 = { mm: mm, zq: zq, zk: zk, add: add, sub: sub, mul: mul, dot: dot, kreuz: kreuz, q2: q2, gleich: gleich, istNull: istNull, V: V, P: P, pf: pf, vn: vn, AB: AB, betrag: betrag, wq: wq, txt: txt, qv: qv, pruefV: pruefV, vAufg: vAufg, wAufg: wAufg, zAufg: zAufg, vek: vek, perm: perm, vz: vz, TRIPEL: TRIPEL, GEO: GEO };
 })(typeof window !== 'undefined' ? window : globalThis);
