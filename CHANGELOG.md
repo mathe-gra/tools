@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-23.4
+
+**Geometrie-Tafel Testseite: glattere Striche beim Vergrößern**
+- Kugelschreiber wird als ein durchgehender Umriss gezeichnet; der Rand sieht beim Zoomen nicht mehr fein gezackt aus.
+- Mit dem Finger gezeichnete Bögen werden beim Absetzen nachgeglättet (jeder Punkt höchstens 0,7 Bildpunkte, Spitzen bleiben).
+- iPhone: Striche in voller Bildschirmauflösung; Messzeile zunächst ausgeblendet (Menü › Messzeile, die Wahl bleibt gespeichert).
+
 ## 2026-12-23.3
 **Grundwissen Jgst. 11: Eigenschaften von Funktionen, gebrochen-rationale Funktionen, bedingte Wahrscheinlichkeit, Ableitung (Pakete 26 bis 29)**
 - Neu: 13 Aufgabentypen (nr 330–342, M11 LB 1): Grenzverhalten, Funktionstyp und Eigenschaften zuordnen, Symmetrie mit f(−x), Term nach Verschieben/Strecken/Spiegeln, Veränderung am Term ablesen, Bildpunkt, Reihenfolge der Veränderungen, Term und Graph zuordnen, Abstand zur Asymptote, Stetigkeit abschnittsweise definierter Funktionen, Fehler finden, Entscheiden + Begründen, Umkehraufgabe.
