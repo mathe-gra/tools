@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-23.1
+**Geometrie-Tafel Testseite: Vorlagen und richtiger Maßstab zwischen Geräten**
+- Vorlagen (Menü): 10 Stück – A4 kariert, A4 blanko, Konstruktionsblatt, zwei Koordinatensysteme, Zahlengerade, Dreieck, rechtwinkliges Dreieck, Parallelogramm und Kreis mit Bezeichnungen. Ist die Seite schon benutzt, kommt die Vorlage auf eine neue Seite.
+- Ein am iPad gespeicherter Arbeitsstand öffnet sich am iPhone im richtigen Maßstab (und umgekehrt), ebenso nach dem Drehen des iPhones mit Neuladen. Ältere Dateien ohne Maßstabsangabe werden umgerechnet, wenn eine A4-Seite dabei ist.
+- Hilfekarten: Übernommene Konstruktionen landen nicht mehr auf einem Koordinatensystem, sondern auf einer neuen Seite.
+
 ## 2026-12-22.7
 **Grundwissen Jgst. 13: Normalverteilung (Paket 22)**
 - Neu: 12 Aufgabentypen (nr 278–289, M13 LB 2), Texte mit „Sie“: diskret oder stetig, μ und σ aus dem Term der Dichtefunktion, Sigma-Regeln, Symmetrie der Glockenkurve, Intervall mit Tabellenauszug, Standardisieren mit Φ-Tabelle, symmetrisches Intervall, Dichtefunktion mit Gesamtfläche 1, Glockenkurve zuordnen, Fehler finden, Entscheiden + Begründen, Umkehraufgabe. Tabellenwerte selbst berechnet.
