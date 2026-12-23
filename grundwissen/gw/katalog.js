@@ -68,7 +68,7 @@
       { lb: '5', titel: 'Koordinatengeometrie im Raum', typen: ['va', 'vb', 'vc', 'vd', 'vg', 'vh', 'vi', 'vj', 'vk', 'vl', 'vm', 'vn'] } ] },
     { jg: 13, lbs: [
       { lb: '1', titel: 'Flächeninhalt und bestimmtes Integral', typen: ['ia', 'ib', 'ic', 'id', 'ig', 'ih', 'ij', 'ik', 'il', 'im', 'io', 'ip', 'iq', 'ir', 'it'] },
-      { lb: '2', titel: 'Normalverteilung', typen: [] },
+      { lb: '2', titel: 'Normalverteilung', typen: ['nj', 'nk', 'nl', 'nm', 'no', 'np', 'nq', 'ns', 'nt', 'nv', 'nw', 'nx'] },
       { lb: '3', titel: 'Geraden und Ebenen im Raum', typen: [] },
       { lb: '4', titel: 'Anwendungen der Differential- und Integralrechnung', typen: [] } ] }
   ];
@@ -101,7 +101,7 @@
     { id: 'po', name: 'Potenzen und Logarithmus', typen: 'q1 q2 q3 qf qe qu n3 n4 nf x4 x5 xf na ng' },
     { id: 'gl', name: 'Gleichungen umformen (durch x geteilt, Lösung verloren)', typen: 'g1 g2 gf gu l1 lf n2 k3 kf i3 i4 if x5 xf of ec nc' },
     { id: 'ei', name: 'Einheiten', typen: 'e1 e2 ef ee v1 v2 vz a1 a2 af j1 j2 j3 j4 m2 m3 m4 mf c1' },
-    { id: 'ws', name: 'Wahrscheinlichkeit (Pfadregeln, Gegenereignis)', typen: 'w1 w2 wf u2 u3 uf z1 z3 z4 zf bh bi bm sh' },
+    { id: 'ws', name: 'Wahrscheinlichkeit (Pfadregeln, Gegenereignis)', typen: 'w1 w2 wf u2 u3 uf z1 z3 z4 zf bh bi bm sh nm no np nv' },
     { id: 'ab', name: 'Ableiten (innere Ableitung, Produkt-, Quotientenregel)', typen: 'db dc dk ea eb ek c7 c8 cg ra rc rd wb wc wg nb ng g6 gk' },
     { id: 'in', name: 'Integrieren (Stammfunktion, Grenzen, Vorzeichen der Fläche)', typen: 'g6 g7 gk ia ib ic id ik il ip iq' }
   ];

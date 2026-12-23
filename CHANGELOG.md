@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-22.7
+**Grundwissen Jgst. 13: Normalverteilung (Paket 22)**
+- Neu: 12 Aufgabentypen (nr 278–289, M13 LB 2), Texte mit „Sie“: diskret oder stetig, μ und σ aus dem Term der Dichtefunktion, Sigma-Regeln, Symmetrie der Glockenkurve, Intervall mit Tabellenauszug, Standardisieren mit Φ-Tabelle, symmetrisches Intervall, Dichtefunktion mit Gesamtfläche 1, Glockenkurve zuordnen, Fehler finden, Entscheiden + Begründen, Umkehraufgabe. Tabellenwerte selbst berechnet.
+
 ## 2026-12-22.6
 **Grundwissen Jgst. 13: Flächeninhalt und bestimmtes Integral (Paket 21)**
 - Neu: 15 Aufgabentypen (nr 263–277, M13 LB 1), Texte mit „Sie“: bestimmtes Integral (ganzrational; mit eˣ, sin, cos, 1/x), Stammfunktion mit den drei Integrationsregeln des Lehrplans, Flächenbilanz am Graphen, obere Grenze gesucht, Integralfunktion (Term, Nullstellen, Graph zuordnen), Fläche mit der x-Achse und zwischen zwei Graphen, uneigentliches Integral, Gesamtänderung, Rotationsvolumen, Fehler finden, Entscheiden + Begründen, Umkehraufgabe.
