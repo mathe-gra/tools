@@ -357,6 +357,7 @@
         }).join('') + '</div></div>';
     }
     var inp = inpHTML(f);
+    if (f.art === 'menge' && f.liste) return '<label class="feld breit"><span class="vor">' + f.vor + '</span>' + inp + '</label><p class="mengeHin">Mehrere Zahlen mit ; trennen, z. B. ' + f.liste + '</p>';   // Aufzählung ohne „L = {}“ (Paket 32)
     if (f.art === 'menge') return '<div class="feld menge' + (f.mehr ? ' breit' : '') + '"><span class="vor">L = {</span>' + inp + '<span class="nach">}</span></div>' + (f.mehr ? '<p class="mengeHin">Mehrere Lösungen mit ; trennen, z. B. ' + (f.pi ? 'π/6; 5π/6' : '3; ' + M + '3') + '</p>' : '') +
       '<div class="mengeKn" role="group" aria-label="Sonderfälle"><button type="button" data-m="LEER" aria-pressed="false">keine Lösung: L = { }</button>' + (f.ohneAlle ? '' : '<button type="button" data-m="ALLE" aria-pressed="false">alle Zahlen: L = ' + (f.reell ? 'ℝ' : 'ℚ') + '</button>') + '</div>';
     return '<label class="feld' + (f.art === 'term' || f.art === 'fterm' || f.art === 'gleichung' || (f.art === 'wurzel' && !f.schmal) ? ' breit' : '') + '">' + (f.vor ? '<span class="vor">' + f.vor + '</span>' : '') + inp + (f.nach ? '<span class="nach">' + f.nach + '</span>' : '') + '</label>';

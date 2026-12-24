@@ -73,8 +73,8 @@
       }
     });
     N.forEach(function (k) {
-      var t = o.n && o.n[k] !== undefined ? o.n[k] : k; if (t === null) return;
-      g2 += '<circle class="pk" data-p="' + k + '" cx="' + S[k][0] + '" cy="' + S[k][1] + '" r="' + (t === false ? 0 : 3) + '"/>';
+      var t = o.n && o.n[k] !== undefined ? o.n[k] : k, gn = t && t.charAt(0) === '~'; if (t === null) return; if (gn) t = t.slice(1);   // '~g' = Name einer Geraden, ohne Punkt
+      g2 += '<circle class="pk" data-p="' + k + '" cx="' + S[k][0] + '" cy="' + S[k][1] + '" r="' + (t === false || gn ? 0 : 3) + '"/>';
       if (t === false) return;
       var m = mitteVon(k), r = o.dir && o.dir[k], dx = r ? (o.spieg ? -1 : 1) * (r[0] * Math.cos(rw) - r[1] * Math.sin(rw)) : S[k][0] - m[0], dy = r ? -(r[0] * Math.sin(rw) + r[1] * Math.cos(rw)) : S[k][1] - m[1], l = Math.sqrt(dx * dx + dy * dy) || 1;
       if (l < 1e-6) { dx = 0; dy = 1; l = 1; }
@@ -90,7 +90,7 @@
     var alle = o.karten.map(function (h, i) { return { h: h, i: i }; }).concat((o.extra || []).map(function (h) { return { h: h, i: -1 }; }));
     do { alle = r.shuffle(alle); } while (alle.every(function (k, j) { return k.i === j || k.i < 0; }));   // nicht schon fertig sortiert
     var opt = alle.map(function (_, j) { return { w: GW.buchst(j), h: GW.buchst(j) }; }), soll = {};
-    var felder = o.karten.map(function (_, i) { soll['p' + (i + 1)] = GW.buchst(alle.map(function (k) { return k.i; }).indexOf(i)); return GW.wahl('p' + (i + 1), (i + 1) + '. Schritt:', opt, { klein: true, beamer: false }); });
+    var felder = o.karten.map(function (_, i) { soll['p' + (i + 1)] = GW.buchst(alle.map(function (k) { return k.i; }).indexOf(i)); return GW.wahl('p' + (i + 1), (i + 1) + '. ' + (o.was || 'Schritt') + ':', opt, { klein: true, beamer: false }); });
     return {
       frage: o.frage, term: o.term || '', satz: true, felder: felder, tipp: o.tipp,
       bild: (o.bild || '') + '<div class="zuord lang ordnen"><div class="zr">' + alle.map(function (k, j) { return '<div class="zk"><b>' + GW.buchst(j) + '</b><span class="zt">' + k.h + '</span></div>'; }).join('') + '</div></div>',
@@ -100,7 +100,7 @@
         return GW.pruefWahl(w, felder, soll, function (f, w) {
           var k = alle[GW.BU.indexOf(w[f[0]])];
           if (k.i < 0) return 'Karte ' + w[f[0]] + ' wird hier nicht gebraucht. ' + o.tipp;
-          return 'Der ' + f[0].slice(1) + '. Schritt stimmt noch nicht. ' + o.tipp;
+          return 'Der ' + f[0].slice(1) + '. ' + (o.was || 'Schritt') + ' stimmt noch nicht. ' + o.tipp;
         });
       },
       loesung: felder.map(function (f) { return soll[f.id]; }).join(' → '), weg: o.weg || o.karten, muster: soll, sig: o.sig, daten: o.daten

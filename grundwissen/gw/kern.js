@@ -681,8 +681,10 @@
       flush();
     });
     (o.fl || []).forEach(function (a) { if (a.t) g += '<text x="' + X(a.tx) + '" y="' + (+Y(a.ty) + 6) + '" class="flt" text-anchor="middle">' + a.t + '</text>'; });
+    (o.ger || []).forEach(function (q) { g += '<line x1="' + X(q[0]) + '" y1="' + Y(q[1]) + '" x2="' + X(q[2]) + '" y2="' + Y(q[3]) + '" class="gr"/>'; });   // Paket 31: Strecken/Achsen [x1, y1, x2, y2]
+    (o.txt || []).forEach(function (q) { g += '<text x="' + (+X(q[0]) + (q[3] || 0)) + '" y="' + (+Y(q[1]) + (q[4] || 0)) + '" class="pn" text-anchor="middle">' + q[2] + '</text>'; });   // Namen [x, y, Text, dx, dy]
     (o.pkt || []).forEach(function (q) { g += '<circle cx="' + X(q[0]) + '" cy="' + Y(q[1]) + '" r="5" class="pt"/>'; });
-    return '<svg class="ks"' + (o.piTeil ? ' data-pi="' + o.piTeil + '"' : '') + (o.fl ? ' data-fl="1"' : '') + ' viewBox="0 0 ' + B + ' ' + H + '" role="img" aria-label="' + (o.label || 'Graph im Koordinatensystem') + '">' + g + '</svg>';
+    return '<svg class="ks"' + (o.piTeil ? ' data-pi="' + o.piTeil + '"' : '') + (o.fl ? ' data-fl="1"' : '') + (o.rechts ? ' data-o="1"' : '') + ' viewBox="0 0 ' + B + ' ' + H + '" role="img" aria-label="' + (o.label || 'Graph im Koordinatensystem') + '">' + g + '</svg>';
   };
 
   /* ---------- Klassen-Code ---------- */
@@ -1016,7 +1018,7 @@
           return 'Die Entscheidung stimmt – aber diese Begründung spricht für das Gegenteil.';
         });
       },
-      loesung: 'Die Aussage ist ' + soll.wf + '. ' + o.R, weg: o.weg || [o.R], muster: soll, sig: o.sig, daten: o.daten
+      loesung: 'Die Aussage ist ' + soll.wf + '. ' + o.R, weg: o.weg || ['„' + o.S + '“ trägt nicht: ' + o.warumS], muster: soll, sig: o.sig, daten: o.daten
     };
   };
 

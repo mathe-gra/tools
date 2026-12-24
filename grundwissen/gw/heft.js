@@ -40,6 +40,16 @@
       bf: [6, 'VI'], be: [6, 'III'], bu: [6, 'II'], pe: [6, 'VII'], pz: [6, 'VII'], pu: [6, 'VII'],
       tz: [7, 'I'], tf: [7, 'II'], gf: [7, 'V'], gu: [7, 'V'], ge: [7, 'V'], fz: [8, 'II'], fe: [8, 'II'], fu: [8, 'II'],
       /* Themen-Ausbau: M5 Größen */
+      /* Paket 35: Jgst. 8 Bruchterme */
+      oa: [8, 'IV'], ob: [8, 'IV'], oc: [8, 'IV'], od: [8, 'IV'], og: [8, 'IV'], oh: [8, 'IV'], oi: [8, 'IV'],
+      /* Paket 34: Jgst. 6 Dezimalbrüche, Jgst. 8 Funktion und Term */
+      bp: [6, 'I'], bq: [6, 'I'], br: [6, 'I'], bs: [6, 'I'], bt: [6, 'I'], bv: [6, 'I'], bw: [6, 'I'], bx: [6, 'I'], xa: [8, 'I'], xb: [8, 'I'], xc: [8, 'I'], xd: [8, 'I'], xg: [8, 'I'], xh: [8, 'I'], xi: [8, 'I'], xj: [8, 'I'], xk: [8, 'I'], xl: [8, 'I'],
+      /* Paket 33: Jgst. 5 Figuren, Flächen, Maßstab */
+      ha: [5, 'III'], hb: [5, 'III'], hc: [5, 'III'], hd: [5, 'III'], hg: [5, 'III'], hh: [5, 'III'], hi: [5, 'III'], hj: [5, 'III'], ma: [5, 'VI'], mb: [5, 'VI'], mc: [5, 'VI'], md: [5, 'VI'], mg: [5, 'VI'], mh: [5, 'VI'], mi: [5, 'VI'], mj: [5, 'VI'], em: [5, 'V'],
+      /* Paket 32: Jgst. 5 natürliche und ganze Zahlen */
+      aa: [5, 'I'], ab: [5, 'I'], ac: [5, 'I'], ad: [5, 'I'], ag: [5, 'II'], ah: [5, 'II'], ai: [5, 'II'], aj: [5, 'II'], ak: [5, 'II'], al: [5, 'II'], am: [5, 'II'], ta: [5, 'IV'], tb: [5, 'IV'], tc: [5, 'IV'], td: [5, 'IV'], tg: [5, 'IV'], th: [5, 'IV'], ti: [5, 'IV'], tj: [5, 'IV'], tk: [5, 'IV'], tl: [5, 'IV'], tm: [5, 'IV'], tn: [5, 'IV'],
+      /* Paket 31: Jgst. 7 Symmetrie, Winkel */
+      ya: [7, 'III'], yb: [7, 'III'], yc: [7, 'III'], yd: [7, 'III'], yg: [7, 'III'], yh: [7, 'III'], yi: [7, 'IV'], yj: [7, 'IV'], yk: [7, 'IV'], yl: [7, 'IV'], ym: [7, 'IV'], yn: [7, 'IV'], yo: [7, 'IV'], yp: [7, 'IV'],
       /* Paket 30: Jgst. 7 Konstruktionen */
       ka: [7, 'VII'], kb: [7, 'VII'], kc: [7, 'VII'], kd: [7, 'VII'], kg: [7, 'VII'], kh: [7, 'VII'], ki: [7, 'VII'], kj: [7, 'VII'], kk: [7, 'VII'], kl: [7, 'VII'], km: [7, 'VII'], kn: [7, 'VII'], ko: [7, 'VII'], kp: [7, 'VII'], kq: [7, 'VII'],
       e1: [5, 'V'], e2: [5, 'V'], ef: [5, 'V'], ee: [5, 'V'],

@@ -6,14 +6,14 @@
   var GW = G.GW = G.GW || {};
   GW.katalog = [
     { jg: 5, lbs: [
-      { lb: '1', titel: 'Natürliche und ganze Zahlen: Addition und Subtraktion', typen: [] },
-      { lb: '2', titel: 'Geometrische Figuren und Lagebeziehungen', typen: [] },
-      { lb: '3', titel: 'Natürliche und ganze Zahlen: Multiplikation und Division', typen: [] },
-      { lb: '4.1', titel: 'Größen: Geld, Länge, Masse, Zeit', typen: ['e1', 'e2', 'ef', 'ee'], plan: ['Maßstab'] },
-      { lb: '4.2', titel: 'Größen: Flächeninhalt', typen: [], plan: ['Flächeneinheiten umrechnen'] } ] },
+      { lb: '1', titel: 'Natürliche und ganze Zahlen: Addition und Subtraktion', typen: ['aa', 'ab', 'ac', 'ad', 'ag', 'ah', 'ai', 'aj', 'ak', 'al', 'am'] },
+      { lb: '2', titel: 'Geometrische Figuren und Lagebeziehungen', typen: ['ha', 'hb', 'hc', 'hd', 'hg', 'hh', 'hi', 'hj'] },
+      { lb: '3', titel: 'Natürliche und ganze Zahlen: Multiplikation und Division', typen: ['ta', 'tb', 'tc', 'td', 'tg', 'th', 'ti', 'tj', 'tk', 'tl', 'tm', 'tn'] },
+      { lb: '4.1', titel: 'Größen: Geld, Länge, Masse, Zeit', typen: ['e1', 'e2', 'em', 'ef', 'ee'] },
+      { lb: '4.2', titel: 'Größen: Flächeninhalt', typen: ['ma', 'mb', 'mc', 'md', 'mg', 'mh', 'mi', 'mj'] } ] },
     { jg: 6, lbs: [
       { lb: '1.1', titel: 'Bruchteile', typen: ['b1'] },
-      { lb: '1.2', titel: 'Dezimalbrüche', typen: [] },
+      { lb: '1.2', titel: 'Dezimalbrüche', typen: ['bp', 'bq', 'br', 'bs', 'bt', 'bv', 'bw', 'bx'] },
       { lb: '1.3', titel: 'Addition und Subtraktion rationaler Zahlen', typen: ['b2', 'bu'] },
       { lb: '1.4', titel: 'Multiplikation und Division rationaler Zahlen', typen: ['b3', 'be'] },
       { lb: '1.5', titel: 'Verbindung der Grundrechenarten', typen: ['b4', 'bf'] },
@@ -23,15 +23,15 @@
     { jg: 7, lbs: [
       { lb: '1.1', titel: 'Terme aufstellen und interpretieren', typen: ['tz', 'q1', 'qu'] },
       { lb: '1.2', titel: 'Terme umformen', typen: ['t1', 't2', 't3', 't4', 'tf', 'q2', 'qf', 'qe'] },
-      { lb: '2', titel: 'Symmetrie und Winkel', typen: [] },
+      { lb: '2', titel: 'Symmetrie und Winkel', typen: ['ya', 'yb', 'yc', 'yd', 'yg', 'yh', 'yi', 'yj', 'yk', 'yl', 'ym', 'yn', 'yo', 'yp'] },
       { lb: '3', titel: 'Lineare Gleichungen, Vertiefung Prozentrechnung', typen: ['g1', 'g2', 'p5', 'gf', 'gu', 'ge'] },
       { lb: '4', titel: 'Kenngrößen von Daten', typen: ['d1', 'd2', 'df', 'de', 'dz', 'du', 'bz', 'bd', 'bk'] },
       { lb: '5', titel: 'Kongruenz, besondere Dreiecke, Konstruktionen', typen: ['ka', 'kb', 'kc', 'kd', 'kg', 'kh', 'ki', 'kj', 'kk', 'kl', 'km', 'kn', 'ko', 'kp', 'kq'] } ] },
     { jg: 8, lbs: [
-      { lb: '1', titel: 'Funktion und Term', typen: [] },
+      { lb: '1', titel: 'Funktion und Term', typen: ['xa', 'xb', 'xc', 'xd', 'xg', 'xh', 'xi', 'xj', 'xk', 'xl'] },
       { lb: '2', titel: 'Lineare Funktionen', typen: ['f1', 'f2', 'f3', 'f4', 'f5', 'fz', 'fe', 'fu', 'r1', 're'] },
       { lb: '3', titel: 'Gebrochen-rationale Funktionen', typen: ['r2', 'rz', 'ru'] },
-      { lb: '4', titel: 'Bruchterme und Bruchgleichungen', typen: ['q3'], plan: ['Bruchterme kürzen und erweitern'] },
+      { lb: '4', titel: 'Bruchterme und Bruchgleichungen', typen: ['q3', 'oa', 'ob', 'oc', 'od', 'og', 'oh', 'oi'] },
       { lb: '5', titel: 'Laplace-Experimente', typen: ['w1', 'w2', 'wf', 'we', 'wz', 'wu'] },
       { lb: '6', titel: 'Lineare Gleichungssysteme', typen: ['l1', 'lg', 'ls', 'l2', 'lf', 'le', 'lz', 'lu'] },
       { lb: '7', titel: 'Kreis und Zylinder', typen: ['j1', 'j2', 'j3', 'j4'] } ] },
@@ -79,10 +79,10 @@
   /* Selbst üben (Luca 22.12.2026, Fragebogen A5/B1): Themen quer über die Jahrgangsstufen und typische Fehler.
      Themen gehen nach Lernbereich („Jgst|LB“, LB auch nur Hauptnummer); jeder Lernbereich mit Aufgaben braucht ein Thema (Test). */
   GW.themen = [
-    { id: 'zahl', name: 'Zahlen, Größen, Prozent', lb: ['5|4.1', '6|1', '6|3'] },
+    { id: 'zahl', name: 'Zahlen, Größen, Prozent', lb: ['5|1', '5|3', '5|4.1', '6|1', '6|3'] },
     { id: 'term', name: 'Terme und Gleichungen', lb: ['7|1', '7|3', '8|4', '8|6', '9|1'] },
-    { id: 'fkt', name: 'Funktionen und Ableitung', lb: ['8|2', '8|3', '9|2', '9|5', '10|1', '10|3', '10|4', '11|1', '11|2', '11|4', '12|1', '12|4', '13|1', '13|4'] },
-    { id: 'geo', name: 'Geometrie und Vektoren', lb: ['6|2', '7|5', '8|7', '9|4', '9|6', '9|7', '10|5', '12|5', '13|3'] },
+    { id: 'fkt', name: 'Funktionen und Ableitung', lb: ['8|1', '8|2', '8|3', '9|2', '9|5', '10|1', '10|3', '10|4', '11|1', '11|2', '11|4', '12|1', '12|4', '13|1', '13|4'] },
+    { id: 'geo', name: 'Geometrie und Vektoren', lb: ['5|2', '5|4.2', '6|2', '7|2', '7|5', '8|7', '9|4', '9|6', '9|7', '10|5', '12|5', '13|3'] },
     { id: 'sto', name: 'Daten und Zufall', lb: ['7|4', '8|5', '9|3', '10|2', '11|3', '12|2', '12|3', '13|2'] }
   ];
   GW.themaVon = function (jg, lb) {
@@ -93,14 +93,14 @@
   /* Typische Fehler: Aufgabentypen, in denen genau diese Falle steckt („Fehler finden“ mit dieser Fehlerart
      oder Aufgaben, deren Prüfung die typische Falschantwort erkennt). Geübt wird nur im gewählten Jgst.-Bereich. */
   GW.fehlerArten = [
-    { id: 'vz', name: 'Vorzeichen und Minus vor der Klammer', typen: 'b2 t1 t2 tf g1 g2 gf l1 lf k3 kf i2 i3 if c3 cf cg c7 vc vl ia ib ja jd ji jv jx fc fd fh fm qb qg qj' },
-    { id: 'br', name: 'Brüche (Kehrwert, Hauptnenner, Kürzen)', typen: 'b1 b2 b3 b4 bf be bu q3 s3 n3 n4 nf hf w1 wf uf zf ra rd' },
-    { id: 'kl', name: 'Klammern und Punkt vor Strich', typen: 'b4 bf t1 t2 tf g2 gf l1 lf q1 q2 eb ek' },
+    { id: 'vz', name: 'Vorzeichen und Minus vor der Klammer', typen: 'ag ah al ta tc tm b2 t1 t2 tf g1 g2 gf l1 lf k3 kf i2 i3 if c3 cf cg c7 vc vl ia ib ja jd ji jv jx fc fd fh fm qb qg qj' },
+    { id: 'br', name: 'Brüche (Kehrwert, Hauptnenner, Kürzen)', typen: 'b1 b2 b3 b4 br bs bw bf be bu q3 s3 n3 n4 nf hf w1 wf uf zf ra rd' },
+    { id: 'kl', name: 'Klammern und Punkt vor Strich', typen: 'ah ti tm tn b4 bf t1 t2 tf g2 gf l1 lf q1 q2 eb ek' },
     { id: 'bi', name: 'Quadrat und binomische Formeln', typen: 't3 t4 tf s4 sf y1 yf k1 k3 mf vd vl' },
     { id: 'wu', name: 'Wurzeln', typen: 's1 s2 s3 s4 sf se su y1 yf n3 nf wb wc wg vd vl jr js jx' },
-    { id: 'po', name: 'Potenzen und Logarithmus', typen: 'q1 q2 q3 qf qe qu n3 n4 nf x4 x5 xf na ng' },
-    { id: 'gl', name: 'Gleichungen umformen (durch x geteilt, Lösung verloren)', typen: 'g1 g2 gf gu l1 lf n2 k3 kf i3 i4 if x5 xf of ec nc qa qk ql qm' },
-    { id: 'ei', name: 'Einheiten', typen: 'e1 e2 ef ee v1 v2 vz a1 a2 af j1 j2 j3 j4 m2 m3 m4 mf c1' },
+    { id: 'po', name: 'Potenzen und Logarithmus', typen: 'tc q1 q2 q3 qf qe qu n3 n4 nf x4 x5 xf na ng' },
+    { id: 'gl', name: 'Gleichungen umformen (durch x geteilt, Lösung verloren)', typen: 'ai tk g1 g2 gf gu l1 lf n2 k3 kf i3 i4 if x5 xf of ec nc qa qk ql qm' },
+    { id: 'ei', name: 'Einheiten', typen: 'e1 e2 ef ee ma mi em v1 v2 vz a1 a2 af j1 j2 j3 j4 m2 m3 m4 mf c1' },
     { id: 'ws', name: 'Wahrscheinlichkeit (Pfadregeln, Gegenereignis)', typen: 'w1 w2 wf u2 u3 uf z1 z3 z4 zf bh bi bm sh nm no np nv ua ub ud ug uh um' },
     { id: 'ab', name: 'Ableiten (innere Ableitung, Produkt-, Quotientenregel)', typen: 'db dc dk ea eb ek c7 c8 cg ra rc rd wb wc wg nb ng g6 gk la lb lm dl dq dy' },
     { id: 'in', name: 'Integrieren (Stammfunktion, Grenzen, Vorzeichen der Fläche)', typen: 'g6 g7 gk ia ib ic id ik il ip iq lk' }
