@@ -2,6 +2,15 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-24.2
+
+**Geometrie-Tafel Testseite: aufgeräumtes Menü**
+- Neue Reihenfolge: Datei (Speichern und Öffnen oben), Blatt, Zeigen, Einstellungen, „Für Tests“ (Vorhersage und Messzeile, zugeklappt). Am iPhone 22 statt 31 Knöpfe.
+- Geodreieck und Zirkel: Das zweite Antippen öffnet die Optionen (Ausblenden, Umklappen, Winkel oder Radius eingeben …), wie bei den Stiften.
+- Glättung und Papierstruktur (vorher „Papierkorn“) stehen jetzt bei den Stift-Optionen.
+- „Ganze Seite“, „Seitenbreite“ und „100 %“ stehen nur noch in der Seitenleiste unten; im Menü erscheinen sie in Präsentation und Wiedergabe.
+- „1 LE = 2 Kästchen“ erscheint nur bei eingeschaltetem Koordinatensystem. Am iPad sind doppelte Knöpfe im Menü entfernt.
+
 ## 2026-12-24.1
 
 **Geometrie-Tafel Testseite: Glättung einstellbar**
