@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-24.4
+
+**Geometrie-Tafel Testseite: Laserpointer mit runder, gleichmäßiger Spur**
+- Laser: Die Spur ist ein durchgehender, weicher Linienzug mit zartem Schein statt eckiger Teilstücke. Sie bleibt überall gleich breit, nur der Anfang läuft dünn aus.
+- Freie Striche: Enge, schnell gezeichnete Kehren werden nicht mehr ausgebeult; das Glätten reicht nur noch über kurze Strecken.
+
 ## 2026-12-24.3
 
 **Grundwissen Jgst. 7: Kongruenz, besondere Dreiecke, Konstruktionen (Paket 30)**
