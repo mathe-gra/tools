@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-24.1
+
+**Geometrie-Tafel Testseite: Glättung einstellbar**
+- Menü › Einstellungen › „Glättung“: aus, leicht, mittel, stark. Gilt für neue freie Striche, die Wahl bleibt gespeichert.
+- Standard ist jetzt „leicht“: Fingerstriche werden schwächer nachgeglättet als in Build 2026-12-23.4 (das entspricht „mittel“).
+
 ## 2026-12-23.4
 
 **Geometrie-Tafel Testseite: glattere Striche beim Vergrößern**
