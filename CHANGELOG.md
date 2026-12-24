@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-24.5
+
+**Geometrie-Tafel Testseite: Laserpointer leuchtet**
+- Die Spur läuft am Rand weich aus und hat einen helleren Kern; an der Spitze sitzt ein Lichtpunkt.
+
 ## 2026-12-24.4
 
 **Geometrie-Tafel Testseite: Laserpointer mit runder, gleichmäßiger Spur**
