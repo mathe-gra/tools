@@ -2,6 +2,23 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-24.6
+
+**Grundwissen Jgst. 5 bis 8: Lücken gefüllt (Pakete 31 bis 35)**
+- Neu: 14 Aufgabentypen M7 LB 2 (nr 395–408, bisher leer): Symmetrie erkennen, Punkte spiegeln, Grundkonstruktionen ordnen, Mittelsenkrechte, besondere Vierecke, Winkel an Kreuzungen und Parallelen, Winkelsummen, Fehler finden, Entscheiden, Umkehraufgabe.
+- Neu: 23 Aufgabentypen M5 LB 1 und LB 3 (nr 409–431, bisher leer): große Zahlen, Runden, Zahlengerade, Betrag, Rechnen mit ganzen Zahlen, Klammern, Gleichungen, geschickt rechnen, Text und Term, schriftliche Verfahren, Potenzen, Primfaktoren, Teilbarkeit, Zählprinzip, Rückwärtsrechnen, Fehler finden, Entscheiden, Klammern setzen.
+- Neu: 17 Aufgabentypen M5 LB 2 und LB 4 (nr 432–448): Koordinatensystem, Lage von Kreis und Gerade, Winkelarten, Winkelmesser ablesen, Vierecke, vierter Eckpunkt, Flächeneinheiten, Umfang und Flächeninhalt, zusammengesetzte Flächen, Oberflächeninhalt, Würfelnetze, Maßstab, Fehler finden, Entscheiden, Umkehraufgabe.
+- Neu: 8 Aufgabentypen M6 LB 1.2 (nr 449–456, bisher leer): Dezimalbrüche vergleichen, runden, umwandeln, ordnen, endlich oder periodisch, Fehler finden, Umkehraufgabe.
+- Neu: 10 Aufgabentypen M8 LB 1 (nr 457–466, bisher leer): Funktionswert, Funktion oder nicht, Lage eines Punktes, Schnittpunkte mit den Achsen, Definitions- und Wertemenge, Term aufstellen, Gefäße füllen, Änderung des Funktionswerts, Entscheiden, Umkehraufgabe.
+- Neu: 7 Aufgabentypen M8 LB 4 (nr 467–473): Definitionsmenge, Bruchterme kürzen, addieren, multiplizieren und dividieren, Bruchgleichungen, Formeln umstellen, Fehler finden. Ein richtiger, aber nicht gekürzter Bruchterm bekommt einen eigenen Hinweis.
+- Beamer: Bei Skizzen mit Auswahl steht die Auswahl links unter der Frage und die Skizze rechts daneben.
+- Selbst üben: Neue Aufgaben auch unter „Themen“ und „Typische Fehler“.
+
+## 2026-12-24.5
+
+**Geometrie-Tafel Testseite: Laserpointer leuchtet**
+- Die Spur läuft am Rand weich aus und hat einen helleren Kern; an der Spitze sitzt ein Lichtpunkt.
+
 ## 2026-12-24.4
 
 **Geometrie-Tafel Testseite: Laserpointer mit runder, gleichmäßiger Spur**
