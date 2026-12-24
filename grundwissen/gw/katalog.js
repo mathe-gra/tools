@@ -26,7 +26,7 @@
       { lb: '2', titel: 'Symmetrie und Winkel', typen: [] },
       { lb: '3', titel: 'Lineare Gleichungen, Vertiefung Prozentrechnung', typen: ['g1', 'g2', 'p5', 'gf', 'gu', 'ge'] },
       { lb: '4', titel: 'Kenngrößen von Daten', typen: ['d1', 'd2', 'df', 'de', 'dz', 'du', 'bz', 'bd', 'bk'] },
-      { lb: '5', titel: 'Kongruenz, besondere Dreiecke, Konstruktionen', typen: [] } ] },
+      { lb: '5', titel: 'Kongruenz, besondere Dreiecke, Konstruktionen', typen: ['ka', 'kb', 'kc', 'kd', 'kg', 'kh', 'ki', 'kj', 'kk', 'kl', 'km', 'kn', 'ko', 'kp', 'kq'] } ] },
     { jg: 8, lbs: [
       { lb: '1', titel: 'Funktion und Term', typen: [] },
       { lb: '2', titel: 'Lineare Funktionen', typen: ['f1', 'f2', 'f3', 'f4', 'f5', 'fz', 'fe', 'fu', 'r1', 're'] },
@@ -82,7 +82,7 @@
     { id: 'zahl', name: 'Zahlen, Größen, Prozent', lb: ['5|4.1', '6|1', '6|3'] },
     { id: 'term', name: 'Terme und Gleichungen', lb: ['7|1', '7|3', '8|4', '8|6', '9|1'] },
     { id: 'fkt', name: 'Funktionen und Ableitung', lb: ['8|2', '8|3', '9|2', '9|5', '10|1', '10|3', '10|4', '11|1', '11|2', '11|4', '12|1', '12|4', '13|1', '13|4'] },
-    { id: 'geo', name: 'Geometrie und Vektoren', lb: ['6|2', '8|7', '9|4', '9|6', '9|7', '10|5', '12|5', '13|3'] },
+    { id: 'geo', name: 'Geometrie und Vektoren', lb: ['6|2', '7|5', '8|7', '9|4', '9|6', '9|7', '10|5', '12|5', '13|3'] },
     { id: 'sto', name: 'Daten und Zufall', lb: ['7|4', '8|5', '9|3', '10|2', '11|3', '12|2', '12|3', '13|2'] }
   ];
   GW.themaVon = function (jg, lb) {

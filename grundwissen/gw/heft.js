@@ -40,6 +40,8 @@
       bf: [6, 'VI'], be: [6, 'III'], bu: [6, 'II'], pe: [6, 'VII'], pz: [6, 'VII'], pu: [6, 'VII'],
       tz: [7, 'I'], tf: [7, 'II'], gf: [7, 'V'], gu: [7, 'V'], ge: [7, 'V'], fz: [8, 'II'], fe: [8, 'II'], fu: [8, 'II'],
       /* Themen-Ausbau: M5 Größen */
+      /* Paket 30: Jgst. 7 Konstruktionen */
+      ka: [7, 'VII'], kb: [7, 'VII'], kc: [7, 'VII'], kd: [7, 'VII'], kg: [7, 'VII'], kh: [7, 'VII'], ki: [7, 'VII'], kj: [7, 'VII'], kk: [7, 'VII'], kl: [7, 'VII'], km: [7, 'VII'], kn: [7, 'VII'], ko: [7, 'VII'], kp: [7, 'VII'], kq: [7, 'VII'],
       e1: [5, 'V'], e2: [5, 'V'], ef: [5, 'V'], ee: [5, 'V'],
       /* Themen-Ausbau: Potenzen (M7 LB 1.1/1.2, M8 LB 4) */
       q1: [7, 'I'], qu: [7, 'I'], q2: [7, 'II'], qf: [7, 'II'], qe: [7, 'II'], q3: [8, 'IV'],
