@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-24.7
+
+**Geometrie-Tafel Testseite: Laserpointer liegt über den Werkzeugen**
+- Der Laser ist auch über Geodreieck und Zirkel kräftig zu sehen. Die Spur leuchtet vom Anfang an gleichmäßig, die Mitte ist dunkler.
+
 ## 2026-12-24.6
 
 **Grundwissen Jgst. 5 bis 8: Lücken gefüllt (Pakete 31 bis 35)**
