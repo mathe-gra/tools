@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Überschrift = Build-ID (`JJJJ-MM-TT.n`), muss mit `RELEASE` in `build_site.py` übereinstimmen.
 
+## 2026-12-24.3
+
+**Grundwissen Jgst. 7: Kongruenz, besondere Dreiecke, Konstruktionen (Paket 30)**
+- Neu: 15 Aufgabentypen (nr 380–394, M7 LB 5, bisher leer): Kongruenzsatz nennen, eindeutig konstruierbar?, Dreiecksungleichung, entsprechende Stücke, Konstruktionsschritte ordnen (auch mit Höhe), Konstruktionsbeschreibung ergänzen, Fehler finden, Tangenten an einen Kreis, Winkel im gleichschenkligen Dreieck, Satz des Thales, Umkreis und Inkreis, Kehrsatz, Entscheiden + Begründen, Umkehraufgabe.
+- Neues Format „Ordnen“: Karten mit Schritten in die richtige Reihenfolge bringen. Nur Abläufe, in denen genau eine Reihenfolge möglich ist (der Test probiert alle Reihenfolgen durch).
+- Skizzen maßstäblich; Beschriftungen überdecken sich nicht.
+
 ## 2026-12-24.2
 
 **Geometrie-Tafel Testseite: aufgeräumtes Menü**
